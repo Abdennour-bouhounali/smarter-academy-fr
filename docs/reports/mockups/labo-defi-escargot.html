@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maquette : un défi du labo, de la présentation à la séance guidée</title>
+<link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
+<script src="../../../node_modules/katex/dist/katex.min.js"></script>
+<script src="labo-defi-escargot/lines.js"></script>
+<style>
+:root{--ink:#16203d;--line:#3b6cf6;--line-d:#2a50c8;--cream:#fff;--sun:#ffd25e;--sun-d:#f2b84b;--coral:#e86fa3;--turq:#19a3a8;--leaf:#2fbf71;--plum:#7a6ff0;--soft:#5c6689;--pale:#eef2ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#e9e4ff;color:var(--ink);font-family:"Ubuntu","Ubuntu Sans","Trebuchet MS","Segoe UI",system-ui,sans-serif;font-weight:500}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-align:inherit}
+button:focus-visible{outline:4px dashed var(--ink);outline-offset:4px}
+#proto{position:fixed;inset:0 0 auto 0;height:36px;display:flex;align-items:center;gap:4px;padding:0 10px;background:#fff;color:var(--soft);font-size:13px;z-index:100;white-space:nowrap;border-bottom:1px solid #d5daf0}
+#proto b{color:var(--ink);margin-right:8px}
+#proto button{color:var(--ink);background:#eef1fc;border:1px solid #cdd3ee;border-radius:6px;padding:4px 8px;font-size:12.5px}
+#proto button.on{background:var(--sun);border-color:var(--line-d);font-weight:700}
+#proto span{margin-left:auto}
+#viewport{position:fixed;inset:36px 0 0 0;overflow:hidden}
+#stage{position:absolute;width:1366px;height:732px;transform-origin:0 0;overflow:hidden}
+#scene{position:absolute;inset:0;width:100%;height:100%}
+.toon{font-weight:700;letter-spacing:.5px;line-height:1.05;text-shadow:3px 0 #fff,-3px 0 #fff,0 3px #fff,0 -3px #fff,2px 2px #fff,-2px 2px #fff,2px -2px #fff,-2px -2px #fff,0 7px 0 #c9d6ff,2px 6px 0 #c9d6ff,-2px 6px 0 #c9d6ff}
+.toon .bl{color:var(--line)}
+.pop{animation:pop .5s cubic-bezier(.2,1.5,.4,1) backwards}
+@keyframes pop{from{opacity:0;transform:translateY(26px) scale(.85)}}
+@keyframes bob{to{transform:translateY(-4px)}}
+.hud{position:absolute;top:14px;left:24px;right:24px;height:52px;display:flex;align-items:center;gap:12px;z-index:5}
+.hud .sp{flex:1}
+.chip{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;background:var(--cream);border:3px solid var(--line);box-shadow:0 4px 0 var(--line);font-weight:700;font-size:18px;white-space:nowrap}
+.chip small{font-weight:500;font-size:15px;color:var(--soft)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px}
+.logo i{width:40px;height:40px;border-radius:13px;background:var(--sun);border:3px solid var(--line);box-shadow:0 4px 0 var(--line);display:grid;place-items:center;font-style:normal}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 20px;border-radius:16px;background:var(--cream);border:3px solid var(--line);box-shadow:0 5px 0 var(--line);font-weight:700;font-size:18px;white-space:nowrap;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 0 var(--line)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.btn.y{background:var(--sun)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.btn svg{width:24px;height:24px}
+.disc{width:46px;height:46px;border-radius:50%;background:var(--cream);border:3px solid var(--line);box-shadow:0 5px 0 var(--line);display:grid;place-items:center;flex:none;transition:transform .12s}
+.disc svg{width:24px;height:24px}.disc:hover{transform:translateY(-3px) rotate(-10deg)}.disc.off{opacity:.45}
+
+/* la scène */
+#night,#sun,#moon,#stars{transition:opacity 1s,transform 1s}
+#night,#moon,#stars{opacity:0}#moon{transform:translateY(60px)}
+#stage.night #night{opacity:.92}#stage.night #moon,#stage.night #stars{opacity:1;transform:none}#stage.night #sun{opacity:0;transform:translateY(120px)}
+#snail{will-change:transform}
+#snail .body{animation:bob 1s ease-in-out infinite alternate}
+#fl{font-weight:700;font-size:18px;opacity:0}
+#fl.go{animation:fl 1.5s ease-out}
+@keyframes fl{0%{opacity:0;transform:translateY(10px)}20%{opacity:1}100%{opacity:0;transform:translateY(-34px)}}
+#flag{opacity:0;transition:opacity .4s}#stage.out #flag{opacity:1}
+.tick text{font-size:14px;font-weight:700;fill:#16203d}
+.tick .hit{fill:transparent}
+#stage.depth #brd,#stage.data #brd{animation:pulse .7s ease-in-out infinite alternate}
+@keyframes pulse{to{opacity:.35}}
+#stage.pick .tick{cursor:pointer}
+#stage.pick .tick .hit{fill:#ffd25e;opacity:.55;animation:pulse .8s ease-in-out infinite alternate}
+#stage.pick .tick:hover .hit{opacity:1;animation:none}
+#clock{position:absolute;left:18px;top:214px;display:grid;gap:8px;z-index:3}
+#clock .chip{height:40px;font-size:17px;padding:0 14px}
+#datac{position:absolute;left:18px;top:330px;display:grid;gap:8px;z-index:3}
+#datac span{display:none;font-weight:700;font-size:16px;border-radius:12px;padding:5px 10px;background:#fff;border:3px solid var(--c);color:var(--ink);white-space:nowrap}
+#stage.d1 #datac .a,#stage.d2 #datac .b,#stage.d3 #datac .c{display:block;animation:pop .5s backwards}
+#stage.data #datac span{box-shadow:0 0 0 5px var(--sun)}
+
+/* Zéro, sur l'herbe, et sa bulle dans le ciel */
+#zero{position:absolute;left:396px;top:68px;width:86px;z-index:3}
+.zw{display:block;width:100%;height:auto;overflow:visible}
+.zwb{animation:bob 1.5s ease-in-out infinite alternate}
+#zero.talk .zwb{animation-duration:.28s}
+.arf{transform-origin:86px 92px;animation:point 1.1s ease-in-out infinite alternate}
+@keyframes point{from{transform:rotate(-8deg)}to{transform:rotate(12deg)}}
+.eye{animation:blink 4s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.bubble{position:absolute;background:#fff;border:3px solid var(--line);border-radius:22px;padding:12px 18px;font-size:19px;line-height:1.38;box-shadow:0 5px 0 var(--line);z-index:4}
+.bubble::after{content:"";position:absolute;width:18px;height:18px;background:inherit;border:3px solid;border-color:inherit;border-top:0;border-left:0;left:-12px;top:30px;transform:rotate(135deg)}
+#zsay{left:500px;top:80px;max-width:590px;min-height:62px;display:none}
+#zsay.good{border-color:var(--leaf);box-shadow:0 5px 0 var(--leaf);background:#f1fcf5}
+#zsay.bad{border-color:var(--coral);box-shadow:0 5px 0 var(--coral);background:#fff4f8}
+.who{display:block;font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--line);margin-bottom:1px}
+#zsay.good .who{color:#1c9457}#zsay.bad .who{color:#c9447f}
+
+/* la zone de travail, sous l'herbe */
+#work{position:absolute;left:430px;top:214px;width:912px;height:502px;z-index:3}
+.card{background:#fff;border:4px solid var(--line);border-radius:26px;box-shadow:0 8px 0 var(--line);padding:18px 22px}
+#p1,#p2{position:absolute;inset:0;display:none}
+#stage.m1 #p1,#stage.m2 #p2{display:block}
+/* partie 1 */
+#stmt{position:absolute;left:0;top:0;width:520px;height:330px;display:none}
+#stmt h2{font-size:15px;text-transform:uppercase;letter-spacing:.6px;color:var(--line)}
+#stmt p{font-size:20px;line-height:1.5;margin-top:6px}
+#stmt p b{display:block;margin-top:8px;font-size:22px}
+#play{position:absolute;left:0;top:352px;width:520px;height:142px;display:none;padding:14px 18px}
+#play h3,#ans h3,#keys h3{font-size:16px;margin-bottom:8px}
+#play .row{display:flex;gap:10px;align-items:center}
+#play p{font-size:14.5px;color:var(--soft);margin-top:8px}
+#ans{position:absolute;left:544px;top:0;width:368px;height:196px;display:none;padding:16px 20px}
+#ans .row{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700}
+input.n{width:92px;height:54px;border-radius:14px;border:3px solid var(--line);font:inherit;font-weight:700;font-size:26px;text-align:center;color:var(--ink);outline:none;box-shadow:inset 0 4px 0 #e3e9ff}
+input.n:focus{background:#f3f6ff}
+.tries{display:flex;gap:8px;align-items:center;font-size:15px;font-weight:700;margin-top:14px}
+.tries i{width:18px;height:18px;border-radius:50%;border:3px solid var(--line);background:#fff}
+.tries i.u{background:var(--coral);border-color:var(--coral)}
+.tries span{color:var(--soft);font-weight:500}
+#keys{position:absolute;left:544px;top:216px;width:368px;height:278px;display:none;padding:14px 20px}
+#keys p{font-size:14.5px;line-height:1.35;color:var(--soft)}
+.keyb{display:flex;align-items:center;gap:10px;width:100%;padding:8px 12px;border-radius:14px;border:3px solid var(--line);background:#fff;font-size:16px;font-weight:700;margin-top:8px;box-shadow:0 4px 0 var(--line)}
+.keyb[disabled]{border-color:#c5cdea;box-shadow:none;color:#98a2c7;pointer-events:none;font-weight:500}
+.keyb.used{background:var(--pale);box-shadow:none}
+.keyb i{width:28px;height:28px;border-radius:50%;background:var(--sun);border:2.5px solid var(--ink);display:grid;place-items:center;font-style:normal;font-size:14px;flex:none}
+#stage.s1 #stmt,#stage.s2 #play,#stage.s2 #ans,#stage.s2 #keys{display:block;animation:pop .5s backwards}
+#gotd{position:absolute;left:544px;top:216px;width:368px;display:none;z-index:2}
+/* partie 2 */
+#rail{position:absolute;left:0;top:0;right:0;display:flex;gap:6px}
+#rail span{flex:auto;padding:0 8px;height:36px;border-radius:999px;background:rgba(255,255,255,.75);border:2.5px solid #cfd7f6;display:grid;place-items:center;font-size:13px;font-weight:700;color:#98a2c7;white-space:nowrap}
+#rail span.on{background:var(--plum);border-color:var(--ink);color:#fff;box-shadow:0 3px 0 var(--ink)}
+#rail span.ok{background:#fff;color:var(--ink);border-color:var(--plum)}
+#soph{position:absolute;left:0;top:50px;width:150px;display:none}
+#soph svg{display:block;width:150px;height:150px}
+#soph b{display:block;text-align:center;font-size:15px;margin-top:2px}
+#soph small{display:block;text-align:center;font-size:12.5px;color:var(--soft)}
+#soph .mouth{transform-box:fill-box;transform-origin:center}
+#soph.talk .mouth{animation:talk .22s ease-in-out infinite alternate}
+@keyframes talk{to{transform:scaleY(2.6)}}
+#soph.talk svg{animation:bob .5s ease-in-out infinite alternate}
+#ssay{left:172px;top:52px;width:740px;min-height:150px;border-color:var(--plum);box-shadow:0 5px 0 var(--plum);font-size:21px;line-height:1.42;display:none}
+#ssay .who{color:var(--plum);font-size:14px}
+#stage.sv #soph,#stage.sv #ssay{display:block}
+#nb{position:absolute;left:0;top:250px;width:380px;height:252px;border:4px solid var(--ink);border-radius:8px 20px 20px 8px;box-shadow:0 7px 0 var(--ink);padding:12px 16px 10px 34px;
+  background:linear-gradient(90deg,transparent 22px,#f3b7c9 22px,#f3b7c9 24px,transparent 24px),repeating-linear-gradient(#fffdf3 0 31px,#dbe4ff 31px 33px)}
+#nb h3{font-size:14px;text-transform:uppercase;letter-spacing:.6px;color:var(--soft);line-height:33px;height:33px;margin-top:-4px}
+#nb div{font-size:18px;line-height:33px;height:33px;white-space:nowrap;animation:pop .4s backwards;width:fit-content;position:relative}
+#nb div.x{color:#9aa2c0}
+#nb div.x::after{content:"";position:absolute;left:-4px;right:-4px;top:15px;border-top:3px solid var(--coral);transform:rotate(-2deg)}
+#nb div.ok{font-weight:700;color:#1c9457}
+#zone{position:absolute;left:400px;top:250px;width:512px;height:252px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+#zone .end{display:flex;justify-content:flex-end;gap:10px;align-items:center}
+#zone .lbl{font-size:17px;font-weight:700}
+.opt{display:flex;align-items:center;min-height:52px;padding:8px 16px;border-radius:16px;background:#fff;border:3px solid #b9c5f5;font-size:17.5px;line-height:1.3;width:100%;transition:transform .12s,border-color .12s;box-shadow:0 4px 0 #b9c5f5}
+.opt:hover{transform:translateX(5px);border-color:var(--line)}
+.opt.no{border-color:var(--coral);background:#fff4f8;opacity:.55;pointer-events:none;box-shadow:none}
+.opt.yes{border-color:var(--leaf);background:#f1fcf5;box-shadow:0 4px 0 var(--leaf);pointer-events:none}
+#zone.lock .opt{pointer-events:none}
+.log{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.log span{background:#fff;border:2.5px solid #cfd7f6;border-radius:12px;text-align:center;font-size:14px;padding:5px 2px;animation:pop .35s backwards}
+.log span b{display:block;font-size:17px}
+.log span.last{border-color:var(--leaf);background:#f1fcf5}
+/* couverture et carte gagnée */
+.over{position:absolute;inset:0;background:rgba(233,228,255,.9);z-index:20;display:none;place-items:center;text-align:center}
+.over.on{display:grid}
+.over h1{font-size:64px;margin-bottom:10px}
+.over p{font-size:20px;margin-bottom:22px;line-height:1.5}
+.mcard{width:260px;height:320px;margin:0 auto 18px;border-radius:24px;background:linear-gradient(160deg,#fff,#eef2ff);border:5px solid var(--ink);box-shadow:0 10px 0 var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;animation:flip .8s cubic-bezier(.2,1.4,.4,1)}
+@keyframes flip{from{transform:rotateY(180deg) scale(.4);opacity:0}}
+.mcard small{font-size:13.5px;font-weight:700;letter-spacing:1px;color:var(--soft);text-transform:uppercase}
+.mcard b{font-size:25px;line-height:1.15}.mcard p{font-size:15.5px;line-height:1.35;color:var(--soft);margin:0}
+.over .row{display:flex;gap:12px;justify-content:center}
+</style>
+</head>
+<body>
+<div id="proto"><b>Maquette · Un défi du labo</b>
+  <button data-go="present">1 · La présentation</button><button data-go="search">2 · La recherche</button><button data-go="td">3 · La séance guidée</button>
+  <span>voix : Zéro raconte et guide · Sophie pense tout haut · rien n'est enregistré</span></div>
+<div id="viewport"><div id="stage">
+
+<svg id="scene" viewBox="0 0 1366 732" preserveAspectRatio="none">
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4e0ff"/><stop offset="1" stop-color="#ffeadb"/></linearGradient>
+   <linearGradient id="earth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7ecdf"/><stop offset="1" stop-color="#efe0d6"/></linearGradient></defs>
+  <rect width="1366" height="200" fill="url(#sky)"/>
+  <rect id="night" width="1366" height="200" fill="#c7c8ee"/>
+  <g id="stars" fill="#fff"><circle cx="1120" cy="60" r="3"/><circle cx="1260" cy="110" r="2.5"/><circle cx="1180" cy="150" r="2"/><circle cx="60" cy="90" r="2.5"/><circle cx="140" cy="46" r="2"/><circle cx="300" cy="110" r="2.5"/></g>
+  <g id="sun"><circle cx="1250" cy="112" r="50" fill="#fff3c9"/><circle cx="1250" cy="112" r="35" fill="#ffe08a"/></g>
+  <g id="moon"><circle cx="1250" cy="112" r="34" fill="#fffbe6"/><circle cx="1264" cy="102" r="30" fill="#c7c8ee"/></g>
+  <g fill="#fff" opacity=".8"><ellipse cx="120" cy="120" rx="66" ry="16"/><ellipse cx="1130" cy="158" rx="56" ry="12"/></g>
+  <path d="M0 190Q160 150 330 186T700 176T1100 180T1366 166V200H0Z" fill="#e6d8f2"/>
+  <g fill="#dccbee"><rect x="1128" y="150" width="54" height="42"/><path d="M1120 152l35-26 35 26z"/><rect x="60" y="150" width="10" height="42"/><circle cx="65" cy="140" r="24"/></g>
+  <rect y="190" width="1366" height="542" fill="url(#earth)"/>
+  <g stroke="#ead6c8" stroke-width="3" fill="none"><path d="M0 330q200-24 420 4t500-10 446 8"/><path d="M0 520q260 26 520-4t846 10"/></g>
+  <path d="M0 184Q340 176 700 186T1366 180V202H0Z" fill="#cdebd9"/>
+  <!-- le puits : 40 px par mètre, le fond à y = 670, le bord à y = 190 -->
+  <rect x="190" y="190" width="140" height="512" fill="#eef2ff"/>
+  <rect x="192" y="670" width="136" height="32" fill="#bfe3f5"/>
+  <path d="M190 150V702H330V150" fill="none" stroke="#16203d" stroke-width="4.5" stroke-linejoin="round"/>
+  <g fill="#d9cdbd" stroke="#16203d" stroke-width="3.5"><rect x="166" y="150" width="26" height="40" rx="5"/><rect x="328" y="150" width="26" height="40" rx="5"/></g>
+  <path d="M178 150V104M342 150V104M160 106L260 74l100 32z" fill="#f4c9d9" stroke="#16203d" stroke-width="3.5" stroke-linejoin="round"/>
+  <line id="brd" x1="150" y1="190" x2="372" y2="190" stroke="#e86fa3" stroke-width="5" stroke-dasharray="9 7"/>
+  <g id="ticks"></g>
+  <g id="ghosts"></g>
+  <text id="fl" x="166" y="0" text-anchor="middle"></text>
+  <g id="flag"><path d="M60 182v-46" stroke="#16203d" stroke-width="4" stroke-linecap="round"/><path d="M60 136l34 10-34 12z" fill="#2fbf71" stroke="#16203d" stroke-width="3" stroke-linejoin="round"/></g>
+  <g id="snail"><g class="body" transform="translate(-22,-27)"><circle cx="18" cy="8" r="15" fill="#f2a93b" stroke="#16203d" stroke-width="3.5"/><path d="M18 8a7 7 0 107 7" fill="none" stroke="#16203d" stroke-width="2.8"/>
+    <path d="M-2 24h40q9 0 9-9v-8" fill="none" stroke="#16203d" stroke-width="9" stroke-linecap="round"/><path d="M-2 24h40q9 0 9-9v-8" fill="none" stroke="#ffe0b0" stroke-width="4" stroke-linecap="round"/>
+    <path d="M44 6l-4-9M50 6l3-9" stroke="#16203d" stroke-width="2.6" stroke-linecap="round"/></g></g>
+</svg>
+
+<div class="hud">
+  <a class="logo" href="labo-des-enigmes-espace.html#echelle" title="Retour à l'échelle des énigmes" style="text-decoration:none;color:inherit"><i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#16203d" stroke-width="2.6" stroke-linecap="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/><path d="M8 15h8"/></svg></i>‹ Le labo des énigmes</a>
+  <span class="chip">Énigme 124</span>
+  <span class="sp"></span>
+  <button class="btn" id="skip" style="display:none">Passer la présentation ›</button>
+  <button class="disc" id="again" title="Réécouter la dernière phrase"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 108-8H7M10 1L7 4l3 3"/></svg></button>
+  <button class="disc" id="snd" title="La voix"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="#ffd25e"/><path d="M17 9a4 4 0 010 6"/></svg></button>
+  <button class="disc" id="full" title="Plein écran"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</div>
+
+<div id="clock"><span class="chip" id="ck">Jour 1 <small>matin</small></span><span class="chip" id="hg">0 m</span></div>
+<div id="datac"><span class="a" style="--c:#e86fa3">le bord : 12 m</span><span class="b" style="--c:#2fbf71">le jour : +3 m</span><span class="c" style="--c:#7a6ff0">la nuit : −2 m</span></div>
+<div id="zero"></div>
+<div class="bubble" id="zsay"></div>
+
+<div id="work">
+  <!-- partie 1 : la présentation, puis la recherche -->
+  <div id="p1">
+    <div class="card" id="stmt"><h2>Le problème</h2>
+      <p>Un escargot est au fond d'un puits de 12&nbsp;mètres. Chaque jour, il grimpe de 3&nbsp;mètres. Chaque nuit, il glisse de 2&nbsp;mètres.<b>Quel jour sort-il du puits&nbsp;?</b></p></div>
+    <div class="card" id="play"><h3>Joue les deux premiers jours</h3>
+      <div class="row"><button class="btn" id="b-day"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#ffd25e" stroke="#16203d" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="#16203d" stroke-width="2" stroke-linecap="round"/></svg>Le jour passe</button>
+        <button class="btn" id="b-night" disabled><svg viewBox="0 0 24 24"><path d="M20 14A8 8 0 1110 4a6.5 6.5 0 0010 10z" fill="#c7c8ee" stroke="#16203d" stroke-width="2" stroke-linejoin="round"/></svg>La nuit passe</button>
+        <button class="btn" id="b-reset" title="Recommencer">↺</button></div>
+      <p id="playp">Regarde la hauteur de l'escargot à chaque matin.</p></div>
+    <div class="card" id="ans"><h3>Ta réponse</h3>
+      <div class="row">Il sort le jour n° <input class="n" id="in" inputmode="numeric" autocomplete="off" placeholder="?"><button class="btn y" id="ok">Valider</button></div>
+      <div class="tries" id="tries"></div></div>
+    <div class="card" id="keys"><h3>Les trois clés</h3><p>Une clé s'ouvre après chaque essai. C'est une question, jamais la réponse.</p><div id="keyl"></div></div>
+    <button class="btn y" id="gotd"></button>
+  </div>
+  <!-- partie 2 : la séance guidée -->
+  <div id="p2">
+    <div id="rail"></div>
+    <div id="soph"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="70" fill="#efeaff" stroke="#7a6ff0" stroke-width="5"/>
+      <path d="M26 150q4-42 49-42t49 42z" fill="#7a6ff0" stroke="#16203d" stroke-width="3.5"/>
+      <circle cx="75" cy="28" r="17" fill="#4a3f8f" stroke="#16203d" stroke-width="3.5"/>
+      <path d="M38 78q-4-44 37-44t37 44q-6-22-37-24t-37 24z" fill="#4a3f8f" stroke="#16203d" stroke-width="3.5" stroke-linejoin="round"/>
+      <ellipse cx="75" cy="78" rx="33" ry="36" fill="#ffdcc6" stroke="#16203d" stroke-width="3.5"/>
+      <path d="M43 66q10-22 32-20t32 20q-14-10-32-10t-32 10z" fill="#4a3f8f" stroke="#16203d" stroke-width="3"/>
+      <g fill="#fff" stroke="#16203d" stroke-width="3"><circle cx="62" cy="76" r="10"/><circle cx="88" cy="76" r="10"/></g><path d="M72 76h6" stroke="#16203d" stroke-width="3"/>
+      <circle cx="62" cy="77" r="3" fill="#16203d"/><circle cx="88" cy="77" r="3" fill="#16203d"/>
+      <ellipse class="mouth" cx="75" cy="98" rx="8" ry="2.6" fill="#c9447f" stroke="#16203d" stroke-width="2.4"/></svg><b>Sophie</b><small>mathématicienne</small></div>
+    <div class="bubble" id="ssay"></div>
+    <div id="nb"><h3>Le carnet de Sophie</h3></div>
+    <div id="zone"></div>
+  </div>
+</div>
+
+<div class="over on" id="cover"><div><h1 class="toon">Énigme <span class="bl">124</span></h1>
+  <p>Zéro te raconte le problème. Tu cherches seul.<br>Puis une mathématicienne te montre comment elle a réfléchi.</p><button class="btn y" id="start" style="height:60px;font-size:22px;padding:0 34px">Commencer ›</button></div></div>
+<div class="over" id="win"><div><h1 class="toon" style="font-size:46px;margin-bottom:18px">Carte <span class="bl">gagnée</span> !</h1>
+  <div class="mcard"><small>Outil du mathématicien</small><b>Regarder la fin de près</b><p>Quand une chose se répète, la dernière fois est souvent différente.</p></div>
+  <div class="row"><button class="btn" id="w-td">Revoir la séance</button><button class="btn" id="w-all">Rejouer depuis le début</button><a class="btn y" href="labo-des-enigmes-espace.html#echelle" style="text-decoration:none;color:inherit">Retour à l'échelle ›</a></div></div></div>
+</div></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const st=$('#stage'), ZINK='#16203d', CREAM='#fff';
+function tx(s){return String(s).replace(/\$([^$]+)\$/g,(_,m)=>{if(window.katex)try{return katex.renderToString(m,{throwOnError:false})}catch(e){}return m.replace(/\\times/g,'×').replace(/\\div/g,'÷')})}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- le son : la voix (clips), et de petites notes ---------- */
+let AC=null, voiceOn=true, tok=0, curA=null, curDone=null, lastId=null;
+function note(f,d=.12,t='triangle',w=0,v=.1){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),t0=AC.currentTime+w;o.type=t;o.frequency.value=f;
+  g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g).connect(AC.destination);o.start(t0);o.stop(t0+d)}catch(e){}}
+const S={tap:()=>note(520,.06),good:()=>{note(660,.12);note(880,.14,'triangle',.1);note(1175,.2,'triangle',.2)},bad:()=>{note(220,.16,'sawtooth',0,.06);note(180,.2,'sawtooth',.1,.06)},
+  up:()=>[330,392,440,523].forEach((f,i)=>note(f,.1,'sine',i*.09,.07)),down:()=>[392,330,294].forEach((f,i)=>note(f,.12,'sine',i*.1,.06)),win:()=>[523,659,784,1047,1319].forEach((f,i)=>note(f,.22,'triangle',i*.09))};
+const est=t=>Math.max(1500,t.length*58);
+const clip=id=>`labo-defi-escargot/voice/${LINES[id].w==='s'?'sophie':'zero'}/${id}.mp3`;
+function talk(w,on){$(w==='s'?'#soph':'#zero').classList.toggle('talk',on)}
+/** cut : une nouvelle scène commence, tout ce qui attendait est abandonné. hush : le geste de l'élève coupe la phrase, la suite continue. */
+function quiet(){if(curA){curA.onended=curA.onerror=null;curA.pause();curA=null}talk('z',false);talk('s',false)}
+function cut(){tok++;curDone=null;quiet()}
+function hush(){const d=curDone;curDone=null;quiet();if(d)d()}
+const wait=ms=>new Promise(r=>{const my=tok;setTimeout(()=>{if(my===tok)r()},ms)});
+/** Une phrase : sa carte, sa voix. La promesse tient jusqu'au dernier mot (jamais coupée par une étape). */
+function say(id,mood){const l=LINES[id],my=tok;lastId=id;
+  if(l.w==='z'){const b=$('#zsay');b.style.display='block';b.className='bubble '+(mood||'');b.innerHTML=`<span class="who">${mood==='good'?'Bonne réponse':mood==='bad'?'Pas encore':'Zéro'}</span>`+tx(l.t)}
+  else{st.classList.add('sv');$('#ssay').innerHTML=`<span class="who">${thoughtName||'Sophie'}</span>`+tx(l.t)}
+  if(mood==='good')S.good();if(mood==='bad')S.bad();
+  return new Promise(res=>{let fin=false;const done=()=>{if(fin)return;fin=true;if(my!==tok)return;curDone=null;talk(l.w,false);res()};
+    quiet();talk(l.w,true);curDone=done;
+    if(!voiceOn)return setTimeout(done,est(l.t));
+    const a=new Audio(clip(id));curA=a;a.onended=()=>{curA=null;done()};a.onerror=()=>{curA=null;setTimeout(done,est(l.t))};a.play().catch(()=>{curA=null;setTimeout(done,est(l.t))})})}
+$('#snd').onclick=()=>{voiceOn=!voiceOn;$('#snd').classList.toggle('off',!voiceOn);if(!voiceOn&&curA){curA.onended=curA.onerror=null;curA.pause();curA=null;const d=curDone;if(d)setTimeout(d,900)}};
+$('#again').onclick=()=>{if(!lastId||curA||!voiceOn)return;const a=new Audio(clip(lastId));const w=LINES[lastId].w;talk(w,true);a.onended=a.onerror=()=>talk(w,false);a.play().catch(()=>talk(w,false))};
+$('#full').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
+
+/* ---------- Zéro ---------- */
+const zHead=(cx,cy,look=8)=>`<line x1="${cx-8}" y1="${cy-26}" x2="${cx-12}" y2="${cy-42}" stroke="${ZINK}" stroke-width="4" stroke-linecap="round"/><circle cx="${cx-12}" cy="${cy-46}" r="6.5" fill="#ffd25e" stroke="${ZINK}" stroke-width="3"/>
+  <rect x="${cx-42}" y="${cy-9}" width="10" height="18" rx="5" fill="#19a3a8" stroke="${ZINK}" stroke-width="3"/><rect x="${cx+32}" y="${cy-9}" width="10" height="18" rx="5" fill="#19a3a8" stroke="${ZINK}" stroke-width="3"/>
+  <ellipse cx="${cx}" cy="${cy}" rx="36" ry="29" fill="${CREAM}" stroke="${ZINK}" stroke-width="4"/><ellipse cx="${cx+look}" cy="${cy+2}" rx="25" ry="19" fill="${ZINK}"/>
+  <ellipse class="eye" cx="${cx+look-9}" cy="${cy}" rx="4.6" ry="6.8" fill="#6ff0ff"/><ellipse class="eye" cx="${cx+look+10}" cy="${cy}" rx="4.6" ry="6.8" fill="#6ff0ff"/>
+  <path d="M${cx+look-7} ${cy+11}q8 6 16 0" fill="none" stroke="#6ff0ff" stroke-width="2.6" stroke-linecap="round"/>`;
+(function(){const L=(d,c,w)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`;
+  $('#zero').innerHTML=`<svg class="zw" viewBox="0 0 130 200"><ellipse cx="62" cy="191" rx="42" ry="6" fill="rgba(22,32,61,.16)"/><g class="zwb">
+   ${L('M54 128L50 182',ZINK,12)}${L('M54 128L50 182','#c7cfea',5)}${L('M42 186h18',ZINK,10)}${L('M70 128L74 182',ZINK,12)}${L('M70 128L74 182',CREAM,5)}${L('M66 186h20',ZINK,10)}${L('M66 186h20','#e86fa3',4)}
+   ${L('M40 92L27 122',ZINK,11)}${L('M40 92L27 122',CREAM,4.5)}<circle cx="26" cy="125" r="7.5" fill="${CREAM}" stroke="${ZINK}" stroke-width="3"/>
+   <rect x="37" y="74" width="50" height="56" rx="21" fill="${CREAM}" stroke="${ZINK}" stroke-width="4"/><ellipse cx="62" cy="102" rx="7.5" ry="9.5" fill="none" stroke="#19a3a8" stroke-width="4.5"/>
+   <g class="arf">${L('M86 92L110 76',ZINK,11)}${L('M86 92L110 76',CREAM,4.5)}<circle cx="113" cy="74" r="7.5" fill="${CREAM}" stroke="${ZINK}" stroke-width="3"/></g>${zHead(62,44,-6)}</g></svg>`})();
+
+/* ---------- le puits : la scène vivante ---------- */
+const sn=$('#snail'), Y=h=>670-h*40, sim={d:1,h:0,out:false,sp:1};
+$('#ticks').innerHTML=Array.from({length:13},(_,h)=>`<g class="tick" data-h="${h}"><rect class="hit" x="${h<12?334:0}" y="${Y(h)-17}" width="${h<12?74:0}" height="34" rx="9"/><line x1="330" y1="${Y(h)}" x2="${h<12?346:372}" y2="${Y(h)}" stroke="#16203d" stroke-width="3"/><text x="${h<12?352:378}" y="${Y(h)+5}">${h} m</text></g>`).join('');
+function put(h,ms=0){sn.style.transition=ms?`transform ${ms}ms cubic-bezier(.45,0,.3,1)`:'none';sn.style.transform=`translate(260px,${Y(h)}px)`;sim.h=h;$('#hg').textContent=h+' m'}
+function clock(p){$('#ck').innerHTML=`Jour ${sim.d} <small>${p}</small>`}
+function flash(t,c,h){const f=$('#fl');f.textContent=t;f.setAttribute('fill',c);f.setAttribute('y',Y(h)-6);f.classList.remove('go');void f.getBoundingClientRect();f.classList.add('go')}
+function ghost(){$('#ghosts').insertAdjacentHTML('beforeend',`<g><circle cx="204" cy="${Y(sim.h)}" r="5" fill="#7a6ff0"/><text x="214" y="${Y(sim.h)+5}" font-size="12" font-weight="700" fill="#7a6ff0">J${sim.d}</text></g>`)}
+function resetSim(d=1,h=0){sim.d=d;sim.out=false;sim.sp=1;st.classList.remove('night','out');$('#ghosts').innerHTML='';put(h);clock('matin')}
+async function climb(){clock('journée');flash('+3 m','#1c9457',sim.h);S.up();const to=Math.min(12,sim.h+3);put(to,1250*sim.sp);await wait(1400*sim.sp);
+  if(to>=12){sim.out=true;sn.style.transition='transform 700ms ease-out';sn.style.transform='translate(112px,178px)';st.classList.add('out');clock('dehors !');S.win();await wait(900)}else clock('soir')}
+async function slide(){st.classList.add('night');clock('nuit');await wait(550*sim.sp);flash('−2 m','#c9447f',sim.h);S.down();put(sim.h-2,850*sim.sp);await wait(1050*sim.sp);
+  st.classList.remove('night');sim.d++;clock('matin');ghost();await wait(450*sim.sp)}
+function mode(m){st.classList.remove('m1','m2','s1','s2','sv','d1','d2','d3','depth','data','pick');st.classList.add(m);$('#win').classList.remove('on');$('#cover').classList.remove('on');
+  $('#zsay').style.display='none';$('#skip').style.display='none';$('#ticks').onclick=null;$$('#proto button').forEach(b=>b.classList.remove('on'))}
+const mark=id=>$(`#proto [data-go="${id}"]`).classList.add('on');
+
+/* ---------- partie 1 : Zéro raconte le problème comme une histoire ---------- */
+let tries=0, keysUsed=0, busy=false;
+async function present(){cut();mode('m1');mark('present');resetSim();$('#skip').style.display='';
+  await wait(400);await say('z_p1');
+  st.classList.add('depth','d1');await say('z_p2');st.classList.remove('depth');
+  st.classList.add('d2');await Promise.all([say('z_p3'),climb()]);
+  st.classList.add('d3');await Promise.all([say('z_p4'),slide()]);
+  await Promise.all([say('z_p5'),climb()]);await wait(700);
+  resetSim();st.classList.add('s1');await say('z_p6');
+  openSearch();await say('z_p7')}
+function openSearch(){$('#skip').style.display='none';$$('#proto button').forEach(b=>b.classList.remove('on'));mark('search');st.classList.add('s1','s2','d1','d2','d3');
+  tries=0;keysUsed=0;busy=false;$('#in').value='';$('#in').disabled=false;$('#ok').disabled=false;$('#gotd').style.display='none';$('#keys').style.visibility='';drawTries();playState()}
+function search(){cut();mode('m1');resetSim();openSearch();const b=$('#zsay');b.style.display='block';b.className='bubble';b.innerHTML='<span class="who">Zéro</span>'+LINES.z_p6.t;lastId='z_p6'}
+$('#skip').onclick=()=>{S.tap();search()};
+/* le bac à sable : deux jours, pas plus — assez pour comprendre, pas assez pour compter jusqu'au bout */
+function playState(){const done=sim.d>=3,eve=$('#ck small').textContent==='soir';$('#b-day').disabled=busy||done||eve;$('#b-night').disabled=busy||done||!eve;
+  $('#playp').textContent=done?'Deux jours joués. La suite se trouve en réfléchissant.':'Regarde la hauteur de l’escargot à chaque matin.'}
+$('#b-day').onclick=async()=>{hush();busy=true;playState();await climb();busy=false;playState()};
+$('#b-night').onclick=async()=>{hush();busy=true;playState();await slide();busy=false;playState();if(sim.d>=3)say('z_stop')};
+$('#b-reset').onclick=()=>{if(busy)return;hush();S.tap();resetSim();playState()};
+function drawTries(){$('#tries').innerHTML=[0,1,2].map(i=>`<i class="${i<tries?'u':''}"></i>`).join('')+`<span>${tries} essai${tries>1?'s':''} sur 3</span>`;
+  $('#keyl').innerHTML=[0,1,2].map(i=>{const can=i<tries&&i<=keysUsed;return `<button class="keyb ${i<keysUsed?'used':''}" data-k="${i}" ${can?'':'disabled'}><i>${i+1}</i>${i<keysUsed?'Réécouter la clé '+(i+1):can?'Ouvrir la clé '+(i+1):'S’ouvre après l’essai '+(i+1)}</button>`}).join('')}
+$('#keyl').onclick=e=>{const b=e.target.closest('.keyb');if(!b)return;const i=+b.dataset.k;if(i===keysUsed)keysUsed++;hush();drawTries();say('z_k'+(i+1))};
+async function answer(){const raw=$('#in').value.trim();if(!/^\d+$/.test(raw)){$('#in').focus();return}
+  hush();const v=+raw;
+  if(v===10){$('#in').disabled=true;$('#ok').disabled=true;endSearch('Voir la séance de Sophie ›');return say('z_ok','good')}
+  tries++;drawTries();
+  if(tries>=3){$('#in').disabled=true;$('#ok').disabled=true;endSearch('(maquette) Passer à demain ›');return say('z_tomorrow')}
+  $('#in').select();say(v===12?'z_no12':v===4?'z_no4':v===9||v===11?'z_near':'z_no','bad')}
+function endSearch(label){const g=$('#gotd');g.textContent=label;g.style.display='inline-flex';$('#keys').style.visibility='hidden'}
+$('#ok').onclick=answer;$('#in').onkeydown=e=>{if(e.key==='Enter')answer()};
+$('#gotd').onclick=()=>{S.tap();td()};
+
+/* ---------- partie 2 : la séance guidée — Sophie pense tout haut, Zéro fait travailler l'élève ---------- */
+const THOUGHTS=['Je lis','Première idée','Je doute, je teste','Je change de question','Je calcule','Je vérifie','Je retiens'];
+let thoughtName='';
+function thought(i){thoughtName=THOUGHTS[i]||'';$('#rail').innerHTML=THOUGHTS.map((t,k)=>`<span class="${k<i?'ok':k===i?'on':''}">${t}</span>`).join('')}
+const Z=$('#zone'), NB=$('#nb');
+function jot(html,cls,id){NB.insertAdjacentHTML('beforeend',`<div class="${cls||''}" ${id?`id="${id}"`:''}>${tx(html)}</div>`);note(700,.05,'sine')}
+/** L'élève appuie sur un bouton : la promesse tient jusqu'à son geste. */
+function press(html,sel){Z.className='';Z.onclick=null;Z.innerHTML=html;return new Promise(res=>{const my=tok;$(sel).onclick=()=>{if(my!==tok)return;S.tap();Z.innerHTML='';res()}})}
+const suite=()=>press('<div class="end"><button class="btn y" id="nx">Suite ›</button></div>','#nx');
+function choose(opts){Z.className='';Z.innerHTML=shuffle(opts).map(o=>`<button class="opt" data-id="${o.id}">${o.t}</button>`).join('');
+  return new Promise(res=>{const my=tok;Z.onclick=async e=>{const b=e.target.closest('.opt');if(!b||my!==tok)return;hush();const o=opts.find(o=>o.id===b.dataset.id);
+    if(o.ok){b.classList.add('yes');Z.classList.add('lock');Z.onclick=null;await say(o.say,'good');res()}else{b.classList.add('no');say(o.say,'bad')}}})}
+function askDay(){Z.className='';Z.onclick=null;Z.innerHTML=`<div class="end" style="justify-content:center"><span class="lbl">Il est à 9 m au matin du jour n°</span><input class="n" id="in2" inputmode="numeric" autocomplete="off" placeholder="?"><button class="btn y" id="ok2">Valider</button></div>`;
+  const inp=$('#in2');setTimeout(()=>inp.focus(),60);
+  return new Promise(res=>{const my=tok;const go=async()=>{if(my!==tok||!/^\d+$/.test(inp.value.trim()))return;hush();
+    if(+inp.value===10){inp.disabled=true;$('#ok2').disabled=true;await say('z_q3ok','good');res()}else{inp.select();say('z_q3no','bad')}};$('#ok2').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()}})}
+/** Il touche une hauteur sur la règle : le monde essaie SON choix. */
+function pickHeight(){st.classList.add('pick');Z.className='';Z.onclick=null;Z.innerHTML='<div class="end" style="justify-content:center"><span class="lbl">Touche une hauteur sur la règle du puits, à gauche.</span></div>';
+  return new Promise(res=>{const my=tok;let run=false;$('#ticks').onclick=async e=>{const t=e.target.closest('.tick');if(!t||run||my!==tok)return;const h=+t.dataset.h;if(h>11)return;hush();run=true;
+    resetSim(1,h);$('#ck').innerHTML='Un matin';await wait(300);
+    if(h===9){await Promise.all([climb(),say('z_q2ok','good')]);st.classList.remove('pick');$('#ticks').onclick=null;res()}
+    else{await Promise.all([climb(),say(h<9?'z_q2low':'z_q2high','bad')]);run=false}}})}
+async function td(){cut();mode('m2');mark('td');resetSim();NB.innerHTML='<h3>Le carnet de Sophie</h3>';Z.innerHTML='';Z.onclick=null;thought(-1);st.classList.add('d1','d2','d3');
+  await wait(300);st.classList.add('sv');$('#ssay').innerHTML='<span class="who">Sophie</span>…';await say('z_td0');
+  thought(0);st.classList.add('data');await say('s_1');await say('s_2');st.classList.remove('data');await suite();
+  thought(1);await say('s_3');jot('$3 - 2 = 1$ m gagné par jour');await say('s_4');jot('$12 \\div 1 = 12$ jours ?','','first');await suite();
+  thought(2);await say('s_5');await say('z_test');
+  await press('<div class="end" style="justify-content:center"><button class="btn y" id="run" style="height:58px;font-size:20px">▶ Faire passer les jours</button></div>','#run');
+  Z.innerHTML='<div class="log" id="log"></div>';sim.sp=.42;
+  const logM=()=>{$$('.log span').forEach(s=>s.classList.remove('last'));$('#log').insertAdjacentHTML('beforeend',`<span class="last">matin du jour ${sim.d}<b>${sim.h} m</b></span>`)};
+  logM();for(;;){await climb();if(sim.out)break;await slide();logM()}
+  sim.sp=1;await say('s_6');$('#first').classList.add('x');jot('Il sort le jour 10.','ok');
+  await say('z_q1');
+  await choose([{id:'a',ok:1,say:'z_q1ok',t:'Le dernier jour, il sort avant la nuit : il ne glisse plus.'},{id:'b',say:'z_q1a',t:'À la fin, il monte plus vite que les autres jours.'},{id:'c',say:'z_q1b',t:'Il fallait diviser 12 par 3, pas par 1.'}]);
+  await suite();
+  thought(3);await say('s_7');await say('s_8');resetSim();await say('z_q2');await pickHeight();jot('$9 + 3 = 12$ : de 9 m, il sort.');await suite();
+  thought(4);resetSim();await say('s_9');await say('z_q3');await askDay();jot('Matin du jour 10 : 9 m','ok');await suite();
+  thought(5);resetSim(10,9);const a=say('s_10');await wait(3200);await climb();await a;await wait(500);
+  resetSim(9,8);const b=say('s_11');await wait(2400);await climb();await b;jot('Jour 9 : de 8 m à 11 m. Pas encore.');await suite();
+  thought(6);await say('s_12');await say('z_end');thought(7);S.win();$('#win').classList.add('on')}
+
+/* ---------- la maquette ---------- */
+$('#proto').onclick=e=>{const g=e.target.dataset.go;if(g)({present,search,td})[g]()};
+$('#start').onclick=()=>{S.tap();present()};
+$('#w-td').onclick=()=>td();$('#w-all').onclick=()=>present();
+function fit(){const v=$('#viewport'),k=Math.min(v.clientWidth/1366,v.clientHeight/732);st.style.transform=`translate(${(v.clientWidth-1366*k)/2}px,${(v.clientHeight-732*k)/2}px) scale(${k})`}
+addEventListener('resize',fit);fit();st.classList.add('m1');resetSim();
+</script>
+</body>
+</html>

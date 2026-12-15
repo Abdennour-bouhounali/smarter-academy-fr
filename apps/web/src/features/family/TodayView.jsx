@@ -48,6 +48,8 @@ export default function TodayView({ name, report, readiness, plan = null, progre
   const headline = report.headline ?? null;
   const verdict = verdictOf(activeDays);
   const mastered = report.mastered?.count ?? 0;
+  // « Le labo des énigmes » (ThinkingWeek): ONE line of counts built by the server, never an answer; absent when he did nothing there.
+  const thinking = report.thinking?.line ?? null;
   const { summary, units, next, exam } = readiness;
   const measured = hasMeasure(summary);
   const sessions = weekSessions(report, plan);
@@ -67,13 +69,19 @@ export default function TodayView({ name, report, readiness, plan = null, progre
 
       <Card title={t('space.today.weekTitle')}>
         {activeDays === 0 ? (
-          <p className="text-[14.5px] text-slate-700">{t('space.today.weekNone')}</p>
+          // The lab is not a study surface (/espace/enigmes counts as « other »): a week spent there is never « nothing ».
+          !thinking && <p className="text-[14.5px] text-slate-700">{t('space.today.weekNone')}</p>
         ) : (
           <ul className="grid gap-1 text-[14.5px]">
             <li>{t('space.today.weekDays', { count: activeDays })}</li>
             <li>{t('space.today.weekTime', { duration: formatDuration(t, report.time.studySeconds) })}</li>
             {mastered > 0 && <li>{t('space.today.weekMastered', { count: mastered })}</li>}
           </ul>
+        )}
+        {thinking && (
+          <p className={`text-[14px] text-slate-600 ${activeDays === 0 ? '' : 'mt-1.5'}`} data-week-thinking>
+            {thinking}
+          </p>
         )}
       </Card>
 

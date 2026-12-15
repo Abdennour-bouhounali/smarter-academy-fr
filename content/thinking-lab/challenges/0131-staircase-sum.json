@@ -1,0 +1,862 @@
+{
+  "$schema": "../_schema/challenge.schema.json",
+  "id": "staircase-sum",
+  "number": 131,
+  "title": "L’escalier de cubes",
+  "status": "published",
+  "family": "patterns",
+  "band": "middle",
+  "summit": false,
+  "licence": "FOLK",
+  "source": "folklore: the sum 1 + 2 + … + n (the « Gauss » pairing), here as two staircases of cubes making a rectangle; our own story and numbers",
+  "examTag": null,
+  "rating": 1100,
+  "statement": "Pour le décor d’une pièce de théâtre, Inès construit un escalier en cubes de {n} marches : 1 cube pour la première marche, 2 cubes pour la deuxième, 3 pour la troisième… et {n} cubes pour la dernière. Combien de cubes faut-il en tout ?",
+  "figure": null,
+  "params": {
+    "vars": {
+      "n": [
+        20,
+        30,
+        40
+      ]
+    }
+  },
+  "answer": {
+    "check": "integer",
+    "value": "{n}*({n}+1)/2"
+  },
+  "parts": null,
+  "mistakes": [
+    {
+      "value": "{n}^2",
+      "reply": "Pas encore. Ton nombre, c’est un carré de {n} cubes sur {n}. L’escalier remplit-il tout ce carré ?"
+    },
+    {
+      "value": "{n}*({n}+1)",
+      "reply": "Pas encore. Ton nombre compte combien d’escaliers comme celui d’Inès ? Un seul, vraiment ?"
+    },
+    {
+      "value": "{n}*({n}-1)/2",
+      "reply": "Pas encore, mais tu es tout près. La dernière marche a {n} cubes : l’as-tu bien comptée ?"
+    },
+    {
+      "value": "{n}*{n}/2",
+      "reply": "Pas encore. Si l’on coupe un carré de cubes par sa diagonale, que deviennent les cubes posés sur cette diagonale ?"
+    }
+  ],
+  "keys": [
+    {
+      "phase": "S",
+      "text": "Première clé. Combien de cubes pour un escalier de 1, 2, 3, 4 marches ? Tu peux les dessiner."
+    },
+    {
+      "phase": "O",
+      "text": "Deuxième clé. Avec deux escaliers identiques, peux-tu construire une forme facile à compter ?"
+    },
+    {
+      "phase": "R",
+      "text": "Troisième clé. Pose un escalier retourné sur l’autre : quelle forme obtiens-tu, et combien mesurent ses côtés ?"
+    }
+  ],
+  "example": null,
+  "replay": [
+    {
+      "phase": "S",
+      "think": "Je lis : les marches ont 1, 2, 3… jusqu’à {n} cubes. On demande le total : 1 + 2 + … + {n}."
+    },
+    {
+      "phase": "B",
+      "think": "Première idée : l’escalier, c’est un demi-carré de {n} sur {n}, donc {n} × {n} ÷ 2. Je teste sur 5 marches : 12,5, alors qu’on compte 15. La diagonale coupe des cubes qui sont entiers dans l’escalier.",
+      "math": [
+        "$5 \\times 5 \\div 2 = 12{,}5$",
+        "$1+2+3+4+5 = 15$"
+      ]
+    },
+    {
+      "phase": "O",
+      "think": "Je change de question : je prends deux escaliers pareils. L’un retourné sur l’autre, ils font un rectangle."
+    },
+    {
+      "phase": "R",
+      "think": "Le rectangle a {n} colonnes de {=n+1} cubes. Un escalier en est la moitié : {n} × {=n+1} ÷ 2 = {=n*(n+1)/2}.",
+      "math": [
+        "${n} \\times {=n+1} = {=n*(n+1)}$",
+        "${=n*(n+1)} \\div 2 = {=n*(n+1)/2}$"
+      ]
+    },
+    {
+      "phase": "T",
+      "think": "Je vérifie sur 4 marches : 4 × 5 ÷ 2 = 10, et 1 + 2 + 3 + 4 = 10."
+    }
+  ],
+  "keyMoves": [
+    "Teste une idée rapide sur un petit cas que tu peux compter.",
+    "Deux escaliers pareils, l’un retourné, font un rectangle.",
+    "Compte le rectangle, puis prends-en la moitié."
+  ],
+  "move": {
+    "id": "double-to-count",
+    "title": "Doubler pour compter"
+  },
+  "twin": null,
+  "ceiling": null,
+  "voiced": {
+    "scene": {
+      "family": "stairs",
+      "props": {
+        "n": "{n}",
+        "small": 5
+      }
+    },
+    "lines": {
+      "p1": {
+        "who": "z",
+        "text": "Au collège, on prépare une pièce de théâtre. Inès construit le décor : un escalier en cubes de mousse."
+      },
+      "p2": {
+        "who": "z",
+        "text": "La première marche, c’est 1 cube. La deuxième, une colonne de 2 cubes. La troisième, 3 cubes."
+      },
+      "p3": {
+        "who": "z",
+        "text": "Chaque marche a un cube de plus que la précédente."
+      },
+      "p4": {
+        "who": "z",
+        "text": "Mais le vrai escalier, celui de la scène, aura {n} marches !"
+      },
+      "p5": {
+        "who": "z",
+        "text": "Inès doit commander les cubes. Il lui faut le nombre exact, sans en oublier un seul."
+      },
+      "p6": {
+        "who": "z",
+        "text": "Voici la question : combien de cubes faut-il en tout ?"
+      },
+      "p7": {
+        "who": "z",
+        "text": "Tu peux poser toi-même la dernière marche d’un petit escalier. Ensuite, c’est ta tête qui travaille."
+      },
+      "stop": {
+        "who": "z",
+        "text": "Quatre marches, dix cubes. Pour {n} marches, compter un à un serait très long. Cherche une façon plus maline."
+      },
+      "no": {
+        "who": "z",
+        "text": "Pas encore. Teste ta méthode sur un petit escalier que tu peux compter : donne-t-elle le bon nombre ?"
+      },
+      "repeat": {
+        "who": "z",
+        "text": "Tu m’as déjà donné cette réponse. Qu’est-ce que tu peux changer dans ta façon de chercher ?"
+      },
+      "soon": {
+        "who": "z",
+        "text": "Prends encore un moment pour chercher. Un essai lancé trop vite ne t’apprend rien."
+      },
+      "draft": {
+        "who": "z",
+        "text": "Avant de valider, écris en une phrase ce que tu as changé cette fois."
+      },
+      "tomorrow": {
+        "who": "z",
+        "text": "Trois essais sincères : tu as vraiment cherché. Laisse reposer jusqu’à demain. Beaucoup d’énigmes se résolvent pendant la nuit."
+      }
+    },
+    "presentation": [
+      {
+        "wait": 400
+      },
+      {
+        "scene": "reset",
+        "args": {
+          "size": 5,
+          "built": 0,
+          "count": false
+        }
+      },
+      {
+        "say": "p1"
+      },
+      {
+        "scene": "count",
+        "args": {
+          "on": true
+        }
+      },
+      {
+        "say": "p2",
+        "with": [
+          {
+            "wait": 900
+          },
+          {
+            "scene": "build",
+            "args": {
+              "to": 3
+            }
+          }
+        ]
+      },
+      {
+        "say": "p3",
+        "with": [
+          {
+            "scene": "build",
+            "args": {
+              "to": 5
+            }
+          }
+        ]
+      },
+      {
+        "wait": 500
+      },
+      {
+        "scene": "big",
+        "args": {
+          "on": true
+        }
+      },
+      {
+        "say": "p4"
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "last",
+          "on": true
+        }
+      },
+      {
+        "say": "p5"
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "last",
+          "on": false
+        }
+      },
+      {
+        "wait": 400
+      },
+      {
+        "scene": "reset",
+        "args": {
+          "size": 4,
+          "built": 3,
+          "count": true
+        }
+      },
+      {
+        "statement": true
+      },
+      {
+        "say": "p6"
+      },
+      {
+        "search": true
+      },
+      {
+        "say": "p7"
+      }
+    ],
+    "search": {
+      "prompt": "Il faut en tout (cubes)",
+      "sandbox": {
+        "steps": 4,
+        "title": "Pose la dernière marche",
+        "done": "stop"
+      },
+      "replies": {
+        "generic": "no",
+        "repeat": "repeat",
+        "soon": "soon",
+        "draft": "draft",
+        "tomorrow": "tomorrow"
+      }
+    },
+    "after": {
+      "lines": {
+        "ok": {
+          "who": "z",
+          "text": "Oui ! Il faut {=n*(n+1)/2} cubes. Viens voir maintenant comment une mathématicienne a réfléchi, et compare avec ta méthode."
+        },
+        "td0": {
+          "who": "z",
+          "text": "Voici Sophie. Elle est mathématicienne. Elle va réfléchir tout haut, et toi, tu vas l’aider."
+        },
+        "q1": {
+          "who": "z",
+          "text": "Aide Sophie à tester. Construis un escalier de 5 marches : touche la place de chaque marche, et regarde le compteur."
+        },
+        "q2": {
+          "who": "z",
+          "text": "Maintenant, teste l’idée de Sophie. Fais glisser les ciseaux d’un coin du carré jusqu’au coin opposé."
+        },
+        "q2miss": {
+          "who": "z",
+          "text": "La diagonale va d’un coin au coin opposé : en haut, à droite du carré."
+        },
+        "q3": {
+          "who": "z",
+          "text": "Pourquoi l’idée de Sophie donnait-elle trop peu ?"
+        },
+        "q3ok": {
+          "who": "z",
+          "text": "Exactement. Couper le carré en deux coupe aussi des cubes. Dans l’escalier, ils sont entiers."
+        },
+        "q3a": {
+          "who": "z",
+          "text": "Compte les marches sur le dessin : il y en a bien 5."
+        },
+        "q3b": {
+          "who": "z",
+          "text": "Multiplier par 2 donnerait 50 cubes : bien plus que les 15 que tu as comptés."
+        },
+        "q4": {
+          "who": "z",
+          "text": "À toi. Retourne l’escalier rose, puis fais-le glisser sur celui de Sophie, jusqu’à ce qu’il s’emboîte."
+        },
+        "q4flip": {
+          "who": "z",
+          "text": "Comme ça, les marches se cognent. Et si tu le retournais d’abord ?"
+        },
+        "q4ok": {
+          "who": "z",
+          "text": "Ça s’emboîte ! Un rectangle, sans trou et sans cube en trop."
+        },
+        "q5": {
+          "who": "z",
+          "text": "Le rectangle a 5 colonnes. Combien de cubes dans chaque colonne ?"
+        },
+        "q5no": {
+          "who": "z",
+          "text": "Compte une colonne : les cubes bleus, puis les cubes roses au-dessus."
+        },
+        "q5a": {
+          "who": "z",
+          "text": "5, c’est la largeur. Compte la hauteur d’une colonne, bleu et rose ensemble."
+        },
+        "q5ok": {
+          "who": "z",
+          "text": "Oui, 6 : chaque colonne a un cube de plus que le nombre de marches."
+        },
+        "q6": {
+          "who": "z",
+          "text": "Alors, combien de cubes dans tout le rectangle ?"
+        },
+        "q6no": {
+          "who": "z",
+          "text": "Le rectangle, c’est 6 rangées de 5 cubes. Combien en tout ?"
+        },
+        "q6a": {
+          "who": "z",
+          "text": "5 plus 6, c’est le tour du rectangle. Combien de cubes à l’intérieur ?"
+        },
+        "q6b": {
+          "who": "z",
+          "text": "25, c’est un carré de 5 sur 5. Ton rectangle a 6 cubes de haut."
+        },
+        "q6ok": {
+          "who": "z",
+          "text": "Oui, 30 cubes."
+        },
+        "q7": {
+          "who": "z",
+          "text": "Et dans un seul escalier, le bleu ?"
+        },
+        "q7no": {
+          "who": "z",
+          "text": "Le rectangle est fait de deux escaliers pareils. Combien pour un seul ?"
+        },
+        "q7a": {
+          "who": "z",
+          "text": "30, ce sont les deux escaliers ensemble. Et pour un seul ?"
+        },
+        "q7ok": {
+          "who": "z",
+          "text": "Oui, la moitié : 15. Exactement ce que tu as compté marche par marche."
+        },
+        "q8": {
+          "who": "z",
+          "text": "À toi, pour le vrai escalier d’Inès. Combien de cubes ?"
+        },
+        "q8no": {
+          "who": "z",
+          "text": "Calcule le rectangle : {n} fois {=n+1}. Puis prends-en la moitié.",
+          "say": "Calcule le rectangle : {n} fois {=n+1}. Puis prends-en la moitié."
+        },
+        "q8two": {
+          "who": "z",
+          "text": "Ça, ce sont les deux escaliers. Inès n’en construit qu’un seul."
+        },
+        "q8sq": {
+          "who": "z",
+          "text": "Ça, c’est un carré de {n} sur {n}. Le rectangle a {=n+1} cubes de haut."
+        },
+        "q8half": {
+          "who": "z",
+          "text": "Ça, c’est la moitié d’un carré de {n} sur {n}. Le rectangle a {=n+1} cubes de haut."
+        },
+        "q8ok": {
+          "who": "z",
+          "text": "Oui ! {=n*(n+1)/2} cubes pour le décor d’Inès."
+        },
+        "end": {
+          "who": "z",
+          "text": "Tu as vu ? Même une mathématicienne commence par une idée fausse. Le petit escalier, compté pour de vrai, l’a remise sur la bonne route."
+        },
+        "s1": {
+          "who": "s",
+          "text": "Je lis. Une marche de 1 cube, puis 2, puis 3… jusqu’à {n}. On veut le total."
+        },
+        "s2": {
+          "who": "s",
+          "text": "Additionner {n} nombres un par un, c’est long, et on se trompe facilement. Je cherche plus malin."
+        },
+        "s3": {
+          "who": "s",
+          "text": "Une idée me vient tout de suite. L’escalier ressemble à un carré de {n} sur {n}, coupé en deux par sa diagonale."
+        },
+        "s4": {
+          "who": "s",
+          "text": "Alors : {n} fois {n}, divisé par 2. Facile !",
+          "say": "Alors : {n} fois {n}, divisé par deux. Facile !"
+        },
+        "s5": {
+          "who": "s",
+          "text": "Mais une réponse qui vient si vite, je m’en méfie. Je la teste sur un petit escalier, que l’on peut compter."
+        },
+        "s6": {
+          "who": "s",
+          "text": "Douze et demi ! Ce n’est même pas un nombre entier. Et nous avons compté 15 cubes."
+        },
+        "s7": {
+          "who": "s",
+          "text": "Je vois pourquoi. La diagonale coupe 5 cubes en deux, alors que dans l’escalier, ils sont entiers."
+        },
+        "s8": {
+          "who": "s",
+          "text": "Couper en deux ne marche pas. Alors je change de question : et si je prenais deux escaliers pareils ?"
+        },
+        "s9": {
+          "who": "s",
+          "text": "Deux escaliers identiques, l’un retourné sur l’autre… cela fait peut-être une forme simple à compter."
+        },
+        "s10": {
+          "who": "s",
+          "text": "15, comme on l’a compté. Un côté du rectangle, c’est le nombre de marches. L’autre, une de plus."
+        },
+        "s11": {
+          "who": "s",
+          "text": "Avec {n} marches, c’est pareil : deux escaliers font un rectangle de {n} sur {=n+1}."
+        },
+        "s12": {
+          "who": "s",
+          "text": "Je vérifie sur un cas que je connais. Quatre marches : 4 fois 5, 20, divisé par 2 : 10. Comme le petit escalier du début.",
+          "say": "Je vérifie sur un cas que je connais. Quatre marches : quatre fois cinq, vingt, divisé par deux : dix. Comme le petit escalier du début."
+        },
+        "s13": {
+          "who": "s",
+          "text": "Ce que je garde : quand une chose est difficile à compter, j’en prends deux. Ensemble, elles font parfois une forme facile."
+        }
+      },
+      "solved": "ok",
+      "thoughts": [
+        "Je lis",
+        "Première idée",
+        "Je doute, je teste",
+        "Je change de question",
+        "Je calcule",
+        "Je généralise",
+        "Je vérifie",
+        "Je retiens"
+      ],
+      "session": [
+        {
+          "scene": "reset",
+          "args": {
+            "size": 5,
+            "built": 0,
+            "count": false
+          }
+        },
+        {
+          "wait": 300
+        },
+        {
+          "say": "td0"
+        },
+        {
+          "thought": 0
+        },
+        {
+          "scene": "big",
+          "args": {
+            "on": true
+          }
+        },
+        {
+          "say": "s1"
+        },
+        {
+          "say": "s2"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 1
+        },
+        {
+          "say": "s3"
+        },
+        {
+          "say": "s4"
+        },
+        {
+          "jot": "${n} \\times {n} \\div 2$ cubes ?",
+          "as": "first"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 2
+        },
+        {
+          "say": "s5"
+        },
+        {
+          "scene": "reset",
+          "args": {
+            "size": 5,
+            "built": 0,
+            "count": true
+          }
+        },
+        {
+          "say": "q1"
+        },
+        {
+          "act": "build",
+          "args": {
+            "upto": 5
+          }
+        },
+        {
+          "jot": "1, 3, 6, 10, 15 cubes : je compte $15$ pour 5 marches."
+        },
+        {
+          "say": "q2"
+        },
+        {
+          "act": "cut",
+          "args": {
+            "miss": "q2miss"
+          }
+        },
+        {
+          "say": "s6"
+        },
+        {
+          "say": "s7"
+        },
+        {
+          "strike": "first"
+        },
+        {
+          "say": "q3"
+        },
+        {
+          "choose": [
+            {
+              "text": "Les cubes de la diagonale sont entiers dans l’escalier, pas coupés en deux.",
+              "ok": true,
+              "say": "q3ok"
+            },
+            {
+              "text": "L’escalier a plus de 5 marches.",
+              "say": "q3a"
+            },
+            {
+              "text": "Il fallait multiplier par 2 au lieu de diviser.",
+              "say": "q3b"
+            }
+          ]
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 3
+        },
+        {
+          "scene": "square",
+          "args": {
+            "on": false
+          }
+        },
+        {
+          "say": "s8"
+        },
+        {
+          "scene": "twin",
+          "args": {
+            "on": true
+          }
+        },
+        {
+          "say": "s9"
+        },
+        {
+          "say": "q4"
+        },
+        {
+          "act": "fit",
+          "args": {
+            "flip": "q4flip",
+            "right": "q4ok"
+          }
+        },
+        {
+          "jot": "Deux escaliers pareils = un rectangle."
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 4
+        },
+        {
+          "scene": "count",
+          "args": {
+            "on": false
+          }
+        },
+        {
+          "say": "q5"
+        },
+        {
+          "type": {
+            "label": "Cubes dans une colonne :",
+            "answer": "6",
+            "wrong": "q5no",
+            "wrongs": [
+              {
+                "is": "5",
+                "say": "q5a"
+              }
+            ],
+            "right": "q5ok"
+          }
+        },
+        {
+          "scene": "sides",
+          "args": {
+            "on": true
+          }
+        },
+        {
+          "say": "q6"
+        },
+        {
+          "type": {
+            "label": "Cubes dans le rectangle :",
+            "answer": "30",
+            "wrong": "q6no",
+            "wrongs": [
+              {
+                "is": "11",
+                "say": "q6a"
+              },
+              {
+                "is": "25",
+                "say": "q6b"
+              }
+            ],
+            "right": "q6ok"
+          }
+        },
+        {
+          "scene": "total",
+          "args": {
+            "on": true
+          }
+        },
+        {
+          "say": "q7"
+        },
+        {
+          "type": {
+            "label": "Cubes dans un escalier :",
+            "answer": "15",
+            "wrong": "q7no",
+            "wrongs": [
+              {
+                "is": "30",
+                "say": "q7a"
+              }
+            ],
+            "right": "q7ok"
+          }
+        },
+        {
+          "scene": "half",
+          "args": {
+            "on": true
+          }
+        },
+        {
+          "jot": "$5 \\times 6 \\div 2 = 15$",
+          "tone": "ok"
+        },
+        {
+          "say": "s10"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 5
+        },
+        {
+          "scene": "total",
+          "args": {
+            "on": false
+          }
+        },
+        {
+          "scene": "half",
+          "args": {
+            "on": false
+          }
+        },
+        {
+          "scene": "big",
+          "args": {
+            "on": true
+          }
+        },
+        {
+          "scene": "sides",
+          "args": {
+            "on": true
+          }
+        },
+        {
+          "say": "s11"
+        },
+        {
+          "say": "q8"
+        },
+        {
+          "type": {
+            "label": "Pour {n} marches, cubes :",
+            "answer": "{=n*(n+1)/2}",
+            "wrong": "q8no",
+            "wrongs": [
+              {
+                "is": "{=n*(n+1)}",
+                "say": "q8two"
+              },
+              {
+                "is": "{=n*n}",
+                "say": "q8sq"
+              },
+              {
+                "is": "{=n*n/2}",
+                "say": "q8half"
+              }
+            ],
+            "right": "q8ok"
+          }
+        },
+        {
+          "scene": "total",
+          "args": {
+            "on": true
+          }
+        },
+        {
+          "jot": "${n} \\times {=n+1} \\div 2 = {=n*(n+1)/2}$ cubes",
+          "tone": "ok"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 6
+        },
+        {
+          "scene": "reset",
+          "args": {
+            "size": 4,
+            "built": 4,
+            "count": false
+          }
+        },
+        {
+          "scene": "twin",
+          "args": {
+            "on": true,
+            "locked": true
+          }
+        },
+        {
+          "scene": "sides",
+          "args": {
+            "on": true
+          }
+        },
+        {
+          "say": "s12",
+          "with": [
+            {
+              "wait": 2600
+            },
+            {
+              "scene": "total",
+              "args": {
+                "on": true
+              }
+            },
+            {
+              "wait": 1600
+            },
+            {
+              "scene": "half",
+              "args": {
+                "on": true
+              }
+            }
+          ]
+        },
+        {
+          "jot": "4 marches : $4 \\times 5 \\div 2 = 10$, comme compté."
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 7
+        },
+        {
+          "say": "s13"
+        },
+        {
+          "say": "end"
+        },
+        {
+          "card": true
+        }
+      ],
+      "card": {
+        "title": "Doubler pour compter",
+        "text": "Deux escaliers pareils font un rectangle : on compte le rectangle, puis on prend la moitié."
+      }
+    }
+  }
+}

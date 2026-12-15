@@ -16,6 +16,7 @@ import { splitDuration, weekdayOf } from '../../features/family/format';
 import HubMe from '../../features/hub/HubMe';
 import { useHubScreen } from '../../features/hub/HubStage';
 import { lessonIcon } from '../../features/hub/hubData';
+import { useLabHome } from '../../features/thinkingLab/space/useLabHome';
 
 const DAYS = ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'];
 const DOOR_OF = { '/espace/progression': 'progression', '/espace/cahier': 'cahier', '/espace/classe': 'classe', '/espace/profil': 'compte' };
@@ -74,6 +75,9 @@ function MeScreen({ pages }) {
   const { gradeLabel, activity, tree } = useProgressionData();
   const week = useWeek(token);
   const notes = useNoteCounts(token);
+  // the lab's cards: only while the lab is on and its home has come (null otherwise: no block)
+  const labHome = useLabHome();
+  const labCards = Array.isArray(labHome?.cards) ? labHome.cards.filter((card) => card && card.title) : null;
   const classroom = studyContext.mode === 'classroom' ? (studyContext.primary ?? studyContext.classrooms[0] ?? null) : null;
 
   // a medal per lesson finished, the most recent first; then the lessons he is in, greyed until they are finished
@@ -114,6 +118,7 @@ function MeScreen({ pages }) {
       }}
       medals={medals}
       week={week}
+      cards={labCards}
       doors={pages.filter((page) => DOOR_OF[page.path]).map((page) => ({ id: DOOR_OF[page.path], to: page.path, tag: tags[DOOR_OF[page.path]] }))}
     />
   );

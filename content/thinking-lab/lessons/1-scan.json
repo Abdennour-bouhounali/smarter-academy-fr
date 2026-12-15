@@ -1,0 +1,1035 @@
+{
+  "id": "scan",
+  "order": 1,
+  "letter": "S",
+  "title": "Scan",
+  "tagline": "Lis tout d’abord",
+  "status": "published",
+  "source": "Livre « Protocole SMART » (fr), Méthodologie, « Première étape : Analyser l’exercice (Scan) » : la règle (ne pas lire les questions isolément, l’exercice est un tout lié ; lire les deux ou trois questions suivantes avant de répondre à la première ; une question plus loin donne un indice). L’exemple du livre (lycée) n’est pas repris : la notice du tabouret et les trois exercices de collège sont écrits à neuf, d’après la maquette validée labo-lecon-scan.html.",
+  "scene": {
+    "family": "sheet",
+    "props": {
+      "sheets": {
+        "stool": {
+          "title": "Notice de montage · le tabouret",
+          "flap": "Étape",
+          "statement": "Trois étapes. Zéro est pressé : il fait chaque étape dès qu’il la lit.",
+          "questions": [
+            "Visse les trois pieds sous l’assise.",
+            "Pose le coussin sur l’assise.",
+            "Glisse la tablette entre les pieds. !!Attention : elle ne passe plus une fois les pieds vissés.!!"
+          ],
+          "drawing": {
+            "kind": "stool",
+            "shelf": "la tablette"
+          }
+        },
+        "ex1": {
+          "title": "Exercice 1",
+          "statement": "Le triangle ABC est tel que AB = 6 cm, AC = 8 cm et BC = 10 cm.",
+          "figure": {
+            "kind": "right-triangle",
+            "corner": "A",
+            "top": "B",
+            "right": "C",
+            "up": "6",
+            "across": "8",
+            "slant": "10"
+          },
+          "questions": [
+            "Calculer $AB^2 + AC^2$.",
+            "[[montrer|Montrer que]] le triangle ABC est [[rect|rectangle en A]].",
+            "Calculer [[aire|l’aire]] du triangle ABC."
+          ]
+        },
+        "ex2": {
+          "title": "Exercice 2",
+          "statement": "Un club de théâtre vend $x$ places à 6 € et paie 150 € de location de salle. Son bénéfice, en euros, est $B(x) = 6x - 150$.",
+          "questions": [
+            "Calculer $B(20)$.",
+            "Résoudre l’équation $6x - 150 = 0$.",
+            "À partir de combien de places vendues le club gagne-t-il de l’argent ?"
+          ]
+        },
+        "ex3": {
+          "title": "Exercice 3",
+          "statement": "On pose $A = (x + 5)^2$.",
+          "questions": [
+            "[[dev|Développer et réduire]] $A$.",
+            "[[ded|En déduire]], [[calc|sans calculatrice]], la valeur de $105^2$.",
+            "[[mq|Montrer que]] $105^2 - 95^2 = 2000$."
+          ]
+        }
+      }
+    }
+  },
+  "lines": {
+    "hi": {
+      "who": "z",
+      "text": "Bienvenue dans la première leçon de méthode. S, comme Scan. Avant les maths, aide-moi : je monte un tabouret, et je suis pressé."
+    },
+    "step": {
+      "who": "z",
+      "text": "Ouvre l’étape 1 de la notice. On fait chaque étape dès qu’on la lit."
+    },
+    "s1": {
+      "who": "z",
+      "text": "Les trois pieds sont vissés. Facile. Ouvre la suite."
+    },
+    "s2": {
+      "who": "z",
+      "text": "Le coussin est posé. Presque fini. Ouvre la dernière étape."
+    },
+    "s3": {
+      "who": "z",
+      "text": "Oh non. La tablette ne passe plus entre les pieds. Il faut tout démonter."
+    },
+    "moral": {
+      "who": "z",
+      "text": "Si j’avais lu toute la notice avant de visser, j’aurais commencé par la tablette. Un exercice de maths, c’est pareil : ses questions sont liées."
+    },
+    "e1a": {
+      "who": "z",
+      "text": "Voici un exercice de brevet. J’ai déjà répondu à la question 1, vite, sans lire la suite. J’ai trouvé 96."
+    },
+    "e1b": {
+      "who": "z",
+      "text": "Est-ce juste ? Ne refais pas mon calcul. Fais glisser le scanner sur toute la feuille pour lire les questions suivantes."
+    },
+    "e1c": {
+      "who": "z",
+      "text": "Tout est lu. Une des questions suivantes dit déjà combien doit valoir la question 1. Touche les mots qui le disent."
+    },
+    "e1montrer": {
+      "who": "z",
+      "text": "Ces mots disent que le résultat est sûr. Mais lequel ? Cherche plus loin dans la même phrase."
+    },
+    "e1aire": {
+      "who": "z",
+      "text": "L’aire vient après. Cherche plutôt ce qui a un rapport avec les carrés des côtés."
+    },
+    "e1rect": {
+      "who": "z",
+      "text": "Oui. Si le triangle est rectangle en A, le théorème de Pythagore dit : $AB^2 + AC^2 = BC^2$.",
+      "say": "Oui. Si le triangle est rectangle en A, le théorème de Pythagore dit : A B au carré, plus A C au carré, est égal à B C au carré."
+    },
+    "e1d": {
+      "who": "z",
+      "text": "Alors, sans faire la question 1, écris ce qu’elle doit donner."
+    },
+    "e1x96": {
+      "who": "z",
+      "text": "96, c’est ma réponse. Sers-toi plutôt de la question 2 : calcule $BC^2$.",
+      "say": "96, c’est ma réponse. Sers-toi plutôt de la question 2 : calcule B C au carré."
+    },
+    "e1no": {
+      "who": "z",
+      "text": "Pas encore. BC mesure 10 centimètres. Combien fait 10 au carré ?",
+      "say": "Pas encore. B C mesure 10 centimètres. Combien fait 10 au carré ?"
+    },
+    "e1ok": {
+      "who": "z",
+      "text": "100, pas 96. Je m’étais trompé sur 8 au carré. La question 2 m’a prévenu avant même que je la commence."
+    },
+    "e1e": {
+      "who": "z",
+      "text": "Et la question 3, l’aire : de quelle question a-t-elle besoin ?"
+    },
+    "e1q2": {
+      "who": "z",
+      "text": "Exact. C’est l’angle droit en A qui fait de AC la hauteur. Les trois questions forment une chaîne.",
+      "say": "Exact. C’est l’angle droit en A qui fait de A C la hauteur. Les trois questions forment une chaîne."
+    },
+    "e1none": {
+      "who": "z",
+      "text": "Pour l’aire d’un triangle, il faut une base et la hauteur qui va avec. Qui te dit que AC est une hauteur ?",
+      "say": "Pour l’aire d’un triangle, il faut une base et la hauteur qui va avec. Qui te dit que A C est une hauteur ?"
+    },
+    "e1q1": {
+      "who": "z",
+      "text": "100 est une somme de carrés, pas une aire. Cherche la question qui te donne un angle droit."
+    },
+    "r1": {
+      "who": "z",
+      "text": "Voici la règle du Scan. Ne lis pas les questions une par une. Un exercice est un tout : les idées de ses questions sont liées."
+    },
+    "r2": {
+      "who": "z",
+      "text": "Comment faire ? Avant de répondre à la première question, lis les deux ou trois suivantes."
+    },
+    "r3": {
+      "who": "z",
+      "text": "Pourquoi ? Parce qu’une question plus loin donne souvent un indice sur le résultat de la question où tu es."
+    },
+    "e2a": {
+      "who": "z",
+      "text": "Deuxième exemple. Cette fois, on scanne d’abord. Fais glisser le scanner."
+    },
+    "e2b": {
+      "who": "z",
+      "text": "J’ai calculé $B(20)$ et j’ai trouvé $-30$. Un bénéfice négatif ! Je me suis trompé ? Touche la question qui me rassure.",
+      "say": "J’ai calculé B de 20, et j’ai trouvé moins 30. Un bénéfice négatif ! Je me suis trompé ? Touche la question qui me rassure."
+    },
+    "e2self": {
+      "who": "z",
+      "text": "C’est la question dont on parle. Cherche parmi les deux autres."
+    },
+    "e2q2": {
+      "who": "z",
+      "text": "La question 2 cherche quand le bénéfice vaut zéro. Elle ne dit pas s’il peut être négatif. Lis celle d’après."
+    },
+    "e2q3": {
+      "who": "z",
+      "text": "Oui. Si on demande à partir de combien de places le club gagne de l’argent, c’est qu’avec peu de places, il en perd. $-30$ est normal.",
+      "say": "Oui. Si on demande à partir de combien de places le club gagne de l’argent, c’est qu’avec peu de places, il en perd. Moins 30 est normal."
+    },
+    "e2c": {
+      "who": "z",
+      "text": "Maintenant la question 3. Quelle question prépare sa réponse ? Touche-la."
+    },
+    "e2p1": {
+      "who": "z",
+      "text": "$B(20)$ ne donne qu’un seul cas. Il faut la question qui trouve le moment où le bénéfice passe par zéro.",
+      "say": "B de 20 ne donne qu’un seul cas. Il faut la question qui trouve le moment où le bénéfice passe par zéro."
+    },
+    "e2p2": {
+      "who": "z",
+      "text": "Oui. La question 2 trouve le nombre de places où le club ne gagne rien et ne perd rien. La question 3 n’a plus qu’à conclure."
+    },
+    "e2d": {
+      "who": "z",
+      "text": "Avant de résoudre, prévois. La solution de la question 2 sera-t-elle plus petite ou plus grande que 20 ?"
+    },
+    "e2gt": {
+      "who": "z",
+      "text": "Bien vu. À 20 places, le club perd encore 30 euros. Il lui faut donc plus de 20 places pour arriver à zéro."
+    },
+    "e2lt": {
+      "who": "z",
+      "text": "À 20 places, le bénéfice est encore négatif. Le club a-t-il déjà rattrapé ses 150 euros ?"
+    },
+    "e2dk": {
+      "who": "z",
+      "text": "Si, on peut. Regarde le signe de $B(20)$, et ce que rapporte chaque place en plus.",
+      "say": "Si, on peut. Regarde le signe de B de 20, et ce que rapporte chaque place en plus."
+    },
+    "e2e": {
+      "who": "z",
+      "text": "Résous maintenant l’équation de la question 2."
+    },
+    "e2solno": {
+      "who": "z",
+      "text": "Pas encore. $6x$ doit être égal à 150. Divise.",
+      "say": "Pas encore. 6 fois x doit être égal à 150. Divise."
+    },
+    "e2solok": {
+      "who": "z",
+      "text": "25. Plus grand que 20, comme tu l’avais prévu. Quand le calcul confirme la prévision, tu avances en confiance."
+    },
+    "e3a": {
+      "who": "z",
+      "text": "Dernier exemple, à toi. Scanne la feuille."
+    },
+    "e3b": {
+      "who": "z",
+      "text": "Certains mots sont des signaux : ils relient une question à une autre, ou ils donnent un résultat. Il y en a deux ici. Touche-les."
+    },
+    "e3dev": {
+      "who": "z",
+      "text": "C’est une consigne de calcul. Elle ne parle d’aucune autre question."
+    },
+    "e3calc": {
+      "who": "z",
+      "text": "Ces mots disent comment travailler. Ils ne relient pas deux questions. Mais retiens-les : ils annoncent un chemin court."
+    },
+    "e3ded": {
+      "who": "z",
+      "text": "« En déduire ». Ce signal dit : sers-toi de ce que tu viens de trouver. La question 1 est l’outil de la question 2.",
+      "say": "En déduire. Ce signal dit : sers-toi de ce que tu viens de trouver. La question 1 est l’outil de la question 2."
+    },
+    "e3mq": {
+      "who": "z",
+      "text": "« Montrer que ». Ce signal te donne le résultat. Tu sais où tu dois arriver.",
+      "say": "Montrer que. Ce signal te donne le résultat. Tu sais où tu dois arriver."
+    },
+    "e3c": {
+      "who": "z",
+      "text": "Question 2. On se sert de $(x+5)^2$. Par quel nombre faut-il remplacer $x$ pour obtenir $105^2$ ?",
+      "say": "Question 2. On se sert de x plus 5, le tout au carré. Par quel nombre faut-il remplacer x pour obtenir 105 au carré ?"
+    },
+    "e3x105": {
+      "who": "z",
+      "text": "Si $x$ vaut 105, alors $x+5$ vaut 110. Il faut que $x+5$ fasse 105.",
+      "say": "Si x vaut 105, alors x plus 5 vaut 110. Il faut que x plus 5 fasse 105."
+    },
+    "e3xno": {
+      "who": "z",
+      "text": "Pas encore. Cherche le nombre qui, augmenté de 5, donne 105."
+    },
+    "e3xok": {
+      "who": "z",
+      "text": "100. Et calculer avec 100, c’est facile de tête. Voilà pourquoi l’énoncé disait : sans calculatrice."
+    },
+    "e3d": {
+      "who": "z",
+      "text": "Question 3. Le résultat, 2000, est écrit dans la question. À quoi te sert-il ?"
+    },
+    "e3use": {
+      "who": "z",
+      "text": "Oui. Tu connais l’arrivée. Si tu trouves autre chose que 2000, tu sais tout de suite qu’il y a une erreur à chercher."
+    },
+    "e3nothing": {
+      "who": "z",
+      "text": "Il faut calculer, c’est vrai. Mais si tu trouves 1990, que sais-tu tout de suite ?"
+    },
+    "e3copy": {
+      "who": "z",
+      "text": "« Montrer que » demande une preuve. Le résultat tout seul ne rapporte aucun point.",
+      "say": "Montrer que demande une preuve. Le résultat tout seul ne rapporte aucun point."
+    },
+    "e3e": {
+      "who": "z",
+      "text": "Un troisième signal, pour plus tard : « on admet que ». Il te donne un résultat sans preuve. Même bloqué avant, tu peux continuer.",
+      "say": "Un troisième signal, pour plus tard : on admet que. Il te donne un résultat sans preuve. Même bloqué avant, tu peux continuer."
+    },
+    "k1": {
+      "who": "z",
+      "text": "Voilà ta routine Scan. Lis tout l’énoncé et toutes les questions."
+    },
+    "k2": {
+      "who": "z",
+      "text": "Repère les mots-signaux."
+    },
+    "k3": {
+      "who": "z",
+      "text": "Relie les questions."
+    },
+    "k4": {
+      "who": "z",
+      "text": "Alors seulement, commence."
+    },
+    "win": {
+      "who": "z",
+      "text": "Tu gagnes la carte Scan. Dans la prochaine leçon, la lettre M : traduire une phrase en maths."
+    }
+  },
+  "stages": [
+    {
+      "title": "La situation",
+      "beats": [
+        {
+          "scene": "show",
+          "args": {
+            "sheet": "stool",
+            "stool": "parts"
+          }
+        },
+        {
+          "wait": 400
+        },
+        {
+          "say": "hi"
+        },
+        {
+          "say": "step"
+        },
+        {
+          "act": "flap",
+          "args": {
+            "q": 1,
+            "hint": "Touche l’étape 1 de la notice."
+          }
+        },
+        {
+          "wait": 400
+        },
+        {
+          "scene": "stool",
+          "args": {
+            "state": "legs"
+          }
+        },
+        {
+          "scene": "hand",
+          "args": {
+            "q": 1,
+            "parts": [
+              {
+                "text": "fait ✓",
+                "tone": "ok"
+              }
+            ]
+          }
+        },
+        {
+          "say": "s1"
+        },
+        {
+          "act": "flap",
+          "args": {
+            "q": 2
+          }
+        },
+        {
+          "wait": 400
+        },
+        {
+          "scene": "stool",
+          "args": {
+            "state": "cushion"
+          }
+        },
+        {
+          "scene": "hand",
+          "args": {
+            "q": 2,
+            "parts": [
+              {
+                "text": "fait ✓",
+                "tone": "ok"
+              }
+            ]
+          }
+        },
+        {
+          "say": "s2"
+        },
+        {
+          "act": "flap",
+          "args": {
+            "q": 3
+          }
+        },
+        {
+          "wait": 500
+        },
+        {
+          "scene": "stool",
+          "args": {
+            "state": "stuck"
+          }
+        },
+        {
+          "scene": "hand",
+          "args": {
+            "q": 3,
+            "parts": [
+              {
+                "text": "impossible…",
+                "tone": "struck"
+              }
+            ]
+          }
+        },
+        {
+          "say": "s3"
+        },
+        {
+          "scene": "stool",
+          "args": {
+            "state": "fall"
+          }
+        },
+        {
+          "scene": "strike",
+          "args": {
+            "q": 1
+          }
+        },
+        {
+          "scene": "strike",
+          "args": {
+            "q": 2
+          }
+        },
+        {
+          "wait": 600
+        },
+        {
+          "say": "moral"
+        },
+        {
+          "press": "Passer à un exercice de maths ›"
+        }
+      ]
+    },
+    {
+      "title": "Exemple 1 · le triangle",
+      "beats": [
+        {
+          "scene": "show",
+          "args": {
+            "sheet": "ex1",
+            "open": [
+              1
+            ],
+            "hands": {
+              "1": [
+                {
+                  "text": "$6^2 + 8^2 = 36 + 60 = 96$"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "wait": 400
+        },
+        {
+          "say": "e1a"
+        },
+        {
+          "say": "e1b"
+        },
+        {
+          "act": "scan",
+          "args": {
+            "hint": "Fais glisser le scanner vers le bas de la feuille."
+          }
+        },
+        {
+          "say": "e1c"
+        },
+        {
+          "act": "words",
+          "args": {
+            "hint": "Touche, dans la feuille, les mots qui disent ce que la question 1 doit donner.",
+            "good": [
+              "rect"
+            ],
+            "say": {
+              "montrer": "e1montrer",
+              "aire": "e1aire",
+              "rect": "e1rect"
+            },
+            "marks": {
+              "rect": {
+                "link": {
+                  "from": 2,
+                  "to": 1,
+                  "label": "donne le résultat"
+                }
+              }
+            }
+          }
+        },
+        {
+          "say": "e1d"
+        },
+        {
+          "type": {
+            "label": "La question 1 doit donner",
+            "answer": 100,
+            "wrong": "e1no",
+            "wrongs": [
+              {
+                "is": "96",
+                "say": "e1x96"
+              }
+            ],
+            "right": "e1ok"
+          }
+        },
+        {
+          "scene": "strike",
+          "args": {
+            "q": 1
+          }
+        },
+        {
+          "scene": "hand",
+          "args": {
+            "q": 1,
+            "add": true,
+            "parts": [
+              {
+                "text": "$36 + 64 = 100$ ✓",
+                "tone": "ok"
+              }
+            ]
+          }
+        },
+        {
+          "say": "e1e"
+        },
+        {
+          "choose": [
+            {
+              "text": "De la question 2 : dans un triangle rectangle en A, l’aire est $AB \\times AC \\div 2$.",
+              "ok": true,
+              "say": "e1q2"
+            },
+            {
+              "text": "D’aucune : une aire se calcule toujours seule.",
+              "say": "e1none"
+            },
+            {
+              "text": "De la question 1 : l’aire vaut 100.",
+              "say": "e1q1"
+            }
+          ]
+        },
+        {
+          "scene": "link",
+          "args": {
+            "from": 2,
+            "to": 3,
+            "label": "donne l’angle droit"
+          }
+        },
+        {
+          "press": "La règle ›"
+        }
+      ]
+    },
+    {
+      "title": "La règle",
+      "beats": [
+        {
+          "scene": "show",
+          "args": {
+            "sheet": "ex1",
+            "open": "all",
+            "hits": [
+              "rect"
+            ],
+            "links": [
+              {
+                "from": 2,
+                "to": 1,
+                "label": "donne le résultat"
+              },
+              {
+                "from": 2,
+                "to": 3,
+                "label": "donne l’angle droit"
+              }
+            ],
+            "hands": {
+              "1": [
+                {
+                  "text": "$6^2 + 8^2 = 36 + 60 = 96$",
+                  "tone": "struck"
+                },
+                {
+                  "text": "$36 + 64 = 100$ ✓",
+                  "tone": "ok"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "rule": {
+            "title": "Scan : j’analyse l’exercice",
+            "items": [
+              "Ne lis pas les questions une par une. Un exercice est un tout : les idées de ses questions sont liées.",
+              "Avant de répondre à la première question, lis les deux ou trois suivantes.",
+              "Une question plus loin donne souvent un indice sur le résultat de la question où tu es."
+            ]
+          }
+        },
+        {
+          "reveal": 0
+        },
+        {
+          "say": "r1"
+        },
+        {
+          "reveal": 1
+        },
+        {
+          "say": "r2"
+        },
+        {
+          "reveal": 2
+        },
+        {
+          "say": "r3"
+        },
+        {
+          "press": "Un deuxième exemple ›"
+        },
+        {
+          "rule": null
+        }
+      ]
+    },
+    {
+      "title": "Exemple 2 · le théâtre",
+      "beats": [
+        {
+          "rule": null
+        },
+        {
+          "scene": "show",
+          "args": {
+            "sheet": "ex2"
+          }
+        },
+        {
+          "wait": 400
+        },
+        {
+          "say": "e2a"
+        },
+        {
+          "act": "scan",
+          "args": {
+            "hint": "Fais glisser le scanner vers le bas de la feuille."
+          }
+        },
+        {
+          "scene": "hand",
+          "args": {
+            "q": 1,
+            "parts": [
+              {
+                "text": "$B(20) = 6 \\times 20 - 150 = -30$"
+              },
+              {
+                "text": "???"
+              }
+            ]
+          }
+        },
+        {
+          "say": "e2b"
+        },
+        {
+          "act": "question",
+          "args": {
+            "hint": "Touche, dans la feuille, la question qui rassure Zéro.",
+            "from": 1,
+            "answer": 3,
+            "say": {
+              "1": "e2self",
+              "2": "e2q2",
+              "3": "e2q3"
+            }
+          }
+        },
+        {
+          "scene": "link",
+          "args": {
+            "from": 3,
+            "to": 1,
+            "label": "−30 est normal"
+          }
+        },
+        {
+          "scene": "hand",
+          "args": {
+            "q": 1,
+            "parts": [
+              {
+                "text": "$B(20) = 6 \\times 20 - 150 = -30$"
+              },
+              {
+                "text": "✓",
+                "tone": "ok"
+              }
+            ]
+          }
+        },
+        {
+          "say": "e2c"
+        },
+        {
+          "act": "question",
+          "args": {
+            "hint": "Touche la question qui prépare la question 3.",
+            "from": 3,
+            "answer": 2,
+            "say": {
+              "1": "e2p1",
+              "2": "e2p2",
+              "3": "e2self"
+            }
+          }
+        },
+        {
+          "scene": "link",
+          "args": {
+            "from": 2,
+            "to": 3,
+            "label": "prépare"
+          }
+        },
+        {
+          "say": "e2d"
+        },
+        {
+          "choose": [
+            {
+              "text": "Plus grande que 20.",
+              "ok": true,
+              "say": "e2gt"
+            },
+            {
+              "text": "Plus petite que 20.",
+              "say": "e2lt"
+            },
+            {
+              "text": "Impossible à savoir avant de calculer.",
+              "say": "e2dk"
+            }
+          ]
+        },
+        {
+          "scene": "hand",
+          "args": {
+            "q": 2,
+            "parts": [
+              {
+                "text": "prévision : $x > 20$"
+              }
+            ]
+          }
+        },
+        {
+          "say": "e2e"
+        },
+        {
+          "type": {
+            "label": "$6x - 150 = 0$ donc $x =$",
+            "answer": 25,
+            "wrong": "e2solno",
+            "right": "e2solok"
+          }
+        },
+        {
+          "scene": "hand",
+          "args": {
+            "q": 2,
+            "add": true,
+            "parts": [
+              {
+                "text": "$x = 25$ ✓",
+                "tone": "ok"
+              }
+            ]
+          }
+        },
+        {
+          "press": "Un dernier exemple ›"
+        }
+      ]
+    },
+    {
+      "title": "Exemple 3 · à toi",
+      "beats": [
+        {
+          "rule": null
+        },
+        {
+          "scene": "show",
+          "args": {
+            "sheet": "ex3"
+          }
+        },
+        {
+          "wait": 400
+        },
+        {
+          "say": "e3a"
+        },
+        {
+          "act": "scan",
+          "args": {
+            "hint": "Fais glisser le scanner vers le bas de la feuille."
+          }
+        },
+        {
+          "say": "e3b"
+        },
+        {
+          "act": "words",
+          "args": {
+            "hint": "Touche, dans la feuille, les deux mots-signaux.",
+            "good": [
+              "ded",
+              "mq"
+            ],
+            "say": {
+              "dev": "e3dev",
+              "calc": "e3calc",
+              "ded": "e3ded",
+              "mq": "e3mq"
+            },
+            "marks": {
+              "ded": {
+                "link": {
+                  "from": 1,
+                  "to": 2,
+                  "label": "sert d’outil"
+                }
+              },
+              "mq": {
+                "tag": {
+                  "q": 3,
+                  "text": "arrivée : 2000"
+                }
+              }
+            }
+          }
+        },
+        {
+          "jot": "« En déduire » : la réponse d’avant est l’outil."
+        },
+        {
+          "jot": "« Montrer que » : le résultat est donné, tu sais où arriver."
+        },
+        {
+          "say": "e3c"
+        },
+        {
+          "type": {
+            "label": "Je remplace $x$ par",
+            "answer": 100,
+            "wrong": "e3xno",
+            "wrongs": [
+              {
+                "is": "105",
+                "say": "e3x105"
+              }
+            ],
+            "right": "e3xok"
+          }
+        },
+        {
+          "scene": "hand",
+          "args": {
+            "q": 2,
+            "parts": [
+              {
+                "text": "$105^2 = (100 + 5)^2$"
+              },
+              {
+                "text": "$x = 100$ ✓",
+                "tone": "ok"
+              }
+            ]
+          }
+        },
+        {
+          "say": "e3d"
+        },
+        {
+          "choose": [
+            {
+              "text": "À savoir où je dois arriver, et à repérer une erreur.",
+              "ok": true,
+              "say": "e3use"
+            },
+            {
+              "text": "À rien : il faut tout calculer de toute façon.",
+              "say": "e3nothing"
+            },
+            {
+              "text": "À l’écrire directement comme réponse.",
+              "say": "e3copy"
+            }
+          ]
+        },
+        {
+          "jot": "« On admet que » : donné sans preuve, tu continues."
+        },
+        {
+          "say": "e3e"
+        },
+        {
+          "press": "Je retiens ›"
+        }
+      ]
+    },
+    {
+      "title": "Je retiens",
+      "beats": [
+        {
+          "scene": "show",
+          "args": {
+            "sheet": "ex3",
+            "open": "all",
+            "hits": [
+              "ded",
+              "mq"
+            ],
+            "links": [
+              {
+                "from": 1,
+                "to": 2,
+                "label": "sert d’outil"
+              }
+            ],
+            "tags": {
+              "3": "arrivée : 2000"
+            },
+            "hands": {
+              "2": [
+                {
+                  "text": "$105^2 = (100 + 5)^2$"
+                },
+                {
+                  "text": "$x = 100$ ✓",
+                  "tone": "ok"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "rule": {
+            "title": "Ma routine Scan",
+            "items": [
+              "Je lis tout l’énoncé et toutes les questions.",
+              "Je repère les mots-signaux : « en déduire », « montrer que », « on admet que ».",
+              "Je relie les questions : laquelle aide laquelle ?",
+              "Alors seulement, je commence la question 1."
+            ]
+          }
+        },
+        {
+          "reveal": 0
+        },
+        {
+          "say": "k1"
+        },
+        {
+          "reveal": 1
+        },
+        {
+          "say": "k2"
+        },
+        {
+          "reveal": 2
+        },
+        {
+          "say": "k3"
+        },
+        {
+          "reveal": 3
+        },
+        {
+          "say": "k4"
+        },
+        {
+          "press": "Ma carte ›"
+        },
+        {
+          "rule": null
+        },
+        {
+          "say": "win"
+        },
+        {
+          "card": true
+        }
+      ]
+    }
+  ],
+  "card": {
+    "title": "Scan : lis tout avant de commencer",
+    "text": "Un exercice est un tout. Une question plus loin est souvent un indice."
+  }
+}

@@ -31,7 +31,25 @@ class TeacherPreview
             'examTag' => $c['examTag'] ?? null,
             'hasParams' => ! empty($c['params']),
             'hasFigure' => ! empty($c['figure']),
+            // Le nouveau format (phase 5) : raconté ou non, problème du programme (`track`), sceau d'un pays (`world`).
+            'voiced' => is_array($c['voiced'] ?? null),
+            'track' => $c['track'] ?? null,
+            'world' => $c['world'] ?? null,
         ], $this->challenges->all());
+    }
+
+    /** Les leçons de méthode, dans leur ordre (aucune étape d'élève). */
+    public function lessons(): array
+    {
+        return array_map([TeacherScript::class, 'lessonSummary'], $this->challenges->lessons());
+    }
+
+    /** Une leçon de méthode entière : étapes, phrases, fenêtres de règle, carte. */
+    public function lesson(string $id): ?array
+    {
+        $l = $this->challenges->lesson($id);
+
+        return $l === null ? null : TeacherScript::lesson($l);
     }
 
     private function tupleIndex(array $challenge, int $requested): int
@@ -85,6 +103,10 @@ class TeacherPreview
                 'answer' => ChallengePresenter::answerFormat($f['ceiling']['answer']) + ['value' => ChallengePresenter::displayValue($f['ceiling']['answer'])],
             ] : null,
             'twin' => ($twin = ($f['twin'] ?? null) ? $this->challenges->find($f['twin']) : null) ? ['id' => $twin['id'], 'number' => $twin['number']] : null,
+            // Un défi raconté : tout le script, rempli avec CE jeu de nombres (THINKING_LAB.md §8bis, phase 5).
+            'track' => $f['track'] ?? null,
+            'world' => $f['world'] ?? null,
+            'script' => TeacherScript::challenge($f),
         ];
     }
 

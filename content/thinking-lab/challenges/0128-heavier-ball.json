@@ -1,0 +1,786 @@
+{
+  "$schema": "../_schema/challenge.schema.json",
+  "id": "heavier-ball",
+  "number": 128,
+  "title": "La bille plus lourde",
+  "status": "published",
+  "family": "logic",
+  "band": "middle",
+  "summit": false,
+  "licence": "FOLK",
+  "source": "folklore: finding the heavier coin or ball with a two-pan balance; our own story (a physics club's steel balls) and numbers",
+  "examTag": null,
+  "rating": 1150,
+  "statement": "Le club de physique du collège a reçu {=3^k} billes d’acier identiques d’aspect. L’une d’elles, mal coulée, est un peu plus lourde que les autres. Le club n’a qu’une balance à deux plateaux, sans aucun poids. Quel est le plus petit nombre de pesées qui permet de trouver la bille lourde à coup sûr ?",
+  "figure": null,
+  "params": {
+    "vars": {
+      "k": [
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  "answer": {
+    "check": "integer",
+    "value": "{k}"
+  },
+  "parts": null,
+  "mistakes": [
+    {
+      "value": "{k}+1+({k}-2)*({k}-3)/2",
+      "reply": "Pas encore. Tu coupes en deux à chaque pesée ? Alors que t’apprend une pesée où la balance reste en équilibre ?"
+    },
+    {
+      "value": "3^{k}-1",
+      "reply": "Pas encore. Une pesée peut mettre beaucoup de billes sur les plateaux à la fois. Faut-il vraiment écarter une seule bille par pesée ?"
+    },
+    {
+      "value": "(3^{k}-1)/2",
+      "reply": "Pas encore. Une contre une, paire après paire : c’est sûr, mais lent. Et si chaque plateau portait plusieurs billes ?"
+    },
+    {
+      "value": "1",
+      "reply": "Pas encore. Avec une seule pesée, combien de réponses différentes la balance peut-elle donner ? Est-ce assez pour {=3^k} billes ?"
+    }
+  ],
+  "keys": [
+    {
+      "phase": "S",
+      "text": "Première clé. Combien de réponses différentes une pesée peut-elle donner ? Compte-les toutes."
+    },
+    {
+      "phase": "O",
+      "text": "Deuxième clé. Quand la balance reste en équilibre, que sais-tu des billes restées sur la table ?"
+    },
+    {
+      "phase": "R",
+      "text": "Troisième clé. Avec neuf billes, peux-tu faire des tas pour que chaque réponse de la balance laisse le même nombre de suspectes ?"
+    }
+  ],
+  "example": null,
+  "replay": [
+    {
+      "phase": "S",
+      "think": "Je lis : {=3^k} billes, une plus lourde, une balance sans poids. On veut le nombre de pesées qui suffit dans le pire des cas, pas avec de la chance."
+    },
+    {
+      "phase": "B",
+      "think": "Première idée : couper en deux. Sur neuf billes : 4 contre 4, puis 2 contre 2, puis 1 contre 1. Trois pesées. Mais est-ce le minimum ?",
+      "math": [
+        "9 → 4 → 2 → 1 : 3 pesées"
+      ]
+    },
+    {
+      "phase": "O",
+      "think": "Je remarque : une pesée a trois réponses (gauche, droite, équilibre), et l’équilibre accuse les billes restées sur la table."
+    },
+    {
+      "phase": "R",
+      "think": "Je coupe en trois tas égaux : chaque réponse garde un tiers des suspectes. Neuf → trois → une : deux pesées. Avec {=3^k} billes : {k} pesées.",
+      "math": [
+        "9 → 3 → 1 : 2 pesées",
+        "{k} pesées : 3^{k} = {=3^k} réponses"
+      ]
+    },
+    {
+      "phase": "T",
+      "think": "Je vérifie : avec une pesée de moins, il n’y a que {=3^(k-1)} réponses possibles, moins que {=3^k} billes. Donc {k} est bien le minimum."
+    }
+  ],
+  "keyMoves": [
+    "Compte les réponses possibles d’une action : une balance en a trois.",
+    "Coupe en trois parts égales pour que chaque réponse compte autant.",
+    "Ce qui reste hors de la balance est testé, lui aussi."
+  ],
+  "move": {
+    "id": "count-outcomes",
+    "title": "Compter les réponses possibles"
+  },
+  "twin": null,
+  "ceiling": null,
+  "voiced": {
+    "scene": {
+      "family": "scale",
+      "props": {
+        "n": "{=3^k}"
+      }
+    },
+    "lines": {
+      "p1": {
+        "who": "z",
+        "text": "Le club de physique du collège vient de recevoir {=3^k} billes d’acier. Elles se ressemblent toutes."
+      },
+      "p2": {
+        "who": "z",
+        "text": "Mais à l’usine, une bille a été mal coulée : elle est un peu plus lourde. À l’œil, impossible de la reconnaître."
+      },
+      "p3": {
+        "who": "z",
+        "text": "Le club n’a qu’une vieille balance à deux plateaux, sans aucun poids. On peut seulement comparer."
+      },
+      "p4": {
+        "who": "z",
+        "text": "Une pesée, c’est ceci : des billes à gauche, autant à droite, et on regarde la balance."
+      },
+      "p5": {
+        "who": "z",
+        "text": "Ici, elle reste en équilibre. Chaque pesée compte."
+      },
+      "p6": {
+        "who": "z",
+        "text": "Voici la question : combien de pesées faut-il, au minimum, pour trouver la bille lourde à coup sûr, même sans aucune chance ?"
+      },
+      "p7": {
+        "who": "z",
+        "text": "Avant de chercher, essaie avec trois billes seulement. Une seule pesée : trouve la lourde."
+      },
+      "sbok": {
+        "who": "z",
+        "text": "Trouvée, en une seule pesée ! Même en équilibre, la balance t’apprend quelque chose. À toi, maintenant, avec les billes du club."
+      },
+      "sbuneq": {
+        "who": "z",
+        "text": "Les billes se ressemblent : mets-en autant à gauche qu’à droite, sinon la pesée ne dit rien."
+      },
+      "sbempty": {
+        "who": "z",
+        "text": "Il faut des billes sur les deux plateaux."
+      },
+      "no": {
+        "who": "z",
+        "text": "Pas encore. Rejoue ta méthode dans ta tête, avec la pire malchance : la trouves-tu vraiment en ce nombre de pesées ?"
+      },
+      "repeat": {
+        "who": "z",
+        "text": "Tu m’as déjà donné cette réponse. Qu’est-ce que tu peux changer dans ta façon de chercher ?"
+      },
+      "soon": {
+        "who": "z",
+        "text": "Prends encore un moment pour chercher. Un essai lancé trop vite ne t’apprend rien."
+      },
+      "draft": {
+        "who": "z",
+        "text": "Avant de valider, écris en une phrase ce que tu as changé cette fois."
+      },
+      "tomorrow": {
+        "who": "z",
+        "text": "Trois essais sincères : tu as vraiment cherché. Laisse reposer jusqu’à demain. Beaucoup d’énigmes se résolvent pendant la nuit."
+      }
+    },
+    "presentation": [
+      {
+        "scene": "reset"
+      },
+      {
+        "wait": 400
+      },
+      {
+        "say": "p1",
+        "with": [
+          {
+            "scene": "mark",
+            "args": {
+              "what": "table",
+              "on": true
+            }
+          }
+        ]
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "table",
+          "on": false
+        }
+      },
+      {
+        "say": "p2"
+      },
+      {
+        "say": "p3",
+        "with": [
+          {
+            "scene": "mark",
+            "args": {
+              "what": "pans",
+              "on": true
+            }
+          }
+        ]
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "pans",
+          "on": false
+        }
+      },
+      {
+        "say": "p4",
+        "with": [
+          {
+            "wait": 1200
+          },
+          {
+            "scene": "put",
+            "args": {
+              "ball": 1,
+              "to": "L"
+            }
+          },
+          {
+            "scene": "put",
+            "args": {
+              "ball": 2,
+              "to": "R"
+            }
+          },
+          {
+            "wait": 300
+          },
+          {
+            "scene": "weigh"
+          }
+        ]
+      },
+      {
+        "say": "p5",
+        "with": [
+          {
+            "scene": "mark",
+            "args": {
+              "what": "count",
+              "on": true
+            }
+          }
+        ]
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "count",
+          "on": false
+        }
+      },
+      {
+        "wait": 600
+      },
+      {
+        "scene": "reset"
+      },
+      {
+        "statement": true
+      },
+      {
+        "say": "p6"
+      },
+      {
+        "search": true
+      },
+      {
+        "say": "p7"
+      }
+    ],
+    "search": {
+      "prompt": "Nombre de pesées :",
+      "sandbox": {
+        "balls": 3,
+        "weighings": 1,
+        "title": "Essaie avec trois billes",
+        "text": "Glisse une bille sur chaque plateau, puis appuie sur « Peser ».",
+        "after": "Une pesée a suffi.",
+        "done": "sbok",
+        "unequal": "sbuneq",
+        "empty": "sbempty"
+      },
+      "replies": {
+        "generic": "no",
+        "repeat": "repeat",
+        "soon": "soon",
+        "draft": "draft",
+        "tomorrow": "tomorrow"
+      }
+    },
+    "after": {
+      "lines": {
+        "ok": {
+          "who": "z",
+          "text": "Oui ! {k} pesées, pas une de moins. Viens voir comment une mathématicienne a réfléchi, et compare avec ta méthode."
+        },
+        "td0": {
+          "who": "z",
+          "text": "Voici Sophie. Elle est mathématicienne. Elle va réfléchir tout haut, et toi, tu vas l’aider."
+        },
+        "s1": {
+          "who": "s",
+          "text": "Je lis. {=3^k} billes, une seule plus lourde, une balance sans poids. On demande le plus petit nombre de pesées."
+        },
+        "s2": {
+          "who": "s",
+          "text": "Deux mots comptent beaucoup : « à coup sûr ». Pas seulement si j’ai de la chance : même si tout tourne mal."
+        },
+        "t0": {
+          "who": "z",
+          "text": "Que veut dire « à coup sûr », ici ?"
+        },
+        "t0ok": {
+          "who": "z",
+          "text": "Oui. On compte les pesées du pire des cas."
+        },
+        "t0luck": {
+          "who": "z",
+          "text": "Avec de la chance, une pesée suffit parfois. Mais est-ce sûr ?"
+        },
+        "t0avg": {
+          "who": "z",
+          "text": "Une moyenne cache les mauvais jours. « À coup sûr », c’est aussi les mauvais jours."
+        },
+        "s3": {
+          "who": "s",
+          "text": "Je travaille d’abord sur neuf billes, contre une balance rusée : elle cache la bille le plus longtemps possible."
+        },
+        "s4": {
+          "who": "s",
+          "text": "Une idée vient tout de suite : je coupe en deux. Quatre contre quatre, et une bille à côté."
+        },
+        "s5": {
+          "who": "s",
+          "text": "Si ça penche, il reste quatre billes : deux contre deux, puis une contre une. Trois pesées."
+        },
+        "t1": {
+          "who": "z",
+          "text": "Joue le plan de Sophie contre la balance rusée. À chaque pesée, coupe les suspectes en deux."
+        },
+        "planh": {
+          "who": "z",
+          "text": "Le plan de Sophie : autant de suspectes que possible sur chaque plateau. Les billes grises restent sur la table."
+        },
+        "found": {
+          "who": "z",
+          "text": "La voilà ! Regarde le compteur de pesées."
+        },
+        "t1q": {
+          "who": "z",
+          "text": "Combien de pesées a-t-il fallu ?"
+        },
+        "count": {
+          "who": "z",
+          "text": "Relis le compteur, en haut à gauche de la balance."
+        },
+        "t1ok": {
+          "who": "z",
+          "text": "Trois pesées, comme Sophie l’avait prévu."
+        },
+        "s6": {
+          "who": "s",
+          "text": "Trois. Mais est-ce vraiment le minimum ? Je regarde de plus près ce que dit une pesée."
+        },
+        "s7": {
+          "who": "s",
+          "text": "La balance n’a pas deux réponses. Elle en a trois : elle penche à gauche, elle penche à droite, ou elle reste en équilibre."
+        },
+        "t2": {
+          "who": "z",
+          "text": "Si la balance reste en équilibre, où est la bille lourde ?"
+        },
+        "t2ok": {
+          "who": "z",
+          "text": "Oui. Les billes laissées à côté sont testées, elles aussi."
+        },
+        "t2no": {
+          "who": "z",
+          "text": "Si elle était sur un plateau, ce plateau descendrait. Alors ?"
+        },
+        "t2left": {
+          "who": "z",
+          "text": "Le plateau de gauche n’est pas descendu. Peut-elle y être ?"
+        },
+        "s8": {
+          "who": "s",
+          "text": "Dans mon plan, l’équilibre n’accusait qu’une bille, et chaque côté en accusait quatre. Je gaspillais une réponse."
+        },
+        "s9": {
+          "who": "s",
+          "text": "Je change de question. Pas : comment couper en deux ? Mais : comment donner à chaque réponse la même part ?"
+        },
+        "t3": {
+          "who": "z",
+          "text": "Fais trois tas de trois : un à gauche, un à droite, un sur la table. Puis recommence avec le tas suspect."
+        },
+        "plant": {
+          "who": "z",
+          "text": "Trois tas égaux : autant de suspectes à gauche, à droite, et sur la table."
+        },
+        "t3q": {
+          "who": "z",
+          "text": "Et cette fois, combien de pesées ?"
+        },
+        "t3ok": {
+          "who": "z",
+          "text": "Deux pesées. Une de moins !"
+        },
+        "s10": {
+          "who": "s",
+          "text": "Deux, c’est mieux. Mais une seule pesée, est-ce possible ? Je ne le crois pas tant que je ne l’ai pas testé."
+        },
+        "t4": {
+          "who": "z",
+          "text": "Essaie : une seule pesée sur neuf billes, comme tu veux. La balance rusée répondra."
+        },
+        "many": {
+          "who": "z",
+          "text": "Il reste plusieurs suspectes. Une pesée n’a pas suffi."
+        },
+        "s11": {
+          "who": "s",
+          "text": "Normal. Une pesée n’a que trois réponses. Avec neuf billes, l’une des trois réponses en garde toujours au moins trois."
+        },
+        "s12": {
+          "who": "s",
+          "text": "Deux pesées, c’est trois fois trois réponses : neuf. Trois pesées : vingt-sept. Chaque pesée de plus triple le nombre de billes."
+        },
+        "t5": {
+          "who": "z",
+          "text": "Avec les {=3^k} billes du club, combien de pesées au minimum ?"
+        },
+        "g0": {
+          "who": "z",
+          "text": "Fais trois tas égaux, et compte combien de fois tu recommences avant d’arriver à une seule bille."
+        },
+        "g1": {
+          "who": "z",
+          "text": "Ça, c’est en coupant en deux. En coupant en trois, combien ?"
+        },
+        "g2": {
+          "who": "z",
+          "text": "Oui. {=3^k} billes : {k} pesées."
+        },
+        "s13": {
+          "who": "s",
+          "text": "Je vérifie l’autre sens. Avec une pesée de moins, la balance n’a que {=3^(k-1)} réponses possibles : moins que {=3^k} billes."
+        },
+        "s14": {
+          "who": "s",
+          "text": "Ce que je garde : avant de chercher une méthode, je compte les réponses possibles d’une action. Ici, trois : alors je coupe en trois."
+        },
+        "end": {
+          "who": "z",
+          "text": "Son idée de couper en deux était raisonnable. Elle l’a testée, et la balance lui a appris qu’elle en disait plus."
+        }
+      },
+      "solved": "ok",
+      "thoughts": [
+        "Je lis",
+        "Première idée",
+        "Je doute",
+        "Je change de question",
+        "Je vérifie",
+        "Je généralise",
+        "Je retiens"
+      ],
+      "session": [
+        {
+          "scene": "reset",
+          "args": {
+            "n": 9
+          }
+        },
+        {
+          "wait": 300
+        },
+        {
+          "say": "td0"
+        },
+        {
+          "thought": 0
+        },
+        {
+          "say": "s1",
+          "with": [
+            {
+              "scene": "mark",
+              "args": {
+                "what": "pans",
+                "on": true
+              }
+            }
+          ]
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "pans",
+            "on": false
+          }
+        },
+        {
+          "say": "s2"
+        },
+        {
+          "say": "t0"
+        },
+        {
+          "choose": [
+            {
+              "text": "Même avec la pire malchance, on la trouve en ce nombre de pesées.",
+              "ok": true,
+              "say": "t0ok"
+            },
+            {
+              "text": "Si on a un peu de chance, on la trouve.",
+              "say": "t0luck"
+            },
+            {
+              "text": "En moyenne, on la trouve.",
+              "say": "t0avg"
+            }
+          ]
+        },
+        {
+          "jot": "« à coup sûr » : même dans le pire des cas"
+        },
+        {
+          "say": "s3"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 1
+        },
+        {
+          "say": "s4"
+        },
+        {
+          "say": "s5"
+        },
+        {
+          "jot": "$4$ contre $4$ → $2$ contre $2$ → $1$ contre $1$ : 3 pesées ?",
+          "as": "halves"
+        },
+        {
+          "say": "t1"
+        },
+        {
+          "act": "weigh",
+          "args": {
+            "balls": 9,
+            "plan": "halves",
+            "say": {
+              "unequal": "sbuneq",
+              "empty": "sbempty",
+              "found": "found",
+              "plan": "planh"
+            }
+          }
+        },
+        {
+          "say": "t1q"
+        },
+        {
+          "type": {
+            "label": "Avec le plan en deux, nombre de pesées :",
+            "answer": "3",
+            "wrong": "count",
+            "right": "t1ok"
+          }
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 2
+        },
+        {
+          "say": "s6"
+        },
+        {
+          "say": "s7",
+          "with": [
+            {
+              "scene": "mark",
+              "args": {
+                "what": "table",
+                "on": true
+              }
+            }
+          ]
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "table",
+            "on": false
+          }
+        },
+        {
+          "say": "t2"
+        },
+        {
+          "choose": [
+            {
+              "text": "Parmi les billes restées sur la table.",
+              "ok": true,
+              "say": "t2ok"
+            },
+            {
+              "text": "On ne peut rien dire.",
+              "say": "t2no"
+            },
+            {
+              "text": "Sur le plateau de gauche.",
+              "say": "t2left"
+            }
+          ]
+        },
+        {
+          "jot": "une pesée : 3 réponses (gauche, droite, équilibre)"
+        },
+        {
+          "say": "s8"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 3
+        },
+        {
+          "say": "s9"
+        },
+        {
+          "say": "t3"
+        },
+        {
+          "act": "weigh",
+          "args": {
+            "balls": 9,
+            "plan": "thirds",
+            "say": {
+              "unequal": "sbuneq",
+              "empty": "sbempty",
+              "found": "found",
+              "plan": "plant"
+            }
+          }
+        },
+        {
+          "say": "t3q"
+        },
+        {
+          "type": {
+            "label": "Avec trois tas, nombre de pesées :",
+            "answer": "2",
+            "wrong": "count",
+            "right": "t3ok"
+          }
+        },
+        {
+          "strike": "halves"
+        },
+        {
+          "jot": "3 tas de 3 → 1, 1, 1 : 2 pesées",
+          "tone": "ok"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 4
+        },
+        {
+          "say": "s10"
+        },
+        {
+          "say": "t4"
+        },
+        {
+          "act": "once",
+          "args": {
+            "balls": 9,
+            "say": {
+              "unequal": "sbuneq",
+              "empty": "sbempty",
+              "many": "many"
+            }
+          }
+        },
+        {
+          "say": "s11"
+        },
+        {
+          "jot": "1 pesée : 3 réponses, pour 9 billes → impossible"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 5
+        },
+        {
+          "scene": "reset"
+        },
+        {
+          "scene": "split",
+          "args": {
+            "on": true
+          }
+        },
+        {
+          "say": "s12"
+        },
+        {
+          "say": "t5"
+        },
+        {
+          "type": {
+            "label": "Avec {=3^k} billes, nombre de pesées :",
+            "answer": "{k}",
+            "wrongs": [
+              {
+                "is": "{=k+1+(k-2)*(k-3)/2}",
+                "say": "g1"
+              }
+            ],
+            "wrong": "g0",
+            "right": "g2"
+          }
+        },
+        {
+          "say": "s13"
+        },
+        {
+          "jot": "{k} pesées : $3^{k} = {=3^k}$ réponses, juste assez",
+          "tone": "ok"
+        },
+        {
+          "scene": "split",
+          "args": {
+            "on": false
+          }
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 6
+        },
+        {
+          "say": "s14"
+        },
+        {
+          "say": "end"
+        },
+        {
+          "card": true
+        }
+      ],
+      "card": {
+        "title": "Une pesée, trois réponses : couper en trois",
+        "text": "Avant de chercher, compte les réponses possibles d’une action. Une balance en a trois : coupe en trois."
+      }
+    }
+  }
+}

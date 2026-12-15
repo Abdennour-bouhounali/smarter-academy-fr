@@ -1,0 +1,878 @@
+{
+  "$schema": "../_schema/challenge.schema.json",
+  "id": "climbing-gym",
+  "number": 9001,
+  "title": "La salle d’escalade",
+  "status": "published",
+  "family": "functions",
+  "band": "programme",
+  "summit": false,
+  "licence": "TYPE",
+  "source": "type brevet: compare two tariffs, one with a fixed fee (affine) and one proportional (linear); our own story and numbers",
+  "examTag": "bem",
+  "rating": 1150,
+  "track": {
+    "kind": "programme",
+    "grade": "3e",
+    "unitCode": "fonctions-lineaires-et-affines",
+    "unit": "Fonctions linéaires et affines",
+    "title": "La salle d’escalade",
+    "tagline": "Deux tarifs : lequel choisir ?"
+  },
+  "statement": "Lina s’inscrit à la salle d’escalade Le Vertige, dont le mur le plus haut mesure 14 m. Elle a le choix entre deux tarifs.\nTarif A : 9 € l’entrée.\nTarif B : une carte à {c} €, payée une seule fois, puis 6 € l’entrée.\n1) Lina vient 4 fois. Combien paie-t-elle avec chaque tarif ?\n2) On note x le nombre d’entrées. Exprimer le prix payé avec chaque tarif en fonction de x.\n3) Justifier : à partir de combien d’entrées le tarif B est-il le plus avantageux ?",
+  "figure": null,
+  "params": {
+    "vars": {
+      "c": [
+        30,
+        33,
+        36
+      ]
+    }
+  },
+  "answer": {
+    "check": "integer",
+    "value": "{c}/3+1"
+  },
+  "parts": null,
+  "mistakes": [
+    {
+      "value": "{c}/3",
+      "reply": "Pas encore. Pour ce nombre d’entrées, les deux tarifs coûtent pareil. Est-ce que pareil, c’est plus avantageux ?"
+    },
+    {
+      "value": "{c}/3-1",
+      "reply": "Pas encore. Calcule les deux prix pour ce nombre d’entrées. Lequel est le plus petit ?"
+    },
+    {
+      "value": "{c}/3+2",
+      "reply": "Pas encore. Pour ce nombre, le tarif B est bien moins cher. Mais est-ce le premier ? Essaie un peu avant."
+    }
+  ],
+  "keys": [
+    {
+      "phase": "S",
+      "text": "Première clé. La question 3 dit : plus avantageux. Est-ce que coûter pareil suffit ?"
+    },
+    {
+      "phase": "O",
+      "text": "Deuxième clé. Joue les entrées et regarde l’écart entre les deux colonnes. De combien change-t-il à chaque entrée ?"
+    },
+    {
+      "phase": "R",
+      "text": "Troisième clé. Pour combien d’entrées les deux tarifs coûtent-ils exactement le même prix ? Et juste après ?"
+    }
+  ],
+  "example": null,
+  "replay": [
+    {
+      "phase": "S",
+      "think": "Je lis tout, jusqu’à la question 3 : « à partir de » annonce un moment où tout bascule. Le mur de 14 m ne sert à rien dans les prix."
+    },
+    {
+      "phase": "O",
+      "think": "Je teste un cas : pour 4 entrées, A coûte 36 € et B coûte {=c+24} €. A gagne, mais à chaque entrée l’écart diminue de 9 − 6 = 3 €.",
+      "math": [
+        "4 × 9 = 36",
+        "{c} + 4 × 6 = {=c+24}"
+      ]
+    },
+    {
+      "phase": "M",
+      "think": "Je traduis avec x entrées : le tarif A coûte 9x, le tarif B coûte {c} + 6x. Mon but : {c} + 6x < 9x.",
+      "math": [
+        "A : 9x",
+        "B : {c} + 6x"
+      ]
+    },
+    {
+      "phase": "B",
+      "think": "Je résous 9x = {c} + 6x : 3x = {c}, donc x = {=c/3}. Je voulais répondre {=c/3}… mais pour {=c/3} entrées les deux prix sont égaux : {=3*c} € chacun. Égal n’est pas plus avantageux.",
+      "math": [
+        "3x = {c}",
+        "x = {=c/3}",
+        "9 × {=c/3} = {c} + 6 × {=c/3} = {=3*c}"
+      ]
+    },
+    {
+      "phase": "T",
+      "think": "Je regarde juste après : pour {=c/3+1} entrées, A coûte {=3*c+9} € et B coûte {=3*c+6} €. B passe dessous pour la première fois : c’est à partir de {=c/3+1} entrées.",
+      "math": [
+        "9 × {=c/3+1} = {=3*c+9}",
+        "{c} + 6 × {=c/3+1} = {=3*c+6}"
+      ]
+    }
+  ],
+  "keyMoves": [
+    "Lis tout le problème avant de calculer : la dernière question dit ce que tu cherches.",
+    "L’égalité est la frontière : elle n’est pas encore la réponse.",
+    "Teste juste après la frontière, et écris une phrase avec les deux prix."
+  ],
+  "move": {
+    "id": "test-the-boundary",
+    "title": "Tester la frontière"
+  },
+  "twin": null,
+  "ceiling": null,
+  "voiced": {
+    "scene": {
+      "family": "tariffs",
+      "props": {
+        "card": "{c}",
+        "a": 9,
+        "b": 6,
+        "wall": 14,
+        "name": "Le Vertige",
+        "who": "Lina"
+      }
+    },
+    "lines": {
+      "p1": {
+        "who": "z",
+        "text": "Lina a décidé de se mettre à l’escalade. Sa salle s’appelle Le Vertige. Son mur le plus haut mesure 14 mètres."
+      },
+      "p2": {
+        "who": "z",
+        "text": "À l’accueil, deux tarifs. Le tarif A : 9 euros à chaque entrée."
+      },
+      "p3": {
+        "who": "z",
+        "text": "Le tarif B : une carte à {c} euros, payée une seule fois. Ensuite, chaque entrée coûte 6 euros."
+      },
+      "p4": {
+        "who": "z",
+        "text": "Lina hésite. Tout dépend du nombre de fois où elle viendra cette année."
+      },
+      "p5": {
+        "who": "z",
+        "text": "Trois questions t’attendent, comme au brevet. Lis-les toutes avant de commencer. Tu peux jouer les trois premières entrées pour voir."
+      },
+      "stop": {
+        "who": "z",
+        "text": "Trois entrées jouées. La suite se trouve en réfléchissant."
+      },
+      "q1": {
+        "who": "z",
+        "text": "Question 1. Lina vient 4 fois. Tape ce qu’elle paie avec chaque tarif."
+      },
+      "q1a": {
+        "who": "z",
+        "text": "Au tarif A, chaque entrée coûte 9 euros, et Lina vient 4 fois. Recompte."
+      },
+      "q1aok": {
+        "who": "z",
+        "text": "Oui. Et au tarif B ?"
+      },
+      "q1card": {
+        "who": "z",
+        "text": "Regarde le tarif B. La carte, l’as-tu comptée ? Et combien de fois ?"
+      },
+      "q1no": {
+        "who": "z",
+        "text": "Pas encore. Joue trois entrées, lis les deux colonnes, puis ajoute la quatrième de tête."
+      },
+      "q1ok": {
+        "who": "z",
+        "text": "Oui. Pour 4 entrées, le tarif A est le moins cher : 36 euros contre {=c+24}."
+      },
+      "q2": {
+        "who": "z",
+        "text": "Question 2. On note x le nombre d’entrées. Choisis les deux formules."
+      },
+      "q2ok": {
+        "who": "z",
+        "text": "Oui. La carte se paie une fois, l’entrée à chaque visite."
+      },
+      "q236": {
+        "who": "z",
+        "text": "Les {c} euros de la carte se paient-ils à chaque entrée, ou une seule fois ?"
+      },
+      "q2add": {
+        "who": "z",
+        "text": "9 euros pour chaque entrée : est-ce une addition, ou une multiplication ?"
+      },
+      "q2swap": {
+        "who": "z",
+        "text": "Qu’est-ce qui se paie une seule fois, et qu’est-ce qui se paie à chaque entrée ?"
+      },
+      "no": {
+        "who": "z",
+        "text": "Pas encore. Calcule les deux prix pour ton nombre d’entrées, et le nombre juste avant. Que remarques-tu ?"
+      },
+      "repeat": {
+        "who": "z",
+        "text": "Tu m’as déjà donné cette réponse. Qu’est-ce que tu peux changer dans ta façon de chercher ?"
+      },
+      "soon": {
+        "who": "z",
+        "text": "Prends encore un moment pour chercher. Un essai lancé trop vite ne t’apprend rien."
+      },
+      "draft": {
+        "who": "z",
+        "text": "Avant de valider, écris en une phrase ce que tu as changé cette fois."
+      },
+      "tomorrow": {
+        "who": "z",
+        "text": "Trois essais sincères : tu as vraiment cherché. Laisse reposer jusqu’à demain. Sophie t’attendra."
+      }
+    },
+    "presentation": [
+      {
+        "scene": "reset",
+        "args": {
+          "n": 0,
+          "card": false
+        }
+      },
+      {
+        "wait": 400
+      },
+      {
+        "scene": "data",
+        "args": {
+          "n": 1
+        }
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "wall",
+          "on": true
+        }
+      },
+      {
+        "say": "p1"
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "wall",
+          "on": false
+        }
+      },
+      {
+        "scene": "data",
+        "args": {
+          "n": 2
+        }
+      },
+      {
+        "say": "p2",
+        "with": [
+          {
+            "wait": 1700
+          },
+          {
+            "scene": "put",
+            "args": {
+              "what": "a"
+            }
+          }
+        ]
+      },
+      {
+        "scene": "data",
+        "args": {
+          "n": 3
+        }
+      },
+      {
+        "say": "p3",
+        "with": [
+          {
+            "wait": 900
+          },
+          {
+            "scene": "put",
+            "args": {
+              "what": "card"
+            }
+          },
+          {
+            "wait": 3000
+          },
+          {
+            "scene": "put",
+            "args": {
+              "what": "b"
+            }
+          }
+        ]
+      },
+      {
+        "say": "p4"
+      },
+      {
+        "wait": 300
+      },
+      {
+        "scene": "reset"
+      },
+      {
+        "statement": true
+      },
+      {
+        "say": "p5"
+      },
+      {
+        "search": true
+      }
+    ],
+    "search": {
+      "prompt": "3) À partir de",
+      "sandbox": {
+        "entries": 3,
+        "title": "Joue les trois premières entrées",
+        "done": "stop"
+      },
+      "copy": [
+        {
+          "title": "question 1",
+          "beats": [
+            {
+              "say": "q1"
+            },
+            {
+              "type": {
+                "label": "Pour 4 entrées, tarif A (€) :",
+                "answer": "{=9*4}",
+                "wrong": "q1a",
+                "right": "q1aok"
+              }
+            },
+            {
+              "type": {
+                "label": "Pour 4 entrées, tarif B (€) :",
+                "answer": "{=c+24}",
+                "wrongs": [
+                  {
+                    "is": "{=6*4}",
+                    "say": "q1card"
+                  },
+                  {
+                    "is": "{=4*(c+6)}",
+                    "say": "q1card"
+                  },
+                  {
+                    "is": "{=c+4}",
+                    "say": "q1card"
+                  }
+                ],
+                "wrong": "q1no",
+                "right": "q1ok"
+              }
+            }
+          ],
+          "keep": "1) A : 36 € · B : {=c+24} € → A est moins cher"
+        },
+        {
+          "title": "question 2",
+          "beats": [
+            {
+              "say": "q2"
+            },
+            {
+              "choose": [
+                {
+                  "text": "A : $9x$ · B : ${c} + 6x$",
+                  "ok": true,
+                  "say": "q2ok"
+                },
+                {
+                  "text": "A : $9x$ · B : ${=c+6}x$",
+                  "say": "q236"
+                },
+                {
+                  "text": "A : $9 + x$ · B : ${=c+6} + x$",
+                  "say": "q2add"
+                },
+                {
+                  "text": "A : $9x$ · B : ${c}x + 6$",
+                  "say": "q2swap"
+                }
+              ]
+            }
+          ],
+          "keep": "2) A : $9x$ · B : ${c} + 6x$"
+        }
+      ],
+      "last": "question 3",
+      "replies": {
+        "generic": "no",
+        "repeat": "repeat",
+        "soon": "soon",
+        "draft": "draft",
+        "tomorrow": "tomorrow"
+      }
+    },
+    "after": {
+      "lines": {
+        "ok": {
+          "who": "z",
+          "text": "Oui, {=c/3+1} entrées. Tu as trouvé. Regarde maintenant comment une mathématicienne s’y prend."
+        },
+        "td0": {
+          "who": "z",
+          "text": "Voici Sophie. Elle est mathématicienne. Elle va résoudre ce problème en pensant tout haut. Parfois, c’est toi qui travailles."
+        },
+        "s1": {
+          "who": "s",
+          "text": "Avant d’écrire, je lis tout, jusqu’à la dernière question. La question 3 dit : à partir de. Il y a donc un moment où tout bascule. C’est lui que je cherche depuis le début."
+        },
+        "t0": {
+          "who": "z",
+          "text": "Dans l’histoire, une information ne servira à rien. Laquelle ?"
+        },
+        "t0card": {
+          "who": "z",
+          "text": "Sans la carte, pas de tarif B. Elle compte dans le prix."
+        },
+        "t0a": {
+          "who": "z",
+          "text": "C’est l’un des deux prix que l’on compare. On en a besoin."
+        },
+        "s2": {
+          "who": "s",
+          "text": "Oui. Le mur de 14 mètres est là pour le décor. Je le laisse de côté, sans regret."
+        },
+        "s3": {
+          "who": "s",
+          "text": "Question 1 : 4 entrées. Je n’écris pas encore de formule. Je regarde simplement les deux colonnes monter."
+        },
+        "s4": {
+          "who": "s",
+          "text": "36 euros contre {=c+24}. Le tarif A gagne. Mais alors, pourquoi le tarif B existe-t-il ? Quelque chose doit changer plus loin."
+        },
+        "t1": {
+          "who": "z",
+          "text": "Ajoute deux entrées et regarde l’écart entre les deux colonnes. De combien d’euros diminue-t-il à chaque entrée ?"
+        },
+        "t169": {
+          "who": "z",
+          "text": "C’est ce qu’un seul tarif ajoute. Compare ce que les deux tarifs ajoutent à chaque entrée."
+        },
+        "t1no": {
+          "who": "z",
+          "text": "Pour 4 entrées, l’écart est de {=c-12} euros. Et pour 5 entrées ?"
+        },
+        "s5": {
+          "who": "s",
+          "text": "3 euros. Le tarif B part avec {c} euros de retard, et il en rattrape 3 à chaque entrée. Je sens déjà où tout bascule."
+        },
+        "s6": {
+          "who": "s",
+          "text": "Question 2. Je donne un nom au nombre d’entrées : x. Chaque tarif devient alors une formule."
+        },
+        "t2": {
+          "who": "z",
+          "text": "Choisis les deux formules."
+        },
+        "s7": {
+          "who": "s",
+          "text": "$9x$ pour le tarif A. ${c} + 6x$ pour le tarif B. La carte une fois, l’entrée à chaque fois.",
+          "say": "9 x pour le tarif A. {c} plus 6 x pour le tarif B. La carte une fois, l’entrée à chaque fois."
+        },
+        "s8": {
+          "who": "s",
+          "text": "Question 3. Plus avantageux, en maths, cela veut dire : plus petit. Avant de calculer, j’écris mon but."
+        },
+        "t3": {
+          "who": "z",
+          "text": "Écris le but de Sophie."
+        },
+        "t3eq": {
+          "who": "z",
+          "text": "Égal, c’est le moment où les deux tarifs coûtent pareil. Plus avantageux demande mieux que cela."
+        },
+        "t3gt": {
+          "who": "z",
+          "text": "Ici, c’est le tarif B qui coûte le plus cher. On cherche l’inverse."
+        },
+        "s9": {
+          "who": "s",
+          "text": "Voilà mon but. Pour l’atteindre, je cherche d’abord la frontière : le moment où les deux prix sont égaux."
+        },
+        "t4": {
+          "who": "z",
+          "text": "Résous l’équation de la frontière."
+        },
+        "t4no": {
+          "who": "z",
+          "text": "Pas encore. Enlève $6x$ des deux côtés. Que reste-t-il ?",
+          "say": "Pas encore. Enlève 6 x des deux côtés. Que reste-t-il ?"
+        },
+        "s10": {
+          "who": "s",
+          "text": "$3x = {c}$, donc $x = {=c/3}$. Et je retrouve mon idée : {c} euros de retard, 3 euros rattrapés par entrée, {=c/3} entrées. Deux chemins, le même nombre : je suis rassurée.",
+          "say": "3 x égale {c}, donc x égale {=c/3}. Et je retrouve mon idée : {c} euros de retard, 3 euros rattrapés par entrée, {=c/3} entrées. Deux chemins, le même nombre : je suis rassurée."
+        },
+        "s11": {
+          "who": "s",
+          "text": "Attention. Pour {=c/3} entrées, les deux colonnes ont la même hauteur : {=3*c} euros chacune. Égal, ce n’est pas plus avantageux. Si je réponds {=c/3}, je perds le point."
+        },
+        "t5": {
+          "who": "z",
+          "text": "À toi. Touche le premier nombre d’entrées où le tarif B coûte moins cher que le tarif A."
+        },
+        "t5low": {
+          "who": "z",
+          "text": "Pour ce nombre, le tarif B n’est pas encore en dessous. Regarde les deux colonnes."
+        },
+        "t5eq": {
+          "who": "z",
+          "text": "Ici, les deux colonnes ont la même hauteur. Égal, ce n’est pas plus avantageux."
+        },
+        "t5high": {
+          "who": "z",
+          "text": "Pour ce nombre, le tarif B est bien en dessous. Mais est-ce la première fois ? Essaie plus bas."
+        },
+        "s12": {
+          "who": "s",
+          "text": "{=c/3+1} entrées : {=3*c+9} euros contre {=3*c+6}. C’est la première fois que le tarif B passe dessous."
+        },
+        "s13": {
+          "who": "s",
+          "text": "Au brevet, un nombre seul ne suffit pas. J’écris une phrase, avec ce que j’ai vérifié."
+        },
+        "t6": {
+          "who": "z",
+          "text": "Choisis la conclusion de la copie."
+        },
+        "t6x": {
+          "who": "z",
+          "text": "C’est le résultat d’un calcul, pas la réponse à la question. Et pour {=c/3} entrées, qui gagne ?"
+        },
+        "t6always": {
+          "who": "z",
+          "text": "Toujours ? Pense aux 4 entrées de la question 1."
+        },
+        "s14": {
+          "who": "s",
+          "text": "Voilà une copie complète : une phrase, un nombre, et la preuve."
+        },
+        "s15": {
+          "who": "s",
+          "text": "Ce que je garde : quand je compare deux choses, je cherche la frontière, puis je regarde juste après."
+        },
+        "end": {
+          "who": "z",
+          "text": "Tu gagnes la carte de Sophie : tester la frontière."
+        }
+      },
+      "solved": "ok",
+      "thoughts": [
+        "Je lis tout",
+        "Je teste un cas",
+        "Je traduis",
+        "Je fixe le but",
+        "Je calcule",
+        "Je doute",
+        "Je rédige",
+        "Je retiens"
+      ],
+      "session": [
+        {
+          "scene": "reset",
+          "args": {
+            "n": 0
+          }
+        },
+        {
+          "scene": "data",
+          "args": {
+            "n": 3
+          }
+        },
+        {
+          "wait": 300
+        },
+        {
+          "say": "td0"
+        },
+        {
+          "thought": 0
+        },
+        {
+          "say": "s1"
+        },
+        {
+          "jot": "Q3 « à partir de » : ça bascule"
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "wall",
+            "on": true
+          }
+        },
+        {
+          "say": "t0"
+        },
+        {
+          "choose": [
+            {
+              "text": "Le mur le plus haut mesure 14 m.",
+              "ok": true,
+              "say": "s2"
+            },
+            {
+              "text": "La carte du tarif B coûte {c} €.",
+              "say": "t0card"
+            },
+            {
+              "text": "Une entrée au tarif A coûte 9 €.",
+              "say": "t0a"
+            }
+          ]
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "wall",
+            "on": false
+          }
+        },
+        {
+          "scene": "aside",
+          "args": {
+            "on": true
+          }
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 1
+        },
+        {
+          "say": "s3",
+          "with": [
+            {
+              "wait": 2200
+            },
+            {
+              "scene": "to",
+              "args": {
+                "n": 4
+              }
+            }
+          ]
+        },
+        {
+          "say": "s4"
+        },
+        {
+          "jot": "4 entrées : A 36 € < B {=c+24} €"
+        },
+        {
+          "scene": "gap",
+          "args": {
+            "on": true
+          }
+        },
+        {
+          "say": "t1"
+        },
+        {
+          "act": "enter",
+          "args": {
+            "upto": 6
+          }
+        },
+        {
+          "type": {
+            "label": "À chaque entrée, l’écart diminue de (€) :",
+            "answer": "3",
+            "wrongs": [
+              {
+                "is": "6",
+                "say": "t169"
+              },
+              {
+                "is": "9",
+                "say": "t169"
+              }
+            ],
+            "wrong": "t1no",
+            "right": "s5"
+          }
+        },
+        {
+          "jot": "écart : {c} € au départ, −3 € par entrée"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 2
+        },
+        {
+          "scene": "gap",
+          "args": {
+            "on": false
+          }
+        },
+        {
+          "say": "s6"
+        },
+        {
+          "say": "t2"
+        },
+        {
+          "choose": [
+            {
+              "text": "A : $9x$ · B : ${c} + 6x$",
+              "ok": true,
+              "say": "s7"
+            },
+            {
+              "text": "A : $9x$ · B : ${=c+6}x$",
+              "say": "q236"
+            },
+            {
+              "text": "A : $9x$ · B : ${c}x + 6$",
+              "say": "q2swap"
+            }
+          ]
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 3
+        },
+        {
+          "say": "s8"
+        },
+        {
+          "say": "t3"
+        },
+        {
+          "choose": [
+            {
+              "text": "${c} + 6x < 9x$",
+              "ok": true,
+              "say": "s9"
+            },
+            {
+              "text": "${c} + 6x = 9x$",
+              "say": "t3eq"
+            },
+            {
+              "text": "${c} + 6x > 9x$",
+              "say": "t3gt"
+            }
+          ]
+        },
+        {
+          "jot": "but : ${c} + 6x < 9x$"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 4
+        },
+        {
+          "say": "t4"
+        },
+        {
+          "type": {
+            "label": "9x = {c} + 6x, donc x =",
+            "answer": "{=c/3}",
+            "wrong": "t4no",
+            "right": "s10"
+          }
+        },
+        {
+          "jot": "$3x = {c}$ → $x = {=c/3}$ : réponse {=c/3} ?",
+          "as": "ten"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 5
+        },
+        {
+          "scene": "to",
+          "args": {
+            "n": "{=c/3}",
+            "instant": true
+          }
+        },
+        {
+          "say": "s11"
+        },
+        {
+          "strike": "ten"
+        },
+        {
+          "say": "t5"
+        },
+        {
+          "act": "pick",
+          "args": {
+            "answer": "{=c/3+1}",
+            "low": "t5low",
+            "equal": "t5eq",
+            "high": "t5high",
+            "right": "s12"
+          }
+        },
+        {
+          "jot": "réponse : {=c/3+1} entrées ({=3*c+6} € < {=3*c+9} €)",
+          "tone": "ok"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 6
+        },
+        {
+          "say": "s13"
+        },
+        {
+          "say": "t6"
+        },
+        {
+          "choose": [
+            {
+              "text": "À partir de {=c/3+1} entrées, le tarif B est le plus avantageux : {=3*c+6} € contre {=3*c+9} €.",
+              "ok": true,
+              "say": "s14"
+            },
+            {
+              "text": "$x = {=c/3}$",
+              "say": "t6x"
+            },
+            {
+              "text": "Le tarif B est le plus avantageux.",
+              "say": "t6always"
+            }
+          ]
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 7
+        },
+        {
+          "say": "s15"
+        },
+        {
+          "say": "end"
+        },
+        {
+          "card": true
+        }
+      ],
+      "card": {
+        "title": "Tester la frontière",
+        "text": "Quand deux choses sont égales, personne ne gagne. Regarde juste après."
+      }
+    }
+  }
+}

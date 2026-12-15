@@ -142,6 +142,37 @@ describe('« Moi » as a place', () => {
     expect(draw(<HubMe {...props} />)).toContain('3 jours travaillés, 1 h 50');
     expect(draw(<HubMe {...props} week={null} />)).not.toContain('Ma semaine');
   });
+
+  it('the lab off, or its answer not come: no « cartes du mathématicien » block, the bubble where it always was', () => {
+    const html = draw(<HubMe {...props} />);
+    expect(html).not.toContain('data-hub-lab-cards');
+    expect(html).not.toContain('Mes cartes du mathématicien');
+    expect(html).not.toContain('hb-b-moi-lab');
+  });
+
+  it('the lab on: his cards counted, the last ones named (the newest first), a link to the lab', () => {
+    const cards = [
+      { from: 'lesson-s', title: 'Lire tout' },
+      { from: '9001', title: 'Le tableau de valeurs' },
+      { from: 'lesson-m', title: 'Traduire' },
+      { from: 'lesson-a', title: 'Viser le but' },
+    ];
+    const html = draw(<HubMe {...props} cards={cards} />);
+    expect(html).toMatch(/data-hub-lab-cards="4"/);
+    expect(html).toContain('Mes cartes du mathématicien');
+    expect(html).toMatch(/data-hub-lab-count[^>]*>4 cartes</);
+    expect(html).toContain('Viser le but · Traduire · Le tableau de valeurs');
+    expect(html).not.toContain('Lire tout');
+    expect(isLinkTo(html, 'data-hub-lab-link', '/espace/enigmes')).toBe(true);
+    expect(html).toContain('hb-b-moi-lab');
+  });
+
+  it('the lab on with no card yet: one line on how a card is won, and the link', () => {
+    const html = draw(<HubMe {...props} cards={[]} />);
+    expect(html).toMatch(/data-hub-lab-count[^>]*>0 carte</);
+    expect(html).toMatch(/data-hub-lab-none[^>]*>Finis une leçon de méthode ou un défi : tu gagnes une carte\.</);
+    expect(isLinkTo(html, 'data-hub-lab-link', '/espace/enigmes')).toBe(true);
+  });
 });
 
 describe('« Espace jeux » as a place', () => {

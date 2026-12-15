@@ -1,0 +1,903 @@
+{
+  "$schema": "../_schema/challenge.schema.json",
+  "id": "two-discounts",
+  "number": 9006,
+  "title": "Les soldes du skate-shop",
+  "status": "published",
+  "family": "functions",
+  "band": "programme",
+  "summit": false,
+  "licence": "TYPE",
+  "source": "type brevet: successive percentage decreases, the multiplying coefficient of a decrease, the total decrease (not the sum of the rates); our own story and numbers",
+  "examTag": "bem",
+  "rating": 1150,
+  "track": {
+    "kind": "programme",
+    "grade": "3e",
+    "unitCode": "fonctions-lineaires-et-affines",
+    "unit": "Fonctions linéaires et affines",
+    "title": "Les soldes du skate-shop",
+    "tagline": "Deux démarques : s’ajoutent-elles ?"
+  },
+  "statement": "Dans une boutique de skate, une planche coûte 200 €. Pendant les soldes, son prix baisse une première fois de 20 %. Une semaine plus tard, le nouveau prix baisse encore de {p} %.\nLéo affirme : « En tout, la planche a perdu 20 + {p} = {=20+p} % de son prix. »\n1) Calculer le prix de la planche après la première démarque.\n2) Baisser un prix de t %, c’est le multiplier par un nombre. Lequel ?\n3) Léo a-t-il raison ? De quel pourcentage le prix de la planche a-t-il baissé en tout ?",
+  "figure": null,
+  "params": {
+    "vars": {
+      "p": [
+        10,
+        30,
+        40
+      ]
+    }
+  },
+  "answer": {
+    "check": "integer",
+    "value": "100-(100-20)*(100-{p})/100"
+  },
+  "parts": null,
+  "mistakes": [
+    {
+      "value": "20+{p}",
+      "reply": "Pas encore. C’est l’idée de Léo. Mais la deuxième démarque porte-t-elle sur 200 €, ou sur un prix déjà plus petit ?"
+    },
+    {
+      "value": "4*(100-{p})/5",
+      "reply": "Pas encore. Ce nombre, est-ce ce que la planche a perdu, ou ce qu’il reste à payer ?"
+    },
+    {
+      "value": "40+8*{p}/5",
+      "reply": "Pas encore. Ce nombre est-il en euros ou en pour cent ? La question demande une part du prix de départ."
+    },
+    {
+      "value": "8*(100-{p})/5",
+      "reply": "Pas encore. Est-ce un prix en euros, ou une baisse en pour cent ? Relis la question 3."
+    }
+  ],
+  "keys": [
+    {
+      "phase": "S",
+      "text": "Première clé. La deuxième démarque porte sur le nouveau prix. Ce prix est-il encore de 200 € ?"
+    },
+    {
+      "phase": "O",
+      "text": "Deuxième clé. Calcule le prix après la deuxième démarque. Quelle part du prix de départ a disparu ?"
+    },
+    {
+      "phase": "R",
+      "text": "Troisième clé. Baisser de 20 %, c’est multiplier par 0,8. Et deux baisses à la suite, par quoi multiplient-elles le prix ?"
+    }
+  ],
+  "example": null,
+  "replay": [
+    {
+      "phase": "S",
+      "think": "Je lis tout : la deuxième démarque porte sur le nouveau prix. La question 3 demande une baisse en pour cent du prix de départ."
+    },
+    {
+      "phase": "B",
+      "think": "Première idée : 20 + {p} = {=20+p}, donc −{=20+p} %. Mais la barre du magasin garde {=4*(100-p)/5} carreaux, celle de l’idée {=80-p} : l’idée ne tient pas.",
+      "math": [
+        "20 + {p} = {=20+p}"
+      ]
+    },
+    {
+      "phase": "O",
+      "think": "La deuxième démarque ne fait tomber que {=4*p/5} carreaux : {p} % de 80, pas de 100.",
+      "math": [
+        "80 × {p} ÷ 100 = {=4*p/5}"
+      ]
+    },
+    {
+      "phase": "M",
+      "think": "Je pense en coefficients : −20 %, c’est × 0,8 ; −{p} %, c’est × 0,{=(100-p)/10}. Les deux à la suite se multiplient.",
+      "math": [
+        "0,8 × 0,{=(100-p)/10} = 0,{=4*(100-p)/5}"
+      ]
+    },
+    {
+      "phase": "T",
+      "think": "Il reste {=4*(100-p)/5} % du prix : la baisse totale est de {=100-4*(100-p)/5} %. Je vérifie en euros : 200 → 160 → {=8*(100-p)/5} €.",
+      "math": [
+        "200 × 0,{=4*(100-p)/5} = {=8*(100-p)/5}",
+        "100 − {=4*(100-p)/5} = {=100-4*(100-p)/5}"
+      ]
+    }
+  ],
+  "keyMoves": [
+    "Une baisse de t % multiplie le prix par 1 − t/100.",
+    "La deuxième remise porte sur un prix déjà baissé : elle mord moins.",
+    "Des baisses successives : on multiplie les coefficients, on n’ajoute pas les pourcentages."
+  ],
+  "move": {
+    "id": "multiply-coefficients",
+    "title": "Multiplier les coefficients"
+  },
+  "twin": null,
+  "ceiling": null,
+  "voiced": {
+    "scene": {
+      "family": "tags",
+      "props": {
+        "price": 200,
+        "first": 20,
+        "second": "{p}",
+        "who": "Léo"
+      }
+    },
+    "lines": {
+      "p1": {
+        "who": "z",
+        "text": "Voici une boutique de skate. Cette planche coûte 200 €. Son prix, c’est cette barre de 100 carreaux."
+      },
+      "p2": {
+        "who": "z",
+        "text": "Lundi, première démarque : −20 %.",
+        "say": "Lundi, première démarque : moins 20 %."
+      },
+      "p3": {
+        "who": "z",
+        "text": "Une semaine plus tard, deuxième démarque : encore −{p} %, sur le nouveau prix.",
+        "say": "Une semaine plus tard, deuxième démarque : encore moins {p} %, sur le nouveau prix."
+      },
+      "p4": {
+        "who": "z",
+        "text": "Léo, en troisième, est sûr de lui : en tout, la planche a perdu {=20+p} % de son prix."
+      },
+      "p5": {
+        "who": "z",
+        "text": "A-t-il raison ? Trois questions t’attendent, comme au brevet. Tu peux d’abord faire tomber la première démarque sur la barre du magasin."
+      },
+      "cut1": {
+        "who": "z",
+        "text": "Deux rangées sont tombées : 20 carreaux sur 100. La planche a perdu 20 % de son prix."
+      },
+      "q1": {
+        "who": "z",
+        "text": "Question 1. Quel est le prix de la planche après la première démarque ?"
+      },
+      "q1off": {
+        "who": "z",
+        "text": "Ça, c’est la remise : 20 % de 200 €. Quel prix reste-t-il à payer ?"
+      },
+      "q1euro": {
+        "who": "z",
+        "text": "Tu as enlevé 20 €. Mais la démarque est de 20 %, pas de 20 €."
+      },
+      "q1up": {
+        "who": "z",
+        "text": "Le prix a monté ! Une démarque fait baisser le prix."
+      },
+      "q1no": {
+        "who": "z",
+        "text": "Pas encore. Combien d’euros font 20 % de 200 € ? Enlève-les du prix."
+      },
+      "q1ok": {
+        "who": "z",
+        "text": "Oui : 160 €. Il reste 80 % du prix de départ."
+      },
+      "q2": {
+        "who": "z",
+        "text": "Question 2. Baisser un prix de t %, c’est le multiplier par un nombre. Lequel ?"
+      },
+      "q2ok": {
+        "who": "z",
+        "text": "Oui. Il reste 100 − t pour cent du prix.",
+        "say": "Oui. Il reste cent moins t pour cent du prix."
+      },
+      "q2cut": {
+        "who": "z",
+        "text": "Ce nombre donne la remise, pas ce qui reste à payer."
+      },
+      "q2up": {
+        "who": "z",
+        "text": "Ce nombre fait monter le prix. Une démarque le fait baisser."
+      },
+      "q2hund": {
+        "who": "z",
+        "text": "Essaie avec t égal 20 : le prix serait multiplié par 80. Beaucoup trop !"
+      },
+      "no": {
+        "who": "z",
+        "text": "Pas encore. Fais les deux démarques l’une après l’autre. Quelle part du prix de départ a disparu ?"
+      },
+      "repeat": {
+        "who": "z",
+        "text": "Tu m’as déjà donné cette réponse. Qu’est-ce que tu peux changer dans ta façon de chercher ?"
+      },
+      "soon": {
+        "who": "z",
+        "text": "Prends encore un moment pour chercher. Un essai lancé trop vite ne t’apprend rien."
+      },
+      "draft": {
+        "who": "z",
+        "text": "Avant de valider, écris en une phrase ce que tu as changé cette fois."
+      },
+      "tomorrow": {
+        "who": "z",
+        "text": "Trois essais sincères : tu as vraiment cherché. Laisse reposer jusqu’à demain. Sophie t’attendra."
+      }
+    },
+    "presentation": [
+      {
+        "scene": "reset",
+        "args": {
+          "grid": false,
+          "stickers": 0,
+          "leo": false
+        }
+      },
+      {
+        "wait": 400
+      },
+      {
+        "say": "p1",
+        "with": [
+          {
+            "wait": 2600
+          },
+          {
+            "scene": "grid",
+            "args": {
+              "on": true
+            }
+          }
+        ]
+      },
+      {
+        "say": "p2",
+        "with": [
+          {
+            "wait": 900
+          },
+          {
+            "scene": "sticker",
+            "args": {
+              "n": 1,
+              "on": true
+            }
+          }
+        ]
+      },
+      {
+        "say": "p3",
+        "with": [
+          {
+            "wait": 1300
+          },
+          {
+            "scene": "sticker",
+            "args": {
+              "n": 2,
+              "on": true
+            }
+          }
+        ]
+      },
+      {
+        "say": "p4",
+        "with": [
+          {
+            "wait": 900
+          },
+          {
+            "scene": "leo",
+            "args": {
+              "on": true
+            }
+          }
+        ]
+      },
+      {
+        "statement": true
+      },
+      {
+        "say": "p5"
+      },
+      {
+        "search": true
+      }
+    ],
+    "search": {
+      "prompt": "3) Baisse totale (%)",
+      "sandbox": {
+        "title": "Fais tomber la première démarque",
+        "done": "cut1"
+      },
+      "copy": [
+        {
+          "title": "question 1",
+          "beats": [
+            {
+              "say": "q1"
+            },
+            {
+              "type": {
+                "label": "Prix après la première démarque (€) :",
+                "answer": "160",
+                "wrongs": [
+                  {
+                    "is": "40",
+                    "say": "q1off"
+                  },
+                  {
+                    "is": "180",
+                    "say": "q1euro"
+                  },
+                  {
+                    "is": "240",
+                    "say": "q1up"
+                  }
+                ],
+                "wrong": "q1no",
+                "right": "q1ok"
+              }
+            }
+          ],
+          "keep": "1) 20 % de 200 € = 40 € → prix : 200 − 40 = 160 €"
+        },
+        {
+          "title": "question 2",
+          "beats": [
+            {
+              "say": "q2"
+            },
+            {
+              "choose": [
+                {
+                  "text": "$1 - \\tfrac{t}{100}$",
+                  "ok": true,
+                  "say": "q2ok"
+                },
+                {
+                  "text": "$\\tfrac{t}{100}$",
+                  "say": "q2cut"
+                },
+                {
+                  "text": "$1 + \\tfrac{t}{100}$",
+                  "say": "q2up"
+                },
+                {
+                  "text": "$100 - t$",
+                  "say": "q2hund"
+                }
+              ]
+            }
+          ],
+          "keep": "2) baisser de t % : multiplier par $1 - \\tfrac{t}{100}$"
+        }
+      ],
+      "last": "question 3",
+      "replies": {
+        "generic": "no",
+        "repeat": "repeat",
+        "soon": "soon",
+        "draft": "draft",
+        "tomorrow": "tomorrow"
+      }
+    },
+    "after": {
+      "lines": {
+        "ok": {
+          "who": "z",
+          "text": "Oui, {=100-4*(100-p)/5} % de baisse. Tu as trouvé. Regarde maintenant comment une mathématicienne s’y prend."
+        },
+        "td0": {
+          "who": "z",
+          "text": "Voici Sophie. Elle est mathématicienne. Elle va résoudre ce problème en pensant tout haut. Parfois, c’est toi qui travailles."
+        },
+        "s1": {
+          "who": "s",
+          "text": "Je lis tout, jusqu’à la question 3. Deux démarques, et la deuxième porte sur le nouveau prix. Léo, lui, additionne les deux pourcentages."
+        },
+        "t0": {
+          "who": "z",
+          "text": "Sur quel prix porte la deuxième démarque ?"
+        },
+        "s2": {
+          "who": "s",
+          "text": "Oui. Elle ne repart pas de 200 €. Je garde ce détail en tête."
+        },
+        "t0a": {
+          "who": "z",
+          "text": "Relis l’énoncé : « sur le nouveau prix ». Lequel est-ce ?"
+        },
+        "t0b": {
+          "who": "z",
+          "text": "Une démarque porte sur un prix, pas sur une remise. Quel prix ?"
+        },
+        "s3": {
+          "who": "s",
+          "text": "Première idée : comme Léo, j’ajoute. 20 + {p} = {=20+p}, donc −{=20+p} % en tout. Ça paraît logique.",
+          "say": "Première idée : comme Léo, j’ajoute. Vingt plus {p}, {=20+p}. Donc moins {=20+p} % en tout. Ça paraît logique."
+        },
+        "t1": {
+          "who": "z",
+          "text": "Coupe la barre de l’idée : {=20+p} % d’un coup. Touche les rangées à faire tomber, puis « Couper »."
+        },
+        "t1no": {
+          "who": "z",
+          "text": "Une rangée, c’est 10 carreaux sur 100, donc 10 %. Combien de rangées pour l’idée ?"
+        },
+        "t1ok": {
+          "who": "z",
+          "text": "Voilà la barre de l’idée. Retiens combien de carreaux il lui reste."
+        },
+        "s4": {
+          "who": "s",
+          "text": "Maintenant, je fais comme le magasin : une démarque après l’autre."
+        },
+        "t2": {
+          "who": "z",
+          "text": "D’abord −20 %. Touche les rangées à couper sur la barre du magasin.",
+          "say": "D’abord moins 20 %. Touche les rangées à couper sur la barre du magasin."
+        },
+        "t2no": {
+          "who": "z",
+          "text": "20 %, c’est 20 carreaux sur 100. Combien de rangées de 10 ?"
+        },
+        "t2ok": {
+          "who": "z",
+          "text": "Il reste 80 carreaux. La planche vaut 160 €."
+        },
+        "t3": {
+          "who": "z",
+          "text": "Puis −{p} % du nouveau prix : chaque rangée qui reste perd {p} % de ses 10 carreaux. Touche les colonnes à couper.",
+          "say": "Puis moins {p} % du nouveau prix : chaque rangée qui reste perd {p} % de ses 10 carreaux. Touche les colonnes à couper."
+        },
+        "t3no": {
+          "who": "z",
+          "text": "Pas encore. Sur une rangée de 10 carreaux, combien en enlève {p} % ?"
+        },
+        "t3ok": {
+          "who": "z",
+          "text": "Regarde les deux barres, côte à côte."
+        },
+        "s5": {
+          "who": "s",
+          "text": "Elles ne gardent pas autant de carreaux ! {=4*(100-p)/5} pour le magasin, {=80-p} pour l’idée. Mon idée ne tient pas."
+        },
+        "t4": {
+          "who": "z",
+          "text": "Combien de carreaux la deuxième démarque a-t-elle fait tomber, sur la barre du magasin ?"
+        },
+        "t4idea": {
+          "who": "z",
+          "text": "Ça, c’est ce que l’idée enlève. Compte les carreaux violets du magasin."
+        },
+        "t4no": {
+          "who": "z",
+          "text": "Pas encore. Compte les carreaux violets du magasin, colonne par colonne."
+        },
+        "s6": {
+          "who": "s",
+          "text": "Oui, {=4*p/5}, et pas {p}. La deuxième démarque mord sur un prix plus petit : {p} % de 80 carreaux, c’est moins que {p} % de 100."
+        },
+        "s7": {
+          "who": "s",
+          "text": "Je change de question. Pas : combien de pour cent j’enlève ? Mais : par quel nombre le prix est-il multiplié ?"
+        },
+        "t5": {
+          "who": "z",
+          "text": "Baisser de 20 %, c’est multiplier par combien ? Tape le coefficient sous la barre."
+        },
+        "t5ok": {
+          "who": "z",
+          "text": "Oui : 200 × 0,8 = 160 €.",
+          "say": "Oui : deux cents fois zéro virgule huit, cent soixante euros."
+        },
+        "t5cut": {
+          "who": "z",
+          "text": "Avec ce nombre, le prix devient la remise. Que reste-t-il à payer ?"
+        },
+        "t5up": {
+          "who": "z",
+          "text": "Le prix a monté ! Une baisse multiplie par un nombre plus petit que 1."
+        },
+        "t5no": {
+          "who": "z",
+          "text": "Pas encore. Il reste 80 % du prix : écris 80 % comme un nombre décimal."
+        },
+        "t6": {
+          "who": "z",
+          "text": "Et la deuxième démarque, −{p} % ? Tape son coefficient.",
+          "say": "Et la deuxième démarque, moins {p} % ? Tape son coefficient."
+        },
+        "t6ok": {
+          "who": "z",
+          "text": "Oui : il reste {=100-p} % du prix, donc × 0,{=(100-p)/10}.",
+          "say": "Oui : il reste {=100-p} % du prix, donc fois zéro virgule {=(100-p)/10}."
+        },
+        "t6no": {
+          "who": "z",
+          "text": "Pas encore. Après cette démarque, combien de pour cent du prix reste-t-il ?"
+        },
+        "s8": {
+          "who": "s",
+          "text": "Les deux démarques à la suite : × 0,8 puis × 0,{=(100-p)/10}. En tout, × 0,8 × 0,{=(100-p)/10}.",
+          "say": "Les deux démarques à la suite : fois zéro virgule huit, puis fois zéro virgule {=(100-p)/10}. En tout, je multiplie les deux."
+        },
+        "t7": {
+          "who": "z",
+          "text": "Tape le coefficient des deux démarques ensemble."
+        },
+        "t7sum": {
+          "who": "z",
+          "text": "Ça, c’est le coefficient de l’idée. Multiplie plutôt les deux coefficients."
+        },
+        "t7no": {
+          "who": "z",
+          "text": "Pas encore. Calcule 0,8 × 0,{=(100-p)/10}.",
+          "say": "Pas encore. Calcule zéro virgule huit fois zéro virgule {=(100-p)/10}."
+        },
+        "s9": {
+          "who": "s",
+          "text": "Oui, 0,{=4*(100-p)/5} : le prix final est 200 × 0,{=4*(100-p)/5} = {=8*(100-p)/5} €. Il reste {=4*(100-p)/5} % du prix de départ.",
+          "say": "Oui, zéro virgule {=4*(100-p)/5} : le prix final est de {=8*(100-p)/5} euros. Il reste {=4*(100-p)/5} % du prix de départ."
+        },
+        "t8": {
+          "who": "z",
+          "text": "Alors, de combien de pour cent le prix a-t-il baissé en tout ?"
+        },
+        "t8left": {
+          "who": "z",
+          "text": "Ça, c’est ce qui reste du prix. Combien de pour cent sont partis ?"
+        },
+        "t8add": {
+          "who": "z",
+          "text": "Ça, c’est l’idée de Léo. Les barres l’ont démentie."
+        },
+        "t8no": {
+          "who": "z",
+          "text": "Pas encore. Il reste {=4*(100-p)/5} % du prix. Combien manque-t-il pour faire 100 % ?"
+        },
+        "s10": {
+          "who": "s",
+          "text": "Oui : −{=100-4*(100-p)/5} %, et pas −{=20+p} %.",
+          "say": "Oui : moins {=100-4*(100-p)/5} %, et pas moins {=20+p} %."
+        },
+        "s11": {
+          "who": "s",
+          "text": "Je vérifie en euros. 200 €, puis 160 €, puis {=8*(100-p)/5} €. La planche a perdu {=200-8*(100-p)/5} € sur 200 : c’est bien {=100-4*(100-p)/5} %."
+        },
+        "t9": {
+          "who": "z",
+          "text": "Choisis la conclusion de la copie."
+        },
+        "s12": {
+          "who": "s",
+          "text": "Voilà une copie complète : le calcul, puis la réponse à la question."
+        },
+        "t9a": {
+          "who": "z",
+          "text": "Les deux barres ne gardent pas autant de carreaux. Regarde-les encore."
+        },
+        "t9b": {
+          "who": "z",
+          "text": "Ce nombre, c’est ce qui reste à payer. Que demande la question ?"
+        },
+        "s13": {
+          "who": "s",
+          "text": "Ce que je garde : des baisses qui se suivent ne s’ajoutent pas. Chaque baisse multiplie le prix, et les coefficients se multiplient."
+        },
+        "end": {
+          "who": "z",
+          "text": "Tu gagnes la carte de Sophie : multiplier les coefficients."
+        }
+      },
+      "solved": "ok",
+      "thoughts": [
+        "Je lis tout",
+        "Première idée",
+        "Je teste",
+        "Je doute",
+        "Je change de question",
+        "Je calcule",
+        "Je vérifie",
+        "Je retiens"
+      ],
+      "session": [
+        {
+          "scene": "reset",
+          "args": {
+            "grid": true,
+            "stickers": 2,
+            "leo": true
+          }
+        },
+        {
+          "wait": 300
+        },
+        {
+          "say": "td0"
+        },
+        {
+          "thought": 0
+        },
+        {
+          "say": "s1"
+        },
+        {
+          "jot": "Q3 : baisse totale en % ? Léo dit −{=20+p} %"
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "sticker2",
+            "on": true
+          }
+        },
+        {
+          "say": "t0"
+        },
+        {
+          "choose": [
+            {
+              "text": "Sur le prix déjà baissé par la première démarque.",
+              "ok": true,
+              "say": "s2"
+            },
+            {
+              "text": "Sur le prix de départ, 200 €.",
+              "say": "t0a"
+            },
+            {
+              "text": "Sur la remise de la première démarque.",
+              "say": "t0b"
+            }
+          ]
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "sticker2",
+            "on": false
+          }
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 1
+        },
+        {
+          "say": "s3"
+        },
+        {
+          "jot": "idée : 20 + {p} = {=20+p} → −{=20+p} % ?",
+          "as": "idea"
+        },
+        {
+          "say": "t1"
+        },
+        {
+          "act": "added",
+          "args": {
+            "right": "t1ok",
+            "wrong": "t1no"
+          }
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 2
+        },
+        {
+          "say": "s4"
+        },
+        {
+          "say": "t2"
+        },
+        {
+          "act": "first",
+          "args": {
+            "right": "t2ok",
+            "wrong": "t2no"
+          }
+        },
+        {
+          "say": "t3"
+        },
+        {
+          "act": "second",
+          "args": {
+            "right": "t3ok",
+            "wrong": "t3no"
+          }
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 3
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "band",
+            "on": true
+          }
+        },
+        {
+          "say": "s5"
+        },
+        {
+          "strike": "idea"
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "band",
+            "on": false
+          }
+        },
+        {
+          "say": "t4"
+        },
+        {
+          "type": {
+            "label": "Carreaux tombés à la deuxième démarque :",
+            "answer": "{=4*p/5}",
+            "wrongs": [
+              {
+                "is": "{p}",
+                "say": "t4idea"
+              }
+            ],
+            "wrong": "t4no",
+            "right": "s6"
+          }
+        },
+        {
+          "jot": "2e démarque : {p} % de 80 = {=4*p/5} carreaux, pas {p}"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 4
+        },
+        {
+          "say": "s7"
+        },
+        {
+          "say": "t5"
+        },
+        {
+          "act": "coef",
+          "args": {
+            "step": "first",
+            "right": "t5ok",
+            "wrong": "t5no",
+            "say": {
+              "cut": "t5cut",
+              "up": "t5up"
+            }
+          }
+        },
+        {
+          "jot": "−20 % : × 0,8"
+        },
+        {
+          "say": "t6"
+        },
+        {
+          "act": "coef",
+          "args": {
+            "step": "second",
+            "right": "t6ok",
+            "wrong": "t6no",
+            "say": {
+              "cut": "t5cut",
+              "up": "t5up"
+            }
+          }
+        },
+        {
+          "jot": "−{p} % : × 0,{=(100-p)/10}"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 5
+        },
+        {
+          "say": "s8"
+        },
+        {
+          "say": "t7"
+        },
+        {
+          "act": "coef",
+          "args": {
+            "step": "total",
+            "right": "s9",
+            "wrong": "t7no",
+            "say": {
+              "sum": "t7sum",
+              "cut": "t5cut",
+              "up": "t5up"
+            }
+          }
+        },
+        {
+          "jot": "× 0,8 × 0,{=(100-p)/10} = × 0,{=4*(100-p)/5}"
+        },
+        {
+          "say": "t8"
+        },
+        {
+          "type": {
+            "label": "Baisse totale (%) :",
+            "answer": "{=100-4*(100-p)/5}",
+            "wrongs": [
+              {
+                "is": "{=4*(100-p)/5}",
+                "say": "t8left"
+              },
+              {
+                "is": "{=20+p}",
+                "say": "t8add"
+              }
+            ],
+            "wrong": "t8no",
+            "right": "s10"
+          }
+        },
+        {
+          "jot": "baisse : 100 − {=4*(100-p)/5} = {=100-4*(100-p)/5} %",
+          "tone": "ok"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 6
+        },
+        {
+          "say": "s11"
+        },
+        {
+          "say": "t9"
+        },
+        {
+          "choose": [
+            {
+              "text": "Léo a tort : le prix est multiplié par $0{,}8 \\times 0{,}{=(100-p)/10} = 0{,}{=4*(100-p)/5}$, il baisse de {=100-4*(100-p)/5} %.",
+              "ok": true,
+              "say": "s12"
+            },
+            {
+              "text": "Léo a raison : −20 % puis −{p} %, c’est −{=20+p} %.",
+              "say": "t9a"
+            },
+            {
+              "text": "Le prix de la planche baisse de {=4*(100-p)/5} %.",
+              "say": "t9b"
+            }
+          ]
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 7
+        },
+        {
+          "say": "s13"
+        },
+        {
+          "say": "end"
+        },
+        {
+          "card": true
+        }
+      ],
+      "card": {
+        "title": "Multiplier les coefficients",
+        "text": "Des baisses qui se suivent ne s’ajoutent pas : chaque baisse de t % multiplie le prix par 1 − t/100, et ces nombres se multiplient."
+      }
+    }
+  }
+}

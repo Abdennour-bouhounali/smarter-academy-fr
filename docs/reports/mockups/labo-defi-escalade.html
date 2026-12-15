@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maquette : un défi du programme, « La salle d'escalade »</title>
+<link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
+<script src="../../../node_modules/katex/dist/katex.min.js"></script>
+<script src="labo-defi-escalade/lines.js"></script>
+<style>
+:root{--ink:#16203d;--line:#3b6cf6;--line-d:#2a50c8;--cream:#fff;--sun:#ffd25e;--sun-d:#f2b84b;--coral:#e86fa3;--turq:#19a3a8;--leaf:#2fbf71;--plum:#7a6ff0;--soft:#5c6689;--pale:#eef2ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#e9e4ff;color:var(--ink);font-family:"Ubuntu","Ubuntu Sans","Trebuchet MS","Segoe UI",system-ui,sans-serif;font-weight:500}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-align:inherit}
+button:focus-visible{outline:4px dashed var(--ink);outline-offset:4px}
+#proto{position:fixed;inset:0 0 auto 0;height:36px;display:flex;align-items:center;gap:4px;padding:0 10px;background:#fff;color:var(--soft);font-size:13px;z-index:100;white-space:nowrap;border-bottom:1px solid #d5daf0}
+#proto b{color:var(--ink);margin-right:8px}
+#proto button{color:var(--ink);background:#eef1fc;border:1px solid #cdd3ee;border-radius:6px;padding:4px 8px;font-size:12.5px}
+#proto button.on{background:var(--sun);border-color:var(--line-d);font-weight:700}
+#proto span{margin-left:auto}
+#viewport{position:fixed;inset:36px 0 0 0;overflow:hidden}
+#stage{position:absolute;width:1366px;height:732px;transform-origin:0 0;overflow:hidden}
+#scene{position:absolute;inset:0;width:100%;height:100%}
+.toon{font-weight:700;letter-spacing:.5px;line-height:1.05;text-shadow:3px 0 #fff,-3px 0 #fff,0 3px #fff,0 -3px #fff,2px 2px #fff,-2px 2px #fff,2px -2px #fff,-2px -2px #fff,0 7px 0 #c9d6ff,2px 6px 0 #c9d6ff,-2px 6px 0 #c9d6ff}
+.toon .bl{color:var(--line)}
+.pop{animation:pop .5s cubic-bezier(.2,1.5,.4,1) backwards}
+@keyframes pop{from{opacity:0;transform:translateY(26px) scale(.85)}}
+@keyframes bob{to{transform:translateY(-4px)}}
+.hud{position:absolute;top:14px;left:24px;right:24px;height:52px;display:flex;align-items:center;gap:12px;z-index:5}
+.hud .sp{flex:1}
+.chip{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;background:var(--cream);border:3px solid var(--line);box-shadow:0 4px 0 var(--line);font-weight:700;font-size:18px;white-space:nowrap}
+.chip small{font-weight:500;font-size:15px;color:var(--soft)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px}
+.logo i{width:40px;height:40px;border-radius:13px;background:var(--sun);border:3px solid var(--line);box-shadow:0 4px 0 var(--line);display:grid;place-items:center;font-style:normal}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 20px;border-radius:16px;background:var(--cream);border:3px solid var(--line);box-shadow:0 5px 0 var(--line);font-weight:700;font-size:18px;white-space:nowrap;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 0 var(--line)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.btn.y{background:var(--sun)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.btn svg{width:24px;height:24px}
+.disc{width:46px;height:46px;border-radius:50%;background:var(--cream);border:3px solid var(--line);box-shadow:0 5px 0 var(--line);display:grid;place-items:center;flex:none;transition:transform .12s}
+.disc svg{width:24px;height:24px}.disc:hover{transform:translateY(-3px) rotate(-10deg)}.disc.off{opacity:.45}
+
+/* la scène */
+#night,#sun,#moon,#stars{transition:opacity 1s,transform 1s}
+#night,#moon,#stars{opacity:0}#moon{transform:translateY(60px)}
+#stage.night #night{opacity:.92}#stage.night #moon,#stage.night #stars{opacity:1;transform:none}#stage.night #sun{opacity:0;transform:translateY(120px)}
+#snail{will-change:transform}
+#snail .body{animation:bob 1s ease-in-out infinite alternate}
+#fl{font-weight:700;font-size:18px;opacity:0}
+#fl.go{animation:fl 1.5s ease-out}
+@keyframes fl{0%{opacity:0;transform:translateY(10px)}20%{opacity:1}100%{opacity:0;transform:translateY(-34px)}}
+#flag{opacity:0;transition:opacity .4s}#stage.out #flag{opacity:1}
+.tick text{font-size:14px;font-weight:700;fill:#16203d}
+.tick .hit{fill:transparent}
+#stage.depth #brd,#stage.data #brd{animation:pulse .7s ease-in-out infinite alternate}
+@keyframes pulse{to{opacity:.35}}
+#stage.pick .tick{cursor:pointer}
+#stage.pick .tick .hit{fill:#ffd25e;opacity:.55;animation:pulse .8s ease-in-out infinite alternate}
+#stage.pick .tick:hover .hit{opacity:1;animation:none}
+#clock{position:absolute;left:18px;top:214px;display:grid;gap:8px;z-index:3}
+#clock .chip{height:40px;font-size:17px;padding:0 14px}
+#datac{position:absolute;left:18px;top:330px;display:grid;gap:8px;z-index:3}
+#datac span{display:none;font-weight:700;font-size:16px;border-radius:12px;padding:5px 10px;background:#fff;border:3px solid var(--c);color:var(--ink);white-space:nowrap}
+#stage.d1 #datac .a,#stage.d2 #datac .b,#stage.d3 #datac .c{display:block;animation:pop .5s backwards}
+#stage.data #datac span{box-shadow:0 0 0 5px var(--sun)}
+
+/* Zéro, sur l'herbe, et sa bulle dans le ciel */
+#zero{position:absolute;left:396px;top:68px;width:86px;z-index:3}
+.zw{display:block;width:100%;height:auto;overflow:visible}
+.zwb{animation:bob 1.5s ease-in-out infinite alternate}
+#zero.talk .zwb{animation-duration:.28s}
+.arf{transform-origin:86px 92px;animation:point 1.1s ease-in-out infinite alternate}
+@keyframes point{from{transform:rotate(-8deg)}to{transform:rotate(12deg)}}
+.eye{animation:blink 4s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.bubble{position:absolute;background:#fff;border:3px solid var(--line);border-radius:22px;padding:12px 18px;font-size:19px;line-height:1.38;box-shadow:0 5px 0 var(--line);z-index:4}
+.bubble::after{content:"";position:absolute;width:18px;height:18px;background:inherit;border:3px solid;border-color:inherit;border-top:0;border-left:0;left:-12px;top:30px;transform:rotate(135deg)}
+#zsay{left:500px;top:80px;max-width:590px;min-height:62px;display:none}
+#zsay.good{border-color:var(--leaf);box-shadow:0 5px 0 var(--leaf);background:#f1fcf5}
+#zsay.bad{border-color:var(--coral);box-shadow:0 5px 0 var(--coral);background:#fff4f8}
+.who{display:block;font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--line);margin-bottom:1px}
+#zsay.good .who{color:#1c9457}#zsay.bad .who{color:#c9447f}
+
+/* la zone de travail, sous l'herbe */
+#work{position:absolute;left:430px;top:214px;width:912px;height:502px;z-index:3}
+.card{background:#fff;border:4px solid var(--line);border-radius:26px;box-shadow:0 8px 0 var(--line);padding:18px 22px}
+#p1,#p2{position:absolute;inset:0;display:none}
+#stage.m1 #p1,#stage.m2 #p2{display:block}
+/* partie 1 */
+#stmt{position:absolute;left:0;top:0;width:520px;height:330px;display:none}
+#stmt h2{font-size:15px;text-transform:uppercase;letter-spacing:.6px;color:var(--line)}
+#stmt p{font-size:20px;line-height:1.5;margin-top:6px}
+#stmt p b{display:block;margin-top:8px;font-size:22px}
+#play{position:absolute;left:0;top:352px;width:520px;height:142px;display:none;padding:14px 18px}
+#play h3,#ans h3,#keys h3{font-size:16px;margin-bottom:8px}
+#play .row{display:flex;gap:10px;align-items:center}
+#play p{font-size:14.5px;color:var(--soft);margin-top:8px}
+#ans{position:absolute;left:544px;top:0;width:368px;height:196px;display:none;padding:16px 20px}
+#ans .row{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700}
+input.n{width:92px;height:54px;border-radius:14px;border:3px solid var(--line);font:inherit;font-weight:700;font-size:26px;text-align:center;color:var(--ink);outline:none;box-shadow:inset 0 4px 0 #e3e9ff}
+input.n:focus{background:#f3f6ff}
+.tries{display:flex;gap:8px;align-items:center;font-size:15px;font-weight:700;margin-top:14px}
+.tries i{width:18px;height:18px;border-radius:50%;border:3px solid var(--line);background:#fff}
+.tries i.u{background:var(--coral);border-color:var(--coral)}
+.tries span{color:var(--soft);font-weight:500}
+#keys{position:absolute;left:544px;top:216px;width:368px;height:278px;display:none;padding:14px 20px}
+#keys p{font-size:14.5px;line-height:1.35;color:var(--soft)}
+.keyb{display:flex;align-items:center;gap:10px;width:100%;padding:8px 12px;border-radius:14px;border:3px solid var(--line);background:#fff;font-size:16px;font-weight:700;margin-top:8px;box-shadow:0 4px 0 var(--line)}
+.keyb[disabled]{border-color:#c5cdea;box-shadow:none;color:#98a2c7;pointer-events:none;font-weight:500}
+.keyb.used{background:var(--pale);box-shadow:none}
+.keyb i{width:28px;height:28px;border-radius:50%;background:var(--sun);border:2.5px solid var(--ink);display:grid;place-items:center;font-style:normal;font-size:14px;flex:none}
+#stage.s1 #stmt,#stage.s2 #play,#stage.s2 #ans,#stage.s2 #keys{display:block;animation:pop .5s backwards}
+#gotd{position:absolute;left:544px;top:216px;width:368px;display:none;z-index:2}
+/* partie 2 */
+#rail{position:absolute;left:0;top:0;right:0;display:flex;gap:6px}
+#rail span{flex:auto;padding:0 8px;height:36px;border-radius:999px;background:rgba(255,255,255,.75);border:2.5px solid #cfd7f6;display:grid;place-items:center;font-size:13px;font-weight:700;color:#98a2c7;white-space:nowrap}
+#rail span.on{background:var(--plum);border-color:var(--ink);color:#fff;box-shadow:0 3px 0 var(--ink)}
+#rail span.ok{background:#fff;color:var(--ink);border-color:var(--plum)}
+#soph{position:absolute;left:0;top:50px;width:150px;display:none}
+#soph svg{display:block;width:150px;height:150px}
+#soph b{display:block;text-align:center;font-size:15px;margin-top:2px}
+#soph small{display:block;text-align:center;font-size:12.5px;color:var(--soft)}
+#soph .mouth{transform-box:fill-box;transform-origin:center}
+#soph.talk .mouth{animation:talk .22s ease-in-out infinite alternate}
+@keyframes talk{to{transform:scaleY(2.6)}}
+#soph.talk svg{animation:bob .5s ease-in-out infinite alternate}
+#ssay{left:172px;top:52px;width:740px;min-height:150px;border-color:var(--plum);box-shadow:0 5px 0 var(--plum);font-size:21px;line-height:1.42;display:none}
+#ssay .who{color:var(--plum);font-size:14px}
+#stage.sv #soph,#stage.sv #ssay{display:block}
+#nb{position:absolute;left:0;top:250px;width:380px;height:252px;border:4px solid var(--ink);border-radius:8px 20px 20px 8px;box-shadow:0 7px 0 var(--ink);padding:12px 16px 10px 34px;
+  background:linear-gradient(90deg,transparent 22px,#f3b7c9 22px,#f3b7c9 24px,transparent 24px),repeating-linear-gradient(#fffdf3 0 31px,#dbe4ff 31px 33px)}
+#nb h3{font-size:14px;text-transform:uppercase;letter-spacing:.6px;color:var(--soft);line-height:33px;height:33px;margin-top:-4px}
+#nb div{font-size:18px;line-height:33px;height:33px;white-space:nowrap;animation:pop .4s backwards;width:fit-content;position:relative}
+#nb div.x{color:#9aa2c0}
+#nb div.x::after{content:"";position:absolute;left:-4px;right:-4px;top:15px;border-top:3px solid var(--coral);transform:rotate(-2deg)}
+#nb div.ok{font-weight:700;color:#1c9457}
+#zone{position:absolute;left:400px;top:250px;width:512px;height:252px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+#zone .end{display:flex;justify-content:flex-end;gap:10px;align-items:center}
+#zone .lbl{font-size:17px;font-weight:700}
+.opt{display:flex;align-items:center;min-height:52px;padding:8px 16px;border-radius:16px;background:#fff;border:3px solid #b9c5f5;font-size:17.5px;line-height:1.3;width:100%;transition:transform .12s,border-color .12s;box-shadow:0 4px 0 #b9c5f5}
+.opt:hover{transform:translateX(5px);border-color:var(--line)}
+.opt.no{border-color:var(--coral);background:#fff4f8;opacity:.55;pointer-events:none;box-shadow:none}
+.opt.yes{border-color:var(--leaf);background:#f1fcf5;box-shadow:0 4px 0 var(--leaf);pointer-events:none}
+#zone.lock .opt{pointer-events:none}
+.log{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.log span{background:#fff;border:2.5px solid #cfd7f6;border-radius:12px;text-align:center;font-size:14px;padding:5px 2px;animation:pop .35s backwards}
+.log span b{display:block;font-size:17px}
+.log span.last{border-color:var(--leaf);background:#f1fcf5}
+/* couverture et carte gagnée */
+.over{position:absolute;inset:0;background:rgba(233,228,255,.9);z-index:20;display:none;place-items:center;text-align:center}
+.over.on{display:grid}
+.over h1{font-size:64px;margin-bottom:10px}
+.over p{font-size:20px;margin-bottom:22px;line-height:1.5}
+.mcard{width:260px;height:320px;margin:0 auto 18px;border-radius:24px;background:linear-gradient(160deg,#fff,#eef2ff);border:5px solid var(--ink);box-shadow:0 10px 0 var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;animation:flip .8s cubic-bezier(.2,1.4,.4,1)}
+@keyframes flip{from{transform:rotateY(180deg) scale(.4);opacity:0}}
+.mcard small{font-size:13.5px;font-weight:700;letter-spacing:1px;color:var(--soft);text-transform:uppercase}
+.mcard b{font-size:25px;line-height:1.15}.mcard p{font-size:15.5px;line-height:1.35;color:var(--soft);margin:0}
+.over .row{display:flex;gap:12px;justify-content:center}
+
+/* ---- ce défi : la salle, ses deux colonnes de prix ---- */
+#sky{position:absolute;inset:0;background:linear-gradient(#e4e0ff,#ffeadb 62%,#f7ecdf)}
+#gym{position:absolute;left:18px;top:76px;width:396px;height:640px;border-radius:26px;border:4px solid var(--ink);box-shadow:0 8px 0 var(--ink);background:#f6f1ff;overflow:hidden;z-index:2}
+#gym svg{display:block;width:100%;height:100%}
+#gym text{font-family:inherit}
+.brk{animation:drop .5s cubic-bezier(.3,1.5,.5,1) backwards}
+@keyframes drop{from{transform:translateY(-70px);opacity:0}}
+.price{font-weight:700;font-size:22px;fill:#16203d}
+.cap{font-size:14px;fill:#5c6689}.capb{font-size:16px;font-weight:700;fill:#16203d}
+#zero{left:420px}
+#gap{display:none}#stage.gap #gap{display:block}
+#stmt{height:336px;padding:14px 20px}
+#stmt p{font-size:16.5px;line-height:1.42;margin-top:4px}
+#stmt p b{display:inline;margin:0;font-size:inherit}
+#stmt ol{margin:6px 0 0 22px;font-size:16.5px;line-height:1.4}
+#stmt ol li{margin-top:5px;padding-left:2px}
+#stmt ol li::marker{font-weight:700;color:var(--line)}
+#stmt .tar{display:grid;gap:4px;margin:6px 0 2px}
+#stmt .tar span{font-size:16.5px;border-radius:10px;padding:3px 10px;background:#eef2ff;border-left:5px solid var(--line)}
+#stmt .tar span+span{background:#fff0f6;border-left-color:var(--coral)}
+#ans{height:308px;padding:14px 18px}
+#ans .done{font-size:14.5px;color:#1c9457;font-weight:700;line-height:1.5}
+#ans .rowq{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700;margin-top:10px}
+#ans .rowq input.n{width:84px;height:46px;font-size:22px}
+#ans .q2{display:grid;gap:7px;margin-top:8px}
+#ans .q2 .opt{min-height:42px;padding:4px 14px;font-size:16.5px;border-radius:13px}
+#ans .tries{margin-top:10px}
+#ans .ask{font-size:15px;color:var(--soft);margin-top:4px;line-height:1.35}
+#keys{top:324px;height:170px;padding:10px 18px}
+#keys h3{margin-bottom:0}
+#keys p{display:none}
+.keyb{padding:4px 10px;font-size:15px;margin-top:6px}
+.keyb i{width:24px;height:24px;font-size:13px}
+#gotd{top:340px}
+#nb{background:linear-gradient(90deg,transparent 22px,#f3b7c9 22px,#f3b7c9 24px,transparent 24px),repeating-linear-gradient(#fffdf3 0 25px,#dbe4ff 25px 27px)}
+#nb h3{line-height:27px;height:27px}
+#nb div{font-size:16.5px;line-height:27px;height:27px}
+#nb div.x::after{top:12px}
+#zone .more{display:flex;justify-content:center;margin-bottom:4px}
+</style>
+</head>
+<body>
+<div id="proto"><b>Maquette · Un défi du programme</b>
+  <button data-go="present">1 · La présentation</button><button data-go="search">2 · La recherche</button><button data-go="td">3 · La séance guidée</button>
+  <span>voix : Zéro raconte et guide · Sophie pense tout haut · rien n'est enregistré</span></div>
+<div id="viewport"><div id="stage">
+<div id="sky"></div>
+<div id="gym"><svg viewBox="0 0 396 640">
+  <g opacity=".55"><path d="M40 150q14-16 30-4t-6 26-24-22z" fill="#cfe9ea"/><path d="M330 220q18-8 24 10t-18 18-6-28z" fill="#ffd9e8"/><path d="M186 120q16-10 26 4t-12 20-14-24z" fill="#ffe9b0"/><path d="M26 400q14-12 26 2t-10 22-16-24z" fill="#ffe9b0"/><path d="M350 430q14-10 22 6t-14 18-8-24z" fill="#cfe9ea"/><path d="M196 300q12-12 24 0t-8 22-16-22z" fill="#e3dcff"/></g>
+  <rect x="98" y="14" width="200" height="34" rx="12" fill="#fff" stroke="#16203d" stroke-width="3"/><text x="198" y="37" text-anchor="middle" font-size="17" font-weight="700" fill="#16203d" letter-spacing="2">LE VERTIGE</text>
+  <rect x="128" y="58" width="140" height="34" rx="17" fill="#ffd25e" stroke="#16203d" stroke-width="3"/><text id="cnt" x="198" y="81" text-anchor="middle" font-size="17" font-weight="700" fill="#16203d">0 entrée</text>
+  <line x1="30" y1="580" x2="366" y2="580" stroke="#16203d" stroke-width="4" stroke-linecap="round"/>
+  <g id="cols"></g>
+  <g id="gap"></g>
+  <text class="capb" x="115" y="604" text-anchor="middle">Tarif A</text><text class="cap" x="115" y="624" text-anchor="middle">9 € l’entrée</text>
+  <text class="capb" x="281" y="604" text-anchor="middle">Tarif B</text><text class="cap" x="281" y="624" text-anchor="middle">carte 30 € + 6 € l’entrée</text>
+</svg></div>
+<div class="hud">
+  <a class="logo" href="labo-des-enigmes-espace.html#programme" title="Retour aux défis du programme" style="text-decoration:none;color:inherit"><i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#16203d" stroke-width="2.6" stroke-linecap="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/><path d="M8 15h8"/></svg></i>‹ Le labo des énigmes</a>
+  <span class="chip">Défi du programme <small>3e · fonctions affines</small></span>
+  <span class="sp"></span>
+  <button class="btn" id="skip" style="display:none">Passer la présentation ›</button>
+  <button class="disc" id="again" title="Réécouter la dernière phrase"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 108-8H7M10 1L7 4l3 3"/></svg></button>
+  <button class="disc" id="snd" title="La voix"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="#ffd25e"/><path d="M17 9a4 4 0 010 6"/></svg></button>
+  <button class="disc" id="full" title="Plein écran"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</div>
+
+
+<div id="zero"></div>
+<div class="bubble" id="zsay"></div>
+
+<div id="work">
+  <div id="p1">
+    <div class="card" id="stmt"><h2>Le problème · type brevet</h2>
+      <p>Lina s’inscrit à la salle d’escalade <b>Le Vertige</b>, dont le mur le plus haut mesure 14 m. Elle a le choix entre deux tarifs :</p>
+      <div class="tar"><span><b>Tarif A :</b> 9 € l’entrée.</span><span><b>Tarif B :</b> une carte à 30 €, puis 6 € l’entrée.</span></div>
+      <ol><li>Lina vient 4 fois. Combien paie-t-elle avec chaque tarif ?</li><li>On note <span id="xk"></span> le nombre d’entrées. Exprimer le prix payé avec chaque tarif en fonction de <span id="xk2"></span>.</li><li>À partir de combien d’entrées le tarif B est-il le plus avantageux ? Justifier.</li></ol></div>
+    <div class="card" id="play"><h3>Joue les trois premières entrées</h3>
+      <div class="row"><button class="btn" id="b-more">＋ Une entrée de plus</button><button class="btn" id="b-reset" title="Recommencer">↺</button></div>
+      <p id="playp">Regarde ce que chaque colonne ajoute.</p></div>
+    <div class="card" id="ans"></div>
+    <div class="card" id="keys"><h3>Les trois clés de la question 3</h3><p></p><div id="keyl"></div></div>
+    <button class="btn y" id="gotd"></button>
+  </div>
+  <div id="p2">
+    <div id="rail"></div>
+    <div id="soph"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="70" fill="#efeaff" stroke="#7a6ff0" stroke-width="5"/>
+      <path d="M26 150q4-42 49-42t49 42z" fill="#7a6ff0" stroke="#16203d" stroke-width="3.5"/>
+      <circle cx="75" cy="28" r="17" fill="#4a3f8f" stroke="#16203d" stroke-width="3.5"/>
+      <path d="M38 78q-4-44 37-44t37 44q-6-22-37-24t-37 24z" fill="#4a3f8f" stroke="#16203d" stroke-width="3.5" stroke-linejoin="round"/>
+      <ellipse cx="75" cy="78" rx="33" ry="36" fill="#ffdcc6" stroke="#16203d" stroke-width="3.5"/>
+      <path d="M43 66q10-22 32-20t32 20q-14-10-32-10t-32 10z" fill="#4a3f8f" stroke="#16203d" stroke-width="3"/>
+      <g fill="#fff" stroke="#16203d" stroke-width="3"><circle cx="62" cy="76" r="10"/><circle cx="88" cy="76" r="10"/></g><path d="M72 76h6" stroke="#16203d" stroke-width="3"/>
+      <circle cx="62" cy="77" r="3" fill="#16203d"/><circle cx="88" cy="77" r="3" fill="#16203d"/>
+      <ellipse class="mouth" cx="75" cy="98" rx="8" ry="2.6" fill="#c9447f" stroke="#16203d" stroke-width="2.4"/></svg><b>Sophie</b><small>mathématicienne</small></div>
+    <div class="bubble" id="ssay"></div>
+    <div id="nb"><h3>Le brouillon de Sophie</h3></div>
+    <div id="zone"></div>
+  </div>
+</div>
+
+<div class="over on" id="cover"><div><h1 class="toon" style="font-size:56px">La salle d’<span class="bl">escalade</span></h1>
+  <p>Un problème de type brevet, en trois questions.<br>Zéro te le raconte. Tu cherches seul. Puis Sophie te montre comment elle a réfléchi.</p><button class="btn y" id="start" style="height:60px;font-size:22px;padding:0 34px">Commencer ›</button></div></div>
+<div class="over" id="win"><div><h1 class="toon" style="font-size:46px;margin-bottom:18px">Carte <span class="bl">gagnée</span> !</h1>
+  <div class="mcard"><small>Outil du mathématicien</small><b>Tester la frontière</b><p>Quand deux choses sont égales, personne ne gagne. Regarde juste après.</p></div>
+  <div class="row"><button class="btn" id="w-td">Revoir la séance</button><button class="btn" id="w-all">Rejouer depuis le début</button><a class="btn y" href="labo-des-enigmes-espace.html#programme" style="text-decoration:none;color:inherit">Retour aux défis ›</a></div></div></div>
+</div></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const st=$('#stage'), ZINK='#16203d', CREAM='#fff';
+function tx(s){return String(s).replace(/\$([^$]+)\$/g,(_,m)=>{if(window.katex)try{return katex.renderToString(m,{throwOnError:false})}catch(e){}return m.replace(/\\times/g,'×').replace(/\\div/g,'÷')})}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- le son : la voix (clips), et de petites notes ---------- */
+let AC=null, voiceOn=true, tok=0, curA=null, curDone=null, lastId=null;
+function note(f,d=.12,t='triangle',w=0,v=.1){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),t0=AC.currentTime+w;o.type=t;o.frequency.value=f;
+  g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g).connect(AC.destination);o.start(t0);o.stop(t0+d)}catch(e){}}
+const S={tap:()=>note(520,.06),good:()=>{note(660,.12);note(880,.14,'triangle',.1);note(1175,.2,'triangle',.2)},bad:()=>{note(220,.16,'sawtooth',0,.06);note(180,.2,'sawtooth',.1,.06)},
+  up:()=>[330,392,440,523].forEach((f,i)=>note(f,.1,'sine',i*.09,.07)),down:()=>[392,330,294].forEach((f,i)=>note(f,.12,'sine',i*.1,.06)),win:()=>[523,659,784,1047,1319].forEach((f,i)=>note(f,.22,'triangle',i*.09))};
+const est=t=>Math.max(1500,t.length*58);
+const clip=id=>`labo-defi-escalade/voice/${LINES[id].w==='s'?'sophie':'zero'}/${id}.mp3`;
+function talk(w,on){$(w==='s'?'#soph':'#zero').classList.toggle('talk',on)}
+/** cut : une nouvelle scène commence, tout ce qui attendait est abandonné. hush : le geste de l'élève coupe la phrase, la suite continue. */
+function quiet(){if(curA){curA.onended=curA.onerror=null;curA.pause();curA=null}talk('z',false);talk('s',false)}
+function cut(){tok++;curDone=null;quiet()}
+function hush(){const d=curDone;curDone=null;quiet();if(d)d()}
+const wait=ms=>new Promise(r=>{const my=tok;setTimeout(()=>{if(my===tok)r()},ms)});
+/** Une phrase : sa carte, sa voix. La promesse tient jusqu'au dernier mot (jamais coupée par une étape). */
+function say(id,mood){const l=LINES[id],my=tok;lastId=id;
+  if(l.w==='z'){const b=$('#zsay');b.style.display='block';b.className='bubble '+(mood||'');b.innerHTML=`<span class="who">${mood==='good'?'Bonne réponse':mood==='bad'?'Pas encore':'Zéro'}</span>`+tx(l.t)}
+  else{st.classList.add('sv');$('#ssay').innerHTML=`<span class="who">${thoughtName||'Sophie'}</span>`+tx(l.t)}
+  if(mood==='good')S.good();if(mood==='bad')S.bad();
+  return new Promise(res=>{let fin=false;const done=()=>{if(fin)return;fin=true;if(my!==tok)return;curDone=null;talk(l.w,false);res()};
+    quiet();talk(l.w,true);curDone=done;
+    if(!voiceOn)return setTimeout(done,est(l.t));
+    const a=new Audio(clip(id));curA=a;a.onended=()=>{curA=null;done()};a.onerror=()=>{curA=null;setTimeout(done,est(l.t))};a.play().catch(()=>{curA=null;setTimeout(done,est(l.t))})})}
+$('#snd').onclick=()=>{voiceOn=!voiceOn;$('#snd').classList.toggle('off',!voiceOn);if(!voiceOn&&curA){curA.onended=curA.onerror=null;curA.pause();curA=null;const d=curDone;if(d)setTimeout(d,900)}};
+$('#again').onclick=()=>{if(!lastId||curA||!voiceOn)return;const a=new Audio(clip(lastId));const w=LINES[lastId].w;talk(w,true);a.onended=a.onerror=()=>talk(w,false);a.play().catch(()=>talk(w,false))};
+$('#full').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
+
+/* ---------- Zéro ---------- */
+const zHead=(cx,cy,look=8)=>`<line x1="${cx-8}" y1="${cy-26}" x2="${cx-12}" y2="${cy-42}" stroke="${ZINK}" stroke-width="4" stroke-linecap="round"/><circle cx="${cx-12}" cy="${cy-46}" r="6.5" fill="#ffd25e" stroke="${ZINK}" stroke-width="3"/>
+  <rect x="${cx-42}" y="${cy-9}" width="10" height="18" rx="5" fill="#19a3a8" stroke="${ZINK}" stroke-width="3"/><rect x="${cx+32}" y="${cy-9}" width="10" height="18" rx="5" fill="#19a3a8" stroke="${ZINK}" stroke-width="3"/>
+  <ellipse cx="${cx}" cy="${cy}" rx="36" ry="29" fill="${CREAM}" stroke="${ZINK}" stroke-width="4"/><ellipse cx="${cx+look}" cy="${cy+2}" rx="25" ry="19" fill="${ZINK}"/>
+  <ellipse class="eye" cx="${cx+look-9}" cy="${cy}" rx="4.6" ry="6.8" fill="#6ff0ff"/><ellipse class="eye" cx="${cx+look+10}" cy="${cy}" rx="4.6" ry="6.8" fill="#6ff0ff"/>
+  <path d="M${cx+look-7} ${cy+11}q8 6 16 0" fill="none" stroke="#6ff0ff" stroke-width="2.6" stroke-linecap="round"/>`;
+(function(){const L=(d,c,w)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`;
+  $('#zero').innerHTML=`<svg class="zw" viewBox="0 0 130 200"><ellipse cx="62" cy="191" rx="42" ry="6" fill="rgba(22,32,61,.16)"/><g class="zwb">
+   ${L('M54 128L50 182',ZINK,12)}${L('M54 128L50 182','#c7cfea',5)}${L('M42 186h18',ZINK,10)}${L('M70 128L74 182',ZINK,12)}${L('M70 128L74 182',CREAM,5)}${L('M66 186h20',ZINK,10)}${L('M66 186h20','#e86fa3',4)}
+   ${L('M40 92L27 122',ZINK,11)}${L('M40 92L27 122',CREAM,4.5)}<circle cx="26" cy="125" r="7.5" fill="${CREAM}" stroke="${ZINK}" stroke-width="3"/>
+   <rect x="37" y="74" width="50" height="56" rx="21" fill="${CREAM}" stroke="${ZINK}" stroke-width="4"/><ellipse cx="62" cy="102" rx="7.5" ry="9.5" fill="none" stroke="#19a3a8" stroke-width="4.5"/>
+   <g class="arf">${L('M86 92L110 76',ZINK,11)}${L('M86 92L110 76',CREAM,4.5)}<circle cx="113" cy="74" r="7.5" fill="${CREAM}" stroke="${ZINK}" stroke-width="3"/></g>${zHead(62,44,-6)}</g></svg>`})();
+
+/* ---------- la salle : deux colonnes de prix sur la même échelle (4 px par euro) ---------- */
+const sim={a:0,b:0,card:false,last:''};
+const YB=580, PX=4;
+function draw(pop){const P=k=>pop===k?' class="brk"':'';let h='';
+  for(let i=0;i<sim.a;i++)h+=`<g${i===sim.a-1?P('a'):''}><rect x="70" y="${YB-(i+1)*36}" width="90" height="36" rx="6" fill="#d8e3ff" stroke="#3b6cf6" stroke-width="3"/><text x="115" y="${YB-i*36-13}" text-anchor="middle" font-size="14" font-weight="700" fill="#2a50c8">9 €</text></g>`;
+  if(sim.card)h+=`<g${P('c')}><rect x="236" y="${YB-120}" width="90" height="120" rx="8" fill="#ffd9e8" stroke="#e86fa3" stroke-width="3.5"/><path d="M246 ${YB-96}h70M246 ${YB-24}h70" stroke="#e86fa3" stroke-width="2" stroke-dasharray="5 5"/><text x="281" y="${YB-64}" text-anchor="middle" font-size="15" font-weight="700" fill="#b8386f">la carte</text><text x="281" y="${YB-44}" text-anchor="middle" font-size="16" font-weight="700" fill="#b8386f">30 €</text></g>`;
+  const cb=sim.card?120:0;
+  for(let i=0;i<sim.b;i++)h+=`<g${i===sim.b-1?P('b'):''}><rect x="236" y="${YB-cb-(i+1)*24}" width="90" height="24" rx="5" fill="#fff0f6" stroke="#e86fa3" stroke-width="3"/><text x="281" y="${YB-cb-i*24-7}" text-anchor="middle" font-size="13" font-weight="700" fill="#b8386f">6 €</text></g>`;
+  const pa=9*sim.a,pb=(sim.card?30:0)+6*sim.b,ya=YB-pa*PX,yb=YB-pb*PX;
+  h+=`<text class="price" x="115" y="${ya-10}" text-anchor="middle">${pa} €</text><text class="price" x="281" y="${yb-10}" text-anchor="middle">${pb} €</text>`;
+  if(sim.a&&pa===pb)h+=`<line x1="52" y1="${ya}" x2="344" y2="${ya}" stroke="#f2b84b" stroke-width="5" stroke-dasharray="10 7"/>`;
+  $('#cols').innerHTML=h;const n=Math.max(sim.a,sim.b);$('#cnt').textContent=n+(n>1?' entrées':' entrée');
+  const top=Math.min(ya,yb),bot=Math.max(ya,yb),d=Math.abs(pa-pb);
+  $('#gap').innerHTML=d?`<path d="M190 ${top}h16M198 ${top}V${bot}M190 ${bot}h16" stroke="#7a6ff0" stroke-width="3.5" fill="none" stroke-linecap="round"/><rect x="166" y="${(top+bot)/2-13}" width="64" height="26" rx="13" fill="#efeaff" stroke="#7a6ff0" stroke-width="2"/><text x="198" y="${(top+bot)/2+5}" text-anchor="middle" font-size="14" font-weight="700" fill="#4a3f8f">${d} €</text>`:''}
+function setN(n,card=true){sim.a=sim.b=n;sim.card=card;draw()}
+async function enter(){sim.a++;draw('a');S.up();await wait(260);sim.b++;draw('b');await wait(480)}
+function mode(m){st.classList.remove('m1','m2','s1','s2','sv','gap');st.classList.add(m);$('#win').classList.remove('on');$('#cover').classList.remove('on');
+  $('#zsay').style.display='none';$('#skip').style.display='none';$$('#proto button').forEach(b=>b.classList.remove('on'))}
+const mark=id=>$(`#proto [data-go="${id}"]`).classList.add('on');
+const X=tx('$x$');$('#xk').innerHTML=X;$('#xk2').innerHTML=X;
+
+/* ---------- partie 1 : Zéro raconte le problème, la salle le joue ---------- */
+let tries=0, keysUsed=0, busy=false, qn=1, copy=[];
+async function present(){cut();mode('m1');mark('present');setN(0,false);$('#skip').style.display='';
+  await wait(400);await say('z_p1');
+  await Promise.all([say('z_p2'),(async()=>{await wait(1700);sim.a=1;draw('a');S.up()})()]);
+  await Promise.all([say('z_p3'),(async()=>{await wait(900);sim.card=true;draw('c');note(260,.2,'sine');await wait(3600);sim.b=1;draw('b');S.up()})()]);
+  await say('z_p4');await wait(300);setN(0);openSearch();await say('z_p5')}
+function openSearch(){$('#skip').style.display='none';$$('#proto button').forEach(b=>b.classList.remove('on'));mark('search');st.classList.add('s1','s2');
+  tries=0;keysUsed=0;busy=false;qn=1;copy=[];$('#gotd').style.display='none';$('#keys').style.visibility='';drawAns();drawKeys();playState()}
+function search(){cut();mode('m1');setN(0);openSearch();const b=$('#zsay');b.style.display='block';b.className='bubble';b.innerHTML='<span class="who">Zéro</span>'+LINES.z_p5.t;lastId='z_p5'}
+$('#skip').onclick=()=>{S.tap();search()};
+/* le bac à sable : trois entrées, pas plus — assez pour voir ce que chaque tarif ajoute, pas assez pour lire la réponse */
+function playState(){const done=sim.a>=3;$('#b-more').disabled=busy||done;$('#playp').textContent=done?'Trois entrées jouées. La suite se trouve en réfléchissant.':'Regarde ce que chaque colonne ajoute.'}
+$('#b-more').onclick=async()=>{hush();busy=true;playState();await enter();busy=false;playState();if(sim.a>=3)say('z_stop')};
+$('#b-reset').onclick=()=>{if(busy)return;hush();S.tap();setN(0);playState()};
+/* la copie : une question à la fois ; une erreur reçoit une question sur SA réponse, jamais la bonne */
+const Q2=[{id:'ok',t:'A : $9x$ &nbsp;·&nbsp; B : $30 + 6x$',ok:1,say:'z_q2_ok'},{id:'m',t:'A : $9x$ &nbsp;·&nbsp; B : $36x$',say:'z_q2_36'},{id:'p',t:'A : $9 + x$ &nbsp;·&nbsp; B : $36 + x$',say:'z_q2_add'},{id:'s',t:'A : $9x$ &nbsp;·&nbsp; B : $30x + 6$',say:'z_q2_swap'}];
+function drawAns(){const A=$('#ans'),done=copy.map(c=>`<div class="done">✓ ${tx(c)}</div>`).join('');
+  if(qn===1)A.innerHTML=`<h3>Ta copie · question 1</h3>${done}<div class="ask">Pour 4 entrées :</div><div class="rowq">Tarif A : <input class="n" id="ia" inputmode="numeric" autocomplete="off" placeholder="?"> €</div><div class="rowq">Tarif B : <input class="n" id="ib" inputmode="numeric" autocomplete="off" placeholder="?"> € <button class="btn y" id="ok1" style="margin-left:auto">Valider</button></div><div class="ask">⌨ tape les deux prix</div>`;
+  else if(qn===2)A.innerHTML=`<h3>Ta copie · question 2</h3>${done}<div class="q2">${shuffle(Q2).map(o=>`<button class="opt" data-id="${o.id}">${tx(o.t)}</button>`).join('')}</div>`;
+  else A.innerHTML=`<h3>Ta copie · question 3</h3>${done}<div class="rowq">À partir de <input class="n" id="in" inputmode="numeric" autocomplete="off" placeholder="?"> entrées</div><div class="rowq" style="justify-content:flex-end"><button class="btn y" id="ok">Valider</button></div><div class="tries" id="tries"></div>`;
+  if(qn===1){const go=()=>{const a=$('#ia').value.trim(),b=$('#ib').value.trim();if(!/^\d+$/.test(a)){$('#ia').focus();return}if(!/^\d+$/.test(b)){$('#ib').focus();return}hush();
+      if(+a===36&&+b===54){copy.push('1) A : 36 € &nbsp;·&nbsp; B : 54 € &nbsp;→ A est moins cher');qn=2;drawAns();return say('z_q1_ok','good')}
+      say(+a!==36?'z_q1_a':[24,144,34,120].includes(+b)?'z_q1_card':'z_q1_no','bad');(+a!==36?$('#ia'):$('#ib')).select()};
+    $('#ok1').onclick=go;$('#ia').onkeydown=e=>{if(e.key==='Enter')$('#ib').focus()};$('#ib').onkeydown=e=>{if(e.key==='Enter')go()}}
+  if(qn===2)A.querySelector('.q2').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;hush();const o=Q2.find(o=>o.id===b.dataset.id);
+      if(o.ok){copy.push('2) A : $9x$ &nbsp;·&nbsp; B : $30 + 6x$');qn=3;drawAns();drawKeys();return say(o.say,'good')}b.classList.add('no');say(o.say,'bad')};
+  if(qn===3){drawTries();$('#ok').onclick=answer;$('#in').onkeydown=e=>{if(e.key==='Enter')answer()}}}
+function drawTries(){const t=$('#tries');if(t)t.innerHTML=[0,1,2].map(i=>`<i class="${i<tries?'u':''}"></i>`).join('')+`<span>${tries} essai${tries>1?'s':''} sur 3</span>`;drawKeys()}
+function drawKeys(){$('#keyl').innerHTML=[0,1,2].map(i=>{const can=qn===3&&i<tries&&i<=keysUsed;return `<button class="keyb ${i<keysUsed?'used':''}" data-k="${i}" ${can?'':'disabled'}><i>${i+1}</i>${i<keysUsed?'Réécouter la clé '+(i+1):can?'Ouvrir la clé '+(i+1):'S’ouvre après l’essai '+(i+1)}</button>`}).join('')}
+$('#keyl').onclick=e=>{const b=e.target.closest('.keyb');if(!b)return;const i=+b.dataset.k;if(i===keysUsed)keysUsed++;hush();drawKeys();say('z_k'+(i+1))};
+function answer(){const raw=$('#in').value.trim();if(!/^\d+$/.test(raw)){$('#in').focus();return}
+  hush();const v=+raw;
+  if(v===11){$('#in').disabled=true;$('#ok').disabled=true;endSearch('Voir la séance de Sophie ›');return say('z_q3_ok','good')}
+  tries++;drawTries();
+  if(tries>=3){$('#in').disabled=true;$('#ok').disabled=true;endSearch('(maquette) Passer à demain ›');return say('z_tomorrow')}
+  $('#in').select();say(v===10?'z_q3_10':v<10?'z_q3_low':'z_q3_high','bad')}
+function endSearch(label){const g=$('#gotd');g.textContent=label;g.style.display='inline-flex';$('#keys').style.visibility='hidden'}
+$('#gotd').onclick=()=>{S.tap();td()};
+
+/* ---------- partie 2 : la séance guidée — Sophie pense tout haut, Zéro fait travailler l'élève ---------- */
+const THOUGHTS=['Je lis tout','Je teste un cas','Je traduis','Je fixe le but','Je calcule','Je doute','Je rédige','Je retiens'];
+let thoughtName='';
+function thought(i){thoughtName=THOUGHTS[i]||'';$('#rail').innerHTML=THOUGHTS.map((t,k)=>`<span class="${k<i?'ok':k===i?'on':''}">${t}</span>`).join('')}
+const Z=$('#zone'), NB=$('#nb');
+function jot(html,cls,id){NB.insertAdjacentHTML('beforeend',`<div class="${cls||''}" ${id?`id="${id}"`:''}>${tx(html)}</div>`);note(700,.05,'sine')}
+function press(html,sel){Z.className='';Z.onclick=null;Z.innerHTML=html;return new Promise(res=>{const my=tok;$(sel).onclick=()=>{if(my!==tok)return;hush();S.tap();Z.innerHTML='';res()}})}
+const suite=()=>press('<div class="end"><button class="btn y" id="nx">Suite ›</button></div>','#nx');
+function choose(opts){Z.className='';Z.innerHTML=shuffle(opts).map(o=>`<button class="opt" data-id="${o.id}">${tx(o.t)}</button>`).join('');
+  return new Promise(res=>{const my=tok;Z.onclick=async e=>{const b=e.target.closest('.opt');if(!b||my!==tok)return;hush();const o=opts.find(o=>o.id===b.dataset.id);
+    if(o.ok){b.classList.add('yes');Z.classList.add('lock');Z.onclick=null;await say(o.say,'good');res()}else{b.classList.add('no');say(o.say,'bad')}}})}
+/** Un nombre tapé ; more : un bouton « une entrée de plus » jusqu'à tant d'entrées. verdict(v) rend true, ou la phrase qui répond à SON nombre. */
+function ask(label,unit,verdict,okLine,more){Z.className='';Z.onclick=null;
+  Z.innerHTML=(more?`<div class="more"><button class="btn" id="mo">＋ Une entrée de plus</button></div>`:'')+`<div class="end" style="justify-content:center"><span class="lbl">${tx(label)}</span><input class="n" id="in2" inputmode="numeric" autocomplete="off" placeholder="?"><span class="lbl">${unit}</span><button class="btn y" id="ok2">Valider</button></div>`;
+  const inp=$('#in2');if(more){let run=false;$('#mo').onclick=async()=>{if(run||sim.a>=more)return;hush();run=true;await enter();run=false;if(sim.a>=more&&$('#mo'))$('#mo').disabled=true}}else setTimeout(()=>inp.focus(),60);
+  return new Promise(res=>{const my=tok;const go=async()=>{if(my!==tok||!/^\d+$/.test(inp.value.trim())){inp.focus();return}hush();const r=verdict(+inp.value);
+    if(r===true){inp.disabled=true;$('#ok2').disabled=true;if($('#mo'))$('#mo').disabled=true;await say(okLine,'good');res()}else{inp.select();say(r,'bad')}};$('#ok2').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()}})}
+async function td(){cut();mode('m2');mark('td');setN(0);NB.innerHTML='<h3>Le brouillon de Sophie</h3>';Z.innerHTML='';Z.onclick=null;thought(-1);
+  await wait(300);st.classList.add('sv');$('#ssay').innerHTML='<span class="who">Sophie</span>…';await say('z_td0');
+  thought(0);await say('s_read1');jot('Q3 : « à partir de » → ça bascule');say('z_t0');
+  await choose([{id:'m',ok:1,say:'s_read2',t:'Le mur le plus haut mesure 14 m.'},{id:'c',say:'z_t0_card',t:'La carte du tarif B coûte 30 €.'},{id:'a',say:'z_t0_a',t:'Une entrée au tarif A coûte 9 €.'}]);await suite();
+  thought(1);await Promise.all([say('s_case1'),(async()=>{await wait(2200);for(let i=0;i<4;i++)await enter()})()]);await say('s_case2');jot('4 entrées : A 36 € &lt; B 54 €');
+  st.classList.add('gap');say('z_t1');await ask('À chaque entrée, l’écart diminue de','€',v=>v===3?true:(v===6||v===9)?'z_t1_69':'z_t1_no','s_gap',6);jot('écart : 30 €, puis −3 € par entrée');await suite();
+  thought(2);st.classList.remove('gap');await say('s_tr');say('z_t2');
+  await choose([{id:'ok',ok:1,say:'s_tr_ok',t:'A : $9x$ &nbsp;·&nbsp; B : $30 + 6x$'},{id:'m',say:'z_q2_36',t:'A : $9x$ &nbsp;·&nbsp; B : $36x$'},{id:'s',say:'z_q2_swap',t:'A : $9x$ &nbsp;·&nbsp; B : $30x + 6$'}]);jot('A : $9x$ &nbsp;&nbsp; B : $30 + 6x$');await suite();
+  thought(3);await say('s_aim');say('z_t3');
+  await choose([{id:'lt',ok:1,say:'s_aim2',t:'$30 + 6x < 9x$'},{id:'eq',say:'z_t3_eq',t:'$30 + 6x = 9x$'},{id:'gt',say:'z_t3_gt',t:'$30 + 6x > 9x$'}]);jot('but : $30 + 6x < 9x$');await suite();
+  thought(4);say('z_t4');await ask('$9x = 30 + 6x$ &nbsp; donc &nbsp; $x =$','',v=>v===10?true:'z_t4_no','s_calc');jot('$3x = 30$ → $x = 10$','','ten');await suite();
+  thought(5);setN(10);S.tap();await say('s_doubt');$('#ten').innerHTML=tx('$x = 10$ → égalité : 90 € = 90 €');say('z_t5');
+  await ask('Le tarif B est plus avantageux à partir de','entrées',v=>v===11?true:v===10?'z_t5_10':'z_t5_no','s_ans',11);if(sim.a<11)setN(11);jot('réponse : 11 entrées (96 € &lt; 99 €)','ok');await suite();
+  thought(6);await say('s_write');say('z_t6');
+  await choose([{id:'ok',ok:1,say:'s_write_ok',t:'À partir de 11 entrées, le tarif B est le plus avantageux : 96 € contre 99 €.'},{id:'x',say:'z_t6_x',t:'$x = 10$'},{id:'al',say:'z_t6_always',t:'Le tarif B est le plus avantageux.'}]);await suite();
+  thought(7);await say('s_keep');await say('z_end');thought(8);S.win();$('#win').classList.add('on')}
+
+/* ---------- la maquette ---------- */
+$('#proto').onclick=e=>{const g=e.target.dataset.go;if(g)({present,search,td})[g]()};
+$('#start').onclick=()=>{S.tap();present()};
+$('#w-td').onclick=()=>td();$('#w-all').onclick=()=>present();
+function fit(){const v=$('#viewport'),k=Math.min(v.clientWidth/1366,v.clientHeight/732);st.style.transform=`translate(${(v.clientWidth-1366*k)/2}px,${(v.clientHeight-732*k)/2}px) scale(${k})`}
+addEventListener('resize',fit);fit();st.classList.add('m1');setN(0,false);
+</script>
+</body>
+</html>

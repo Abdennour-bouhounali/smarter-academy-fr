@@ -1,0 +1,26 @@
+/* THE SCENE FAMILY « scale » (scenes/scale.jsx): a two-pan balance over a table of numbered balls. Every class starts
+   with `tlp-sc-`; the shared pieces (.tlp-card, .tlp-btn, .tlp-play) come from player.css. Margins and paddings are
+   written explicitly (never left to a reset). */
+.tlp-sc-sky{position:absolute;inset:0;margin:0;padding:0;background:linear-gradient(#e4e0ff,#ffeadb 62%,#f7ecdf)}
+.tlp-sc-room{position:absolute;left:18px;top:76px;width:396px;height:640px;margin:0;padding:0;border-radius:26px;border:4px solid var(--ink);box-shadow:0 8px 0 var(--ink);background:#f6f1ff;overflow:hidden;z-index:2;touch-action:none}
+.tlp-sc-room>svg{position:absolute;left:0;top:0;display:block;width:100%;height:100%}
+.tlp-sc-beam,.tlp-sc-pan{transition:transform .6s cubic-bezier(.3,1.3,.5,1)}
+.tlp-sc-room text{font-family:inherit}
+.tlp-sc-drop{position:absolute;margin:0;padding:0;border-radius:18px;z-index:1;transition:top .6s cubic-bezier(.3,1.3,.5,1)}
+.tlp-sc-room.is-playing .tlp-sc-drop[data-tl-pan]{outline:3px dashed rgba(59,108,246,.28);outline-offset:-4px}
+.tlp-sc-chip{position:absolute;left:12px;top:12px;margin:0;padding:4px 14px;height:34px;line-height:22px;border-radius:17px;background:#ffd25e;border:3px solid var(--ink);font-weight:700;font-size:16px;color:var(--ink);z-index:3}
+.tlp-sc-chip.sus{left:auto;right:12px;background:#fff}
+.tlp-sc-chip.is-marked{animation:tlp-pulse .7s ease-in-out infinite alternate}
+.tlp-sc-result{position:absolute;left:50%;top:284px;transform:translateX(-50%);margin:0;padding:4px 14px;border-radius:14px;background:#efeaff;border:2.5px solid #7a6ff0;color:#4a3f8f;font-weight:700;font-size:15px;white-space:nowrap;z-index:3;animation:tlp-pop .4s backwards}
+.tlp-sc-result.lv{background:#e6f6ef;border-color:#19a3a8;color:#0f6f73}
+.tlp-sc-ball{position:absolute;margin:0;padding:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 18%,#cfd9f7 40%,#8ea6e8);border:3px solid #3b6cf6;color:var(--ink);font-weight:700;font-size:15px;display:grid;place-items:center;z-index:4;user-select:none;transition:left .45s cubic-bezier(.3,1.3,.5,1),top .45s cubic-bezier(.3,1.3,.5,1),opacity .6s,filter .6s,transform .15s}
+.tlp-sc-ball.small{border-width:2px;font-size:0}
+.tlp-sc-ball.can{cursor:grab}
+.tlp-sc-ball.can:hover{transform:translateY(-3px)}
+.tlp-sc-ball.lift{transition:none;cursor:grabbing;pointer-events:none;transform:scale(1.15);z-index:6;box-shadow:0 8px 14px rgba(22,32,61,.25)}
+.tlp-sc-ball.out{opacity:.28;filter:grayscale(1)}
+.tlp-sc-ball.heavy{background:radial-gradient(circle at 35% 30%,#fff 0 18%,#ffe08a 40%,#f2b84b);border-color:#b07a12;animation:tlp-pulse .7s ease-in-out infinite alternate;z-index:5}
+.tlp-sc-ctl{position:absolute;left:0;right:0;top:346px;margin:0;padding:0;display:flex;justify-content:center;gap:10px;z-index:3}
+.tlp-sc-ctl .tlp-btn{height:46px;font-size:18px;padding:0 18px;margin:0}
+.tlp-sc-pan.is-marked path{animation:tlp-pulse .7s ease-in-out infinite alternate}
+.tlp-sc-tablebrd.is-marked{animation:tlp-pulse .7s ease-in-out infinite alternate}

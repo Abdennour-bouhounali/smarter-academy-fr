@@ -12,6 +12,11 @@
 > input normaliser still accepts Arabic-Indic digits and signs. French content rules: `FRENCH_LANGUAGE_CONTRACT.md`. No
 > walk has checked these screens in French.
 >
+> **Since 2026-12-14 (France only):** one French challenge exists, « L’escargot et le puits » (number 124), and it is a
+> **voiced challenge** — §8ter. Since 2026-12-15 the lab is ON for students (`config/features.js`, owner: « why … a
+> separate thing from the platform »): no build setting shows or hides it.
+> The order of work for the rest is `docs/reports/THINKING_LAB_INTEGRATION_PLAN.md` (validated by the owner 2026-12-14).
+>
 > **Status in DZ.**
 >
 > - **Phase 0 (« Foundations »), 2026-10-30, implemented:**
@@ -39,7 +44,7 @@ replay of a mathematician's thinking. The method is SMART (Scan, Math translate,
 
 | Path | Content | Status |
 |---|---|---|
-| 1 · « L’échelle des énigmes » | numbered puzzles outside the curriculum, primary → university, band hidden | **implemented** (phase 1) for independent students; the teacher request flow is *Planned* (phase 2) |
+| 1 · « L’archipel des énigmes » (was « L’échelle », renamed 2026-12-15) | numbered puzzles outside the curriculum, primary → university, band hidden | **implemented** (phase 1) for independent students; the teacher request flow is *Planned* (phase 2) |
 | 2 · the curriculum path | problems tied to each grade's lessons | *Planned* (phase 6) |
 
 ## 2. Where the code lives
@@ -295,8 +300,9 @@ with a dead end (`B`).
   on a stale index.
 - **Who reads it:** it is the only content file the server reads, through `ChallengeRepository` and
   `config('thinking_lab.content_path')` (default `base_path('../../content/thinking-lab')`).
-- **Deployment:** `.github/workflows/deploy.yml › Deploy the thinking-lab content` ships **only that file**, outside the web
-  root, beside `content/practice/`.
+- **Deployment:** `.github/workflows/deploy.yml › Deploy the thinking-lab content` ships that file and the voice
+  clips of §8ter (`content/thinking-lab/voice/`), outside the web root, beside `content/practice/`; never the challenge
+  sources.
 
 ### 5.4 How to add a challenge
 
@@ -324,14 +330,23 @@ with a dead end (`B`).
 
 ### 6.1 The ladder (`LadderService`)
 
-- The first number is always reachable. Number *n* becomes reachable once the student has **one counted attempt** on
-  the number before it, or has solved or learned it. The student is never stuck behind a challenge.
-- The **twin** of a challenge the student has passed is reachable at once.
-- At most **`max_open` = 3** challenges are open (in progress and not postponed). A new or resumed attempt beyond
-  that is refused with `too_many_open` (409, carrying `maxOpen`).
-- **« Mettre de côté »** (`postpone`) frees a place and keeps the state. Attempting the challenge again resumes it, if a place
-  is free.
-- A student's status per number is `solved`, `learned`, `trying`, `postponed`, `open` or `locked`.
+**2026-12-15, the owner's decision** (« make all levels all enigmes open »; it replaces the rule « number *n* opens
+after one counted attempt on the number before it » and the cap of 3 open challenges):
+
+- **Every ladder challenge is open.** An untouched challenge is `open`, none is ever `locked`. A student's status per
+  number is `solved`, `learned`, `trying`, `postponed` or `open` (`locked` is no longer produced; `isReachable` stays
+  for an unknown id). The twin is still proposed after the replay, but no longer matters for reachability.
+- **No cap on challenges in progress.** `max_open` defaults to **0, meaning « no limit »**; `GateService::attempt` then
+  skips the check. A non-zero `max_open` in `config/thinking_lab.php` brings the old cap back (`too_many_open`, 409,
+  carrying `maxOpen`); that path is kept and tested (`ThinkingLabFlowTest::test_a_non_zero_max_open_still_limits_and_postpone_frees_one`).
+- **« Mettre de côté »** (`postpone`) keeps the state (and frees a place when a cap is configured).
+- **Levels — the archipelago.** The ladder is ordered by difficulty: a LEVEL is a band of 100 points of the challenge's
+  `rating` (level 1 under 1100, level 2 = 1100–1199, level 3 = 1200–1299…; `ChallengePresenter::levelOf`), so new
+  content makes new islands by itself. The home sends each trail stone its `level` and its `rank` (its place from the
+  easiest, 1, to the hardest: rating then number) — never the `rating` itself (`ThinkingLabLeakTest` keeps it hidden).
+  The client groups them (`space/spaceModel.js › levels`). On 2026-12-15: level 1 = 124 (1000), 121, 122, 126, 129
+  (1050); level 2 = 131 (1100), 123, 127, 128, 132, 133 (1150); level 3 = 130 (1200).
+- The gate of EACH challenge (three counted attempts + a day before the session, the keys) is unchanged.
 
 ### 6.2 An attempt (`GateService::attempt`)
 
@@ -504,7 +519,7 @@ Phase 1 met these decisions and applies the **proposed** values, all in config:
 | 5 | the edition is a school term; edition 1 is current | `thinking_lab.edition` |
 | 6 | a summit counts as an attempt like any number; its `parts` are follow-ups | `GateService` |
 | — | the honest-attempt thresholds: 120 s, 12 characters | `thinking_lab.honest.*` |
-| — | at most 3 open challenges | `thinking_lab.max_open` |
+| — | open challenges at once: 0 = no limit (2026-12-15) | `thinking_lab.max_open` |
 | — | the primary band has no day lock | `thinking_lab.gate.primary_think_hours` = 0 |
 
 ## 8bis. The teacher's read-only preview (implemented, 2026-10-31)
@@ -529,8 +544,177 @@ they preview, they do not play.
   `RequireLargeScreen` and `FeatureOutlet feature="thinkingLab"` (closed today). The nav entry « Le labo des énigmes » sits after « L’atelier » (`data/teacherNavigation.js`).
   The view reuses the student's pieces: `MathRun`, `ChallengeFigure`, `AnswerInput` with the thinking keyboard, `PhaseChip`,
   `ReplayPlayer` and `answerText`. A banner says « Aperçu professeur — lecture seule ».
+- **The script** (2026-12-14, phase 5 of the integration plan): for a voiced challenge the preview also returns
+  `script` — the three moments as the student meets them, each sentence resolved, for the chosen set of numbers
+  (`TeacherScript::challenge`); `GET …/lessons` and `GET …/lessons/{id}` serve the six lessons of method the same way
+  (`TeacherScript::lesson`). Web: `features/thinkingLab/teacher/` (`scriptRows.js` turns beats into readable rows),
+  `/enseignant/enigmes/methode/:lessonId`. It is TEXT ONLY: the clip routes stay the student's.
 - **Not in the preview:** the student's own flow (attempts, keys, gate). The teacher's *class* tools (requests, queue,
   explaining it in class) are phase 2 and will sit beside the preview.
+
+## 8ter. Voiced challenges (implemented, 2026-12-14 — phase 1 of the integration plan)
+
+A challenge may carry a `voiced` block. It is then played in three moments on a living scene: **Zéro tells the problem**
+(voice Puck), **the student searches alone** (the same server gate as every challenge, §6), then **a guided session**
+where Sophie, a mathematician, thinks aloud (voice Aoede) and Zéro makes the student act. A challenge without `voiced`
+plays on the text screens of §7, unchanged. The model is `content/thinking-lab/challenges/0124-snail-in-well.json`;
+since 2026-12-14 every challenge of the content is voiced: twelve stones of the ladder (0121–0133) and the problems of
+the programme (9001…, §8quater.1). None has been played by the owner; walked so far: the snail and 9001.
+
+### 8ter.1 The format (`_schema/challenge.schema.json › voiced`)
+
+| Field | What it is | Served |
+|---|---|---|
+| `scene` | `{ family, props }` — the family names a scene file of the player (`player/scenes/<family>.jsx`) | always |
+| `lines` | the sentences heard before the gate: `id → { who: "z" \| "s", text, say? }` (`say` = what the voice reads when it differs from the text) | always |
+| `presentation` | the beats of Zéro's telling | always |
+| `search` | `prompt`, an optional `sandbox`, and `replies` (line ids for `generic`, `repeat`, `soon`, `draft`, `tomorrow`) | always |
+| `after` | `lines`, `solved`, `thoughts` (the session's labels — thoughts, NOT the SMART letters: owner, 2026-12-14), `session` (beats), `card` | **only when the gate is open** |
+
+Everything under `after` holds the answer. `VoicedChallenge::before()` never returns it; it travels in the replay
+(`GET …/replay`), which the gate already protects. The validator counts `voiced` minus `after` among the texts that
+must not contain the answer.
+
+**A beat has exactly one verb**: `say` (+ `mood`, `with`), `scene` (+ `args`), `wait`, `next`, `press`, `statement`,
+`search` everywhere; `thought`, `jot` (+ `as`, `tone`), `strike`, `choose`, `type`, `act` (+ `args`), `card` in the
+session only; `statement` and `search` in the presentation only. A session ends on `card`. `choose` lists are dealt
+anew at display; a wrong choice gets its own line and never shows the right one; a number is typed.
+
+**Computed numbers.** A template may write `{=h-2}`: an integer expression of the student's params, filled before the
+names (`packages/core/thinkingLab/params.js › computed`, mirrored by `Domain/ThinkingLab/Params.php`, one shared
+fixture `content/thinking-lab/_fixtures/params.json › computed`). So one script serves the three variants of a
+challenge (owner's decision: three voiced variants).
+
+### 8ter.2 The voice
+
+- `node scripts/thinking-lab-voice.mjs [--count]` fills every line for every variant and generates the clips with the
+  platform's generator (`scripts/voice/generate-voice.mjs`, Google Cloud TTS Chirp 3 HD), also for the keys (`key-1…`)
+  and the declared mistakes (`mistake-<i>`).
+- A clip lives at `content/thinking-lab/voice/<challengeId>/<z|s>/<hash>.mp3`, `hash` = first 16 hex of
+  `sha1(who + "\n" + spoken sentence)` — the same rule in Node (`clipHash`) and PHP (`VoicedChallenge::clipHash`).
+  Never in the web's public folder.
+- `GET /thinking-lab/challenges/{id}/voice/{line}` serves a clip **only when its sentence may be heard by this
+  student**: a line of `lines` when the challenge is open to him, a key when he opened it, a mistake's reply when he
+  made that mistake, a line of `after` when the gate is open (else `403 gate_closed`). Private cache, one day.
+- The validator in `--strict` refuses a line with no clip.
+- **Deployment:** since 2026-12-14 `deploy.yml` (step « Deploy the thinking-lab content ») ships
+  `content/thinking-lab/voice/` beside the index (§5.3), outside the web root. The clips reach production only once
+  they are COMMITTED (about 80 MB of mp3 for the six lessons and seventeen challenges — not committed yet; the owner
+  decides), and the lab stays off there until `thinkingLab` is switched on.
+
+### 8ter.3 The player (`apps/web/src/features/thinkingLab/player/`)
+
+| File | Role |
+|---|---|
+| `director.js` | pure interpreter of beats: `createDirector({ ui, scene, random })` → `run(beats)`, `cut()`; tested alone |
+| `clips.js` | fetches a clip with the student's token as a blob, plays it through the sound service; a sentence with no voice lasts its reading time |
+| `scenes/index.js`, `scenes/<family>.jsx` | the scene families (list in §8quater.4); a scene answers `do(action)`, `act(name)`, `settle(act)`, `stop()`. A family is registered in `scenes/index.js` by hand: the validator checks only that its file exists |
+| `VoicedChallenge.jsx`, `player.css`, `art.js` | the screen (stage 1366 × 732, scaled): cover, presentation, search, session, card |
+
+`ThinkingChallengePage` renders it when the served challenge has `voiced`. Rules it keeps: a sentence is never cut by
+a step, only by the student's gesture; the voice obeys the account's « Voix » switch (`SOUND.md`); the answer is
+judged by the server, exactly as on the text screen (draft, tries, keys, the wait, §6); a finished challenge offers
+its session again.
+
+### 8ter.4 Local preview and the walk
+
+- Web: the lab is ON in every build since 2026-12-15 (`config/features.js`, `thinkingLab: true`); `npm run dev:all`
+  shows it. `VITE_THINKING_LAB` no longer exists.
+- API, for a look or a walk only (`config/thinking_lab.php`): `THINKING_LAB_THINK_HOURS` (default 24; 0 opens the
+  gate after the third counted try) and `THINKING_LAB_MIN_SECONDS` (default 120, the honest time between tries).
+- Walk of ANY voiced challenge or lesson: `apps/web/e2e/thinking-play.mjs <outDir> --challenge=<id> | --lesson=<id>`
+  (it plays the copy, the search with a declared mistake, a key and the answer, then the session, and the lesson with
+  a reload in its middle; each scene family's gestures are in its table `ACTS`, a wrong one first when it exists; it
+  fails when a text leaves its box, a clip is missing, a wrong choice lights the right one). A new family adds its
+  gestures there. The first walk, the snail's alone: `apps/web/e2e/thinking-voiced.mjs <outDir> [--gate]`, at 1366 × 768 on a REAL local API (the gate, the
+  numbers and the clips are the server's). It runs at the voice's speed: about ten minutes.
+  Walk a BUILT copy (`vite build --outDir <dir>` then `vite preview --outDir <dir> --port 4173`), not the dev server:
+  while other sessions edit lessons in this folder, the dev server reloads the page in the middle of the walk.
+- Tests: `apps/api/tests/Feature/ThinkingLabVoicedTest.php`, `player/director.test.js`, `player/clips.test.js`, the
+  `computed` cases of the params fixture on both sides.
+
+## 8quater. The space around the challenges (implemented, 2026-12-14 — phase 2 of the integration plan)
+
+« Le labo des énigmes » is a hall with three places: **the lessons of method**, **the ladder**, **the problems of the
+programme**. A world puzzle is a stone of the ladder that carries its country's seal — not a place of its own
+(owner, 2026-12-14).
+
+### 8quater.1 A problem of the programme (`track`)
+
+- A challenge with `track: { kind: "programme", grade, unit, title, tagline }` lives **off the ladder**: numbered
+  9001–9999, band `programme` (the middle band's gate: 3 counted tries + 24 h), always voiced.
+- It is always reachable, takes no place among the open challenges (`max_open`), and opens no number
+  (`LadderService`, `ChallengeRepository::isProgramme`). The student reads its **title** (a ladder stone shows a number only).
+- **The copy** — a problem in several questions (`voiced.search.copy`): an array of `{ title, beats, keep }`. The
+  questions before the last are asked one after the other in his copy and judged on the screen (verbs: say, scene,
+  wait, choose, type, act); `keep` is the line that stays once a question is done. The LAST question is the
+  challenge's `answer`, judged by the server with the tries, the keys and the gate; `voiced.search.last` names it.
+  The copy's answers are not the gate's secret, but the validator still refuses the main answer's value anywhere
+  before the gate.
+- A `type` beat may name likely wrong values: `wrongs: [{ is, say }]` (an array: per-student numbers fill values, never keys).
+- `world: { country, label }` on a ladder challenge draws its seal: Singapore (0123 `singapore-bars`), Japan (0127
+  `cranes-and-turtles`), China (0130 `magic-square`).
+
+### 8quater.2 Lessons of method
+
+- One file per lesson, `content/thinking-lab/lessons/<order>-<id>.json` (schema `_schema/lesson.schema.json`):
+  `letter`, `title`, `tagline`, `source` (where in the owner's book « Protocole SMART » the step comes from), a
+  `scene`, `lines`, `stages` (each `{ title, beats }`, self-contained: it sets its scene first), a `card`. The method
+  is the book's five steps S M A R T, plus « J'observe » as a sixth lesson (owner, 2026-12-14).
+- A lesson has **no gate and no secret**: served whole. Verbs: say, scene, wait, jot, strike, next, press, choose,
+  type, act, card, and the rule window — `{ rule: { title, items } }` opens it, `{ reveal: n }` (0-based) shows a
+  line as Zéro says it, `{ rule: null }` closes it. The rule is stated only AFTER the stage that made him live it.
+- The index carries them (`index.generated.json › lessons`); the validator checks them (`validateLessons`: schema,
+  scene file, content rules, every line said somewhere, the card won once at the very end, and in `--strict` a clip
+  per sentence); their clips are made by the same voice script under `voice/lesson-<id>/`.
+- Server: table `thinking_lab_lessons` (the highest stage reached, `done_at`); it never goes back, and a lesson is
+  finished only from its last stage.
+
+### 8quater.3 He comes back where he left
+
+`director.run(beats, { from })` replays the beats before `from` at once and unheard: the scene's moves with
+`instant: true`, the notebook, the rule window, the last sentence shown without its voice; what he had to do is not
+asked again (`scene.settle(act, args)` puts the scene in the state his gesture left). `ui.at(i)` names each beat that
+starts to wait for him, and `ui.at(i + 1)` the one after it once his gesture is done (he never redoes a gesture
+he finished); the screens keep it on the device (`core.jsx › place`): the session's beat, the copy's
+question, a lesson's stage and beat. The server keeps what must not depend on a device: the challenge's state, the
+lesson's stage. A scene family therefore accepts `instant` on every action and offers `settle`.
+
+### 8quater.4 API and screens
+
+```
+GET  /thinking-lab                              home — now also: programme[], lessons[], cards[]; a trail stone has `voiced`, `world`, `level`, `rank` (2026-12-15)
+GET  /thinking-lab/lessons/{id}                 → { lesson, progress: { stage, done } }
+POST /thinking-lab/lessons/{id}/progress        { stage, done? } → { progress }
+GET  /thinking-lab/lessons/{id}/voice/{line}    a clip (no gate; never a public file)
+```
+
+Every throttled route of the lab keeps its OWN counter (`throttle:N,1,tl-…`): Laravel's default key is the user
+alone, so the sixty-odd clips a lesson preloads used to exhaust the progress save (429, the server kept stage 0) and
+could exhaust the answer attempts. Test: `ThinkingLabSpaceTest::test_preloading_a_lesson_s_clips_never_blocks_its_progress_or_an_attempt`.
+
+| Route | Screen |
+|---|---|
+| `/espace/enigmes` | the hall (`features/thinkingLab/space/`) |
+| `/espace/enigmes/echelle` | « L'archipel des énigmes » (2026-12-15): one island a level, easiest left; the ONLY hub screen that scrolls, sideways (wheel → sideways, snap per island, ‹ › arrows); an island (`data-tl-level`) opens its page (`space/Ladder.jsx`) |
+| `/espace/enigmes/echelle/niveau/:level` | one island close: its challenges easiest first, one row up to four then two rows (`data-tl-stone`, `data-tl-state`; `space/LadderLevel.jsx`); a level with no challenge goes back to the archipelago |
+| `/espace/enigmes/methode`, `/espace/enigmes/methode/:lessonId` | the six doors · a lesson (`player/VoicedLesson.jsx`) |
+| `/espace/enigmes/programme` | the problems of the programme, by chapter |
+| `/espace/enigmes/:challengeId` | a challenge (`player/VoicedChallenge.jsx` when voiced) |
+
+`player/core.jsx` holds what a challenge and a lesson share: the scaled stage, the voice, Zéro's bubble, the notebook,
+the zone where he acts, the rule window, the bar on top, and `typo()` — French spacing at display (no « ? », « ! »,
+« : », « ; », « » », « € » or « % » alone at the start of a line; formulas left as written). Sophie's notebook
+turns its page when full (the newest lines stay in view, `pageStart`, `notebook.test.js`) and writes a line wider than
+the page smaller, never below 14 px; a jot is still written short (a fraction as `\tfrac`). Scene families
+(`player/scenes/`, each with its pure engine, its view, its `.css` and its `.test.jsx`):
+
+| Family | Where |
+|---|---|
+| `sheet`, `board`, `target`, `phrasebook`, `pattern`, `testbench` | the six lessons of method |
+| `well` | 0124 the snail |
+| `fence` · `circle` · `bars` · `pond` · `shore` · `scale` · `ferry` · `square` · `stairs` · `streets` · `chocolate` | 0121 fence posts · 0122 handshakes · 0123 Singapore bars · 0126 lily pond · 0127 cranes and turtles · 0128 heavier ball · 0129 river crossing · 0130 magic square · 0131 staircase sum · 0132 grid paths · 0133 chocolate bar |
+| `tariffs` · `shadow` · `ladder` · `marks` · `hall` · `tags` | 9001 the climbing gym · 9002 the tree's shadow · 9003 the painter's ladder · 9004 the missing mark · 9005 the school concert · 9006 the two discounts |
 
 ## 9. Planned (phases 2–7, plan §8–§15)
 

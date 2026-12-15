@@ -1,0 +1,763 @@
+{
+  "$schema": "../_schema/challenge.schema.json",
+  "id": "fence-posts",
+  "number": 121,
+  "title": "Les poteaux de la clôture",
+  "status": "published",
+  "family": "counting",
+  "band": "middle",
+  "summit": false,
+  "licence": "FOLK",
+  "source": "folklore: the fence-post (off-by-one) problem, open line versus closed loop; our own story and numbers",
+  "examTag": null,
+  "rating": 1050,
+  "statement": "Un jardinier pose une clôture le long d’un côté droit de son champ, long de {l} mètres. Il plante un poteau tous les 3 mètres, avec un poteau à chaque bout. Combien de poteaux lui faut-il ?",
+  "figure": null,
+  "params": {
+    "vars": {
+      "l": [
+        24,
+        30,
+        36
+      ]
+    }
+  },
+  "answer": {
+    "check": "integer",
+    "value": "{l}/3+1"
+  },
+  "parts": null,
+  "mistakes": [
+    {
+      "value": "{l}/3",
+      "reply": "Pas encore. Ton nombre dit combien de longueurs de 3 mètres tiennent dans le côté. Est-ce qu’une clôture a autant de poteaux que de longueurs ?"
+    },
+    {
+      "value": "{l}/3-1",
+      "reply": "Pas encore. As-tu bien compté les deux bouts ? Le poteau du début et celui de la fin sont-ils tous les deux là ?"
+    },
+    {
+      "value": "{l}/3+2",
+      "reply": "Pas encore. N’as-tu pas compté un bout deux fois ? Regarde où se termine la dernière longueur de 3 mètres."
+    },
+    {
+      "value": "{l}*3",
+      "reply": "Pas encore. Un poteau tous les 3 mètres : faut-il multiplier, ou chercher combien de fois 3 mètres tiennent dans le côté ?"
+    }
+  ],
+  "keys": [
+    {
+      "phase": "S",
+      "text": "Première clé. Une clôture de 3 mètres : combien de poteaux ? Et une clôture de 6 mètres ?"
+    },
+    {
+      "phase": "O",
+      "text": "Deuxième clé. Compte les poteaux, puis les intervalles entre eux. Lequel des deux nombres est le plus grand ?"
+    },
+    {
+      "phase": "R",
+      "text": "Troisième clé. Si chaque intervalle emporte le poteau à sa droite, quel poteau reste tout seul ?"
+    }
+  ],
+  "example": null,
+  "replay": [
+    {
+      "phase": "S",
+      "think": "Je lis : un côté droit de {l} m, un poteau tous les 3 m, un poteau à chaque bout. On demande des poteaux, pas des mètres."
+    },
+    {
+      "phase": "B",
+      "think": "Première idée : {l} ÷ 3 = {=l/3} poteaux. Mais en plantant {=l/3} poteaux depuis le début, la clôture s’arrête à {=l-3} m : le bout n’a pas de poteau.",
+      "math": [
+        "{l} ÷ 3 = {=l/3} ?"
+      ]
+    },
+    {
+      "phase": "O",
+      "think": "Je fais petit : 3 m, 2 poteaux ; 6 m, 3 poteaux ; 9 m, 4 poteaux. Toujours un poteau de plus que d’intervalles."
+    },
+    {
+      "phase": "R",
+      "think": "Chaque intervalle apporte le poteau à sa droite ; le poteau du début reste en plus. Donc {=l/3} intervalles, {=l/3+1} poteaux.",
+      "math": [
+        "{l} ÷ 3 + 1 = {=l/3+1}"
+      ]
+    },
+    {
+      "phase": "T",
+      "think": "Je vérifie en plantant toute la clôture : {=l/3+1} poteaux. Autour d’un champ, le tour est fermé : autant de poteaux que d’intervalles."
+    }
+  ],
+  "keyMoves": [
+    "Compte les intervalles avant les objets.",
+    "Une ligne ouverte : un poteau de plus que d’intervalles.",
+    "Un tour fermé : autant de poteaux que d’intervalles."
+  ],
+  "move": {
+    "id": "count-the-gaps",
+    "title": "Compter les intervalles, pas les objets"
+  },
+  "twin": null,
+  "ceiling": null,
+  "voiced": {
+    "scene": {
+      "family": "fence",
+      "props": {
+        "length": "{l}",
+        "step": 3,
+        "loopW": 6,
+        "loopH": 3
+      }
+    },
+    "lines": {
+      "p1": {
+        "who": "z",
+        "text": "Voici le champ d’un jardinier. Il veut poser une clôture le long d’un côté."
+      },
+      "p2": {
+        "who": "z",
+        "text": "Ce côté est bien droit. Il mesure {l} mètres."
+      },
+      "p3": {
+        "who": "z",
+        "text": "Il plante un poteau tous les 3 mètres, et il tend du fil entre deux poteaux voisins."
+      },
+      "p4": {
+        "who": "z",
+        "text": "Un poteau tout au début, et un poteau tout au bout."
+      },
+      "p5": {
+        "who": "z",
+        "text": "Voici la question : combien de poteaux lui faut-il ?"
+      },
+      "p6": {
+        "who": "z",
+        "text": "Plante toi-même les trois premiers poteaux : touche la règle, sous le champ. Ensuite, c’est ta tête qui travaille."
+      },
+      "stop": {
+        "who": "z",
+        "text": "Tu as vu comment on plante. La suite, tu peux la trouver sans tout planter."
+      },
+      "no": {
+        "who": "z",
+        "text": "Pas encore. Imagine la clôture finie, poteau par poteau : est-ce que tout colle avec ta réponse ?"
+      },
+      "repeat": {
+        "who": "z",
+        "text": "Tu m’as déjà donné cette réponse. Qu’est-ce que tu peux changer dans ta façon de chercher ?"
+      },
+      "soon": {
+        "who": "z",
+        "text": "Prends encore un moment pour chercher. Un essai lancé trop vite ne t’apprend rien."
+      },
+      "draft": {
+        "who": "z",
+        "text": "Avant de valider, écris en une phrase ce que tu as changé cette fois."
+      },
+      "tomorrow": {
+        "who": "z",
+        "text": "Trois essais sincères : tu as vraiment cherché. Laisse reposer jusqu’à demain. Beaucoup d’énigmes se résolvent pendant la nuit."
+      }
+    },
+    "presentation": [
+      {
+        "wait": 400
+      },
+      {
+        "say": "p1"
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "length",
+          "on": true
+        }
+      },
+      {
+        "scene": "data",
+        "args": {
+          "n": 1
+        }
+      },
+      {
+        "say": "p2"
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "length",
+          "on": false
+        }
+      },
+      {
+        "scene": "data",
+        "args": {
+          "n": 2
+        }
+      },
+      {
+        "say": "p3",
+        "with": [
+          {
+            "wait": 700
+          },
+          {
+            "scene": "plant",
+            "args": {
+              "at": 0
+            }
+          },
+          {
+            "wait": 500
+          },
+          {
+            "scene": "plant",
+            "args": {
+              "at": 1
+            }
+          }
+        ]
+      },
+      {
+        "scene": "data",
+        "args": {
+          "n": 3
+        }
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "ends",
+          "on": true
+        }
+      },
+      {
+        "say": "p4"
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "ends",
+          "on": false
+        }
+      },
+      {
+        "wait": 600
+      },
+      {
+        "scene": "reset"
+      },
+      {
+        "statement": true
+      },
+      {
+        "say": "p5"
+      },
+      {
+        "search": true
+      },
+      {
+        "say": "p6"
+      }
+    ],
+    "search": {
+      "prompt": "Nombre de poteaux :",
+      "sandbox": {
+        "posts": 3,
+        "title": "Plante les trois premiers poteaux",
+        "done": "stop"
+      },
+      "replies": {
+        "generic": "no",
+        "repeat": "repeat",
+        "soon": "soon",
+        "draft": "draft",
+        "tomorrow": "tomorrow"
+      }
+    },
+    "after": {
+      "lines": {
+        "ok": {
+          "who": "z",
+          "text": "Oui ! {=l/3+1} poteaux. Viens voir comment une mathématicienne a réfléchi, et compare avec ta méthode."
+        },
+        "td0": {
+          "who": "z",
+          "text": "Voici Sophie. Elle est mathématicienne. Elle va réfléchir tout haut, et toi, tu vas l’aider."
+        },
+        "s1": {
+          "who": "s",
+          "text": "Je lis. Un côté droit de {l} mètres, un poteau tous les 3 mètres, et un poteau à chaque bout."
+        },
+        "s2": {
+          "who": "s",
+          "text": "On me demande des poteaux. Pas des mètres : des poteaux."
+        },
+        "s3": {
+          "who": "s",
+          "text": "Une idée me vient tout de suite : {l} ÷ 3 = {=l/3}.",
+          "say": "Une idée me vient tout de suite : {l} divisé par 3, égale {=l/3}."
+        },
+        "s4": {
+          "who": "s",
+          "text": "Donc {=l/3} poteaux. Facile !"
+        },
+        "s5": {
+          "who": "s",
+          "text": "Une réponse si rapide, je m’en méfie. Avant de l’écrire, je la teste."
+        },
+        "run": {
+          "who": "z",
+          "text": "Le jardinier met {=l/3} poteaux dans sa brouette, comme Sophie a dit. Lance la plantation !"
+        },
+        "s6": {
+          "who": "s",
+          "text": "Oh ! La clôture s’arrête à {=l-3} mètres. Au bout du champ, il n’y a pas de poteau."
+        },
+        "s6b": {
+          "who": "s",
+          "text": "Mon calcul rapide était faux. Tant mieux : je viens d’apprendre quelque chose."
+        },
+        "q1": {
+          "who": "z",
+          "text": "Pourquoi le calcul de Sophie était-il faux ?"
+        },
+        "q1ok": {
+          "who": "z",
+          "text": "Exactement. {l} divisé par 3, c’est le nombre d’intervalles de 3 mètres."
+        },
+        "q1a": {
+          "who": "z",
+          "text": "Regarde la règle : chaque poteau est bien à 3 mètres du précédent. Rien n’est sauté."
+        },
+        "q1b": {
+          "who": "z",
+          "text": "Multiplier donnerait bien trop de poteaux. Regarde la clôture : il n’en manque qu’un."
+        },
+        "s7": {
+          "who": "s",
+          "text": "Alors je change de question. {l} mètres, c’est trop long pour bien voir. Je prends une clôture minuscule."
+        },
+        "b1": {
+          "who": "z",
+          "text": "À toi. Une clôture de 3 mètres, un seul intervalle. Plante tous ses poteaux, puis dis-moi qu’elle est finie."
+        },
+        "short": {
+          "who": "z",
+          "text": "Ta clôture n’est pas finie : il manque un poteau quelque part. Regarde bien les deux bouts."
+        },
+        "b1ok": {
+          "who": "z",
+          "text": "Oui : un intervalle, deux poteaux."
+        },
+        "b2": {
+          "who": "z",
+          "text": "Maintenant, 6 mètres : deux intervalles."
+        },
+        "b2ok": {
+          "who": "z",
+          "text": "Deux intervalles, trois poteaux."
+        },
+        "b3": {
+          "who": "z",
+          "text": "Et 9 mètres : trois intervalles."
+        },
+        "b3ok": {
+          "who": "z",
+          "text": "Trois intervalles, quatre poteaux. Regarde le tableau."
+        },
+        "s8": {
+          "who": "s",
+          "text": "Je vois une règle : toujours un poteau de plus que d’intervalles. Mais je veux comprendre pourquoi."
+        },
+        "pair": {
+          "who": "z",
+          "text": "Chaque intervalle prend le poteau à sa droite. Touche le poteau qui reste tout seul."
+        },
+        "pairno": {
+          "who": "z",
+          "text": "Celui-là appartient à l’intervalle juste à sa gauche. Cherche un poteau sans intervalle à sa gauche."
+        },
+        "pairok": {
+          "who": "z",
+          "text": "Oui ! Le poteau du début. Il est en plus, toujours."
+        },
+        "s9": {
+          "who": "s",
+          "text": "Voilà pourquoi. Chaque intervalle apporte son poteau, et le poteau du début reste en plus."
+        },
+        "q2": {
+          "who": "z",
+          "text": "À toi de calculer. Combien de poteaux pour les {l} mètres ?"
+        },
+        "q2no": {
+          "who": "z",
+          "text": "Compte d’abord les intervalles de 3 mètres. Puis pense au poteau du début."
+        },
+        "q2gap": {
+          "who": "z",
+          "text": "Ça, c’est le nombre d’intervalles. Et le poteau du début ?"
+        },
+        "q2ok": {
+          "who": "z",
+          "text": "Oui. {=l/3} intervalles, donc {=l/3+1} poteaux."
+        },
+        "s10": {
+          "who": "s",
+          "text": "Je vérifie toujours. Je plante toute la clôture, et je compte."
+        },
+        "chk": {
+          "who": "z",
+          "text": "Regarde les deux compteurs, en haut du champ."
+        },
+        "s11": {
+          "who": "s",
+          "text": "{=l/3+1} poteaux, {=l/3} intervalles. Et le bout du champ a enfin son poteau."
+        },
+        "s12": {
+          "who": "s",
+          "text": "Et si la clôture faisait tout le tour du champ ? Le dernier fil reviendrait au premier poteau."
+        },
+        "loop": {
+          "who": "z",
+          "text": "Essaie sur un petit champ de 6 mètres sur 3. Plante les poteaux tout autour, puis dis-moi que la clôture est finie."
+        },
+        "loopno": {
+          "who": "z",
+          "text": "Le tour n’est pas fermé : il reste un trou. Quel poteau manque ?"
+        },
+        "loopok": {
+          "who": "z",
+          "text": "Le tour est fermé. Regarde les compteurs."
+        },
+        "s13": {
+          "who": "s",
+          "text": "Six poteaux, six intervalles. Autour du champ, il n’y a plus de bout : le poteau du début sert aussi de poteau de la fin."
+        },
+        "s14": {
+          "who": "s",
+          "text": "Ce que je retiens : je compte d’abord les intervalles. Puis je regarde les bouts : ouverts, un poteau de plus ; fermés, autant."
+        },
+        "end": {
+          "who": "z",
+          "text": "Tu as vu ? Même une mathématicienne commence par une idée fausse. Ce qui compte, c’est de la tester."
+        }
+      },
+      "solved": "ok",
+      "thoughts": [
+        "Je lis",
+        "Première idée",
+        "Je doute, je teste",
+        "Je change de question",
+        "Je comprends pourquoi",
+        "Je calcule, je vérifie",
+        "Et si on fait le tour ?",
+        "Je retiens"
+      ],
+      "session": [
+        {
+          "scene": "reset"
+        },
+        {
+          "scene": "data",
+          "args": {
+            "n": 3
+          }
+        },
+        {
+          "wait": 300
+        },
+        {
+          "say": "td0"
+        },
+        {
+          "thought": 0
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "data",
+            "on": true
+          }
+        },
+        {
+          "say": "s1"
+        },
+        {
+          "say": "s2"
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "data",
+            "on": false
+          }
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 1
+        },
+        {
+          "say": "s3"
+        },
+        {
+          "jot": "${l} \\div 3 = {=l/3}$"
+        },
+        {
+          "say": "s4"
+        },
+        {
+          "jot": "{=l/3} poteaux ?",
+          "as": "first"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 2
+        },
+        {
+          "say": "s5"
+        },
+        {
+          "say": "run"
+        },
+        {
+          "press": "▶ Planter les {=l/3} poteaux"
+        },
+        {
+          "act": "run",
+          "args": {
+            "posts": "{=l/3}"
+          }
+        },
+        {
+          "say": "s6"
+        },
+        {
+          "strike": "first"
+        },
+        {
+          "say": "s6b"
+        },
+        {
+          "jot": "Il manque le poteau du bout !"
+        },
+        {
+          "say": "q1"
+        },
+        {
+          "choose": [
+            {
+              "text": "Elle a compté les intervalles entre les poteaux, pas les poteaux.",
+              "ok": true,
+              "say": "q1ok"
+            },
+            {
+              "text": "Le jardinier a sauté un poteau en plantant.",
+              "say": "q1a"
+            },
+            {
+              "text": "Il fallait multiplier {l} par 3.",
+              "say": "q1b"
+            }
+          ]
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 3
+        },
+        {
+          "say": "s7"
+        },
+        {
+          "scene": "table",
+          "args": {
+            "on": true
+          }
+        },
+        {
+          "say": "b1"
+        },
+        {
+          "act": "build",
+          "args": {
+            "intervals": 1,
+            "short": "short",
+            "right": "b1ok"
+          }
+        },
+        {
+          "say": "b2"
+        },
+        {
+          "act": "build",
+          "args": {
+            "intervals": 2,
+            "short": "short",
+            "right": "b2ok"
+          }
+        },
+        {
+          "say": "b3"
+        },
+        {
+          "act": "build",
+          "args": {
+            "intervals": 3,
+            "short": "short",
+            "right": "b3ok"
+          }
+        },
+        {
+          "say": "s8"
+        },
+        {
+          "jot": "Sur une ligne : poteaux = intervalles + 1"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 4
+        },
+        {
+          "say": "pair"
+        },
+        {
+          "act": "lone",
+          "args": {
+            "right": "pairok",
+            "no": "pairno"
+          }
+        },
+        {
+          "say": "s9"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 5
+        },
+        {
+          "scene": "reset"
+        },
+        {
+          "say": "q2"
+        },
+        {
+          "type": {
+            "label": "Nombre de poteaux pour {l} m :",
+            "answer": "{=l/3+1}",
+            "wrong": "q2no",
+            "right": "q2ok",
+            "wrongs": [
+              {
+                "is": "{=l/3}",
+                "say": "q2gap"
+              }
+            ]
+          }
+        },
+        {
+          "jot": "${l} \\div 3 + 1 = {=l/3+1}$ poteaux",
+          "tone": "ok"
+        },
+        {
+          "say": "s10",
+          "with": [
+            {
+              "wait": 1500
+            },
+            {
+              "scene": "fill"
+            }
+          ]
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "count",
+            "on": true
+          }
+        },
+        {
+          "say": "chk"
+        },
+        {
+          "say": "s11"
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "count",
+            "on": false
+          }
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 6
+        },
+        {
+          "say": "s12"
+        },
+        {
+          "say": "loop"
+        },
+        {
+          "act": "loop",
+          "args": {
+            "right": "loopok",
+            "short": "loopno"
+          }
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "count",
+            "on": true
+          }
+        },
+        {
+          "say": "s13"
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "count",
+            "on": false
+          }
+        },
+        {
+          "jot": "Sur un tour fermé : poteaux = intervalles"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 7
+        },
+        {
+          "say": "s14"
+        },
+        {
+          "say": "end"
+        },
+        {
+          "card": true
+        }
+      ],
+      "card": {
+        "title": "Compter les intervalles, pas les objets",
+        "text": "Sur une ligne, un poteau de plus que d’intervalles. Sur un tour fermé, autant."
+      }
+    }
+  }
+}

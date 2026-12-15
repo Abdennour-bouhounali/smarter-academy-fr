@@ -1,0 +1,1050 @@
+{
+  "id": "relate",
+  "order": 4,
+  "letter": "R",
+  "title": "Relie les données",
+  "tagline": "Qu’est-ce qui sert au but ?",
+  "status": "published",
+  "source": "Livre « Protocole SMART » (fr), Méthodologie, « Quatrième étape : Identifier et connecter les informations fournies (Relier) » : la règle (extraire chaque information donnée qui contribue à l’objectif ; laisser de côté celles qui ne sont pas liées à la solution ; toutes les informations de l’énoncé ne sont pas nécessaires pour la partie que l’on résout ; trois sortes de données : informations directes, résultats obtenus aux questions précédentes, connaissances ; l’information la plus proche de l’objectif, par sa forme ou son idée, c’est la moitié du chemin ; noter les données à côté du but au brouillon et les relier). Les exemples du livre (lycée, suites) ne sont pas repris : l’établi du vélo, l’échelle (Pythagore), le train (vitesse) et les soldes (pourcentages en trois questions) sont écrits à neuf pour la 3e.",
+  "scene": {
+    "family": "board",
+    "props": {
+      "boards": {
+        "bike": {
+          "title": "L’établi de Zéro",
+          "statement": "Le pneu avant est crevé. Sur l’établi, sept objets.",
+          "goal": "Réparer le pneu crevé",
+          "cards": [
+            {
+              "id": "patch",
+              "text": "Une rustine",
+              "short": "rustine",
+              "why": "bouche le trou"
+            },
+            {
+              "id": "bell",
+              "text": "Une sonnette neuve",
+              "short": "sonnette"
+            },
+            {
+              "id": "glue",
+              "text": "Un tube de colle",
+              "short": "colle",
+              "why": "colle la rustine"
+            },
+            {
+              "id": "basket",
+              "text": "Un panier",
+              "short": "panier"
+            },
+            {
+              "id": "lever",
+              "text": "Deux démonte-pneus",
+              "short": "démonte-pneus",
+              "why": "sortent la chambre à air"
+            },
+            {
+              "id": "glasses",
+              "text": "Des lunettes de soleil",
+              "short": "lunettes"
+            },
+            {
+              "id": "pump",
+              "text": "Une pompe",
+              "short": "pompe",
+              "why": "regonfle le pneu"
+            }
+          ]
+        },
+        "ladder": {
+          "title": "Exercice 1 · l’échelle",
+          "statement": "Une échelle de 260 cm, qui pèse 12 kg, est posée contre un mur vertical de 3 m, sur un sol horizontal. Son pied est à 100 cm du mur. À quelle hauteur touche-t-elle le mur ?",
+          "goal": "La hauteur où l’échelle touche le mur",
+          "cards": [
+            {
+              "id": "len",
+              "text": "L’échelle mesure 260 cm.",
+              "short": "260 cm",
+              "why": "l’hypoténuse"
+            },
+            {
+              "id": "kg",
+              "text": "L’échelle pèse 12 kg.",
+              "short": "12 kg"
+            },
+            {
+              "id": "foot",
+              "text": "Son pied est à 100 cm du mur.",
+              "short": "100 cm",
+              "why": "un côté de l’angle droit"
+            },
+            {
+              "id": "wall",
+              "text": "Le mur mesure 3 m de haut.",
+              "short": "mur de 3 m"
+            },
+            {
+              "id": "right",
+              "text": "Le mur est vertical, le sol horizontal.",
+              "short": "angle droit",
+              "why": "l’angle droit"
+            }
+          ],
+          "tools": [
+            {
+              "id": "pyth",
+              "text": "Le théorème de Pythagore",
+              "short": "Pythagore",
+              "why": "relie les trois côtés"
+            },
+            {
+              "id": "thales",
+              "text": "Le théorème de Thalès",
+              "short": "Thalès"
+            },
+            {
+              "id": "area",
+              "text": "L’aire d’un triangle",
+              "short": "aire"
+            }
+          ]
+        },
+        "train": {
+          "title": "Exercice 2 · le train",
+          "statement": "Un train de 8 voitures part à 8 h 10 et arrive à 9 h 50, 300 km plus loin. Le billet coûte 45 €. Quelle est sa vitesse moyenne, en km/h ?",
+          "goal": "La vitesse moyenne du train, en km/h",
+          "cards": [
+            {
+              "id": "dep",
+              "text": "Départ : 8 h 10",
+              "short": "8 h 10",
+              "why": "le début du trajet"
+            },
+            {
+              "id": "price",
+              "text": "Billet : 45 €",
+              "short": "45 €"
+            },
+            {
+              "id": "arr",
+              "text": "Arrivée : 9 h 50",
+              "short": "9 h 50",
+              "why": "la fin du trajet"
+            },
+            {
+              "id": "cars",
+              "text": "Le train a 8 voitures.",
+              "short": "8 voitures"
+            },
+            {
+              "id": "dist",
+              "text": "Distance : 300 km",
+              "short": "300 km",
+              "why": "la distance parcourue"
+            }
+          ],
+          "tools": [
+            {
+              "id": "speed",
+              "text": "$v = \\dfrac{d}{t}$",
+              "short": "$v = d \\div t$",
+              "why": "donne la vitesse"
+            },
+            {
+              "id": "pct",
+              "text": "Prendre un pourcentage d’un nombre",
+              "short": "pourcentage"
+            }
+          ]
+        },
+        "sale": {
+          "title": "Exercice 3 · les soldes",
+          "statement": "Un vélo coûte 400 €. 1) En soldes, il baisse de 15 %. Prix soldé ? 2) Le magasin en vend 30 soldés. Recette ? 3) Après les soldes, le prix soldé monte de 10 %. Prix final ?",
+          "goal": "Question 3 : le prix final",
+          "cards": [
+            {
+              "id": "price",
+              "text": "Prix de départ : 400 €",
+              "short": "400 €"
+            },
+            {
+              "id": "rise",
+              "text": "Après les soldes : hausse de 10 %",
+              "short": "hausse de 10 %",
+              "why": "la hausse à faire"
+            },
+            {
+              "id": "pct",
+              "text": "En soldes : baisse de 15 %",
+              "short": "baisse de 15 %"
+            },
+            {
+              "id": "q1",
+              "text": "Question 1 : prix soldé = 340 €",
+              "short": "340 €",
+              "why": "le prix qui va monter",
+              "hidden": true
+            },
+            {
+              "id": "sold",
+              "text": "30 vélos vendus",
+              "short": "30 vélos"
+            },
+            {
+              "id": "q2",
+              "text": "Question 2 : recette = 10 200 €",
+              "short": "10 200 €",
+              "hidden": true
+            }
+          ],
+          "tools": [
+            {
+              "id": "inc",
+              "text": "Hausse de $t\\,\\%$ : $\\times\\left(1 + \\frac{t}{100}\\right)$",
+              "short": "hausse en %",
+              "why": "fait la hausse"
+            },
+            {
+              "id": "dec",
+              "text": "Baisse de $t\\,\\%$ : $\\times\\left(1 - \\frac{t}{100}\\right)$",
+              "short": "baisse en %"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "lines": {
+    "hi": {
+      "who": "z",
+      "text": "Bienvenue dans la leçon R, comme Relier. Mon vélo a un pneu crevé. Regarde mon établi : j’ai relié tous mes objets à mon but."
+    },
+    "mess": {
+      "who": "z",
+      "text": "Sept ficelles, tout est emmêlé. Je suis perdu. Je défais tout."
+    },
+    "redo": {
+      "who": "z",
+      "text": "À toi. Tire une ficelle d’un objet vers le but, seulement s’il sert à réparer. Ce qui ne sert pas va au tiroir."
+    },
+    "b1bell": {
+      "who": "z",
+      "text": "Une sonnette neuve ne bouche aucun trou."
+    },
+    "b1basket": {
+      "who": "z",
+      "text": "Le panier porte les courses. Il ne répare rien."
+    },
+    "b1glasses": {
+      "who": "z",
+      "text": "Les lunettes protègent du soleil. Le pneu reste crevé."
+    },
+    "near": {
+      "who": "z",
+      "text": "Quatre ficelles : je vois enfin mon travail. Lequel de ces objets ressemble le plus à mon but ? Touche-le."
+    },
+    "b1near": {
+      "who": "z",
+      "text": "La rustine. C’est elle qui bouche le trou. Les trois autres servent à la poser."
+    },
+    "b1far": {
+      "who": "z",
+      "text": "Il sert, mais il ne fait qu’aider. Lequel fait la réparation elle-même ?"
+    },
+    "moral": {
+      "who": "z",
+      "text": "En maths, c’est pareil. Un énoncé donne des données. Certaines servent ton but, d’autres non."
+    },
+    "keep": {
+      "who": "z",
+      "text": "Attends : celle-ci sert le but. Tire plutôt sa ficelle."
+    },
+    "wgiven": {
+      "who": "z",
+      "text": "Cherche-la dans l’énoncé : elle n’y est pas écrite."
+    },
+    "wresult": {
+      "who": "z",
+      "text": "Aucune question d’avant n’a calculé cette donnée."
+    },
+    "wknown": {
+      "who": "z",
+      "text": "Tu ne la sais pas par cœur : elle vient de cet exercice."
+    },
+    "e1a": {
+      "who": "z",
+      "text": "Premier exercice. Le but est au milieu : la hauteur où l’échelle touche le mur. Relie ce qui sert, range le reste."
+    },
+    "e1kg": {
+      "who": "z",
+      "text": "Le poids ne change aucune longueur. Il ne sert pas ici."
+    },
+    "e1wall": {
+      "who": "z",
+      "text": "Le mur peut faire 3 mètres ou 10 : l’échelle le touche au même endroit."
+    },
+    "e1c": {
+      "who": "z",
+      "text": "Il manque une donnée : ce que tu sais. Ouvre ta boîte à outils et pose le bon théorème sur le but."
+    },
+    "e1pyth": {
+      "who": "z",
+      "text": "Pythagore. Un angle droit et deux côtés connus : il donne le troisième côté."
+    },
+    "e1thales": {
+      "who": "z",
+      "text": "Thalès a besoin de deux droites parallèles. Il n’y en a pas ici."
+    },
+    "e1area": {
+      "who": "z",
+      "text": "Le but est une longueur, pas une aire."
+    },
+    "e1d": {
+      "who": "z",
+      "text": "Chaque donnée a une origine. Range chaque carte reliée dans son bac."
+    },
+    "e1e": {
+      "who": "z",
+      "text": "Tout est relié. Calcule la hauteur, en centimètres."
+    },
+    "e1no": {
+      "who": "z",
+      "text": "Pas encore. Pythagore donne $h^2 = 260^2 - 100^2$. Calcule, puis prends la racine carrée.",
+      "say": "Pas encore. Pythagore donne : h au carré égale 260 au carré, moins 100 au carré. Calcule, puis prends la racine carrée."
+    },
+    "e1x160": {
+      "who": "z",
+      "text": "160, c’est $260 - 100$. Pythagore travaille avec les carrés des longueurs.",
+      "say": "160, c’est 260 moins 100. Pythagore travaille avec les carrés des longueurs."
+    },
+    "e1ok": {
+      "who": "z",
+      "text": "240 cm. Le poids et la hauteur du mur n’ont servi à rien : tu as bien fait de les ranger.",
+      "say": "240 centimètres. Le poids et la hauteur du mur n’ont servi à rien : tu as bien fait de les ranger."
+    },
+    "r1": {
+      "who": "z",
+      "text": "Voici la règle. Prends chaque donnée qui sert ton but. Laisse de côté celles qui ne sont pas liées à la solution."
+    },
+    "r2": {
+      "who": "z",
+      "text": "Une donnée vient de trois endroits : écrite dans l’énoncé, trouvée à une question d’avant, ou ce que tu sais, comme un théorème."
+    },
+    "r3": {
+      "who": "z",
+      "text": "Et la donnée la plus proche du but, par sa forme ou son idée : la trouver, c’est déjà la moitié du chemin."
+    },
+    "e2a": {
+      "who": "z",
+      "text": "Deuxième exemple. Le but : la vitesse moyenne du train. Relie ce qui sert, range le reste."
+    },
+    "e2price": {
+      "who": "z",
+      "text": "Le prix du billet ne change pas la vitesse du train."
+    },
+    "e2cars": {
+      "who": "z",
+      "text": "Avec 4 voitures ou 8, le trajet dure pareil."
+    },
+    "e2b": {
+      "who": "z",
+      "text": "Et ce que tu sais ? Prends le bon outil dans ta boîte."
+    },
+    "e2speed": {
+      "who": "z",
+      "text": "La formule de la vitesse. Maintenant, touche la carte qui ressemble le plus au but."
+    },
+    "e2pct": {
+      "who": "z",
+      "text": "Le but est une vitesse. Aucun pourcentage là-dedans."
+    },
+    "e2near": {
+      "who": "z",
+      "text": "La formule. Elle commence par $v$, comme le but, et dit ce qu’il faut : une distance et une durée. La durée n’est pas écrite. Relie les deux heures : combien de minutes ?",
+      "say": "La formule. Elle commence par v, comme le but, et dit ce qu’il faut : une distance et une durée. La durée n’est pas écrite. Relie les deux heures : combien de minutes ?"
+    },
+    "e2dist": {
+      "who": "z",
+      "text": "Elle sert, mais ce n’est pas une vitesse. Cherche la carte où la vitesse apparaît."
+    },
+    "e2tno": {
+      "who": "z",
+      "text": "Pas encore. De 8 h 10 à 9 h 10, il y a une heure. Ajoute la suite.",
+      "say": "Pas encore. De 8 heures 10 à 9 heures 10, il y a une heure. Ajoute la suite."
+    },
+    "e2t140": {
+      "who": "z",
+      "text": "140, c’est comme si une heure avait 100 minutes. Compte de 8 h 10 à 9 h 10, puis jusqu’à 9 h 50.",
+      "say": "140, c’est comme si une heure avait 100 minutes. Compte de 8 heures 10 à 9 heures 10, puis jusqu’à 9 heures 50."
+    },
+    "e2tok": {
+      "who": "z",
+      "text": "100 minutes. Cette donnée n’était pas écrite : tu l’as fabriquée en reliant deux heures. Maintenant, la vitesse en km/h.",
+      "say": "100 minutes. Cette donnée n’était pas écrite : tu l’as fabriquée en reliant deux heures. Maintenant, la vitesse en kilomètres par heure."
+    },
+    "e2vno": {
+      "who": "z",
+      "text": "Pas encore. 300 km en 100 minutes, c’est 3 km par minute. Et en une heure ?",
+      "say": "Pas encore. 300 kilomètres en 100 minutes, c’est 3 kilomètres par minute. Et en une heure ?"
+    },
+    "e2v3": {
+      "who": "z",
+      "text": "3, c’est en kilomètres par minute. Le but demande des kilomètres par heure."
+    },
+    "e2vok": {
+      "who": "z",
+      "text": "180 km/h. Le billet et les voitures sont restés au tiroir, et ils n’ont manqué à personne.",
+      "say": "180 kilomètres par heure. Le billet et les voitures sont restés au tiroir, et ils n’ont manqué à personne."
+    },
+    "e3a": {
+      "who": "z",
+      "text": "Dernier exemple, à toi. Commence par la question 1 : le prix soldé."
+    },
+    "e3q1no": {
+      "who": "z",
+      "text": "Pas encore. Calcule 15 % de 400 €, puis enlève-les.",
+      "say": "Pas encore. Calcule 15 pour cent de 400 euros, puis enlève-les."
+    },
+    "e3q160": {
+      "who": "z",
+      "text": "60 €, c’est la baisse. Le prix soldé, c’est ce qui reste.",
+      "say": "60 euros, c’est la baisse. Le prix soldé, c’est ce qui reste."
+    },
+    "e3q1ok": {
+      "who": "z",
+      "text": "340 €. Je l’épingle au tableau : c’est un résultat, il pourra servir plus loin.",
+      "say": "340 euros. Je l’épingle au tableau : c’est un résultat, il pourra servir plus loin."
+    },
+    "e3b": {
+      "who": "z",
+      "text": "J’ai fait la question 2 : 10 200 € de recette. Je l’épingle aussi. Le but, maintenant, c’est la question 3.",
+      "say": "J’ai fait la question 2 : 10 200 euros de recette. Je l’épingle aussi. Le but, maintenant, c’est la question 3."
+    },
+    "e3price": {
+      "who": "z",
+      "text": "Le prix de départ a servi à la question 1. Ici, la hausse se fait sur le prix soldé."
+    },
+    "e3pct": {
+      "who": "z",
+      "text": "La baisse est finie : elle est déjà dans le prix soldé."
+    },
+    "e3sold": {
+      "who": "z",
+      "text": "Le nombre de vélos vendus ne change pas le prix d’un vélo."
+    },
+    "e3q2": {
+      "who": "z",
+      "text": "La recette est bien un résultat, mais d’une autre question."
+    },
+    "e3inc": {
+      "who": "z",
+      "text": "Augmenter de 10 %, c’est multiplier par 1,1.",
+      "say": "Augmenter de 10 pour cent, c’est multiplier par 1 virgule 1."
+    },
+    "e3dec": {
+      "who": "z",
+      "text": "Le but parle d’une hausse, pas d’une baisse."
+    },
+    "e3near": {
+      "who": "z",
+      "text": "Le prix soldé. Le but est un prix, et c’est le prix juste avant la hausse : la moitié du chemin."
+    },
+    "e3rise": {
+      "who": "z",
+      "text": "Elle sert, mais ce n’est pas un prix. Le but est un prix : cherche la carte qui en est déjà un."
+    },
+    "e3c": {
+      "who": "z",
+      "text": "Calcule le prix final, en euros."
+    },
+    "e3no": {
+      "who": "z",
+      "text": "Pas encore. Multiplie le prix soldé par 1,1.",
+      "say": "Pas encore. Multiplie le prix soldé par 1 virgule 1."
+    },
+    "e3x440": {
+      "who": "z",
+      "text": "440 €, c’est la hausse sur le prix de départ. Ta ficelle part du prix soldé.",
+      "say": "440 euros, c’est la hausse sur le prix de départ. Ta ficelle part du prix soldé."
+    },
+    "e3x380": {
+      "who": "z",
+      "text": "Baisser de 15 % puis monter de 10 %, ce n’est pas baisser de 5 %. Pars du prix soldé.",
+      "say": "Baisser de 15 pour cent puis monter de 10 pour cent, ce n’est pas baisser de 5 pour cent. Pars du prix soldé."
+    },
+    "e3ok": {
+      "who": "z",
+      "text": "374 €. Deux données sur six ont suffi, plus un outil.",
+      "say": "374 euros. Deux données sur six ont suffi, plus un outil."
+    },
+    "k1": {
+      "who": "z",
+      "text": "Voilà ta routine Relier. Écris le but au milieu de ton brouillon."
+    },
+    "k2": {
+      "who": "z",
+      "text": "Note autour toutes les données : l’énoncé, les résultats d’avant, ce que tu sais."
+    },
+    "k3": {
+      "who": "z",
+      "text": "Relie au but celles qui servent. Les autres attendent une autre question."
+    },
+    "k4": {
+      "who": "z",
+      "text": "Commence par la donnée la plus proche du but."
+    },
+    "win": {
+      "who": "z",
+      "text": "Tu gagnes la carte Relier. Dans la prochaine leçon, la lettre T : tester."
+    }
+  },
+  "stages": [
+    {
+      "title": "La situation",
+      "beats": [
+        {
+          "scene": "show",
+          "args": {
+            "board": "bike",
+            "tangle": true
+          }
+        },
+        {
+          "wait": 400
+        },
+        {
+          "say": "hi"
+        },
+        {
+          "say": "mess",
+          "with": [
+            {
+              "scene": "tangle",
+              "args": {
+                "on": false
+              }
+            }
+          ]
+        },
+        {
+          "say": "redo"
+        },
+        {
+          "act": "tie",
+          "args": {
+            "hint": "Tire une ficelle d’un objet jusqu’au but, ou range-le au tiroir.",
+            "good": [
+              "patch",
+              "glue",
+              "lever",
+              "pump"
+            ],
+            "say": {
+              "bell": "b1bell",
+              "basket": "b1basket",
+              "glasses": "b1glasses"
+            },
+            "keep": {
+              "patch": "keep",
+              "glue": "keep",
+              "lever": "keep",
+              "pump": "keep"
+            }
+          }
+        },
+        {
+          "say": "near"
+        },
+        {
+          "act": "nearest",
+          "args": {
+            "hint": "Touche l’objet le plus proche du but.",
+            "answer": "patch",
+            "say": {
+              "patch": "b1near",
+              "*": "b1far"
+            }
+          }
+        },
+        {
+          "say": "moral"
+        },
+        {
+          "press": "Passer à un exercice de maths ›"
+        }
+      ]
+    },
+    {
+      "title": "Exemple 1 · l’échelle",
+      "beats": [
+        {
+          "scene": "show",
+          "args": {
+            "board": "ladder"
+          }
+        },
+        {
+          "wait": 400
+        },
+        {
+          "say": "e1a"
+        },
+        {
+          "act": "tie",
+          "args": {
+            "hint": "Relie au but ce qui sert ; le reste va au tiroir.",
+            "good": [
+              "len",
+              "foot",
+              "right"
+            ],
+            "say": {
+              "kg": "e1kg",
+              "wall": "e1wall"
+            },
+            "keep": {
+              "len": "keep",
+              "foot": "keep",
+              "right": "keep"
+            }
+          }
+        },
+        {
+          "say": "e1c"
+        },
+        {
+          "act": "tool",
+          "args": {
+            "hint": "Pose sur le but le bon outil de ta boîte.",
+            "answer": "pyth",
+            "say": {
+              "pyth": "e1pyth",
+              "thales": "e1thales",
+              "area": "e1area"
+            }
+          }
+        },
+        {
+          "say": "e1d"
+        },
+        {
+          "act": "sort",
+          "args": {
+            "hint": "Range chaque carte reliée dans son bac.",
+            "trays": {
+              "len": "given",
+              "foot": "given",
+              "right": "given",
+              "pyth": "known"
+            },
+            "say": {
+              "@given": "wgiven",
+              "@result": "wresult",
+              "@known": "wknown"
+            }
+          }
+        },
+        {
+          "say": "e1e"
+        },
+        {
+          "type": {
+            "label": "La hauteur, en cm :",
+            "answer": 240,
+            "wrong": "e1no",
+            "wrongs": [
+              {
+                "is": "160",
+                "say": "e1x160"
+              }
+            ],
+            "right": "e1ok"
+          }
+        },
+        {
+          "press": "La règle ›"
+        }
+      ]
+    },
+    {
+      "title": "La règle",
+      "beats": [
+        {
+          "scene": "show",
+          "args": {
+            "board": "ladder",
+            "tied": [
+              "len",
+              "foot",
+              "right"
+            ],
+            "drawer": [
+              "kg",
+              "wall"
+            ],
+            "tools": [
+              "pyth"
+            ],
+            "trays": {
+              "len": "given",
+              "foot": "given",
+              "right": "given",
+              "pyth": "known"
+            }
+          }
+        },
+        {
+          "rule": {
+            "title": "Relier : je relie les données au but",
+            "items": [
+              "Je prends chaque donnée qui sert mon but. Je laisse de côté celles qui ne sont pas liées à la solution.",
+              "Une donnée est écrite dans l’énoncé, vient d’une question d’avant, ou c’est ce que je sais : un théorème, une formule.",
+              "La donnée la plus proche du but, par sa forme ou son idée : la trouver, c’est la moitié du chemin."
+            ]
+          }
+        },
+        {
+          "reveal": 0
+        },
+        {
+          "say": "r1"
+        },
+        {
+          "reveal": 1
+        },
+        {
+          "say": "r2"
+        },
+        {
+          "reveal": 2
+        },
+        {
+          "say": "r3"
+        },
+        {
+          "press": "Un deuxième exemple ›"
+        },
+        {
+          "rule": null
+        }
+      ]
+    },
+    {
+      "title": "Exemple 2 · le train",
+      "beats": [
+        {
+          "rule": null
+        },
+        {
+          "scene": "show",
+          "args": {
+            "board": "train"
+          }
+        },
+        {
+          "wait": 400
+        },
+        {
+          "say": "e2a"
+        },
+        {
+          "act": "tie",
+          "args": {
+            "hint": "Relie au but ce qui sert ; le reste va au tiroir.",
+            "good": [
+              "dep",
+              "arr",
+              "dist"
+            ],
+            "say": {
+              "price": "e2price",
+              "cars": "e2cars"
+            },
+            "keep": {
+              "dep": "keep",
+              "arr": "keep",
+              "dist": "keep"
+            }
+          }
+        },
+        {
+          "say": "e2b"
+        },
+        {
+          "act": "tool",
+          "args": {
+            "hint": "Pose sur le but le bon outil de ta boîte.",
+            "answer": "speed",
+            "say": {
+              "speed": "e2speed",
+              "pct": "e2pct"
+            }
+          }
+        },
+        {
+          "act": "nearest",
+          "args": {
+            "hint": "Touche la carte la plus proche du but.",
+            "answer": "speed",
+            "say": {
+              "speed": "e2near",
+              "*": "e2dist"
+            }
+          }
+        },
+        {
+          "type": {
+            "label": "Durée du trajet, en minutes :",
+            "answer": 100,
+            "wrong": "e2tno",
+            "wrongs": [
+              {
+                "is": "140",
+                "say": "e2t140"
+              }
+            ],
+            "right": "e2tok"
+          }
+        },
+        {
+          "type": {
+            "label": "Vitesse moyenne, en km/h :",
+            "answer": 180,
+            "wrong": "e2vno",
+            "wrongs": [
+              {
+                "is": "3",
+                "say": "e2v3"
+              }
+            ],
+            "right": "e2vok"
+          }
+        },
+        {
+          "press": "Un dernier exemple ›"
+        }
+      ]
+    },
+    {
+      "title": "Exemple 3 · à toi",
+      "beats": [
+        {
+          "rule": null
+        },
+        {
+          "scene": "show",
+          "args": {
+            "board": "sale"
+          }
+        },
+        {
+          "wait": 400
+        },
+        {
+          "say": "e3a"
+        },
+        {
+          "type": {
+            "label": "Prix soldé, en euros :",
+            "answer": 340,
+            "wrong": "e3q1no",
+            "wrongs": [
+              {
+                "is": "60",
+                "say": "e3q160"
+              }
+            ],
+            "right": "e3q1ok"
+          }
+        },
+        {
+          "scene": "pin",
+          "args": {
+            "card": "q1"
+          }
+        },
+        {
+          "say": "e3b",
+          "with": [
+            {
+              "wait": 1500
+            },
+            {
+              "scene": "pin",
+              "args": {
+                "card": "q2"
+              }
+            }
+          ]
+        },
+        {
+          "act": "tie",
+          "args": {
+            "hint": "Relie ce qui sert la question 3 ; le reste au tiroir.",
+            "good": [
+              "q1",
+              "rise"
+            ],
+            "say": {
+              "price": "e3price",
+              "pct": "e3pct",
+              "sold": "e3sold",
+              "q2": "e3q2"
+            },
+            "keep": {
+              "q1": "keep",
+              "rise": "keep"
+            }
+          }
+        },
+        {
+          "act": "tool",
+          "args": {
+            "hint": "Pose sur le but le bon outil de ta boîte.",
+            "answer": "inc",
+            "say": {
+              "inc": "e3inc",
+              "dec": "e3dec"
+            }
+          }
+        },
+        {
+          "act": "nearest",
+          "args": {
+            "hint": "Touche la carte la plus proche du but.",
+            "answer": "q1",
+            "say": {
+              "q1": "e3near",
+              "*": "e3rise"
+            }
+          }
+        },
+        {
+          "act": "sort",
+          "args": {
+            "hint": "Range chaque carte reliée dans son bac.",
+            "trays": {
+              "q1": "result",
+              "rise": "given",
+              "inc": "known"
+            },
+            "say": {
+              "@given": "wgiven",
+              "@result": "wresult",
+              "@known": "wknown"
+            }
+          }
+        },
+        {
+          "say": "e3c"
+        },
+        {
+          "type": {
+            "label": "Prix final, en euros :",
+            "answer": 374,
+            "wrong": "e3no",
+            "wrongs": [
+              {
+                "is": "440",
+                "say": "e3x440"
+              },
+              {
+                "is": "380",
+                "say": "e3x380"
+              }
+            ],
+            "right": "e3ok"
+          }
+        },
+        {
+          "press": "Je retiens ›"
+        }
+      ]
+    },
+    {
+      "title": "Je retiens",
+      "beats": [
+        {
+          "scene": "show",
+          "args": {
+            "board": "sale",
+            "pinned": [
+              "q1",
+              "q2"
+            ],
+            "tied": [
+              "q1",
+              "rise"
+            ],
+            "drawer": [
+              "price",
+              "pct",
+              "sold",
+              "q2"
+            ],
+            "tools": [
+              "inc"
+            ],
+            "flag": "q1",
+            "trays": {
+              "q1": "result",
+              "rise": "given",
+              "inc": "known"
+            }
+          }
+        },
+        {
+          "rule": {
+            "title": "Ma routine Relier",
+            "items": [
+              "J’écris le but au milieu de mon brouillon.",
+              "Je note autour toutes les données : l’énoncé, les résultats d’avant, ce que je sais.",
+              "Je relie au but celles qui servent. Les autres attendent une autre question.",
+              "Je commence par la donnée la plus proche du but."
+            ]
+          }
+        },
+        {
+          "reveal": 0
+        },
+        {
+          "say": "k1"
+        },
+        {
+          "reveal": 1
+        },
+        {
+          "say": "k2"
+        },
+        {
+          "reveal": 2
+        },
+        {
+          "say": "k3"
+        },
+        {
+          "reveal": 3
+        },
+        {
+          "say": "k4"
+        },
+        {
+          "press": "Ma carte ›"
+        },
+        {
+          "rule": null
+        },
+        {
+          "say": "win"
+        },
+        {
+          "card": true
+        }
+      ]
+    }
+  ],
+  "card": {
+    "title": "Relier : chaque donnée a sa place",
+    "text": "Relie au but ce qui le sert. Le reste attend une autre question."
+  }
+}

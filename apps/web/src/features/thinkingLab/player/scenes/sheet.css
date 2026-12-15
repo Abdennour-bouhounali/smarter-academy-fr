@@ -1,0 +1,60 @@
+/* The scene family « sheet » (sheet.jsx): the exercise sheet of the lessons of method, in the box x 24–688,
+   y 122–716 of the 1366 × 732 stage. Ported from docs/reports/mockups/labo-lecon-scan.html (#sheet). */
+.tlp-sh{--ink:#16203d;--line:#3b6cf6;--line-d:#2a50c8;--sun:#ffd25e;--sun-d:#f2b84b;--coral:#e86fa3;--turq:#19a3a8;--leaf:#2fbf71;--plum:#7a6ff0;--soft:#5c6689;
+  position:absolute;left:24px;top:122px;width:664px;height:594px;box-sizing:border-box;background:#fffdf6;border:4px solid var(--ink);border-radius:10px 26px 26px 10px;box-shadow:0 8px 0 var(--ink);
+  padding:16px 196px 12px 26px;z-index:2;overflow:hidden;color:var(--ink);font-weight:500;user-select:none;
+  background-image:linear-gradient(90deg,transparent 464px,#f3b7c9 464px,#f3b7c9 466px,transparent 466px)}
+.tlp-sh *{box-sizing:border-box}
+.tlp-sh-still *{animation:none!important;transition:none!important}
+.tlp-sh h2{margin:0;font-size:14px;text-transform:uppercase;letter-spacing:.7px;color:var(--line)}
+.tlp-sh-en{font-size:18.5px;line-height:1.45;margin:4px 0 8px;min-height:84px;display:flex;gap:12px;align-items:center}
+.tlp-sh-fig{flex:none}
+.tlp-sh-q{position:relative;border-radius:14px;padding:11px 14px;margin-top:12px;min-height:128px;border:3px solid transparent;background:#f3f6ff;font-size:19px;line-height:1.45;transition:border-color .2s,background .2s}
+.tlp-sh-q>b{color:var(--line)}
+.tlp-sh-q>b.tlp-sh-warn,.tlp-sh-warn{color:#c9447f}
+.tlp-sh-hand{font-family:"Comic Sans MS","Segoe Print","Bradley Hand",cursive;font-size:19px;color:var(--plum);margin-top:4px;min-height:27px;white-space:nowrap;display:flex;gap:14px;align-items:center}
+.tlp-sh-hand>*{animation:tlp-sh-in .35s ease-out backwards}
+.tlp-sh-hand .ok{color:#1c9457;font-weight:700}
+.tlp-sh-hand .x{color:#9aa2c0;text-decoration:none;position:relative;display:inline-block}
+.tlp-sh-hand .x::after{content:"";position:absolute;left:-3px;right:-3px;top:52%;border-top:3px solid var(--coral);transform:rotate(-3deg);transform-origin:left center;animation:tlp-sh-strike .45s ease-out backwards}
+@keyframes tlp-sh-strike{from{transform:rotate(-3deg) scaleX(0)}}
+@keyframes tlp-sh-in{from{opacity:0;transform:translateY(6px)}}
+.tlp-sh-tag{display:inline-block;font-size:13px;font-weight:700;background:#dff7ea;color:#1c9457;border-radius:8px;padding:1px 8px;margin-left:6px;white-space:nowrap;animation:tlp-sh-pop .4s backwards}
+@keyframes tlp-sh-pop{from{opacity:0;transform:translateY(14px) scale(.85)}}
+.tlp-sh-flap{position:absolute;inset:-3px;border-radius:14px;border:3px solid var(--line);background:repeating-linear-gradient(-45deg,#dfe7ff 0 14px,#eef2ff 14px 28px);display:grid;place-items:center;
+  font:inherit;font-weight:700;font-size:17px;color:var(--line-d);transition:transform .5s cubic-bezier(.5,0,.3,1),opacity .5s;transform-origin:left center;cursor:default;padding:0}
+.tlp-sh-flap span{background:#fff;border-radius:999px;padding:4px 14px;border:2.5px solid var(--line)}
+.tlp-sh-q.open .tlp-sh-flap{transform:rotateY(88deg) translateX(-20px);opacity:0;pointer-events:none}
+.tlp-sh-flap.can{cursor:pointer;animation:tlp-sh-glow .8s ease-in-out infinite alternate}
+@keyframes tlp-sh-glow{to{box-shadow:0 0 0 6px var(--sun)}}
+.tlp-sh-w{border-radius:7px;padding:0 3px;transition:background .15s}
+.tlp-sh-w.can{background:#fff3c4;box-shadow:inset 0 -3px 0 var(--sun-d);cursor:pointer}
+.tlp-sh-w.can:hover{background:var(--sun)}
+.tlp-sh-w.hit{background:#c9f2da;box-shadow:inset 0 -3px 0 var(--leaf);font-weight:700}
+.tlp-sh-w.miss{background:#ffe3ee;box-shadow:inset 0 -3px 0 var(--coral)}
+.tlp-sh.is-questions .tlp-sh-q.can{border-color:var(--sun-d);background:#fff8dc;cursor:pointer}
+.tlp-sh.is-questions .tlp-sh-q.can:hover{border-color:var(--line)}
+.tlp-sh-q.src{border-color:var(--plum);background:#f3f0ff}
+.tlp-sh-links{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.tlp-sh-links path{fill:none;stroke:var(--plum);stroke-width:4;stroke-linecap:round;stroke-dasharray:400;stroke-dashoffset:0;animation:tlp-sh-draw .8s backwards}
+.tlp-sh-links marker path{stroke:none;fill:var(--plum);animation:none;stroke-dasharray:none}
+@keyframes tlp-sh-draw{from{stroke-dashoffset:400}}
+.tlp-sh-links text{font-size:13.5px;font-weight:700;fill:#4a3f8f}
+.tlp-sh-links rect{fill:#efeaff;stroke:var(--plum);stroke-width:2}
+.tlp-sh-links .lab{animation:tlp-sh-pop .5s .5s backwards}
+.tlp-sh-scanner{position:absolute;left:10px;right:10px;height:44px;z-index:4;cursor:ns-resize;touch-action:none}
+.tlp-sh-scanner::before{content:"";position:absolute;left:0;right:0;top:19px;height:6px;border-radius:3px;background:var(--turq);box-shadow:0 0 0 3px rgba(25,163,168,.25),0 0 22px 6px rgba(25,163,168,.5)}
+.tlp-sh-scanner b{position:absolute;right:6px;top:2px;height:40px;padding:0 14px;border-radius:999px;background:var(--turq);color:#fff;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);display:flex;align-items:center;gap:6px;font-size:15px;animation:tlp-sh-nudge .7s ease-in-out infinite alternate}
+.tlp-sh-scanner:active b{animation:none}
+@keyframes tlp-sh-nudge{to{transform:translateY(7px)}}
+/* the stool of the opening situation, in the margin */
+.tlp-sh-stool{position:absolute;left:470px;top:190px;width:182px;height:273px;overflow:visible;pointer-events:none}
+.tlp-sh-stool .leg,.tlp-sh-stool .cush,.tlp-sh-stool .shelf{transition:transform .7s cubic-bezier(.5,0,.3,1.3),opacity .4s;transform-box:fill-box;transform-origin:top center}
+.tlp-sh-stool .leg{transform:translateY(70px) rotate(18deg);opacity:.9}
+.tlp-sh-stool .cush{transform:translate(20px,-40px) rotate(12deg)}
+.tlp-sh-stool.is-legs .leg,.tlp-sh-stool.is-cushion .leg,.tlp-sh-stool.is-stuck .leg{transform:none;opacity:1}
+.tlp-sh-stool.is-cushion .cush,.tlp-sh-stool.is-stuck .cush{transform:none}
+.tlp-sh-stool.is-stuck .shelf{animation:tlp-sh-shake .35s ease-in-out 4}
+@keyframes tlp-sh-shake{50%{transform:translateX(12px)}}
+.tlp-sh-stool.is-fall .leg{transform:translateY(80px) rotate(-24deg)}
+.tlp-sh-stool.is-fall .cush{transform:translate(-40px,150px) rotate(-16deg)}

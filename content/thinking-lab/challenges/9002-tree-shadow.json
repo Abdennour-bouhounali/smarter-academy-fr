@@ -1,0 +1,558 @@
+{
+  "$schema": "../_schema/challenge.schema.json",
+  "id": "tree-shadow",
+  "number": 9002,
+  "title": "L’ombre du grand peuplier",
+  "status": "published",
+  "family": "geometry",
+  "band": "programme",
+  "summit": false,
+  "licence": "TYPE",
+  "source": "type brevet: the height of a tree from the shadows of a stick and of the tree at the same moment (parallel rays, Thalès / similar triangles); our own story and numbers",
+  "examTag": "bem",
+  "rating": 1100,
+  "track": {
+    "kind": "programme",
+    "grade": "3e",
+    "unitCode": "thales-et-triangles-semblables",
+    "unit": "Thalès et triangles semblables",
+    "title": "L’ombre du grand peuplier",
+    "tagline": "Mesurer un arbre sans y grimper"
+  },
+  "statement": "Dans le parc du collège, Inès veut connaître la hauteur du grand peuplier, où l’on ne peut pas grimper. En fin d’après-midi, elle plante verticalement un jalon de 200 cm. Elle mesure son ombre : 3 m. Au même moment, l’ombre du peuplier mesure {L} m. Le peuplier est vertical et les rayons du soleil sont parallèles.\n1) Pourquoi le jalon et le peuplier sont-ils parallèles ?\n2) Combien de fois l’ombre du peuplier est-elle plus longue que celle du jalon ?\n3) Calculer la hauteur du peuplier, en mètres.",
+  "figure": null,
+  "params": {
+    "vars": {
+      "L": [12, 18, 24]
+    }
+  },
+  "answer": {
+    "check": "integer",
+    "value": "2*{L}/3"
+  },
+  "parts": null,
+  "mistakes": [
+    {
+      "value": "{L}",
+      "reply": "Pas encore. Ce nombre, c’est la longueur de l’ombre. Le jalon a-t-il la même longueur que son ombre ?"
+    },
+    {
+      "value": "{L}-1",
+      "reply": "Pas encore. Tu as ajouté et retiré des mètres. Si le soleil descend, les ombres s’allongent : ton calcul donne-t-il encore le même peuplier ?"
+    },
+    {
+      "value": "3*{L}/2",
+      "reply": "Pas encore. Ton peuplier serait plus haut que son ombre n’est longue. Le jalon, lui, est-il plus haut que son ombre ?"
+    },
+    {
+      "value": "200*{L}/3",
+      "reply": "Pas encore. Un peuplier de cette taille dépasserait tous les immeubles. Dans quelle unité as-tu écrit chaque longueur ?"
+    }
+  ],
+  "keys": [
+    {
+      "phase": "S",
+      "text": "Première clé. La question 2 te prépare à la question 3. Qu’est-ce qu’elle t’a fait comparer ?"
+    },
+    {
+      "phase": "O",
+      "text": "Deuxième clé. Déplace le soleil. Les ombres changent, mais qu’est-ce qui reste pareil entre le jalon et le peuplier ?"
+    },
+    {
+      "phase": "R",
+      "text": "Troisième clé. Si l’ombre du peuplier est plusieurs fois plus longue que celle du jalon, que peux-tu dire de leurs hauteurs ?"
+    }
+  ],
+  "example": null,
+  "replay": [
+    {
+      "phase": "S",
+      "think": "Je lis tout : on veut une hauteur, mais on ne peut mesurer que ce qui est au sol, les ombres. Les rayons du soleil sont parallèles ; le jalon et le peuplier sont verticaux. Le jalon mesure 200 cm, soit 2 m."
+    },
+    {
+      "phase": "B",
+      "think": "Première idée : l’ombre du peuplier dépasse celle du jalon de {=L-3} m, donc le peuplier dépasserait le jalon de {=L-3} m. Mais si le soleil bouge, cette différence change, alors que le peuplier ne grandit pas. Idée abandonnée.",
+      "math": ["2 + ({L} − 3) = {=L-1} ?"]
+    },
+    {
+      "phase": "O",
+      "think": "Ce qui reste pareil quand le soleil bouge : l’ombre du peuplier contient toujours {=L/3} fois celle du jalon.",
+      "math": ["{L} ÷ 3 = {=L/3}"]
+    },
+    {
+      "phase": "M",
+      "think": "Les deux triangles « objet, ombre, rayon » ont la même forme : le grand est le petit agrandi {=L/3} fois. Égalité de Thalès : h / 2 = {L} / 3.",
+      "math": ["h / 2 = {L} / 3"]
+    },
+    {
+      "phase": "T",
+      "think": "h = 2 × {L} ÷ 3 = {=2*L/3}. Je vérifie : {=2*L/3} ÷ 2 = {=L/3}, comme {L} ÷ 3. Le peuplier mesure {=2*L/3} m.",
+      "math": ["h = 2 × {L} ÷ 3 = {=2*L/3}"]
+    }
+  ],
+  "keyMoves": [
+    "Quand le soleil bouge, les différences changent ; les rapports restent.",
+    "Objets verticaux et rayons parallèles : deux triangles de même forme.",
+    "Le grand triangle est le petit agrandi : on multiplie, on n’ajoute pas."
+  ],
+  "move": {
+    "id": "ratios-not-differences",
+    "title": "Des rapports, pas des différences"
+  },
+  "twin": null,
+  "ceiling": null,
+  "voiced": {
+    "scene": {
+      "family": "shadow",
+      "props": {
+        "stick": 200,
+        "stickShadow": 3,
+        "shadow": "{L}",
+        "who": "Inès",
+        "tree": "peuplier",
+        "park": "Le parc du collège"
+      }
+    },
+    "lines": {
+      "p1": {
+        "who": "z",
+        "text": "Voici le parc du collège. Inès voudrait connaître la hauteur du grand peuplier. Mais impossible d’y grimper."
+      },
+      "p2": {
+        "who": "z",
+        "text": "Alors elle plante un jalon bien droit dans la pelouse. Il mesure 200 centimètres."
+      },
+      "p3": {
+        "who": "z",
+        "text": "C’est la fin de l’après-midi. Les rayons du soleil arrivent tous parallèles, et chaque objet dessine son ombre sur l’herbe."
+      },
+      "p4": {
+        "who": "z",
+        "text": "Avec son décamètre, Inès mesure l’ombre du jalon : 3 mètres. Puis l’ombre du peuplier : {L} mètres."
+      },
+      "p5": {
+        "who": "z",
+        "text": "Trois questions t’attendent, comme au brevet. Lis-les toutes avant de commencer. Tu peux déplacer le soleil pour voir les ombres bouger."
+      },
+      "stop": {
+        "who": "z",
+        "text": "Les ombres changent avec le soleil. Le peuplier, lui, ne grandit pas."
+      },
+      "q1": {
+        "who": "z",
+        "text": "Question 1. Pourquoi le jalon et le peuplier sont-ils parallèles ? Choisis la justification."
+      },
+      "q1ok": {
+        "who": "z",
+        "text": "Oui. Deux droites perpendiculaires à une même droite sont parallèles."
+      },
+      "q1rays": {
+        "who": "z",
+        "text": "C’est vrai, mais cela parle des rayons. Que sais-tu du jalon et du peuplier, par rapport au sol ?"
+      },
+      "q1shadow": {
+        "who": "z",
+        "text": "Un poteau penché aurait aussi une ombre. Qu’ont-ils de particulier, tous les deux, par rapport au sol ?"
+      },
+      "q2": {
+        "who": "z",
+        "text": "Question 2. Combien de fois l’ombre du peuplier est-elle plus longue que celle du jalon ? Tape le nombre."
+      },
+      "q2diff": {
+        "who": "z",
+        "text": "Ce nombre dit de combien de mètres elle est plus longue. Combien de fois, c’est une autre question."
+      },
+      "q2mul": {
+        "who": "z",
+        "text": "Ton nombre est plus grand que l’ombre elle-même. Faut-il multiplier, ou diviser ?"
+      },
+      "q2no": {
+        "who": "z",
+        "text": "Pas encore. Combien de fois l’ombre du jalon tient-elle dans l’ombre du peuplier ?"
+      },
+      "q2ok": {
+        "who": "z",
+        "text": "Oui. L’ombre du peuplier est {=L/3} fois plus longue que celle du jalon."
+      },
+      "no": {
+        "who": "z",
+        "text": "Pas encore. Compare ton peuplier à son ombre, comme le jalon à la sienne. Ont-ils la même forme ?"
+      },
+      "repeat": {
+        "who": "z",
+        "text": "Tu m’as déjà donné cette réponse. Qu’est-ce que tu peux changer dans ta façon de chercher ?"
+      },
+      "soon": {
+        "who": "z",
+        "text": "Prends encore un moment pour chercher. Un essai lancé trop vite ne t’apprend rien."
+      },
+      "draft": {
+        "who": "z",
+        "text": "Avant de valider, écris en une phrase ce que tu as changé cette fois."
+      },
+      "tomorrow": {
+        "who": "z",
+        "text": "Trois essais sincères : tu as vraiment cherché. Laisse reposer jusqu’à demain. Sophie t’attendra."
+      }
+    },
+    "presentation": [
+      { "scene": "reset", "args": { "stick": 0, "rays": false, "shadows": false } },
+      { "wait": 400 },
+      { "scene": "mark", "args": { "what": "tree", "on": true } },
+      { "say": "p1" },
+      { "scene": "mark", "args": { "what": "tree", "on": false } },
+      {
+        "say": "p2",
+        "with": [
+          { "wait": 1200 },
+          { "scene": "show", "args": { "what": "stick" } }
+        ]
+      },
+      {
+        "say": "p3",
+        "with": [
+          { "wait": 800 },
+          { "scene": "show", "args": { "what": "rays" } },
+          { "wait": 2600 },
+          { "scene": "show", "args": { "what": "shadows" } }
+        ]
+      },
+      {
+        "say": "p4",
+        "with": [
+          { "wait": 1800 },
+          { "scene": "tape", "args": { "on": "stick" } },
+          { "wait": 1400 },
+          { "scene": "tape", "args": { "on": "tree" } }
+        ]
+      },
+      { "wait": 300 },
+      { "statement": true },
+      { "say": "p5" },
+      { "search": true }
+    ],
+    "search": {
+      "prompt": "3) Hauteur (m) :",
+      "sandbox": {
+        "title": "Déplace le soleil",
+        "done": "stop"
+      },
+      "copy": [
+        {
+          "title": "question 1",
+          "beats": [
+            { "say": "q1" },
+            {
+              "choose": [
+                { "text": "Ils sont tous les deux perpendiculaires au sol.", "ok": true, "say": "q1ok" },
+                { "text": "Les rayons du soleil sont parallèles.", "say": "q1rays" },
+                { "text": "Ils ont chacun une ombre sur l’herbe.", "say": "q1shadow" }
+              ]
+            }
+          ],
+          "keep": "1) Jalon et peuplier sont perpendiculaires au sol, donc parallèles."
+        },
+        {
+          "title": "question 2",
+          "beats": [
+            { "say": "q2" },
+            {
+              "type": {
+                "label": "L’ombre du peuplier est … fois plus longue :",
+                "answer": "{=L/3}",
+                "wrongs": [
+                  { "is": "{=L-3}", "say": "q2diff" },
+                  { "is": "{=3*L}", "say": "q2mul" }
+                ],
+                "wrong": "q2no",
+                "right": "q2ok"
+              }
+            }
+          ],
+          "keep": "2) {L} ÷ 3 = {=L/3} : l’ombre du peuplier est {=L/3} fois plus longue."
+        }
+      ],
+      "last": "question 3",
+      "replies": {
+        "generic": "no",
+        "repeat": "repeat",
+        "soon": "soon",
+        "draft": "draft",
+        "tomorrow": "tomorrow"
+      }
+    },
+    "after": {
+      "lines": {
+        "ok": {
+          "who": "z",
+          "text": "Oui, {=2*L/3} mètres. Tu as trouvé. Regarde maintenant comment une mathématicienne s’y prend."
+        },
+        "td0": {
+          "who": "z",
+          "text": "Voici Sophie. Elle est mathématicienne. Elle va résoudre ce problème en pensant tout haut. Parfois, c’est toi qui travailles."
+        },
+        "s1": {
+          "who": "s",
+          "text": "Je lis tout. On veut une hauteur, mais on ne peut mesurer que ce qui est au sol : les ombres. Et une phrase compte beaucoup : les rayons du soleil sont parallèles."
+        },
+        "t1": {
+          "who": "z",
+          "text": "Pose le décamètre sur ce qu’Inès peut mesurer. Il y a deux longueurs."
+        },
+        "t1tree": {
+          "who": "z",
+          "text": "Le peuplier, on ne peut pas y grimper. Qu’est-ce qui est posé sur l’herbe ?"
+        },
+        "t1stick": {
+          "who": "z",
+          "text": "La hauteur du jalon, Inès la connaît déjà. Mesure ce qui est sur l’herbe."
+        },
+        "s2": {
+          "who": "s",
+          "text": "3 mètres pour le jalon, {L} pour le peuplier. Le jalon mesure 200 centimètres, c’est-à-dire 2 mètres. Tout en mètres, avant de calculer."
+        },
+        "s3": {
+          "who": "s",
+          "text": "Première idée. L’ombre du peuplier dépasse celle du jalon de {=L-3} mètres. Alors le peuplier dépasse peut-être le jalon d’autant."
+        },
+        "t2": {
+          "who": "z",
+          "text": "Calcule la hauteur que donne l’idée de Sophie, en mètres."
+        },
+        "t2part": {
+          "who": "z",
+          "text": "Ça, c’est ce qu’on ajoute. Ajouté à quoi ?"
+        },
+        "t2no": {
+          "who": "z",
+          "text": "Pas encore. Pars des 2 mètres du jalon, et ajoute la différence des ombres."
+        },
+        "s4": {
+          "who": "s",
+          "text": "{=L-1} mètres. Cela semble raisonnable. Mais une idée raisonnable n’est pas une preuve."
+        },
+        "s5": {
+          "who": "s",
+          "text": "Si mon idée est juste, elle doit marcher à toute heure. Le peuplier, lui, garde sa taille quand le soleil bouge."
+        },
+        "t3": {
+          "who": "z",
+          "text": "Déplace le soleil sur ses deux autres places. Regarde la hauteur que donne l’idée de Sophie."
+        },
+        "s6": {
+          "who": "s",
+          "text": "À chaque place du soleil, mon idée donne un peuplier différent. Or le peuplier ne grandit pas avec le soleil. Mon idée est fausse."
+        },
+        "t4": {
+          "who": "z",
+          "text": "Sur le tableau, qu’est-ce qui, lui, n’a pas bougé ?"
+        },
+        "t4diff": {
+          "who": "z",
+          "text": "Regarde la ligne de l’idée : la différence a changé à chaque place."
+        },
+        "t4len": {
+          "who": "z",
+          "text": "Quand le soleil monte, cette ombre raccourcit."
+        },
+        "s7": {
+          "who": "s",
+          "text": "Voilà. Je change de question : non plus de combien, mais combien de fois. À toute heure, c’est {=L/3} fois."
+        },
+        "s8": {
+          "who": "s",
+          "text": "Le jalon et le peuplier sont parallèles, les rayons aussi. Si les deux ombres finissent au même point, j’obtiens la figure de Thalès."
+        },
+        "t5": {
+          "who": "z",
+          "text": "Plante le jalon sur l’herbe, pour que son ombre finisse exactement au bout de celle du peuplier."
+        },
+        "t5low": {
+          "who": "z",
+          "text": "Ici, le jalon est tout entier dans l’ombre du peuplier : on ne voit plus la sienne. Éloigne-le du peuplier."
+        },
+        "t5high": {
+          "who": "z",
+          "text": "Son ombre dépasse celle du peuplier. Rapproche-le du peuplier."
+        },
+        "s9": {
+          "who": "s",
+          "text": "Le sommet du jalon touche le rayon qui frôle la cime. Deux triangles emboîtés, de même forme : un petit dans un grand."
+        },
+        "s10": {
+          "who": "s",
+          "text": "Le grand triangle est le petit, agrandi. Tous ses côtés sont multipliés par le même nombre."
+        },
+        "t6": {
+          "who": "z",
+          "text": "Agrandis le petit triangle jusqu’à ce qu’il recouvre le grand. Choisis par combien multiplier."
+        },
+        "t6low": {
+          "who": "z",
+          "text": "Ton triangle est encore trop petit : il n’atteint pas la cime."
+        },
+        "t6high": {
+          "who": "z",
+          "text": "Trop grand : il dépasse le peuplier."
+        },
+        "s11": {
+          "who": "s",
+          "text": "Agrandi {=L/3} fois, il recouvre le grand. Les ombres sont multipliées par {=L/3}, et les hauteurs aussi."
+        },
+        "t7": {
+          "who": "z",
+          "text": "Calcule la hauteur du peuplier, en mètres."
+        },
+        "t7add": {
+          "who": "z",
+          "text": "C’est la hauteur de la première idée, celle que le soleil a fait tomber."
+        },
+        "t7inv": {
+          "who": "z",
+          "text": "Ce peuplier serait plus haut que son ombre n’est longue. Le jalon l’est-il ?"
+        },
+        "t7no": {
+          "who": "z",
+          "text": "Pas encore. Le jalon mesure 2 mètres, et le peuplier est {=L/3} fois plus haut."
+        },
+        "s12": {
+          "who": "s",
+          "text": "{=2*L/3} mètres. Et cette fois, le soleil peut bouger : le rapport reste le même."
+        },
+        "s13": {
+          "who": "s",
+          "text": "Je vérifie par un autre chemin, celui de la copie : l’égalité de Thalès, hauteur sur ombre."
+        },
+        "t8": {
+          "who": "z",
+          "text": "Choisis l’égalité juste. On note h la hauteur du peuplier, en mètres."
+        },
+        "t8inv": {
+          "who": "z",
+          "text": "Tu as mélangé : d’un côté une hauteur sur une ombre, de l’autre une ombre sur une hauteur."
+        },
+        "t8add": {
+          "who": "z",
+          "text": "Des différences : c’est la première idée, et le soleil l’a fait tomber."
+        },
+        "s14": {
+          "who": "s",
+          "text": "$h = 2 \\times {L} \\div 3 = {=2*L/3}$. Le même nombre par deux chemins : je suis rassurée.",
+          "say": "h égale 2 fois {L}, divisé par 3 : {=2*L/3}. Le même nombre par deux chemins : je suis rassurée."
+        },
+        "s15": {
+          "who": "s",
+          "text": "Ce que je garde : sous les mêmes rayons, on ne compare pas des différences, mais des rapports."
+        },
+        "end": {
+          "who": "z",
+          "text": "Tu gagnes la carte de Sophie : des rapports, pas des différences."
+        }
+      },
+      "solved": "ok",
+      "thoughts": [
+        "Je lis tout",
+        "Je mesure",
+        "Première idée",
+        "Je doute",
+        "Je change de question",
+        "Je calcule",
+        "Je vérifie",
+        "Je retiens"
+      ],
+      "session": [
+        { "scene": "reset", "args": { "stick": 1 } },
+        { "wait": 300 },
+        { "say": "td0" },
+        { "thought": 0 },
+        { "say": "s1" },
+        { "jot": "on mesure au sol ; rayons parallèles" },
+        { "next": true },
+        { "thought": 1 },
+        { "say": "t1" },
+        { "act": "tape", "args": { "say": { "tree": "t1tree", "stick": "t1stick" }, "right": "s2" } },
+        { "jot": "jalon 2 m · ombres : 3 m et {L} m" },
+        { "next": true },
+        { "thought": 2 },
+        { "say": "s3" },
+        { "say": "t2" },
+        {
+          "type": {
+            "label": "Hauteur selon l’idée (m) :",
+            "answer": "{=L-1}",
+            "wrongs": [{ "is": "{=L-3}", "say": "t2part" }],
+            "wrong": "t2no",
+            "right": "s4"
+          }
+        },
+        { "jot": "idée : 2 + ({L} − 3) = {=L-1} m ?", "as": "add" },
+        { "next": true },
+        { "thought": 3 },
+        { "say": "s5" },
+        { "say": "t3" },
+        { "act": "sun", "args": { "visits": 2, "idea": true, "ratio": true } },
+        { "say": "s6" },
+        { "strike": "add" },
+        { "next": true },
+        { "thought": 4 },
+        { "say": "t4" },
+        {
+          "choose": [
+            { "text": "Le nombre de fois que l’ombre du jalon tient dans celle du peuplier.", "ok": true, "say": "s7" },
+            { "text": "La différence entre les deux ombres.", "say": "t4diff" },
+            { "text": "La longueur de l’ombre du peuplier.", "say": "t4len" }
+          ]
+        },
+        { "jot": "à toute heure : {L} ÷ 3 = {=L/3} fois" },
+        { "scene": "show", "args": { "what": "idea", "on": false } },
+        { "scene": "show", "args": { "what": "ratio", "on": false } },
+        { "scene": "sun", "args": { "to": 0 } },
+        { "say": "s8" },
+        { "say": "t5" },
+        { "act": "plant", "args": { "answer": "{=L-3}", "low": "t5low", "high": "t5high", "right": "s9" } },
+        { "scene": "show", "args": { "what": "triangles" } },
+        { "jot": "Thalès : un petit triangle dans le grand" },
+        { "next": true },
+        { "thought": 5 },
+        { "say": "s10" },
+        { "say": "t6" },
+        { "act": "grow", "args": { "answer": "{=L/3}", "low": "t6low", "high": "t6high", "right": "s11" } },
+        { "say": "t7" },
+        {
+          "type": {
+            "label": "Hauteur du peuplier (m) :",
+            "answer": "{=2*L/3}",
+            "wrongs": [
+              { "is": "{=L-1}", "say": "t7add" },
+              { "is": "{=3*L/2}", "say": "t7inv" }
+            ],
+            "wrong": "t7no",
+            "right": "s12"
+          }
+        },
+        { "jot": "h = {=L/3} × 2 = {=2*L/3} m", "tone": "ok" },
+        { "next": true },
+        { "thought": 6 },
+        { "say": "s13" },
+        { "say": "t8" },
+        {
+          "choose": [
+            { "text": "$\\dfrac{h}{2} = \\dfrac{{L}}{3}$", "ok": true, "say": "s14" },
+            { "text": "$\\dfrac{h}{3} = \\dfrac{{L}}{2}$", "say": "t8inv" },
+            { "text": "$h - 2 = {L} - 3$", "say": "t8add" }
+          ]
+        },
+        { "jot": "$h \\div 2 = {L} \\div 3$ donc $h = {=2*L/3}$" },
+        { "next": true },
+        { "thought": 7 },
+        { "say": "s15" },
+        { "say": "end" },
+        { "card": true }
+      ],
+      "card": {
+        "title": "Des rapports, pas des différences",
+        "text": "Même soleil, même forme : on multiplie, on n’ajoute pas."
+      }
+    }
+  }
+}

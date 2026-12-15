@@ -39,12 +39,13 @@ const OFF = [
 ];
 
 describe('config/features.js — what has no French content yet', () => {
-  it('is frozen, one boolean per feature; only the compass is on (« Ma boussole », 2026-12-13)', () => {
+  it('is frozen, one boolean per feature; the compass (2026-12-13) and the thinking lab (2026-12-15) are on', () => {
     expect(Object.isFrozen(features)).toBe(true);
-    expect(features).toEqual({ books: false, thinkingLab: false, dailyChallenge: false, compass: true, diagnostic: false });
+    expect(features).toEqual({ books: false, thinkingLab: true, dailyChallenge: false, compass: true, diagnostic: false });
   });
 
   it.each(OFF)('$feature off: no door, no menu entry, no admin page in the menu, no public link', (row) => {
+    off.add(row.feature); // the thinking lab is ON since 2026-12-15: its off path stays tested
     const student = pathsOf(visibleDoors(studentDoors));
     const teacher = pathsOf(visibleDoors(teacherDoors));
     for (const path of row.student) expect(student, path).not.toContain(path);
@@ -60,7 +61,13 @@ describe('config/features.js — what has no French content yet', () => {
     for (const path of row.admin) expect(adminPaths(), path).toContain(path);
   });
 
+  it('the thinking lab on (2026-12-15): « Je m’entraîne » shows its riddles beside the games and the math lab', () => {
+    expect(pathsOf(visibleDoors(studentDoors))).toContain('/espace/enigmes');
+    expect(pathsOf(visibleDoors(teacherDoors))).toContain('/enseignant/enigmes');
+  });
+
   it('every door stays, opening on a page that is shown — « Je m’entraîne » opens on the games while the challenge is off', () => {
+    off.add('thinkingLab'); // what follows is the lab-off menu; the lab-on menu is the test above
     const doors = visibleDoors(studentDoors);
     expect(doors.map((door) => door.id)).toEqual(studentDoors.map((door) => door.id));
     const train = doors.find((door) => door.id === 'train');

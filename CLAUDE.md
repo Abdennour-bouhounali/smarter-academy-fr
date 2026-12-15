@@ -33,8 +33,9 @@ rebuild: read `docs/FRANCE_REBUILD_PLAN.md` FIRST — it is the programme, the d
   Monday–Friday week, euros, the books store off (`BOOKS_ENABLED`), registration closed by default, payments closed
   by default (`PaymentGate`).
 - **Done in the web**: the payment switch (`context/PaymentsContext.jsx` — nothing sells and nothing locks while
-  closed; the admin's panel « Paiement en ligne »), and `config/features.js`: books, thinking lab, daily challenge,
-  and the 6e diagnostic are OFF until their French content exists; the compass is ON since 2026-12-13 (« Ma boussole », a
+  closed; the admin's panel « Paiement en ligne »), and `config/features.js`: books, daily challenge
+  and the 6e diagnostic are OFF until their French content exists; the thinking lab « Le labo des énigmes » is ON since
+  2026-12-15; the compass is ON since 2026-12-13 (« Ma boussole », a
   playable diagnostic that ends in « Ton plan », YEAR_COMPASS.md §2 and §10).
 - **Done in the web** (2026-11-23): the whole interface is FRENCH, left to right — `i18n/locales/fr/`, `locale.js`
   (`fr-FR`, `Europe/Paris`), the kit's and the worlds' sentences, the tests, the walks' handles, names in Latin

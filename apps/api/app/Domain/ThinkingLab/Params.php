@@ -69,9 +69,44 @@ final class Params
         return ['index' => $index, 'values' => self::tupleAt($params, $index)];
     }
 
-    /** Remplit les {nom} ; `asExpression` les entoure de parenthèses (miroir de fillTemplate). */
+    /**
+     * Un nombre CALCULÉ : « {=h-2} » (miroir de `computed` dans params.js). Seul un résultat ENTIER est écrit ;
+     * illisible ou non entier : null, et le gabarit reste tel quel.
+     */
+    private static function computed(string $expr, array $values): ?string
+    {
+        $filled = preg_replace_callback('/[a-zA-Z][a-zA-Z0-9_]*/', static function ($m) use ($values) {
+            if (! array_key_exists($m[0], $values)) {
+                return $m[0];
+            }
+            $v = $values[$m[0]];
+
+            return '('.(is_float($v) ? Rational::jsNumberToString($v) : (string) $v).')';
+        }, $expr);
+        $parsed = ExpressionEvaluator::parse($filled);
+        if (! $parsed['ok']) {
+            return null;
+        }
+        $v = ExpressionEvaluator::evaluate($parsed['ast']);
+        if (is_nan($v) || is_infinite($v) || abs($v - round($v)) > 1e-9) {
+            return null;
+        }
+
+        return (string) (int) round($v);
+    }
+
+    /** Remplit les {=calcul} puis les {nom} ; `asExpression` les entoure de parenthèses (miroir de fillTemplate). */
     public static function fillTemplate(string $text, array $values, bool $asExpression = false): string
     {
+        $text = preg_replace_callback('/\{=([^{}]+)\}/', static function ($m) use ($values, $asExpression) {
+            $v = self::computed($m[1], $values);
+            if ($v === null) {
+                return $m[0];
+            }
+
+            return $asExpression ? "({$v})" : $v;
+        }, $text);
+
         return preg_replace_callback('/\{([a-zA-Z][a-zA-Z0-9_]*)\}/', static function ($m) use ($values, $asExpression) {
             if (! array_key_exists($m[1], $values)) {
                 return $m[0];

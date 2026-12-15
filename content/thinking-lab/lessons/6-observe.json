@@ -1,0 +1,958 @@
+{
+  "id": "observe",
+  "order": 6,
+  "letter": "👁",
+  "title": "J’observe",
+  "tagline": "Regarde avant de calculer",
+  "status": "published",
+  "source": "Ce n’est pas une des cinq étapes du livre « Protocole SMART » : c’est la sixième leçon, décidée par le propriétaire le 2026-12-14, tirée du contrat du labo (THINKING_LAB.md §1 : « 👁 J’observe », l’observation comme lentille dans chaque phase). Le livre écrit « J’observe que » dans ses solutions, sans en faire une étape. La règle (petits cas, ordre, ce qui se répète, conjecture à tester puis expliquer), les chaises du repas, les allumettes, le motif trompeur $n^2 + n + 11$ et les équerres des nombres impairs sont écrits à neuf pour la 3e.",
+  "scene": {
+    "family": "pattern",
+    "props": {
+      "boards": {
+        "chairs": {
+          "kind": "tables",
+          "title": "Le repas de l’immeuble",
+          "text": "Des tables carrées bout à bout. Combien de chaises autour ?",
+          "cols": [
+            1,
+            2,
+            3,
+            10
+          ],
+          "step": "table",
+          "steps": "tables",
+          "unit": "chaises",
+          "tray": "une chaise",
+          "slots": 3
+        },
+        "matches": {
+          "kind": "matches",
+          "title": "Les carrés d’allumettes",
+          "text": "Une rangée de carrés faits d’allumettes.",
+          "cols": [
+            1,
+            2,
+            3,
+            4,
+            10,
+            100
+          ],
+          "step": "carré",
+          "steps": "carrés",
+          "unit": "allumettes",
+          "tray": "une allumette",
+          "slots": 4
+        },
+        "primes": {
+          "kind": "values",
+          "title": "Un motif trompeur ?",
+          "formula": "$n^2 + n + 11$",
+          "a": 1,
+          "b": 1,
+          "c": 11,
+          "cols": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "cards": [
+            3,
+            1,
+            5,
+            2,
+            4
+          ]
+        },
+        "odd": {
+          "kind": "odd",
+          "title": "Les nombres impairs",
+          "text": "$1 + 3 + 5 + 7 + \\dots$ : chaque nombre impair est une équerre.",
+          "cols": [
+            1,
+            2,
+            3,
+            4,
+            10
+          ],
+          "step": "équerre",
+          "steps": "équerres",
+          "unit": "carreaux",
+          "tray": "l’équerre",
+          "single": true,
+          "max": 4,
+          "expr": "somme"
+        }
+      }
+    }
+  },
+  "lines": {
+    "hi": {
+      "who": "z",
+      "text": "Sixième leçon : J’observe. Aide-moi d’abord : pour le repas de l’immeuble, on met 10 tables carrées bout à bout."
+    },
+    "s1": {
+      "who": "z",
+      "text": "Une table, c’est 4 chaises. Donc 10 tables, 10 fois 4 : 40 chaises. Je les commande ?"
+    },
+    "s2": {
+      "who": "z",
+      "text": "Avant de commander, construis les petits cas. Glisse les chaises autour d’une table."
+    },
+    "miss": {
+      "who": "z",
+      "text": "Pose-la sur une place en pointillés."
+    },
+    "s3": {
+      "who": "z",
+      "text": "4 chaises pour une table. Colle une deuxième table, puis une troisième, et garnis-les."
+    },
+    "s5": {
+      "who": "z",
+      "text": "4, 6, 8. Touche, sur la figure de 3 tables, ce qu’ajoute la dernière table."
+    },
+    "s5old": {
+      "who": "z",
+      "text": "Cette chaise était déjà là avec deux tables. Cherche ce qui vient d’arriver."
+    },
+    "s5new": {
+      "who": "z",
+      "text": "Oui. Chaque table ajoute 2 chaises, une de chaque côté. Les deux chaises des bouts restent."
+    },
+    "s6": {
+      "who": "z",
+      "text": "Alors, combien de chaises pour 10 tables ?"
+    },
+    "s6x40": {
+      "who": "z",
+      "text": "40, c’est mon calcul. Mais deux tables collées n’ont pas 8 chaises : regarde la figure."
+    },
+    "s6x20": {
+      "who": "z",
+      "text": "2 chaises par table, oui. Et les deux chaises des bouts ?"
+    },
+    "s6no": {
+      "who": "z",
+      "text": "Pas encore. Chaque table donne 2 chaises, et il reste les 2 chaises des bouts."
+    },
+    "s6ok": {
+      "who": "z",
+      "text": "22. Vérifions : je construis les 10 tables."
+    },
+    "moral": {
+      "who": "z",
+      "text": "22, pas 40. J’allais commander 18 chaises de trop. Trois petits cas m’ont montré la règle."
+    },
+    "m1": {
+      "who": "z",
+      "text": "Premier exemple : une rangée de carrés en allumettes. Combien d’allumettes pour 100 carrés ? Ne compte pas : construis d’abord les petits cas, jusqu’à 4 carrés."
+    },
+    "m3": {
+      "who": "z",
+      "text": "4, 7, 10, 13. Sur la figure de 4 carrés, touche ce qui a changé."
+    },
+    "m3old": {
+      "who": "z",
+      "text": "Cette allumette était déjà là avant. Cherche ce qui vient d’arriver."
+    },
+    "m3new": {
+      "who": "z",
+      "text": "Oui. Chaque nouveau carré ajoute 3 allumettes, pas 4 : il partage un côté avec son voisin."
+    },
+    "m4": {
+      "who": "z",
+      "text": "Prévois le cas de 10 carrés, sans dessiner."
+    },
+    "m4x40": {
+      "who": "z",
+      "text": "40, c’est 4 allumettes par carré. Mais deux carrés voisins partagent une allumette."
+    },
+    "m4x30": {
+      "who": "z",
+      "text": "3 par carré, oui. Et la toute première allumette, à gauche ?"
+    },
+    "m4no": {
+      "who": "z",
+      "text": "Pas encore. Pars de 4, puis ajoute 3 pour chaque carré de plus."
+    },
+    "m4ok": {
+      "who": "z",
+      "text": "31. Le monde va vérifier : je construis les 10 carrés."
+    },
+    "m5": {
+      "who": "z",
+      "text": "Le compte donne bien 31. Et pour 100 carrés ?"
+    },
+    "m5x300": {
+      "who": "z",
+      "text": "3 fois 100, c’est 300. Il manque l’allumette de départ."
+    },
+    "m5no": {
+      "who": "z",
+      "text": "Pas encore. Une allumette de départ, puis 3 par carré."
+    },
+    "m5ok": {
+      "who": "z",
+      "text": "301. Je lance la construction rapide."
+    },
+    "m6": {
+      "who": "z",
+      "text": "Le monde confirme. Mais pourquoi $3n + 1$ ? Explique-le avec la figure.",
+      "say": "Le monde confirme. Mais pourquoi trois n plus un ? Explique-le avec la figure."
+    },
+    "m6ok": {
+      "who": "z",
+      "text": "Voilà une raison tirée de la figure. Pour $n$ carrés, il faut $3n + 1$ allumettes.",
+      "say": "Voilà une raison tirée de la figure. Pour n carrés, il faut trois n plus une allumettes."
+    },
+    "m6seen": {
+      "who": "z",
+      "text": "Ça, c’est ce qu’on a vu, pas pourquoi. Qu’est-ce qui, dans la figure, ajoute 3 ?"
+    },
+    "m6test": {
+      "who": "z",
+      "text": "Deux tests rassurent, mais ce n’est pas une raison. Cherche dans la figure."
+    },
+    "r1": {
+      "who": "z",
+      "text": "Voici la règle. Avant de calculer, regarde. Essaie les petits cas, 1, 2, 3, et range-les dans l’ordre."
+    },
+    "r2": {
+      "who": "z",
+      "text": "Puis cherche ce qui se répète et ce qui change. Ici, chaque carré ajoutait 3 allumettes."
+    },
+    "r3": {
+      "who": "z",
+      "text": "Attention : un motif vu n’est pas encore prouvé. C’est une conjecture. Teste-la sur un nouveau cas, puis explique pourquoi elle marche."
+    },
+    "p1": {
+      "who": "z",
+      "text": "Deuxième exemple. J’ai trouvé un motif magique : $n^2 + n + 11$ donne toujours un nombre premier.",
+      "say": "Deuxième exemple. J’ai trouvé un motif magique : n au carré, plus n, plus 11, donne toujours un nombre premier."
+    },
+    "p2": {
+      "who": "z",
+      "text": "J’ai calculé les premiers cas sur des fiches, mais elles sont en vrac. Range-les dans le tableau."
+    },
+    "p2wrong": {
+      "who": "z",
+      "text": "Cette fiche n’est pas pour cette colonne. Lis le $n$ écrit dessus.",
+      "say": "Cette fiche n’est pas pour cette colonne. Lis le n écrit dessus."
+    },
+    "p3": {
+      "who": "z",
+      "text": "13, 17, 23, 31, 41 : tous premiers. Teste les cas suivants : touche les cases de 6 à 9."
+    },
+    "p4": {
+      "who": "z",
+      "text": "53, 67, 83, 101 : encore premiers. Neuf cas sur neuf ! Alors, c’est prouvé ?"
+    },
+    "p4ok": {
+      "who": "z",
+      "text": "Exact. Neuf cas ne font qu’une conjecture. Testons un nouveau cas."
+    },
+    "p4yes": {
+      "who": "z",
+      "text": "Neuf cas, c’est beaucoup. Mais qui te dit que le dixième suit ?"
+    },
+    "p4gap": {
+      "who": "z",
+      "text": "Les écarts disent comment le nombre grandit, pas pourquoi il serait premier."
+    },
+    "p5": {
+      "who": "z",
+      "text": "Calcule le cas $n = 10$.",
+      "say": "Calcule le cas n égal 10."
+    },
+    "p5x41": {
+      "who": "z",
+      "text": "41, c’est comme si $10^2$ valait 20. Mais $10^2$, c’est 10 fois 10.",
+      "say": "41, c’est comme si 10 au carré valait 20. Mais 10 au carré, c’est 10 fois 10."
+    },
+    "p5no": {
+      "who": "z",
+      "text": "Pas encore. $10^2$ vaut 100. Ajoute 10, puis 11.",
+      "say": "Pas encore. 10 au carré vaut 100. Ajoute 10, puis 11."
+    },
+    "p5ok": {
+      "who": "z",
+      "text": "121. Regarde ses 121 points se ranger."
+    },
+    "p6": {
+      "who": "z",
+      "text": "Un carré de 11 sur 11 : 121 est égal à 11 fois 11. Il n’est pas premier. Le motif est cassé."
+    },
+    "p7": {
+      "who": "z",
+      "text": "Et on voit pourquoi : pour $n = 10$, $n^2 + n = 10 \\times 11$. Plus 11, cela fait $11 \\times 11$.",
+      "say": "Et on voit pourquoi : pour n égal 10, n au carré plus n, c’est 10 fois 11. Plus 11, cela fait 11 fois 11."
+    },
+    "o1": {
+      "who": "z",
+      "text": "Dernier exemple, à toi. Additionne les nombres impairs : 1, puis 1 plus 3, puis 1 plus 3 plus 5. Chaque nombre impair est une équerre de carreaux."
+    },
+    "o2": {
+      "who": "z",
+      "text": "Pose les équerres une par une : 1 carreau, puis 3, puis 5, puis 7."
+    },
+    "o4": {
+      "who": "z",
+      "text": "1, 4, 9, 16. Que vois-tu ?"
+    },
+    "o4ok": {
+      "who": "z",
+      "text": "Oui. Chaque équerre borde la figure, et la figure reste un carré."
+    },
+    "o4even": {
+      "who": "z",
+      "text": "1 et 9 sont impairs. Regarde plutôt la forme que prend la figure."
+    },
+    "o5": {
+      "who": "z",
+      "text": "Alors, sans tout additionner : combien font les 10 premiers nombres impairs ?"
+    },
+    "o5x19": {
+      "who": "z",
+      "text": "19 est le dixième nombre impair, la dernière équerre. On veut la somme de toutes."
+    },
+    "o5no": {
+      "who": "z",
+      "text": "Pas encore. 10 équerres font un carré de 10 carreaux de côté."
+    },
+    "o5ok": {
+      "who": "z",
+      "text": "100. Je pose les 10 équerres pour vérifier."
+    },
+    "o6": {
+      "who": "z",
+      "text": "100 carreaux. Pourquoi est-ce vrai pour tous les cas ?"
+    },
+    "o6ok": {
+      "who": "z",
+      "text": "C’est une preuve faite avec les pièces. La somme des $n$ premiers nombres impairs vaut $n^2$.",
+      "say": "C’est une preuve faite avec les pièces. La somme des n premiers nombres impairs vaut n au carré."
+    },
+    "o6seen": {
+      "who": "z",
+      "text": "Quatre cas vus, c’est une conjecture. Souviens-toi du motif trompeur."
+    },
+    "k1": {
+      "who": "z",
+      "text": "Voilà ta routine J’observe. J’essaie les petits cas, et je les range dans un tableau, dans l’ordre."
+    },
+    "k3": {
+      "who": "z",
+      "text": "Je cherche ce qui se répète et ce qui change. Puis je teste sur un nouveau cas, et j’explique pourquoi."
+    },
+    "win": {
+      "who": "z",
+      "text": "Tu gagnes la carte J’observe. Regarder les petits cas t’aidera à chaque étape de la méthode."
+    }
+  },
+  "stages": [
+    {
+      "title": "La situation",
+      "beats": [
+        {
+          "scene": "show",
+          "args": {
+            "board": "chairs"
+          }
+        },
+        {
+          "wait": 400
+        },
+        {
+          "say": "hi"
+        },
+        {
+          "say": "s1"
+        },
+        {
+          "jot": "Zéro : 10 tables × 4 = 40 chaises ?",
+          "as": "z40"
+        },
+        {
+          "say": "s2"
+        },
+        {
+          "act": "build",
+          "args": {
+            "n": 1,
+            "hint": "Glisse une chaise sur chaque place en pointillés.",
+            "say": {
+              "miss": "miss"
+            }
+          }
+        },
+        {
+          "say": "s3"
+        },
+        {
+          "act": "build",
+          "args": {
+            "n": 2,
+            "hint": "Garnis la deuxième table.",
+            "say": {
+              "miss": "miss"
+            }
+          }
+        },
+        {
+          "act": "build",
+          "args": {
+            "n": 3,
+            "hint": "Garnis la troisième table.",
+            "say": {
+              "miss": "miss"
+            }
+          }
+        },
+        {
+          "say": "s5"
+        },
+        {
+          "act": "mark",
+          "args": {
+            "n": 3,
+            "hint": "Touche une chaise ajoutée par la troisième table.",
+            "say": {
+              "new": "s5new",
+              "old": "s5old"
+            }
+          }
+        },
+        {
+          "say": "s6"
+        },
+        {
+          "type": {
+            "label": "Pour 10 tables :",
+            "answer": 22,
+            "wrong": "s6no",
+            "wrongs": [
+              {
+                "is": "40",
+                "say": "s6x40"
+              },
+              {
+                "is": "20",
+                "say": "s6x20"
+              }
+            ],
+            "right": "s6ok"
+          }
+        },
+        {
+          "scene": "far",
+          "args": {
+            "n": 10
+          }
+        },
+        {
+          "strike": "z40"
+        },
+        {
+          "jot": "10 tables : $2 \\times 10 + 2 = 22$ chaises",
+          "tone": "ok"
+        },
+        {
+          "say": "moral"
+        },
+        {
+          "press": "Passer aux allumettes ›"
+        }
+      ]
+    },
+    {
+      "title": "Exemple 1 · allumettes",
+      "beats": [
+        {
+          "scene": "show",
+          "args": {
+            "board": "matches",
+            "panels": [
+              1
+            ],
+            "counts": [
+              1
+            ]
+          }
+        },
+        {
+          "wait": 400
+        },
+        {
+          "say": "m1"
+        },
+        {
+          "act": "grow",
+          "args": {
+            "upto": 4,
+            "hint": "Appuie sur « Construis l’étape suivante »."
+          }
+        },
+        {
+          "say": "m3"
+        },
+        {
+          "act": "mark",
+          "args": {
+            "n": 4,
+            "hint": "Touche une allumette ajoutée par le quatrième carré.",
+            "say": {
+              "new": "m3new",
+              "old": "m3old"
+            }
+          }
+        },
+        {
+          "say": "m4"
+        },
+        {
+          "type": {
+            "label": "Pour 10 carrés :",
+            "answer": 31,
+            "wrong": "m4no",
+            "wrongs": [
+              {
+                "is": "40",
+                "say": "m4x40"
+              },
+              {
+                "is": "30",
+                "say": "m4x30"
+              }
+            ],
+            "right": "m4ok"
+          }
+        },
+        {
+          "scene": "far",
+          "args": {
+            "n": 10
+          }
+        },
+        {
+          "say": "m5"
+        },
+        {
+          "type": {
+            "label": "Pour 100 carrés :",
+            "answer": 301,
+            "wrong": "m5no",
+            "wrongs": [
+              {
+                "is": "300",
+                "say": "m5x300"
+              }
+            ],
+            "right": "m5ok"
+          }
+        },
+        {
+          "scene": "far",
+          "args": {
+            "n": 100
+          }
+        },
+        {
+          "say": "m6"
+        },
+        {
+          "choose": [
+            {
+              "text": "Une allumette au départ, puis chaque carré en ajoute 3.",
+              "ok": true,
+              "say": "m6ok"
+            },
+            {
+              "text": "Parce que 4, 7, 10, 13 augmentent de 3.",
+              "say": "m6seen"
+            },
+            {
+              "text": "Parce que ça a marché pour 10 et pour 100.",
+              "say": "m6test"
+            }
+          ]
+        },
+        {
+          "jot": "$n$ carrés : $3n + 1$ allumettes (1 au départ, puis 3 par carré)",
+          "tone": "ok"
+        },
+        {
+          "press": "La règle ›"
+        }
+      ]
+    },
+    {
+      "title": "La règle",
+      "beats": [
+        {
+          "scene": "show",
+          "args": {
+            "board": "matches",
+            "panels": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "counts": [
+              1,
+              2,
+              3,
+              4,
+              10,
+              100
+            ],
+            "glow": [
+              4
+            ]
+          }
+        },
+        {
+          "rule": {
+            "title": "J’observe : je regarde avant de calculer",
+            "items": [
+              "Avant de calculer, regarde : essaie les petits cas, 1, 2, 3, et range-les dans l’ordre.",
+              "Cherche ce qui se répète et ce qui change d’un cas au suivant.",
+              "Un motif vu n’est qu’une conjecture : teste-le sur un nouveau cas, puis explique pourquoi il marche."
+            ]
+          }
+        },
+        {
+          "reveal": 0
+        },
+        {
+          "say": "r1"
+        },
+        {
+          "reveal": 1
+        },
+        {
+          "say": "r2"
+        },
+        {
+          "reveal": 2
+        },
+        {
+          "say": "r3"
+        },
+        {
+          "press": "Un deuxième exemple ›"
+        },
+        {
+          "rule": null
+        }
+      ]
+    },
+    {
+      "title": "Exemple 2 · le piège",
+      "beats": [
+        {
+          "rule": null
+        },
+        {
+          "scene": "show",
+          "args": {
+            "board": "primes"
+          }
+        },
+        {
+          "wait": 400
+        },
+        {
+          "say": "p1"
+        },
+        {
+          "say": "p2"
+        },
+        {
+          "act": "order",
+          "args": {
+            "hint": "Glisse chaque fiche dans la colonne de son n.",
+            "say": {
+              "wrong": "p2wrong"
+            }
+          }
+        },
+        {
+          "say": "p3"
+        },
+        {
+          "act": "try",
+          "args": {
+            "cells": [
+              6,
+              7,
+              8,
+              9
+            ],
+            "hint": "Touche les cases de n = 6 à n = 9."
+          }
+        },
+        {
+          "say": "p4"
+        },
+        {
+          "choose": [
+            {
+              "text": "Non : neuf cas ne prouvent pas tous les cas.",
+              "ok": true,
+              "say": "p4ok"
+            },
+            {
+              "text": "Oui : neuf cas sur neuf, c’est assez.",
+              "say": "p4yes"
+            },
+            {
+              "text": "Oui, car les écarts 4, 6, 8, 10 suivent une règle.",
+              "say": "p4gap"
+            }
+          ]
+        },
+        {
+          "say": "p5"
+        },
+        {
+          "type": {
+            "label": "$10^2 + 10 + 11 =$",
+            "answer": 121,
+            "wrong": "p5no",
+            "wrongs": [
+              {
+                "is": "41",
+                "say": "p5x41"
+              }
+            ],
+            "right": "p5ok"
+          }
+        },
+        {
+          "scene": "cell",
+          "args": {
+            "n": 10
+          }
+        },
+        {
+          "scene": "dots",
+          "args": {
+            "n": 10
+          }
+        },
+        {
+          "say": "p6"
+        },
+        {
+          "say": "p7"
+        },
+        {
+          "jot": "Neuf cas vrais ne prouvent rien : $n = 10$ donne $121 = 11 \\times 11$."
+        },
+        {
+          "press": "Un dernier exemple ›"
+        }
+      ]
+    },
+    {
+      "title": "Exemple 3 · à toi",
+      "beats": [
+        {
+          "rule": null
+        },
+        {
+          "scene": "show",
+          "args": {
+            "board": "odd"
+          }
+        },
+        {
+          "wait": 400
+        },
+        {
+          "say": "o1"
+        },
+        {
+          "say": "o2"
+        },
+        {
+          "act": "build",
+          "args": {
+            "n": 1,
+            "hint": "Pose la première équerre : un carreau.",
+            "say": {
+              "miss": "miss"
+            }
+          }
+        },
+        {
+          "act": "build",
+          "args": {
+            "n": 2,
+            "hint": "Pose l’équerre de 3 carreaux.",
+            "say": {
+              "miss": "miss"
+            }
+          }
+        },
+        {
+          "act": "build",
+          "args": {
+            "n": 3,
+            "hint": "Pose l’équerre de 5 carreaux.",
+            "say": {
+              "miss": "miss"
+            }
+          }
+        },
+        {
+          "act": "build",
+          "args": {
+            "n": 4,
+            "hint": "Pose l’équerre de 7 carreaux.",
+            "say": {
+              "miss": "miss"
+            }
+          }
+        },
+        {
+          "say": "o4"
+        },
+        {
+          "choose": [
+            {
+              "text": "Des carrés : $1 = 1^2$, $4 = 2^2$, $9 = 3^2$, $16 = 4^2$.",
+              "ok": true,
+              "say": "o4ok"
+            },
+            {
+              "text": "Des nombres pairs.",
+              "say": "o4even"
+            }
+          ]
+        },
+        {
+          "say": "o5"
+        },
+        {
+          "type": {
+            "label": "$1 + 3 + 5 + \\dots + 19 =$",
+            "answer": 100,
+            "wrong": "o5no",
+            "wrongs": [
+              {
+                "is": "19",
+                "say": "o5x19"
+              }
+            ],
+            "right": "o5ok"
+          }
+        },
+        {
+          "scene": "far",
+          "args": {
+            "n": 10
+          }
+        },
+        {
+          "say": "o6"
+        },
+        {
+          "choose": [
+            {
+              "text": "Chaque équerre borde le carré d’avant : $n$ équerres font un carré de côté $n$.",
+              "ok": true,
+              "say": "o6ok"
+            },
+            {
+              "text": "Parce que c’était vrai pour 1, 2, 3 et 4.",
+              "say": "o6seen"
+            }
+          ]
+        },
+        {
+          "jot": "$1 + 3 + 5 + \\dots$ : $n$ équerres font $n^2$ carreaux.",
+          "tone": "ok"
+        },
+        {
+          "press": "Je retiens ›"
+        }
+      ]
+    },
+    {
+      "title": "Je retiens",
+      "beats": [
+        {
+          "scene": "show",
+          "args": {
+            "board": "odd",
+            "panels": [
+              4
+            ],
+            "counts": [
+              1,
+              2,
+              3,
+              4,
+              10
+            ],
+            "far": 10
+          }
+        },
+        {
+          "rule": {
+            "title": "Ma routine J’observe",
+            "items": [
+              "J’essaie les petits cas : 1, 2, 3.",
+              "Je les range dans un tableau, dans l’ordre.",
+              "Je cherche ce qui se répète et ce qui change.",
+              "Je teste sur un nouveau cas, puis j’explique pourquoi."
+            ]
+          }
+        },
+        {
+          "reveal": 0
+        },
+        {
+          "reveal": 1
+        },
+        {
+          "say": "k1"
+        },
+        {
+          "reveal": 2
+        },
+        {
+          "reveal": 3
+        },
+        {
+          "say": "k3"
+        },
+        {
+          "press": "Ma carte ›"
+        },
+        {
+          "rule": null
+        },
+        {
+          "say": "win"
+        },
+        {
+          "card": true
+        }
+      ]
+    }
+  ],
+  "card": {
+    "title": "Observer : les petits cas d’abord",
+    "text": "Essaie 1, 2, 3, range-les, cherche le motif. Puis teste un nouveau cas et explique."
+  }
+}

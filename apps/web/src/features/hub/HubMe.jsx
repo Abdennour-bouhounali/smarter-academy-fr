@@ -29,6 +29,12 @@ const T = {
   week: 'Ma semaine',
   weekLine: (days, time) => `${days} jour${s(days)} travaillé${s(days)}${time ? `, ${time}` : ''}`,
   zero: 'Tout ce que tu as gagné est rangé ici.',
+  // « Le labo des énigmes » (only while the lab is on): the cards of the mathematician he won there
+  cards: 'Mes cartes du mathématicien',
+  cardCount: (n) => `${n} carte${s(n)}`,
+  lastCards: 'Dernières :',
+  noCard: 'Finis une leçon de méthode ou un défi : tu gagnes une carte.',
+  toLab: 'Voir le labo des énigmes ›',
   doors: {
     progression: { name: 'Ma progression', line: 'Ce que tu maîtrises, ce qu’il reste à travailler.' },
     cahier: { name: 'Mon cahier', line: 'Tes notes, tes erreurs, tes questions.' },
@@ -57,8 +63,10 @@ const DOOR_AT = [
  * @param {{ icon: string, title: string, done: boolean }[]} medals  a picture per lesson finished, then in progress
  * @param {{ days: { label: string, worked: boolean, ahead: boolean }[], activeDays: number, time: string }|null} week
  * @param {{ id: 'progression'|'cahier'|'classe'|'compte', to: string, tag?: string }[]} doors
+ * @param {{ from: string, title: string }[]|null} cards  the lab's « cartes du mathématicien » he won, in the order the
+ *   lab lists them; null — the lab is off, or its answer has not come (or failed): no block at all
  */
-export default function HubMe({ name, classLine, xp, counts, medals = [], week = null, doors = [] }) {
+export default function HubMe({ name, classLine, xp, counts, medals = [], week = null, doors = [], cards = null }) {
   const scene = useMemo(() => roomScene(0), []);
   const lvl = levelOf(xp);
   const [toNext, forLevel] = T.toNext(xp, lvl.next, lvl.level + 1);
@@ -170,8 +178,35 @@ export default function HubMe({ name, classLine, xp, counts, medals = [], week =
           </Link>
         );
       })}
+      {Array.isArray(cards) && (
+        <div className="hb-card hb-labcards hb-pop" style={{ '--d': 600 }} data-hub-lab-cards={cards.length}>
+          <div className="hb-lc-top">
+            <h3>{T.cards}</h3>
+            <span className="hb-tg hb-p" data-hub-lab-count>
+              {T.cardCount(cards.length)}
+            </span>
+          </div>
+          {cards.length > 0 ? (
+            <p className="hb-lc-last" data-hub-lab-last>
+              <span className="hb-mut">{T.lastCards}</span>{' '}
+              {cards
+                .slice(-3)
+                .reverse()
+                .map((card) => card.title)
+                .join(' · ')}
+            </p>
+          ) : (
+            <p className="hb-lc-last hb-mut" data-hub-lab-none>
+              {T.noCard}
+            </p>
+          )}
+          <Link to="/espace/enigmes" className="hb-lc-go" data-hub-lab-link>
+            {T.toLab}
+          </Link>
+        </div>
+      )}
       <Zero className="hb-z-moi" wave />
-      <div className="hb-bubble hb-b-moi hb-pop" style={{ '--d': 1300 }}>
+      <div className={`hb-bubble hb-b-moi hb-pop${Array.isArray(cards) ? ' hb-b-moi-lab' : ''}`} style={{ '--d': 1300 }}>
         {T.zero}
       </div>
     </HubStage>

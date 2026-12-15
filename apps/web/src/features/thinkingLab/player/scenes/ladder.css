@@ -1,0 +1,57 @@
+/* THE SCENE FAMILY « ladder » (scenes/ladder.jsx): a ladder leaned against the school's wall, its angle with the
+   ground and the safety band. Every class starts with `tlp-ld-`; the shared pieces (.tlp-card, .tlp-btn, .tlp-play)
+   come from player.css. Margins and paddings are written explicitly (never left to a reset). */
+.tlp-ld-sky{position:absolute;inset:0;margin:0;padding:0;background:linear-gradient(#e4e0ff,#ffeadb 62%,#f7ecdf)}
+.tlp-ld-yard{position:absolute;left:18px;top:76px;width:396px;height:640px;margin:0;padding:0;border-radius:26px;border:4px solid var(--ink);box-shadow:0 8px 0 var(--ink);background:#f6f1ff;overflow:hidden;z-index:2}
+.tlp-ld-yard>svg{display:block;width:100%;height:100%;margin:0;padding:0}
+.tlp-ld-yard text{font-family:inherit}
+.tlp-ld-in{animation:tlp-ld-drop .5s cubic-bezier(.3,1.5,.5,1) backwards}
+@keyframes tlp-ld-drop{from{transform:translateY(-60px);opacity:0}}
+.tlp-ld-glow{stroke:transparent;stroke-width:16;stroke-linecap:round}
+.tlp-ld-side line{stroke:#3b6cf6;stroke-width:3;stroke-dasharray:8 6}
+.tlp-ld-corner circle{fill:#fff;stroke:#3b6cf6;stroke-width:3}
+.tlp-ld-arc .fill{fill:#d8e3ff;opacity:.75}
+.tlp-ld-arc .line{fill:none;stroke:#3b6cf6;stroke-width:3.5}
+.tlp-ld-arc .chip{fill:#fff;stroke:#3b6cf6;stroke-width:2.5}
+.tlp-ld-arc .val{fill:#16203d}
+.tlp-ld-arc.is-in .fill{fill:#c9f2d9}.tlp-ld-arc.is-in .line,.tlp-ld-arc.is-in .chip{stroke:#2fbf71}
+.tlp-ld-arc.is-out .fill{fill:#ffe0c2}.tlp-ld-arc.is-out .line,.tlp-ld-arc.is-out .chip{stroke:#f08a24}
+.tlp-ld-band path{fill:#2fbf71;opacity:.22;stroke:#2fbf71;stroke-width:2;stroke-dasharray:5 4}
+.tlp-ld-pill rect{fill:#fff;stroke:#3b6cf6}
+.tlp-ld-pill text{fill:#16203d}
+.tlp-ld-pill.is-in rect{fill:#e6f9ee;stroke:#2fbf71}
+.tlp-ld-pill.is-out rect{fill:#fff0e0;stroke:#f08a24}
+.tlp-ld-letters text{font-size:18px;font-weight:700;fill:#16203d}
+.tlp-ld-roles text{font-size:13px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.tlp-ld-roles .hyp{fill:#7a6ff0}.tlp-ld-roles .adj{fill:#2a50c8}.tlp-ld-roles .opp{fill:#b8386f}
+.tlp-ld-caps rect,.tlp-ld-dist rect{fill:#fff;stroke:#3b6cf6;stroke-width:2.5}
+.tlp-ld-caps text,.tlp-ld-dist text{font-size:14px;font-weight:700;fill:#16203d}
+.tlp-ld-dist path{stroke:#3b6cf6;stroke-width:2.5;fill:none}
+.tlp-ld-caps,.tlp-ld-dist,.tlp-ld-rule,.tlp-ld-pill{animation:tlp-pop .5s backwards}
+.tlp-ld-rule .capb{font-size:14px;font-weight:700;fill:#16203d}
+.tlp-ld-rule .cap{font-size:12px;fill:#5c6689}
+.tlp-ld-rule .g{fill:#2fbf71;opacity:.6}.tlp-ld-rule .o{fill:#f08a24;opacity:.6}
+.tlp-ld-tick{fill:#3b6cf6}.tlp-ld-tick.on{fill:#ffd25e;stroke:#16203d;stroke-width:1.5}
+/* marked: it pulses; his wrong touch: coral; his right touch: green */
+.tlp-ld-yard .is-marked{animation:tlp-pulse .7s ease-in-out infinite alternate}
+.tlp-ld-side.is-wrong line,.tlp-ld-ladder.is-wrong .tlp-ld-glow{stroke:#e86fa3;stroke-dasharray:none;stroke-width:8}
+.tlp-ld-side.is-right line{stroke:#2fbf71;stroke-dasharray:none;stroke-width:7}
+.tlp-ld-ladder.is-right .tlp-ld-glow{stroke:#2fbf71;opacity:.5}
+.tlp-ld-arc.is-wrong .chip,.tlp-ld-corner.is-wrong circle{stroke:#e86fa3;stroke-width:4}
+.tlp-ld-arc.is-right .chip{stroke:#2fbf71;stroke-width:4}
+/* what he may touch */
+.tlp-ld-hit{stroke:#ffd25e;stroke-opacity:.35;stroke-width:26;stroke-linecap:round;cursor:pointer;pointer-events:stroke;animation:tlp-pulse .9s ease-in-out infinite alternate}
+.tlp-ld-hit:hover{stroke-opacity:.7;animation:none}
+.tlp-ld-hitc{fill:#ffd25e;fill-opacity:.35;stroke:#16203d;stroke-width:2;stroke-dasharray:4 4;cursor:pointer;pointer-events:all}
+.tlp-ld-hitc:hover{fill-opacity:.7}
+.tlp-ld-who{transform-box:fill-box;transform-origin:bottom center}
+.tlp-ld-who.hop{animation:tlp-ld-hop .45s ease-out}
+@keyframes tlp-ld-hop{40%{transform:translateY(-10px)}}
+.tlp-ld-win{transition:opacity .4s}
+.tlp-ld-ctl{position:absolute;left:12px;right:12px;top:56px;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;z-index:2}
+.tlp .tlp-ld-num,.tlp .tlp-ld-try{height:38px;margin:0;padding:0 10px;border-radius:12px;background:#fff;border:3px solid var(--line);box-shadow:0 3px 0 var(--line);font-weight:700;font-size:15px;text-align:center;white-space:nowrap;transition:transform .12s}
+.tlp-ld-num:hover,.tlp-ld-try:hover{transform:translateY(-2px);background:#fff6d6}
+.tlp .tlp-ld-num.on,.tlp .tlp-ld-try.on{background:var(--sun);border-color:var(--line-d)}
+.tlp .tlp-ld-try[disabled]{opacity:.45;pointer-events:none}
+.tlp-play .row .tlp-ld-try{flex:1 1 0;min-width:0;padding:0 4px;font-size:14px}
+.tlp .tlp-ld-back{height:38px;margin:0;padding:0 12px;flex:none}

@@ -1,0 +1,50 @@
+/* THE SCENE FAMILY « hall » (scenes/hall.jsx): a concert hall seen from above, its seats, the ticket desk and the
+   till. Every class starts with `tlp-hl-`; the shared pieces (.tlp-card, .tlp-btn, .tlp-play) come from player.css.
+   Margins and paddings are written explicitly (never left to a reset). */
+.tlp-hl-sky{position:absolute;inset:0;margin:0;padding:0;background:linear-gradient(#e4e0ff,#ffeadb 62%,#f7ecdf)}
+.tlp-hl-hall{position:absolute;left:18px;top:76px;width:396px;height:640px;margin:0;padding:0;border-radius:26px;border:4px solid var(--ink);box-shadow:0 8px 0 var(--ink);background:#f7f5ff;overflow:hidden;z-index:2;box-sizing:border-box}
+.tlp-hl-hall>svg{display:block;width:388px;height:632px;margin:0;padding:0}
+.tlp-hl-hall text{font-family:inherit}
+
+/* the seats: empty · sold (price unknown) · low price · high price */
+.tlp-hl-seat{transform-box:fill-box;transform-origin:center}
+.tlp-hl-seat rect{stroke-width:1.6}
+.tlp-hl-seat.empty rect{fill:#fff;stroke:#c9d3f2;stroke-dasharray:3 2}
+.tlp-hl-seat.sold rect{fill:#ece8ff;stroke:#8f86f0}
+.tlp-hl-seat.low rect{fill:#d8e3ff;stroke:#3b6cf6}
+.tlp-hl-seat.high rect{fill:#3b6cf6;stroke:#2a50c8}
+.tlp-hl-seat.high .back{fill:#2a50c8}
+.tlp-hl-seat.pop{animation:tlp-hl-pop .45s cubic-bezier(.3,1.6,.5,1) backwards}
+@keyframes tlp-hl-pop{from{transform:scale(.3);opacity:0}}
+.tlp-hl-seat.is-bad{animation:tlp-hl-shake .4s}
+@keyframes tlp-hl-shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.tlp-hl-seat.is-marked rect,.tlp-hl-desk.is-marked .tag,.tlp-hl-till.is-marked rect,.tlp-hl-receipt.is-marked path,.tlp-hl-gap.is-marked rect{animation:tlp-pulse .7s ease-in-out infinite alternate}
+
+/* the stage: two notes float while the hall is full */
+.tlp-hl-stage .note{transform-box:fill-box;transform-origin:center;opacity:.35}
+.tlp-hl-stage.live .note{opacity:1;animation:tlp-hl-note 1.6s ease-in-out infinite}
+.tlp-hl-stage.live .note.n2{animation-delay:.8s}
+@keyframes tlp-hl-note{50%{transform:translateY(-5px) rotate(-8deg)}}
+
+/* the till */
+.tlp-hl-digits.bump{animation:tlp-hl-bump .35s ease-out}
+@keyframes tlp-hl-bump{40%{opacity:.4}}
+.tlp-hl-gain{animation:tlp-hl-gain 1.1s ease-out forwards}
+@keyframes tlp-hl-gain{from{opacity:1;transform:translateY(6px)}to{opacity:0;transform:translateY(-16px)}}
+.tlp-hl-receipt{animation:tlp-hl-print .7s ease-out backwards}
+@keyframes tlp-hl-print{from{transform:translateY(-24px);opacity:0}}
+.tlp-hl-gap.met rect{fill:#e8f8ef}
+
+/* his touches */
+.tlp-hl-hit{position:absolute;margin:0;padding:0;border:2px solid transparent;border-radius:5px;background:transparent;cursor:pointer;z-index:2;transition:border-color .12s,background .12s}
+.tlp-hl-hall.can-tap .tlp-hl-hit:hover{border-color:#ffd25e;background:rgba(255,246,214,.45)}
+.tlp-hl-hit.hi{cursor:default}
+
+/* the strip where he acts, at the foot of the hall */
+.tlp-hl-ctl{position:absolute;left:10px;right:10px;top:568px;height:56px;margin:0;padding:0 10px;display:flex;flex-wrap:wrap;align-items:center;align-content:center;gap:2px 8px;background:#fff;border:3px solid var(--line);border-radius:16px;box-shadow:0 4px 0 var(--line);z-index:3;box-sizing:border-box}
+.tlp-hl-ctl .lab{margin:0;padding:0;font-size:15px;font-weight:700;color:var(--ink)}
+.tlp-hl-ctl .hint{margin:0;padding:0;font-size:12px;color:var(--soft)}
+.tlp-hl-ctl .tlp-btn{height:38px;font-size:16px;margin:0;padding:0 14px}
+.tlp .tlp-hl-in{flex:none;width:64px;height:38px;margin:0;padding:0 4px;border-radius:12px;border:3px solid var(--line);font:inherit;font-weight:700;font-size:21px;text-align:center;color:var(--ink);outline:none;box-shadow:inset 0 4px 0 #e3e9ff;user-select:text;caret-color:#3b6cf6}
+.tlp-hl-in:focus{border-color:#3b6cf6}
+.tlp-play .tlp-hl-say{margin:0;padding:0;font-size:14.5px;color:var(--soft)}

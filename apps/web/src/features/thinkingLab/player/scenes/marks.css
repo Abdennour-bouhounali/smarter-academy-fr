@@ -1,0 +1,42 @@
+/* THE SCENE FAMILY « marks » (scenes/marks.jsx): a pupil's marks as columns of blocks on a pale board, the mean as a
+   level. Every class starts with `tlp-mk-`; the shared pieces (.tlp-card, .tlp-btn, .tlp-play) come from player.css.
+   Margins and paddings are written explicitly (never left to a reset). */
+.tlp-mk-sky{position:absolute;inset:0;margin:0;padding:0;background:linear-gradient(#e4e0ff,#ffeadb 62%,#f7ecdf)}
+.tlp-mk-board{position:absolute;left:18px;top:76px;width:396px;height:640px;margin:0;padding:0;border-radius:26px;border:4px solid var(--ink);box-shadow:0 8px 0 var(--ink);background:#f4f7ff;overflow:hidden;z-index:2;box-sizing:border-box}
+.tlp-mk-board>svg{display:block;width:100%;height:100%;margin:0;padding:0}
+.tlp-mk-board text{font-family:inherit}
+.tlp-mk-tick{font-size:10.5px;font-weight:600;fill:#5c6689}
+.tlp-mk-tick.big{font-size:12px;font-weight:700;fill:#2a50c8}
+.tlp-mk-lab{font-size:12.5px;font-weight:700;fill:#5c6689}
+.tlp-mk-val{font-size:15px;font-weight:700;fill:#16203d}
+.tlp-mk-blk{stroke-width:2}
+.tlp-mk-blk.old{fill:#d8e3ff;stroke:#3b6cf6}
+.tlp-mk-blk.old.moved{fill:#fff3c4;stroke:#f2b84b}
+.tlp-mk-blk.new{fill:#e3dcff;stroke:#7a6ff0}
+.tlp-mk-blk.drop{animation:tlp-mk-drop .42s cubic-bezier(.3,1.5,.5,1) backwards}
+@keyframes tlp-mk-drop{from{transform:translateY(-46px);opacity:0}}
+.tlp-mk-ghost{fill:none;stroke:#9fb3ee;stroke-width:1.5;stroke-dasharray:4 3}
+.tlp-mk-halo{fill:#fff6d6;stroke:#ffd25e;stroke-width:3}
+.tlp-mk-col.is-bad{animation:tlp-mk-shake .4s}
+@keyframes tlp-mk-shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.tlp-mk-col.is-marked .tlp-mk-blk,.tlp-mk-twin.is-marked .tlp-mk-empty,.tlp-mk-goal.is-marked line,.tlp-mk-mean.is-marked line{animation:tlp-pulse .7s ease-in-out infinite alternate}
+.tlp-mk-empty{fill:#f3f0ff;stroke:#7a6ff0;stroke-width:2.5;stroke-dasharray:8 6}
+.tlp-mk-goal,.tlp-mk-mean{transition:transform .6s cubic-bezier(.3,1.2,.5,1)}
+.tlp-mk-goal.try{opacity:.75}
+.tlp-mk-kid{transform-box:fill-box;transform-origin:bottom center}
+.tlp-mk-kid.hop{animation:tlp-mk-hop .45s ease-out}
+@keyframes tlp-mk-hop{40%{transform:translateY(-10px)}}
+.tlp-mk-hit{position:absolute;margin:0;padding:0;border:3px dashed transparent;border-radius:10px;background:transparent;cursor:pointer;z-index:2;transition:border-color .12s,background .12s}
+.tlp-mk-board.can-tap .tlp-mk-hit:hover{border-color:#b9c5f5;background:rgba(255,246,214,.35)}
+.tlp-mk-hit.on{border-color:#ffd25e;background:rgba(255,246,214,.25)}
+.tlp-mk-rung{position:absolute;left:4px;width:58px;height:19px;margin:0;padding:0;border:0;border-radius:8px;background:transparent;cursor:pointer;z-index:2}
+.tlp-mk-rung:hover{background:rgba(232,111,163,.18)}
+.tlp-mk-rung.on{background:rgba(232,111,163,.3)}
+.tlp-mk-ctl{position:absolute;left:12px;right:12px;top:58px;margin:0;padding:10px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#fff;border:3px solid var(--line);border-radius:16px;box-shadow:0 4px 0 var(--line);z-index:3}
+.tlp-mk-ctl label{margin:0;padding:0;font-size:16px;font-weight:700;color:var(--ink)}
+.tlp .tlp-mk-in{flex:none;width:64px;height:44px;margin:0;padding:0 4px;border-radius:12px;border:3px solid var(--line);font:inherit;font-weight:700;font-size:23px;text-align:center;color:var(--ink);outline:none;box-shadow:inset 0 4px 0 #e3e9ff;user-select:text;caret-color:#3b6cf6}
+.tlp-mk-in:focus{border-color:#3b6cf6}
+.tlp-mk-ctl .of{margin:0;padding:0;font-size:17px;font-weight:700;color:var(--soft)}
+.tlp-mk-ctl .tlp-btn{height:44px;font-size:17px;margin:0;padding:0 16px}
+.tlp-mk-ctl .hint{flex-basis:100%;margin:0;padding:0;font-size:12.5px;color:var(--soft)}
+.tlp-play .tlp-mk-say{margin:0;padding:0;font-size:14.5px;color:var(--soft)}

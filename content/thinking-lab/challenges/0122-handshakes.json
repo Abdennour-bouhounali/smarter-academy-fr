@@ -1,0 +1,680 @@
+{
+  "$schema": "../_schema/challenge.schema.json",
+  "id": "handshakes",
+  "number": 122,
+  "title": "Les poignées de main",
+  "status": "published",
+  "family": "counting",
+  "band": "middle",
+  "summit": false,
+  "licence": "FOLK",
+  "source": "folklore of puzzles: the handshake problem (everyone greets everyone once); our own story and numbers",
+  "examTag": null,
+  "rating": 1050,
+  "statement": "Ce soir, le club d’astronomie du collège se réunit pour la première fois. Ses {n} membres ne se connaissent pas encore : chacun serre la main de chacun des autres, une seule fois. Combien de poignées de main sont échangées en tout ?",
+  "figure": null,
+  "params": {
+    "vars": {
+      "n": [
+        6,
+        7,
+        8
+      ]
+    }
+  },
+  "answer": {
+    "check": "integer",
+    "value": "{n}*({n}-1)/2"
+  },
+  "parts": null,
+  "mistakes": [
+    {
+      "value": "{n}*({n}-1)",
+      "reply": "Pas encore. Une poignée de main se fait à deux. Quand tu comptes les mains de chacun, combien de fois comptes-tu celle de deux membres donnés ?"
+    },
+    {
+      "value": "{n}^2",
+      "reply": "Pas encore. Est-ce qu’un membre se serre la main à lui-même ? Compte pour un seul membre les mains qu’il serre vraiment."
+    },
+    {
+      "value": "{n}*({n}+1)/2",
+      "reply": "Pas encore, mais ta méthode n’est pas loin. Le dernier arrivé serre la main de combien de membres : de tous, ou de tous sauf lui ?"
+    },
+    {
+      "value": "{n}-1",
+      "reply": "Pas encore. Ça, c’est ce que serre UN membre. Et les autres, ils ne serrent aucune main ?"
+    }
+  ],
+  "keys": [
+    {
+      "phase": "S",
+      "text": "Première clé. Avec 2 membres, combien de poignées ? Et avec 3 ? Et avec 4 ? Dessine-les."
+    },
+    {
+      "phase": "O",
+      "text": "Deuxième clé. Quand un nouveau membre arrive dans un club, combien de nouvelles poignées de main ajoute-t-il ?"
+    },
+    {
+      "phase": "R",
+      "text": "Troisième clé. Si chaque membre compte les mains qu’il a serrées et qu’on additionne tout, combien de fois chaque poignée est-elle comptée ?"
+    }
+  ],
+  "example": null,
+  "replay": [
+    {
+      "phase": "S",
+      "think": "Je lis : {n} membres, chacun serre la main de chacun des autres, une seule fois. Une poignée de main se fait à deux : je la dessine comme un fil entre deux personnes."
+    },
+    {
+      "phase": "B",
+      "think": "Première idée : chacun serre {=n-1} mains, donc {n} × {=n-1} = {=n*(n-1)} poignées. Je teste sur un petit club de 3 : la formule dit 6, le dessin n’a que 3 fils.",
+      "math": [
+        "{n} × {=n-1} = {=n*(n-1)} ?",
+        "3 membres : 3 × 2 = 6, mais 3 fils"
+      ]
+    },
+    {
+      "phase": "O",
+      "think": "Je commence petit : 2, 3, 4, 5 membres donnent 1, 3, 6, 10 poignées. Le nouveau serre la main de tous les anciens : il ajoute 1, puis 2, puis 3, puis 4.",
+      "math": [
+        "1, 3, 6, 10",
+        "+1, +2, +3, +4"
+      ]
+    },
+    {
+      "phase": "R",
+      "think": "Mon erreur : en comptant par personne, chaque poignée est comptée deux fois, une fois à chaque bout. Je divise par 2 : {=n*(n-1)} ÷ 2 = {=n*(n-1)/2}.",
+      "math": [
+        "{n} × {=n-1} ÷ 2 = {=n*(n-1)/2}"
+      ]
+    },
+    {
+      "phase": "T",
+      "think": "Je vérifie par l’autre chemin : le dernier arrivé ajoute {=n-1} poignées aux {=(n-1)*(n-2)/2} des autres. {=(n-1)*(n-2)/2} + {=n-1} = {=n*(n-1)/2}.",
+      "math": [
+        "{=(n-1)*(n-2)/2} + {=n-1} = {=n*(n-1)/2}"
+      ]
+    }
+  ],
+  "keyMoves": [
+    "Un problème trop grand ? Commence par un petit club que tu peux dessiner.",
+    "Regarde ce que le nouveau ajoute : il serre la main de tous les anciens.",
+    "Compter par personne compte chaque poignée deux fois : divise par 2."
+  ],
+  "move": {
+    "id": "start-small-then-add",
+    "title": "Commencer petit"
+  },
+  "twin": null,
+  "ceiling": null,
+  "voiced": {
+    "scene": {
+      "family": "circle",
+      "props": {
+        "n": "{n}",
+        "club": "Le club d’astronomie"
+      }
+    },
+    "lines": {
+      "p1": {
+        "who": "z",
+        "text": "Ce soir, le club d’astronomie du collège se réunit pour la première fois."
+      },
+      "p2": {
+        "who": "z",
+        "text": "Ils sont {n} membres. Et personne ne se connaît encore."
+      },
+      "p3": {
+        "who": "z",
+        "text": "Alors chacun serre la main de chacun des autres. Une seule fois."
+      },
+      "p4": {
+        "who": "z",
+        "text": "Ici, une poignée de main, c’est un fil tendu entre deux membres."
+      },
+      "p5": {
+        "who": "z",
+        "text": "Voici la question : combien de poignées de main en tout ?"
+      },
+      "p6": {
+        "who": "z",
+        "text": "Essaie d’abord avec un petit club de 4 membres : tends des fils toi-même. Ensuite, c’est ta tête qui travaille."
+      },
+      "stop": {
+        "who": "z",
+        "text": "Tout le petit club s’est salué. Pour {n} membres, tu peux chercher sans tout dessiner."
+      },
+      "twice": {
+        "who": "z",
+        "text": "Ces deux-là se sont déjà serré la main. Une seule fois, pas deux !"
+      },
+      "no": {
+        "who": "z",
+        "text": "Pas encore. Teste ta méthode sur un petit club que tu peux dessiner : donne-t-elle le bon nombre ?"
+      },
+      "repeat": {
+        "who": "z",
+        "text": "Tu m’as déjà donné cette réponse. Qu’est-ce que tu peux changer dans ta façon de chercher ?"
+      },
+      "soon": {
+        "who": "z",
+        "text": "Prends encore un moment pour chercher. Un essai lancé trop vite ne t’apprend rien."
+      },
+      "draft": {
+        "who": "z",
+        "text": "Avant de valider, écris en une phrase ce que tu as changé cette fois."
+      },
+      "tomorrow": {
+        "who": "z",
+        "text": "Trois essais sincères : tu as vraiment cherché. Laisse reposer jusqu’à demain. Beaucoup d’énigmes se résolvent pendant la nuit."
+      }
+    },
+    "presentation": [
+      {
+        "scene": "reset",
+        "args": {
+          "m": "{n}"
+        }
+      },
+      {
+        "wait": 400
+      },
+      {
+        "say": "p1",
+        "with": [
+          {
+            "scene": "mark",
+            "args": {
+              "what": "members",
+              "on": true
+            }
+          }
+        ]
+      },
+      {
+        "say": "p2"
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "members",
+          "on": false
+        }
+      },
+      {
+        "say": "p3",
+        "with": [
+          {
+            "wait": 1200
+          },
+          {
+            "scene": "tie",
+            "args": {
+              "a": 1,
+              "b": 2
+            }
+          },
+          {
+            "scene": "tie",
+            "args": {
+              "a": 1,
+              "b": 3
+            }
+          },
+          {
+            "scene": "tie",
+            "args": {
+              "a": 2,
+              "b": 3
+            }
+          }
+        ]
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "counter",
+          "on": true
+        }
+      },
+      {
+        "say": "p4"
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "counter",
+          "on": false
+        }
+      },
+      {
+        "wait": 600
+      },
+      {
+        "scene": "reset",
+        "args": {
+          "m": "{n}"
+        }
+      },
+      {
+        "statement": true
+      },
+      {
+        "say": "p5"
+      },
+      {
+        "search": true
+      },
+      {
+        "say": "p6"
+      }
+    ],
+    "search": {
+      "prompt": "Poignées de main en tout :",
+      "sandbox": {
+        "members": 4,
+        "title": "Un petit club de 4 : à toi de serrer des mains",
+        "done": "stop",
+        "twice": "twice"
+      },
+      "replies": {
+        "generic": "no",
+        "repeat": "repeat",
+        "soon": "soon",
+        "draft": "draft",
+        "tomorrow": "tomorrow"
+      }
+    },
+    "after": {
+      "lines": {
+        "ok": {
+          "who": "z",
+          "text": "Oui ! {=n*(n-1)/2} poignées de main. Viens voir comment une mathématicienne a réfléchi, et compare avec ta méthode."
+        },
+        "td0": {
+          "who": "z",
+          "text": "Voici Sophie. Elle est mathématicienne. Elle va réfléchir tout haut, et toi, tu vas l’aider."
+        },
+        "g1": {
+          "who": "z",
+          "text": "À toi. Fais entrer les membres un par un. Chaque nouveau serre la main de tous les anciens : tends ses fils."
+        },
+        "e1": {
+          "who": "z",
+          "text": "Voici le dessin de son idée : chaque membre tend ses {=n-1} fils, dans sa couleur. Touche un fil."
+        },
+        "e2": {
+          "who": "z",
+          "text": "Tu vois ? Entre ces deux membres, deux fils, un de chaque couleur. La même poignée, comptée deux fois."
+        },
+        "e3": {
+          "who": "z",
+          "text": "Ça, c’est un membre. Touche plutôt un fil, entre deux membres."
+        },
+        "q1": {
+          "who": "z",
+          "text": "Alors, pourquoi Sophie trouvait-elle le double ?"
+        },
+        "q1ok": {
+          "who": "z",
+          "text": "Exactement. Une poignée a deux bouts, et chacun des deux l’avait comptée."
+        },
+        "q1a": {
+          "who": "z",
+          "text": "Regarde ses fils : en part-il un d’un membre vers lui-même ?"
+        },
+        "q1b": {
+          "who": "z",
+          "text": "Oublier des poignées donnerait trop peu. Or son nombre est trop grand."
+        },
+        "c1": {
+          "who": "z",
+          "text": "À toi. Combien de poignées de main pour les {n} membres du club ?"
+        },
+        "c1no": {
+          "who": "z",
+          "text": "Pas tout à fait. Pars des {=n*(n-1)} fils de Sophie : chaque poignée y est deux fois."
+        },
+        "c1x2": {
+          "who": "z",
+          "text": "Ça, ce sont les fils de Sophie : chaque poignée y est deux fois. Il reste une étape."
+        },
+        "c1ok": {
+          "who": "z",
+          "text": "Oui. {=n*(n-1)} divisé par 2 : {=n*(n-1)/2} poignées."
+        },
+        "v1": {
+          "who": "z",
+          "text": "Avant le dernier arrivé, il y avait déjà {=(n-1)*(n-2)/2} poignées. Tends ses fils vers les {=n-1} anciens."
+        },
+        "end": {
+          "who": "z",
+          "text": "Et toi, quand tu comptes personne par personne, demande-toi : ai-je compté la même chose deux fois ?"
+        },
+        "s1": {
+          "who": "s",
+          "text": "Je lis. {n} membres, et chacun serre la main de chacun des autres, une seule fois."
+        },
+        "s2": {
+          "who": "s",
+          "text": "Une poignée de main, ça se fait à deux. Sur mon dessin, c’est un fil entre deux personnes."
+        },
+        "s3": {
+          "who": "s",
+          "text": "Une idée me vient tout de suite. Chaque membre serre {=n-1} mains : une pour chacun des autres."
+        },
+        "s4": {
+          "who": "s",
+          "text": "{n} membres, fois {=n-1} mains : {=n*(n-1)}. Facile !"
+        },
+        "s5": {
+          "who": "s",
+          "text": "Mais une réponse si rapide, je m’en méfie. Je la teste sur de petits clubs, que je peux dessiner en entier."
+        },
+        "s6": {
+          "who": "s",
+          "text": "Regarde le tableau : 1, 3, 6, 10. Chaque nouveau ajoute une poignée de plus que le précédent : 1, puis 2, puis 3, puis 4."
+        },
+        "s7": {
+          "who": "s",
+          "text": "Et ma formule ? Pour 5 membres, elle dit 5 fois 4 : 20. Le tableau dit 10. Juste le double !"
+        },
+        "s8": {
+          "who": "s",
+          "text": "Voilà mon erreur. En comptant par personne, j’ai compté chaque poignée à ses deux bouts. Je divise par 2."
+        },
+        "s9": {
+          "who": "s",
+          "text": "Je vérifie toujours. Par l’autre chemin, celui du tableau : le dernier arrivé serre la main de tous les anciens."
+        },
+        "s10": {
+          "who": "s",
+          "text": "{=(n-1)*(n-2)/2} plus {=n-1} : {=n*(n-1)/2}. Les deux chemins donnent le même nombre."
+        },
+        "s11": {
+          "who": "s",
+          "text": "Ce que je garde : un problème trop grand, je le commence petit. Puis je regarde ce que le nouveau ajoute."
+        }
+      },
+      "solved": "ok",
+      "thoughts": [
+        "Je lis",
+        "Première idée",
+        "Je doute, je commence petit",
+        "Je trouve l’erreur",
+        "Je calcule",
+        "Je vérifie",
+        "Je retiens"
+      ],
+      "session": [
+        {
+          "scene": "reset",
+          "args": {
+            "m": "{n}"
+          }
+        },
+        {
+          "wait": 300
+        },
+        {
+          "say": "td0"
+        },
+        {
+          "thought": 0
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "members",
+            "on": true
+          }
+        },
+        {
+          "say": "s1"
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "members",
+            "on": false
+          }
+        },
+        {
+          "say": "s2",
+          "with": [
+            {
+              "wait": 1500
+            },
+            {
+              "scene": "tie",
+              "args": {
+                "a": 1,
+                "b": 2
+              }
+            }
+          ]
+        },
+        {
+          "jot": "Une poignée = un fil entre deux membres"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 1
+        },
+        {
+          "say": "s3"
+        },
+        {
+          "say": "s4"
+        },
+        {
+          "jot": "${n} \\times {=n-1} = {=n*(n-1)}$ poignées ?",
+          "as": "first"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 2
+        },
+        {
+          "say": "s5"
+        },
+        {
+          "say": "g1"
+        },
+        {
+          "act": "grow",
+          "args": {
+            "from": 1,
+            "to": 5,
+            "say": {
+              "twice": "twice"
+            }
+          }
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "table",
+            "on": true
+          }
+        },
+        {
+          "say": "s6"
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "table",
+            "on": false
+          }
+        },
+        {
+          "jot": "$1,\\ 3,\\ 6,\\ 10$ : le nouveau ajoute $2,\\ 3,\\ 4$"
+        },
+        {
+          "say": "s7"
+        },
+        {
+          "jot": "Pour 5 : $5 \\times 4 = 20$, mais 10 poignées"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 3
+        },
+        {
+          "scene": "reset",
+          "args": {
+            "m": "{n}"
+          }
+        },
+        {
+          "scene": "double",
+          "args": {
+            "on": true
+          }
+        },
+        {
+          "say": "e1"
+        },
+        {
+          "act": "ends",
+          "args": {
+            "say": {
+              "seen": "e2",
+              "miss": "e3"
+            }
+          }
+        },
+        {
+          "say": "q1"
+        },
+        {
+          "choose": [
+            {
+              "text": "Chaque poignée était comptée deux fois : une fois par chacun des deux.",
+              "ok": true,
+              "say": "q1ok"
+            },
+            {
+              "text": "Elle comptait que chacun se serre la main à lui-même.",
+              "say": "q1a"
+            },
+            {
+              "text": "Elle oubliait les poignées du dernier arrivé.",
+              "say": "q1b"
+            }
+          ]
+        },
+        {
+          "strike": "first"
+        },
+        {
+          "say": "s8",
+          "with": [
+            {
+              "wait": 2600
+            },
+            {
+              "scene": "halve"
+            }
+          ]
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 4
+        },
+        {
+          "say": "c1"
+        },
+        {
+          "type": {
+            "label": "Poignées de main pour {n} membres :",
+            "answer": "{=n*(n-1)/2}",
+            "wrong": "c1no",
+            "wrongs": [
+              {
+                "is": "{=n*(n-1)}",
+                "say": "c1x2"
+              }
+            ],
+            "right": "c1ok"
+          }
+        },
+        {
+          "jot": "${=n*(n-1)} \\div 2 = {=n*(n-1)/2}$ poignées",
+          "tone": "ok"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 5
+        },
+        {
+          "scene": "reset",
+          "args": {
+            "m": "{n}",
+            "strings": "old"
+          }
+        },
+        {
+          "scene": "table",
+          "args": {
+            "to": "{n}",
+            "upto": "{=n-1}"
+          }
+        },
+        {
+          "say": "s9"
+        },
+        {
+          "say": "v1"
+        },
+        {
+          "act": "tie",
+          "args": {
+            "m": "{n}",
+            "preset": "old",
+            "say": {
+              "twice": "twice"
+            }
+          }
+        },
+        {
+          "say": "s10"
+        },
+        {
+          "jot": "${=(n-1)*(n-2)/2} + {=n-1} = {=n*(n-1)/2}$",
+          "tone": "ok"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 6
+        },
+        {
+          "say": "s11"
+        },
+        {
+          "say": "end"
+        },
+        {
+          "card": true
+        }
+      ],
+      "card": {
+        "title": "Commencer petit",
+        "text": "Un problème trop grand ? Commence petit, puis regarde ce que le nouveau ajoute. Et vérifie que rien n’est compté deux fois."
+      }
+    }
+  }
+}

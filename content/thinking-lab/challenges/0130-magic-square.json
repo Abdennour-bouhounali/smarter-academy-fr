@@ -1,0 +1,939 @@
+{
+  "$schema": "../_schema/challenge.schema.json",
+  "id": "magic-square",
+  "number": 130,
+  "title": "Le carré magique",
+  "status": "published",
+  "family": "numbers",
+  "band": "middle",
+  "summit": false,
+  "licence": "PD",
+  "source": "the Lo Shu, the 3 × 3 magic square of ancient China (legend of the turtle of the river Lo); our own range of numbers and our own question (the forced centre)",
+  "examTag": null,
+  "rating": 1200,
+  "world": {
+    "country": "cn",
+    "label": "Chine"
+  },
+  "statement": "On range les neuf nombres de {a} à {=a+8} dans un carré de 3 cases sur 3, un nombre par case. Chaque ligne, chaque colonne et chaque diagonale doit avoir la même somme.\nQuel nombre faut-il écrire au centre ?",
+  "figure": null,
+  "params": {
+    "vars": {
+      "a": [
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  "answer": {
+    "check": "integer",
+    "value": "{a}+4"
+  },
+  "parts": null,
+  "mistakes": [
+    {
+      "value": "3*{a}+12",
+      "reply": "Pas encore. Relis la question : on demande le nombre d’une seule case. Ton nombre est-il l’un des neuf jetons ?"
+    },
+    {
+      "value": "{a}+8",
+      "reply": "Pas encore. Mets-le au centre, puis place le jeton juste en dessous de lui sur une ligne qui passe par le centre. Que vaut cette ligne ?"
+    },
+    {
+      "value": "{a}",
+      "reply": "Pas encore. Avec le plus petit au centre, où va le jeton suivant ? La ligne qui les relie peut-elle atteindre la même somme que les autres ?"
+    },
+    {
+      "value": "5",
+      "reply": "Pas encore. Ce nombre vient peut-être d’un autre carré. Relis de quel nombre à quel nombre vont tes jetons."
+    }
+  ],
+  "keys": [
+    {
+      "phase": "S",
+      "text": "Première clé. Les trois lignes du carré contiennent chaque jeton une fois. Combien vaut alors une ligne ?"
+    },
+    {
+      "phase": "O",
+      "text": "Deuxième clé. Chaque case autour du centre est sur une ligne qui passe par le centre. Avec un très grand nombre au centre, que devient cette ligne ?"
+    },
+    {
+      "phase": "R",
+      "text": "Troisième clé. Quatre lignes passent par le centre. Si tu les additionnes, combien de fois comptes-tu le centre ? Et les autres jetons ?"
+    }
+  ],
+  "example": null,
+  "replay": [
+    {
+      "phase": "S",
+      "think": "Je lis : neuf nombres qui se suivent, de {a} à {=a+8}, et huit lignes de même somme. On ne demande qu’une case : le centre."
+    },
+    {
+      "phase": "M",
+      "think": "Avant le centre, la somme d’une ligne. Le total des neuf nombres : quatre paires de {=2*a+8} et le {=a+4} seul, soit {=9*a+36}. Les trois lignes se le partagent : {=3*a+12} chacune.",
+      "math": [
+        "4 × {=2*a+8} + {=a+4} = {=9*a+36}",
+        "{=9*a+36} ÷ 3 = {=3*a+12}"
+      ]
+    },
+    {
+      "phase": "B",
+      "think": "Première idée : le plus grand au centre, {=a+8}. Mais le {=a+7} est forcément sur une ligne avec le centre : même avec {a} en face, la ligne fait {=3*a+15}, plus que {=3*a+12}.",
+      "math": [
+        "{=a+7} + {=a+8} + {a} = {=3*a+15} > {=3*a+12}"
+      ]
+    },
+    {
+      "phase": "R",
+      "think": "Je change de question : quatre lignes passent par le centre. Ensemble, elles comptent chaque nombre une fois et le centre trois fois de plus.",
+      "math": [
+        "4 × {=3*a+12} = {=9*a+36} + 3 × centre",
+        "3 × centre = {=3*a+12}",
+        "centre = {=a+4}"
+      ]
+    },
+    {
+      "phase": "T",
+      "think": "Je vérifie en finissant le carré, avec {=a+4} au centre : face à face à travers le centre, deux nombres d’une même paire. Les huit lignes font {=3*a+12}."
+    }
+  ],
+  "keyMoves": [
+    "Avant de chercher toute la solution, cherche ce qui est forcé.",
+    "Additionne les lignes qui passent par une même case : elle compte plusieurs fois.",
+    "Une idée qui paraît logique se teste sur un cas."
+  ],
+  "move": {
+    "id": "find-what-is-forced",
+    "title": "Chercher ce qui est forcé"
+  },
+  "twin": null,
+  "ceiling": null,
+  "voiced": {
+    "scene": {
+      "family": "square",
+      "props": {
+        "from": "{a}"
+      }
+    },
+    "lines": {
+      "p1": {
+        "who": "z",
+        "text": "Il y a très longtemps, en Chine, une tortue sortit du fleuve Lo. Sur sa carapace, des points formaient un carré de nombres."
+      },
+      "p2": {
+        "who": "z",
+        "text": "On l’appelle le Lo Shu. Là-bas, les élèves le découvrent comme un jeu : on déplace les nombres jusqu’à ce que tout tombe juste.",
+        "say": "On l’appelle le Lo Chou. Là-bas, les élèves le découvrent comme un jeu : on déplace les nombres jusqu’à ce que tout tombe juste."
+      },
+      "p3": {
+        "who": "z",
+        "text": "Voici neuf jetons : les nombres de {a} à {=a+8}."
+      },
+      "p4": {
+        "who": "z",
+        "text": "Il faut les ranger dans ce carré, un jeton par case."
+      },
+      "p5": {
+        "who": "z",
+        "text": "Le défi : chaque ligne, chaque colonne et chaque diagonale doit avoir la même somme."
+      },
+      "p6": {
+        "who": "z",
+        "text": "Ma question : quel nombre faut-il écrire au centre ?"
+      },
+      "p7": {
+        "who": "z",
+        "text": "Pose trois jetons sur une ligne, et regarde sa somme s’écrire au bout. Ensuite, c’est ta tête qui travaille."
+      },
+      "stop": {
+        "who": "z",
+        "text": "Tu as vu la somme s’écrire. La suite se trouve en réfléchissant."
+      },
+      "no": {
+        "who": "z",
+        "text": "Pas encore. Mets ton nombre au centre, dans ta tête. Les lignes qui passent par lui peuvent-elles toutes avoir la même somme ?"
+      },
+      "repeat": {
+        "who": "z",
+        "text": "Tu m’as déjà donné cette réponse. Qu’est-ce que tu peux changer dans ta façon de chercher ?"
+      },
+      "soon": {
+        "who": "z",
+        "text": "Prends encore un moment pour chercher. Un essai lancé trop vite ne t’apprend rien."
+      },
+      "draft": {
+        "who": "z",
+        "text": "Avant de valider, écris en une phrase ce que tu as changé cette fois."
+      },
+      "tomorrow": {
+        "who": "z",
+        "text": "Trois essais sincères : tu as vraiment cherché. Laisse reposer jusqu’à demain. Sophie t’attendra."
+      }
+    },
+    "presentation": [
+      {
+        "scene": "reset",
+        "args": {
+          "magic": false
+        }
+      },
+      {
+        "scene": "data",
+        "args": {
+          "n": 0
+        }
+      },
+      {
+        "wait": 400
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "turtle",
+          "on": true
+        }
+      },
+      {
+        "say": "p1",
+        "with": [
+          {
+            "wait": 2600
+          },
+          {
+            "scene": "data",
+            "args": {
+              "n": 1
+            }
+          }
+        ]
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "turtle",
+          "on": false
+        }
+      },
+      {
+        "say": "p2"
+      },
+      {
+        "scene": "data",
+        "args": {
+          "n": 2
+        }
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "tiles",
+          "on": true
+        }
+      },
+      {
+        "say": "p3"
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "tiles",
+          "on": false
+        }
+      },
+      {
+        "say": "p4",
+        "with": [
+          {
+            "wait": 900
+          },
+          {
+            "scene": "put",
+            "args": {
+              "tile": "{a}",
+              "cell": 0
+            }
+          },
+          {
+            "scene": "put",
+            "args": {
+              "tile": "{=a+8}",
+              "cell": 8
+            }
+          },
+          {
+            "scene": "put",
+            "args": {
+              "tile": "{=a+1}",
+              "cell": 2
+            }
+          }
+        ]
+      },
+      {
+        "scene": "data",
+        "args": {
+          "n": 3
+        }
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "lines",
+          "on": true
+        }
+      },
+      {
+        "say": "p5"
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "lines",
+          "on": false
+        }
+      },
+      {
+        "wait": 500
+      },
+      {
+        "scene": "reset"
+      },
+      {
+        "statement": true
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "centre",
+          "on": true
+        }
+      },
+      {
+        "say": "p6"
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "centre",
+          "on": false
+        }
+      },
+      {
+        "search": true
+      },
+      {
+        "say": "p7"
+      }
+    ],
+    "search": {
+      "prompt": "Au centre, il faut écrire :",
+      "sandbox": {
+        "tiles": 3,
+        "title": "Pose trois jetons",
+        "done": "stop"
+      },
+      "replies": {
+        "generic": "no",
+        "repeat": "repeat",
+        "soon": "soon",
+        "draft": "draft",
+        "tomorrow": "tomorrow"
+      }
+    },
+    "after": {
+      "lines": {
+        "ok": {
+          "who": "z",
+          "text": "Oui ! Au centre, il faut {=a+4}. Viens voir comment une mathématicienne a réfléchi, et compare avec ta méthode."
+        },
+        "td0": {
+          "who": "z",
+          "text": "Voici Sophie. Elle est mathématicienne. Elle va réfléchir tout haut, et toi, tu vas l’aider."
+        },
+        "s1": {
+          "who": "s",
+          "text": "Je lis. Neuf nombres qui se suivent, de {a} à {=a+8}. Et huit lignes qui doivent toutes avoir la même somme."
+        },
+        "s2": {
+          "who": "s",
+          "text": "On ne me demande pas tout le carré. Une seule case : le centre. Peut-être qu’elle ne peut pas être autrement."
+        },
+        "s3": {
+          "who": "s",
+          "text": "Avant le centre, je veux savoir combien vaut une ligne. Pour ça, il me faut le total des neuf nombres."
+        },
+        "q1": {
+          "who": "z",
+          "text": "Aide-la à additionner malin. Relie les jetons deux par deux : le plus petit avec le plus grand, et ainsi de suite."
+        },
+        "q1no": {
+          "who": "z",
+          "text": "Ces deux-là ne font pas la même somme que le plus petit et le plus grand. Cherche son partenaire à l’autre bout."
+        },
+        "q1ok": {
+          "who": "z",
+          "text": "Quatre paires de {=2*a+8}, et le {=a+4} reste seul au milieu."
+        },
+        "q2": {
+          "who": "z",
+          "text": "Alors, quel est le total des neuf jetons ?"
+        },
+        "q2no": {
+          "who": "z",
+          "text": "Quatre paires de {=2*a+8}, plus le jeton resté seul. Recompte."
+        },
+        "q2mid": {
+          "who": "z",
+          "text": "Et le jeton resté seul au milieu, l’as-tu ajouté ?"
+        },
+        "q2ok": {
+          "who": "z",
+          "text": "Oui : {=9*a+36}."
+        },
+        "s4": {
+          "who": "s",
+          "text": "Les trois lignes du carré contiennent chaque nombre une fois. Elles se partagent ce total."
+        },
+        "q3": {
+          "who": "z",
+          "text": "Combien vaut donc chaque ligne ?"
+        },
+        "q3no": {
+          "who": "z",
+          "text": "Trois lignes de même somme se partagent {=9*a+36}. Divise."
+        },
+        "q3avg": {
+          "who": "z",
+          "text": "Tu as partagé en neuf : ça, c’est un seul jeton. Une ligne en a trois."
+        },
+        "q3ok": {
+          "who": "z",
+          "text": "Oui. Chaque ligne doit faire {=3*a+12}."
+        },
+        "s5": {
+          "who": "s",
+          "text": "Maintenant, le centre. Il est sur beaucoup de lignes : c’est la case la plus importante."
+        },
+        "s6": {
+          "who": "s",
+          "text": "Alors j’y mets le plus grand, le {=a+8}. Ça me paraît logique."
+        },
+        "q4": {
+          "who": "z",
+          "text": "Fais-le pour elle : pose le plus grand jeton au centre."
+        },
+        "q4no": {
+          "who": "z",
+          "text": "Celui-là n’est pas le plus grand. Cherche encore."
+        },
+        "q4ok": {
+          "who": "z",
+          "text": "Le voilà au centre."
+        },
+        "s7": {
+          "who": "s",
+          "text": "Mais une idée qui me plaît aussi vite, je la teste."
+        },
+        "q5": {
+          "who": "z",
+          "text": "Pose le {=a+7} dans la case que tu veux, autour. En face, je mettrai le plus petit qui reste."
+        },
+        "q5no": {
+          "who": "z",
+          "text": "Le centre est pris. Choisis une case autour."
+        },
+        "q5ok": {
+          "who": "z",
+          "text": "Regarde cette ligne : {=3*a+15}. C’est plus que {=3*a+12}, même avec le plus petit en face !"
+        },
+        "s8": {
+          "who": "s",
+          "text": "Ça déborde ! Et le {=a+7} doit bien aller quelque part. Mon idée est fausse."
+        },
+        "q6": {
+          "who": "z",
+          "text": "Pourquoi le plus grand ne peut-il pas être au centre ?"
+        },
+        "q6ok": {
+          "who": "z",
+          "text": "Oui. Chaque case autour est sur une ligne qui passe par le centre."
+        },
+        "q6a": {
+          "who": "z",
+          "text": "Pair ou impair, regarde plutôt la ligne rouge. Que vaut-elle ?"
+        },
+        "q6b": {
+          "who": "z",
+          "text": "Où qu’il aille, le {=a+7} est sur une ligne avec le centre. Essaie de trouver une case qui ne l’est pas."
+        },
+        "s9": {
+          "who": "s",
+          "text": "Je ne devine plus. Je change de question : quelles lignes passent par le centre ?"
+        },
+        "q7": {
+          "who": "z",
+          "text": "Compte-les sur le carré."
+        },
+        "q7no": {
+          "who": "z",
+          "text": "Suis chaque ligne qui traverse la case du centre, et compte-les."
+        },
+        "q7ok": {
+          "who": "z",
+          "text": "Oui, quatre : la ligne du milieu, la colonne du milieu et les deux diagonales."
+        },
+        "s10": {
+          "who": "s",
+          "text": "Si j’additionne ces quatre lignes, chaque jeton compte une fois. Sauf le centre : lui, il compte quatre fois."
+        },
+        "s11": {
+          "who": "s",
+          "text": "Donc quatre lignes, c’est le total des jetons, plus trois fois le centre."
+        },
+        "q8": {
+          "who": "z",
+          "text": "Combien font les quatre lignes ensemble ?"
+        },
+        "q8no": {
+          "who": "z",
+          "text": "Quatre lignes de {=3*a+12} chacune. Multiplie."
+        },
+        "q8ok": {
+          "who": "z",
+          "text": "Oui : {=12*a+48}."
+        },
+        "s12": {
+          "who": "s",
+          "text": "{=12*a+48}, c’est {=9*a+36} plus trois fois le centre. Donc trois fois le centre font {=3*a+12}."
+        },
+        "q9": {
+          "who": "z",
+          "text": "Quel nombre faut-il au centre ?"
+        },
+        "q9no": {
+          "who": "z",
+          "text": "Quel nombre, pris trois fois, donne {=3*a+12} ?"
+        },
+        "q9third": {
+          "who": "z",
+          "text": "{=3*a+12}, c’est trois fois le centre. Et le centre, lui ?"
+        },
+        "q9ok": {
+          "who": "z",
+          "text": "Oui ! Le centre est forcé : {=a+4}."
+        },
+        "q10": {
+          "who": "z",
+          "text": "Pose-le au centre."
+        },
+        "q10no": {
+          "who": "z",
+          "text": "Ce n’est pas le nombre que tu viens de calculer."
+        },
+        "q10ok": {
+          "who": "z",
+          "text": "Le voilà."
+        },
+        "s13": {
+          "who": "s",
+          "text": "Je vérifie jusqu’au bout. Si mon centre est juste, je dois pouvoir finir le carré."
+        },
+        "s14": {
+          "who": "s",
+          "text": "Un indice que je me donne : face à face, à travers le centre, il faut deux jetons d’une même paire."
+        },
+        "q11": {
+          "who": "z",
+          "text": "À toi de finir le carré. Une somme devient verte quand sa ligne fait {=3*a+12}."
+        },
+        "q11no": {
+          "who": "z",
+          "text": "Pas encore : une somme en rouge n’est pas la bonne. Échange des jetons."
+        },
+        "q11ok": {
+          "who": "z",
+          "text": "Bravo ! Les huit lignes font {=3*a+12}."
+        },
+        "s15": {
+          "who": "s",
+          "text": "Le carré tombe juste. Et le centre ne pouvait être que {=a+4}."
+        },
+        "s16": {
+          "who": "s",
+          "text": "Ce que je garde : avant de chercher toute la solution, je cherche ce qui ne peut pas être autrement. Ici, le centre."
+        },
+        "end": {
+          "who": "z",
+          "text": "Tu as vu ? Sophie s’est trompée d’abord, et c’est le carré qui le lui a montré. Ensuite, elle a compté autrement."
+        }
+      },
+      "solved": "ok",
+      "thoughts": [
+        "Je lis",
+        "La somme",
+        "Première idée",
+        "Je teste",
+        "Autre question",
+        "Je calcule",
+        "Je vérifie",
+        "Je retiens"
+      ],
+      "session": [
+        {
+          "scene": "reset",
+          "args": {
+            "magic": false
+          }
+        },
+        {
+          "scene": "data",
+          "args": {
+            "n": 3
+          }
+        },
+        {
+          "wait": 300
+        },
+        {
+          "say": "td0"
+        },
+        {
+          "thought": 0
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "lines",
+            "on": true
+          }
+        },
+        {
+          "say": "s1"
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "lines",
+            "on": false
+          }
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "centre",
+            "on": true
+          }
+        },
+        {
+          "say": "s2"
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "centre",
+            "on": false
+          }
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 1
+        },
+        {
+          "say": "s3"
+        },
+        {
+          "say": "q1"
+        },
+        {
+          "act": "pair",
+          "args": {
+            "wrong": "q1no",
+            "right": "q1ok"
+          }
+        },
+        {
+          "say": "q2"
+        },
+        {
+          "type": {
+            "label": "Total des neuf jetons :",
+            "answer": "{=9*a+36}",
+            "wrong": "q2no",
+            "right": "q2ok",
+            "wrongs": [
+              {
+                "is": "{=8*a+32}",
+                "say": "q2mid"
+              }
+            ]
+          }
+        },
+        {
+          "jot": "Total : $4 \\times {=2*a+8} + {=a+4} = {=9*a+36}$"
+        },
+        {
+          "say": "s4"
+        },
+        {
+          "say": "q3"
+        },
+        {
+          "type": {
+            "label": "Chaque ligne fait :",
+            "answer": "{=3*a+12}",
+            "wrong": "q3no",
+            "right": "q3ok",
+            "wrongs": [
+              {
+                "is": "{=a+4}",
+                "say": "q3avg"
+              }
+            ]
+          }
+        },
+        {
+          "scene": "magic",
+          "args": {
+            "on": true
+          }
+        },
+        {
+          "jot": "Une ligne : ${=9*a+36} \\div 3 = {=3*a+12}$",
+          "tone": "ok"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 2
+        },
+        {
+          "scene": "pairs",
+          "args": {
+            "on": false
+          }
+        },
+        {
+          "say": "s5"
+        },
+        {
+          "say": "s6"
+        },
+        {
+          "jot": "Au centre, le plus grand : {=a+8} ?",
+          "as": "first"
+        },
+        {
+          "say": "q4"
+        },
+        {
+          "act": "place",
+          "args": {
+            "cell": 4,
+            "answer": "{=a+8}",
+            "low": "q4no",
+            "right": "q4ok"
+          }
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 3
+        },
+        {
+          "say": "s7"
+        },
+        {
+          "say": "q5"
+        },
+        {
+          "act": "oppose",
+          "args": {
+            "tile": "{=a+7}",
+            "wrong": "q5no",
+            "right": "q5ok"
+          }
+        },
+        {
+          "say": "s8"
+        },
+        {
+          "strike": "first"
+        },
+        {
+          "jot": "${=a+7} + {=a+8} + {a} = {=3*a+15}$ : trop !"
+        },
+        {
+          "say": "q6"
+        },
+        {
+          "choose": [
+            {
+              "text": "Le {=a+7} est forcément sur une ligne avec lui, et cette ligne déborde.",
+              "ok": true,
+              "say": "q6ok"
+            },
+            {
+              "text": "Parce que le centre doit être un nombre pair.",
+              "say": "q6a"
+            },
+            {
+              "text": "Parce qu’on n’a pas essayé les autres cases pour le {=a+7}.",
+              "say": "q6b"
+            }
+          ]
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 4
+        },
+        {
+          "scene": "reset"
+        },
+        {
+          "say": "s9"
+        },
+        {
+          "scene": "through",
+          "args": {
+            "on": true
+          }
+        },
+        {
+          "say": "q7"
+        },
+        {
+          "type": {
+            "label": "Lignes qui passent par le centre :",
+            "answer": "4",
+            "wrong": "q7no",
+            "right": "q7ok"
+          }
+        },
+        {
+          "say": "s10"
+        },
+        {
+          "say": "s11"
+        },
+        {
+          "jot": "4 lignes $=$ total $+ 3 \\times$ centre"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 5
+        },
+        {
+          "say": "q8"
+        },
+        {
+          "type": {
+            "label": "Quatre lignes de {=3*a+12} :",
+            "answer": "{=12*a+48}",
+            "wrong": "q8no",
+            "right": "q8ok"
+          }
+        },
+        {
+          "say": "s12"
+        },
+        {
+          "say": "q9"
+        },
+        {
+          "type": {
+            "label": "Au centre :",
+            "answer": "{=a+4}",
+            "wrong": "q9no",
+            "right": "q9ok",
+            "wrongs": [
+              {
+                "is": "{=3*a+12}",
+                "say": "q9third"
+              }
+            ]
+          }
+        },
+        {
+          "jot": "${=12*a+48} = {=9*a+36} + 3 \\times {=a+4}$",
+          "tone": "ok"
+        },
+        {
+          "scene": "through",
+          "args": {
+            "on": false
+          }
+        },
+        {
+          "say": "q10"
+        },
+        {
+          "act": "place",
+          "args": {
+            "cell": 4,
+            "answer": "{=a+4}",
+            "low": "q10no",
+            "high": "q10no",
+            "right": "q10ok"
+          }
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 6
+        },
+        {
+          "say": "s13"
+        },
+        {
+          "say": "s14"
+        },
+        {
+          "say": "q11"
+        },
+        {
+          "act": "complete",
+          "args": {
+            "wrong": "q11no",
+            "right": "q11ok"
+          }
+        },
+        {
+          "say": "s15"
+        },
+        {
+          "jot": "Les 8 lignes font {=3*a+12}.",
+          "tone": "ok"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 7
+        },
+        {
+          "say": "s16"
+        },
+        {
+          "say": "end"
+        },
+        {
+          "card": true
+        }
+      ],
+      "card": {
+        "title": "Chercher ce qui est forcé",
+        "text": "Avant de chercher toute la solution, je cherche ce qui ne peut pas être autrement."
+      }
+    }
+  }
+}

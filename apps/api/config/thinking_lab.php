@@ -22,20 +22,24 @@ return [
     'gate' => [
         // D3 : trois tentatives honnêtes ET au moins un jour de réflexion.
         'attempts_to_unlock' => 3,
-        'think_hours' => 24,
+        // THINKING_LAB_THINK_HOURS : pour JOUER la porte sur une machine locale (0 = la séance s'ouvre dès le 3ᵉ essai).
+        // Jamais posé en production : la valeur du produit est 24.
+        'think_hours' => (int) env('THINKING_LAB_THINK_HOURS', 24),
         // La tranche primaire (1–120) : exemple d'abord, PAS de verrou d'un jour (plan §5.1).
         'primary_think_hours' => 0,
     ],
 
     // La tentative honnête (plan §6.1) — seuils proposés, à régler sur les données réelles.
     'honest' => [
-        'min_seconds_between' => 120,
+        // THINKING_LAB_MIN_SECONDS : pour une marche de test locale, comme THINKING_LAB_THINK_HOURS. Jamais en production.
+        'min_seconds_between' => (int) env('THINKING_LAB_MIN_SECONDS', 120),
         // À partir de la 2ᵉ tentative, une phrase dans le brouillon « ماذا غيّرت هذه المرّة؟ ».
         'min_draft_chars' => 12,
         'max_draft_chars' => 2000,
         'max_answer_chars' => 300,
     ],
 
-    // Au plus 3 défis ouverts à la fois (plan §5.2).
-    'max_open' => 3,
+    // Défis en cours à la fois : 0 = pas de limite (décision du fondateur, 2026-12-15 : tout est ouvert).
+    // Une valeur non nulle remet le plafond (GateService › attempt refuse alors « too_many_open »).
+    'max_open' => 0,
 ];

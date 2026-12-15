@@ -1,0 +1,185 @@
+/* « LE LABO DES ÉNIGMES » — its four student screens (the hall, the lessons of method, the archipelago and its islands, the programme's
+   challenges), on the hub's stage (features/hub/hub.css gives the palette, .hb-toon, .hb-btn, .hb-chip, .hb-bubble,
+   .hb-card, .hb-sb). Every class here is prefixed `tls-`; positions are the validated mockup's
+   (docs/reports/mockups/labo-des-enigmes-espace.html), on the 1366 × 732 stage. */
+
+/* ---------- the bar and the shared pieces ---------- */
+.tls-logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;white-space:nowrap}
+.tls-logo i{width:40px;height:40px;border-radius:13px;background:var(--sun);border:3px solid var(--line);box-shadow:0 4px 0 var(--line);
+  display:grid;place-items:center;font-style:normal}
+.tls-chip-btn{cursor:pointer;transition:transform .12s}
+.tls-chip-btn:hover{transform:translateY(-3px)}
+.tls-head{position:absolute;top:80px;left:40px;right:40px;display:flex;align-items:baseline;gap:18px;z-index:2}
+.tls-head h1{font-size:42px;white-space:nowrap}
+.tls-head p{font-size:18px;color:var(--ink);line-height:1.3}
+.tls-zero{position:absolute;display:block}
+.tls-zero svg{display:block;width:100%;height:auto;overflow:visible}
+.tls-zero .zwb{animation:tls-bob 1.5s ease-in-out infinite alternate}
+.tls-zero .arf{transform-origin:86px 92px;animation:tls-point 1.1s ease-in-out infinite alternate}
+.tls-zero .eye{animation:tls-blink 4s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes tls-bob{to{transform:translateY(-4px)}}
+@keyframes tls-point{from{transform:rotate(-8deg)}to{transform:rotate(12deg)}}
+@keyframes tls-blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes tls-spin{to{transform:rotate(360deg)}}
+.tls-say{font-size:18px;line-height:1.4;font-weight:500}
+.tls-ph{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#fff;font-weight:700;font-size:20px;
+  border:3px solid var(--ink);flex:none;background:var(--c)}
+.tls-ph.tls-sm{width:30px;height:30px;font-size:15px;border-width:2.5px}
+.tls-pager{position:absolute;display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;z-index:3;
+  background:rgba(255,255,255,.9);border-radius:999px;padding:4px 6px 4px 6px}
+.tls-pager .hb-sb{width:40px;padding:0;font-size:22px}
+.tls-error{left:383px;top:300px;width:600px;display:flex;align-items:center;justify-content:space-between;gap:16px;z-index:3}
+.tls-error p{font-weight:700;font-size:18px}
+
+/* ---------- 1. the hall ---------- */
+.tls-hall-title{position:absolute;top:82px;left:0;right:0;text-align:center;font-size:56px}
+.tls-hall-lead{position:absolute;top:150px;left:0;right:0;text-align:center;font-size:19px;color:var(--ink)}
+.tls-strip{position:absolute;top:190px;left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;white-space:nowrap;
+  background:rgba(255,255,255,.82);border-radius:999px;padding:7px 18px 7px 8px;border:2px solid #d5dcfb;z-index:2}
+.tls-strip-step{display:inline-flex;align-items:center;gap:7px;font-size:15.5px;font-weight:700}
+.tls-strip-step>i{font-style:normal;color:#aab3d6;font-weight:700;margin-right:4px}
+.tls-grp{position:absolute;top:236px;height:22px;display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:700;letter-spacing:1.2px;color:var(--ink);z-index:2}
+.tls-grp::after{content:"";flex:1;border-top:3px dashed var(--c);opacity:.7}
+.tls-grp b{background:var(--c);color:#fff;border-radius:999px;padding:2px 12px;border:2.5px solid var(--ink);white-space:nowrap}
+.tls-grp small{font-size:13px;letter-spacing:0;font-weight:500;color:#5c6689;white-space:nowrap}
+.tls-tile{position:absolute;top:262px;width:296px;height:300px;display:flex;flex-direction:column;border-radius:28px;background:#fff;
+  border:4px solid var(--line);box-shadow:0 9px 0 var(--line);overflow:hidden;transition:transform .16s,box-shadow .16s;z-index:2}
+.tls-tile:hover{transform:translateY(-10px) rotate(-1deg);box-shadow:0 19px 0 var(--line)}
+.tls-tile:active{transform:translateY(5px);box-shadow:0 3px 0 var(--line)}
+.tls-tile svg{display:block;width:100%;height:158px;flex:none}
+.tls-tile h2{font-size:22px;line-height:1.15;padding:12px 18px 4px}
+.tls-tile p{font-size:15.5px;line-height:1.35;padding:0 18px;color:#5c6689}
+.tls-tile .tls-go{position:absolute;right:14px;bottom:12px;font-size:14.5px;font-weight:700;color:var(--line);background:#eef2ff;border-radius:999px;padding:5px 12px}
+.tls-tile .tls-n{position:absolute;left:18px;bottom:16px;font-size:14px;font-weight:700;color:var(--ink);max-width:170px;line-height:1.15}
+.tls-z-hall{left:40px;bottom:-12px;width:104px;z-index:3}
+.tls-say-hall{left:154px;bottom:34px;padding:10px 18px 12px}
+.tls-steps{display:flex;align-items:center;gap:10px;margin-top:6px;white-space:nowrap}
+.tls-step{display:inline-flex;align-items:center;gap:10px}
+.tls-step>i{font-style:normal;color:#aab3d6;font-weight:700}
+.tls-step em{display:inline-flex;align-items:center;gap:8px;font-style:normal;font-size:16px;font-weight:700;background:#eef2ff;border-radius:999px;padding:5px 14px 5px 5px}
+.tls-step em b{width:28px;height:28px;border-radius:50%;background:var(--sun);border:2.5px solid var(--ink);display:grid;place-items:center;font-size:14px}
+/* the window of his cards */
+.tls-veil{position:absolute;inset:0;background:rgba(233,228,255,.9);z-index:20;display:grid;place-items:center}
+.tls-window{width:900px;height:560px;background:#fff;border:4px solid var(--line);border-radius:28px;box-shadow:0 9px 0 var(--line);
+  padding:22px 28px;display:flex;flex-direction:column;gap:16px}
+.tls-window h2{font-size:34px}
+.tls-window .tls-none{font-size:19px;line-height:1.4;flex:1}
+.tls-cards{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:180px;gap:16px;flex:1;align-content:start}
+.tls-mcard{border-radius:20px;background:linear-gradient(160deg,#fff,#eef2ff);border:4px solid var(--ink);box-shadow:0 6px 0 var(--ink);
+  padding:14px 16px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.tls-mcard b{font-size:19px;line-height:1.15}
+.tls-mcard p{font-size:15px;line-height:1.35;color:#5c6689;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.tls-window-foot{display:flex;align-items:center;justify-content:flex-end;gap:16px}
+.tls-window-foot .tls-pager{position:static;margin-right:auto}
+
+/* ---------- 2. the lessons of method ---------- */
+.tls-door{position:absolute;top:168px;width:200px;height:404px;border-radius:26px 26px 18px 18px;background:#fff;border:4px solid var(--ink);
+  box-shadow:0 9px 0 rgba(22,32,61,.85);overflow:hidden;transition:transform .16s;display:flex;flex-direction:column;z-index:2}
+a.tls-door:hover{transform:translateY(-10px)}
+.tls-door-top{height:150px;flex:none;background:var(--c);display:grid;place-items:center;position:relative}
+.tls-door-top b{font-size:104px;color:#fff;line-height:1;text-shadow:0 6px 0 rgba(22,32,61,.25);display:grid;place-items:center}
+.tls-door-top::after{content:"";position:absolute;right:16px;bottom:-9px;width:18px;height:18px;border-radius:50%;background:var(--sun);border:3px solid var(--ink)}
+.tls-door h3{font-size:14.5px;color:var(--c);filter:brightness(.8);padding:16px 14px 0;text-transform:uppercase;letter-spacing:.4px}
+.tls-door h2{font-size:21px;padding:2px 14px 6px;line-height:1.15}
+.tls-door p{font-size:15px;line-height:1.35;color:#5c6689;padding:0 14px;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.tls-door .tls-st{position:absolute;left:12px;right:12px;bottom:12px;min-height:38px;border-radius:12px;display:grid;place-items:center;text-align:center;
+  font-weight:700;font-size:15px;line-height:1.15;padding:3px 6px;background:#eef2ff;color:var(--line)}
+.tls-door.tls-start .tls-st,.tls-door.tls-resume .tls-st{background:var(--line);color:#fff}
+.tls-door.tls-done .tls-st{background:#dff7ea;color:#1c9457}
+.tls-door.tls-soon{border-color:#b8c1e2;box-shadow:0 9px 0 #b8c1e2;background:#f6f7fc}
+.tls-door.tls-soon .tls-door-top{filter:saturate(.35);opacity:.7}
+.tls-door.tls-soon h2,.tls-door.tls-soon h3{color:#98a2c7;filter:none}
+.tls-door.tls-soon .tls-st{background:#eef1fa;color:#98a2c7}
+.tls-z-lessons{left:36px;bottom:-12px;width:112px;z-index:3}
+.tls-say-lessons{left:152px;bottom:44px;max-width:760px}
+
+/* ---------- 3. the ladder: « L'archipel des énigmes » (owner, 2026-12-15) ---------- */
+/* the ONLY hub screen that scrolls, and only sideways: the strip under the title */
+.tls-strip-x{position:absolute;left:0;right:0;top:150px;height:572px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;
+  scrollbar-width:thin;scrollbar-color:#b8c1e2 transparent;z-index:2;overscroll-behavior:contain}
+.tls-isles{position:relative;display:flex;align-items:flex-start;box-sizing:border-box}
+.tls-route{position:absolute;left:0;top:0;pointer-events:none}
+.tls-route svg{display:block}
+.tls-isle{position:relative;flex:none;width:380px;height:540px;scroll-snap-align:center;display:block;color:var(--ink);border-radius:28px;
+  transition:transform .16s}
+a.tls-isle:hover{transform:translateY(-8px)}
+a.tls-isle:focus-visible{outline:4px solid var(--line);outline-offset:4px}
+.tls-isle-head{position:absolute;left:0;right:0;top:8px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.tls-isle-head b{font-size:40px;line-height:1.05;white-space:nowrap}
+.tls-isle-head em{font-style:normal;font-weight:700;font-size:18px;color:#fff;background:var(--line);border:3px solid var(--line-d);
+  border-radius:999px;padding:3px 16px;white-space:nowrap}
+.tls-isle-l1 .tls-isle-head em{background:var(--leaf);border-color:#1c9457}
+.tls-isle-l2 .tls-isle-head em{background:var(--turq);border-color:#128084}
+.tls-isle-l3 .tls-isle-head em{background:var(--line);border-color:var(--line-d)}
+.tls-isle-l4 .tls-isle-head em{background:var(--plum);border-color:#5a50c8}
+.tls-isle-l5 .tls-isle-head em{background:var(--coral);border-color:#c44f83}
+.tls-isle-art{position:absolute;left:0;top:110px;width:380px;height:240px;display:block}
+.tls-isle-art svg{display:block;width:100%;height:100%}
+.tls-z-isle{left:262px;top:148px;width:80px;z-index:3;pointer-events:none}
+.tls-isle-card{position:absolute;left:40px;right:40px;top:368px;display:flex;flex-direction:column;align-items:center;gap:7px;
+  background:rgba(255,255,255,.94);border:4px solid var(--line);box-shadow:0 7px 0 var(--line);border-radius:22px;padding:12px 16px 14px}
+.tls-isle-count{font-weight:700;font-size:22px;white-space:nowrap}
+.tls-isle-done{font-size:17px;font-weight:700;color:#1c9457;white-space:nowrap}
+.tls-isle-bar{width:100%;height:10px;border-radius:999px;background:#e6ebfb;overflow:hidden}
+.tls-isle-bar i{display:block;height:100%;background:var(--leaf);border-radius:999px}
+.tls-isle-seals{display:flex;gap:8px}
+.tls-isle-seal{width:34px;height:34px;border-radius:50%;border:3px solid var(--ink);color:#fff;font-style:normal;font-weight:700;font-size:12.5px;
+  display:grid;place-items:center;letter-spacing:.3px}
+.tls-isle-ghost .tls-isle-head b{color:#b8c1e2}
+.tls-isle-ghost .tls-isle-card{border:3px dashed #b8c1e2;box-shadow:none;background:rgba(255,255,255,.6)}
+.tls-isle-ghost .tls-isle-count{color:#5c6689;font-size:19px}
+.tls-arrow{position:absolute;top:400px;width:56px;height:56px;padding:0;font-size:30px;z-index:4;border-radius:50%}
+.tls-arrow:disabled{opacity:.35;cursor:default}
+.tls-arrow-l{left:20px}
+.tls-arrow-r{right:20px}
+
+/* one island seen close: its challenges, easiest first, one row up to four, then two rows */
+.tls-egrid{position:absolute;left:0;right:0;top:220px;height:390px;display:grid;justify-content:center;align-content:center;gap:30px 28px;z-index:2}
+.tls-ecard{position:relative;width:168px;height:178px;border-radius:26px;background:#fff;border:4px solid var(--line);box-shadow:0 8px 0 var(--line);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--ink);transition:transform .14s}
+a.tls-ecard:hover{transform:translateY(-6px)}
+.tls-ecard b{font-size:44px;line-height:1}
+.tls-ecard em{font-style:normal;font-weight:700;font-size:16px;border-radius:999px;padding:3px 12px;background:#eef2ff;color:var(--line);white-space:nowrap}
+.tls-ecard.tls-open{background:var(--sun)}
+.tls-ecard.tls-open em{background:#fff}
+.tls-ecard.tls-trying{background:var(--sun)}
+.tls-ecard.tls-trying em{background:var(--line);color:#fff}
+.tls-ecard.tls-trying::after{content:"";position:absolute;inset:-12px;border-radius:32px;border:3px dashed var(--line);pointer-events:none}
+.tls-ecard.tls-postponed{border-style:dashed}
+.tls-ecard.tls-done{background:#dff7ea;border-color:var(--leaf);box-shadow:0 8px 0 var(--leaf);color:#1c9457}
+.tls-ecard.tls-done em{background:#fff;color:#1c9457}
+.tls-ecard.tls-learned{background:#e6e3fd;border-color:var(--plum);box-shadow:0 8px 0 var(--plum);color:#4a3f8f}
+.tls-ecard.tls-learned em{background:#fff;color:#4a3f8f}
+.tls-ecard .tls-voice{position:absolute;right:-12px;top:-12px;width:34px;height:34px;border-radius:50%;background:var(--plum);border:3px solid var(--ink);
+  display:grid;place-items:center}
+.tls-ecard .tls-voice svg{width:18px;height:18px}
+.tls-ecard .tls-seal{position:absolute;left:-12px;top:-12px;width:36px;height:36px;border-radius:50%;border:3px solid var(--ink);color:#fff;
+  font-style:normal;font-weight:700;font-size:12.5px;display:grid;place-items:center;letter-spacing:.3px}
+.tls-eorder{position:absolute;left:50%;transform:translateX(-50%);top:640px;display:flex;align-items:center;gap:14px;font-weight:700;font-size:16px;
+  color:var(--ink);background:rgba(255,255,255,.85);border-radius:999px;padding:6px 18px;white-space:nowrap;z-index:2}
+.tls-eorder i{display:block;width:240px;height:8px;border-radius:999px;background:linear-gradient(90deg,var(--leaf),var(--line),var(--coral));position:relative}
+.tls-eorder i::after{content:"";position:absolute;right:-10px;top:-6px;border-left:12px solid var(--coral);border-top:10px solid transparent;border-bottom:10px solid transparent}
+.tls-z-level{left:48px;top:520px;width:90px;z-index:3;pointer-events:none}
+
+/* ---------- 4. the programme ---------- */
+.tls-grp-prog b{overflow:hidden;text-overflow:ellipsis;max-width:100%;letter-spacing:.2px}
+.tls-pcard{position:absolute;width:300px;height:240px;border-radius:24px;background:#fff;border:4px solid var(--line);box-shadow:0 8px 0 var(--line);
+  padding:16px 18px;transition:transform .16s;display:flex;flex-direction:column;z-index:2}
+a.tls-pcard:hover{transform:translateY(-8px)}
+.tls-pcard h3{font-size:13.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--line)}
+.tls-pcard h3.tls-solved{color:#1c9457}.tls-pcard h3.tls-learned{color:#4a3f8f}.tls-pcard h3.tls-trying{color:#b7791f}
+.tls-pcard h2{font-size:22px;margin:4px 0 6px;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tls-pcard p{font-size:15px;line-height:1.38;color:#5c6689;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tls-pcard .tls-row{position:absolute;left:18px;right:18px;bottom:14px;display:flex;gap:6px;align-items:center}
+.tls-pcard .tls-t{margin-left:auto;font-weight:700;font-size:15px;color:var(--line);white-space:nowrap}
+.tls-pcard.tls-lock{border-color:#b8c1e2;box-shadow:0 8px 0 #b8c1e2;background:#f6f7fc}
+.tls-pcard.tls-lock h2,.tls-pcard.tls-lock h3{color:#98a2c7}
+.tls-pcard.tls-lock .tls-ph{filter:grayscale(1);opacity:.5}
+.tls-pcard.tls-ghost{background:rgba(255,255,255,.55);border:3px dashed #b8c1e2;box-shadow:none;justify-content:center;text-align:center;gap:8px}
+.tls-pcard.tls-ghost h2{color:#5c6689}
+.tls-prog-pager{right:40px;top:82px}
+
+@media (prefers-reduced-motion: reduce){
+  .tls-zero .zwb,.tls-zero .arf,.tls-zero .eye{animation:none}
+  a.tls-isle,a.tls-ecard{transition:none}
+}

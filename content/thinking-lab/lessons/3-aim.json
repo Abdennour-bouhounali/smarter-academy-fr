@@ -1,0 +1,1006 @@
+{
+  "id": "aim",
+  "order": 3,
+  "letter": "A",
+  "title": "Vise le but",
+  "tagline": "Que dois-je obtenir ?",
+  "status": "published",
+  "source": "Livre « Protocole SMART » (fr), Méthodologie, « Troisième étape : identifier le véritable objectif mathématique (but) » (Methodology_1709–1740) : la règle (ne pas commencer à résoudre avant de savoir exactement ce que l’on cherche ; ne pas se perdre dans les détails, se concentrer sur ce que la question exige ; un objectif complexe se divise en sous-objectifs dans le brouillon) et l’idée de l’exemple du livre (le but n’est pas le mot de la question, « asymptote », mais ce qu’il faut prouver ou calculer). Les exemples du livre (lycée : asymptote, suites, factorisation) ne sont pas repris : la course du gâteau et les trois exercices de 3e (réciproque de Pythagore, programme de calcul, deux tarifs) sont écrits à neuf.",
+  "scene": {
+    "family": "target",
+    "props": {
+      "boards": {
+        "cake": {
+          "title": "Message de Léa",
+          "facts": [
+            "Recette : [[flour|250 g de farine]], [[eggs|4 œufs]], [[sugar|150 g de sucre]], 100 g de beurre.",
+            "Dans le placard : 1 kg de farine, 500 g de sucre, 250 g de beurre, aucun œuf."
+          ],
+          "question": "Zéro, passe à l’épicerie et rapporte ce qu’il faut pour le gâteau.",
+          "goals": [
+            {
+              "key": "vague",
+              "text": "Ce qu’il faut pour le gâteau",
+              "land": "grass"
+            },
+            {
+              "key": "eggs4",
+              "text": "4 œufs",
+              "land": "center"
+            },
+            {
+              "key": "sweet",
+              "text": "Du sucre et de la farine",
+              "land": "ring"
+            }
+          ]
+        },
+        "tri": {
+          "title": "Exercice 1",
+          "facts": [
+            "Le triangle ABC est tel que AB = 5 cm, AC = 12 cm et BC = 13 cm."
+          ],
+          "question": "Le triangle ABC est-il rectangle ?",
+          "goals": [
+            {
+              "key": "angle",
+              "text": "Mesurer l’angle $\\widehat{BAC}$ sur la figure",
+              "land": "ring"
+            },
+            {
+              "key": "pyth",
+              "text": "Comparer $BC^2$ et $AB^2 + AC^2$",
+              "land": "center"
+            },
+            {
+              "key": "vague",
+              "text": "Étudier le triangle ABC",
+              "land": "grass"
+            }
+          ],
+          "steps": [
+            {
+              "key": "big",
+              "text": "Repérer le plus grand côté : $[BC]$"
+            },
+            {
+              "key": "sq",
+              "text": "Calculer $BC^2$, puis $AB^2 + AC^2$"
+            },
+            {
+              "key": "cmp",
+              "text": "Comparer les deux résultats"
+            },
+            {
+              "key": "end",
+              "text": "Conclure par une phrase"
+            }
+          ],
+          "tray": [
+            "cmp",
+            "sq",
+            "end",
+            "big"
+          ]
+        },
+        "prog": {
+          "title": "Exercice 2",
+          "facts": [
+            "• Choisir un nombre entier.",
+            "• Calculer le carré de l’entier qui le suit.",
+            "• Lui soustraire le carré de l’entier qui le précède."
+          ],
+          "question": "[[show|Montrer que]] ce programme donne [[always|toujours]] un multiple de 4.",
+          "goals": [
+            {
+              "key": "form",
+              "text": "Écrire le résultat sous la forme $4 \\times$ (un entier)",
+              "land": "center"
+            },
+            {
+              "key": "try",
+              "text": "Essayer le programme avec plusieurs nombres",
+              "land": "ring"
+            },
+            {
+              "key": "even",
+              "text": "Montrer que le résultat est pair",
+              "land": "ring"
+            }
+          ]
+        },
+        "tarif": {
+          "title": "Exercice 3",
+          "facts": [
+            "Une piscine propose deux tarifs.",
+            "Tarif A : 8 € l’entrée.",
+            "Tarif B : un abonnement de 30 €, puis 5 € l’entrée."
+          ],
+          "question": "Quel tarif est le plus avantageux pour 12 entrées ?",
+          "goals": [
+            {
+              "key": "equal",
+              "text": "Trouver quand les deux tarifs coûtent pareil",
+              "land": "ring"
+            },
+            {
+              "key": "vague",
+              "text": "Choisir le tarif le plus avantageux",
+              "land": "grass"
+            },
+            {
+              "key": "both",
+              "text": "Calculer le prix de 12 entrées avec A, puis avec B, et comparer",
+              "land": "center"
+            }
+          ],
+          "steps": [
+            {
+              "key": "calc",
+              "text": "Calculer les deux prix pour 12 entrées"
+            },
+            {
+              "key": "cmp",
+              "text": "Comparer les deux prix"
+            },
+            {
+              "key": "ans",
+              "text": "Répondre par une phrase"
+            }
+          ],
+          "tray": [
+            "ans",
+            "calc",
+            "cmp"
+          ]
+        }
+      }
+    }
+  },
+  "lines": {
+    "hi": {
+      "who": "z",
+      "text": "Bienvenue dans la leçon A, comme Aim : viser. Léa fait un gâteau, et elle m’envoie à l’épicerie. J’y cours !",
+      "say": "Bienvenue dans la leçon A, comme aïme : viser. Léa fait un gâteau, et elle m’envoie à l’épicerie. J’y cours !"
+    },
+    "gone": {
+      "who": "z",
+      "text": "Me voilà revenu avec des bougies et du sucre glace. Léa soupire. Mon but était flou ! Lis la recette et le placard, et touche ce qui manque."
+    },
+    "flour": {
+      "who": "z",
+      "text": "250 g de farine ? Le placard en a 1 kg. Il y en a assez.",
+      "say": "250 grammes de farine ? Le placard en a un kilo. Il y en a assez."
+    },
+    "sugar": {
+      "who": "z",
+      "text": "150 g de sucre ? Le placard en a 500 g. Il y en a assez.",
+      "say": "150 grammes de sucre ? Le placard en a 500 grammes. Il y en a assez."
+    },
+    "eggs": {
+      "who": "z",
+      "text": "Oui. La recette veut 4 œufs, et le placard n’en a aucun. Voilà ce qui manque."
+    },
+    "plant": {
+      "who": "z",
+      "text": "Maintenant, glisse le drapeau « but » sur la phrase qui dit exactement quoi rapporter.",
+      "say": "Maintenant, glisse le drapeau but sur la phrase qui dit exactement quoi rapporter."
+    },
+    "cvague": {
+      "who": "z",
+      "text": "Avec ce but, je repars au hasard. Ma flèche finit dans l’herbe."
+    },
+    "csweet": {
+      "who": "z",
+      "text": "La flèche touche la cible, mais pas le centre : du sucre et de la farine, le placard en a déjà."
+    },
+    "ceggs": {
+      "who": "z",
+      "text": "Dans le mille ! Je rapporte 4 œufs, et le gâteau peut cuire."
+    },
+    "moral": {
+      "who": "z",
+      "text": "En maths, c’est pareil. Avant de calculer, je dois savoir exactement ce que je cherche."
+    },
+    "e1a": {
+      "who": "z",
+      "text": "Exercice 1. Le mot de la question est « rectangle ». Mais que faut-il faire, exactement ? Plante le drapeau.",
+      "say": "Exercice 1. Le mot de la question est : rectangle. Mais que faut-il faire, exactement ? Plante le drapeau."
+    },
+    "e1vague": {
+      "who": "z",
+      "text": "« Étudier le triangle », c’est flou : rien n’est visé. La flèche tombe dans l’herbe.",
+      "say": "Étudier le triangle, c’est flou : rien n’est visé. La flèche tombe dans l’herbe."
+    },
+    "e1angle": {
+      "who": "z",
+      "text": "Une mesure sur une figure n’est pas une preuve. Au brevet, il faut un calcul."
+    },
+    "e1pyth": {
+      "who": "z",
+      "text": "Dans le mille. Le but n’est pas le mot « rectangle » : c’est savoir si $BC^2 = AB^2 + AC^2$. Ce but est long : coupe-le en petits buts, sur le chemin.",
+      "say": "Dans le mille. Le but n’est pas le mot rectangle : c’est savoir si B C au carré est égal à A B au carré plus A C au carré. Ce but est long : coupe-le en petits buts, sur le chemin."
+    },
+    "pbig": {
+      "who": "z",
+      "text": "Le plus grand côté se repère en premier : c’est lui qui dit quel carré mettre à part."
+    },
+    "psq": {
+      "who": "z",
+      "text": "Les carrés ont besoin du grand côté, et la comparaison a besoin des carrés."
+    },
+    "pcmp": {
+      "who": "z",
+      "text": "Comparer demande deux nombres déjà calculés, et conclure demande la comparaison."
+    },
+    "pend": {
+      "who": "z",
+      "text": "Conclure maintenant ? On n’a encore rien trouvé."
+    },
+    "e1d": {
+      "who": "z",
+      "text": "Le chemin est prêt. Le plus grand côté est $[BC]$. Calcule $BC^2$.",
+      "say": "Le chemin est prêt. Le plus grand côté est B C. Calcule B C au carré."
+    },
+    "e1x26": {
+      "who": "z",
+      "text": "26, c’est 13 fois 2. Le carré de 13, c’est 13 fois 13."
+    },
+    "e1no": {
+      "who": "z",
+      "text": "Pas encore. Le carré d’un nombre, c’est ce nombre fois lui-même."
+    },
+    "e1bc": {
+      "who": "z",
+      "text": "Oui, 169. Maintenant, $AB^2 + AC^2$.",
+      "say": "Oui, 169. Maintenant, A B au carré plus A C au carré."
+    },
+    "e1x289": {
+      "who": "z",
+      "text": "289, c’est 17 au carré : tu as ajouté les longueurs d’abord. Fais chaque carré à part."
+    },
+    "e1sum": {
+      "who": "z",
+      "text": "25 plus 144 font 169. Les deux résultats sont égaux. Dernier petit but : conclure."
+    },
+    "e1cca": {
+      "who": "z",
+      "text": "Oui. L’angle droit est en face du plus grand côté. Le but est atteint, sans rien de plus."
+    },
+    "e1ccb": {
+      "who": "z",
+      "text": "En B ? L’angle droit est en face du plus grand côté. Quel sommet est en face de $[BC]$ ?",
+      "say": "En B ? L’angle droit est en face du plus grand côté. Quel sommet est en face de B C ?"
+    },
+    "e1ccm": {
+      "who": "z",
+      "text": "Le calcul suffit : les deux nombres sont égaux. La réciproque du théorème de Pythagore conclut."
+    },
+    "r1": {
+      "who": "z",
+      "text": "Voici la règle. Ne commence pas à résoudre avant de savoir exactement ce que tu cherches."
+    },
+    "r2": {
+      "who": "z",
+      "text": "Ne te perds pas dans les détails. Le but n’est pas le mot de la question, comme « rectangle » : c’est ce qu’il faut calculer ou prouver.",
+      "say": "Ne te perds pas dans les détails. Le but n’est pas le mot de la question, comme rectangle : c’est ce qu’il faut calculer ou prouver."
+    },
+    "r3": {
+      "who": "z",
+      "text": "Et si le but est long, coupe-le en petits buts dans ton brouillon, dans l’ordre."
+    },
+    "e2a": {
+      "who": "z",
+      "text": "Exercice 2. Avant de viser, essaie le programme avec 5."
+    },
+    "e2x4": {
+      "who": "z",
+      "text": "Tu as fait 6 moins 4, puis le carré. Calcule d’abord les deux carrés."
+    },
+    "e2no": {
+      "who": "z",
+      "text": "Pas encore. 6 au carré, moins 4 au carré."
+    },
+    "e2ok": {
+      "who": "z",
+      "text": "20, c’est 4 fois 5 : un multiple de 4. Mais touche le mot de la question qui dit : pour tous les entiers."
+    },
+    "e2show": {
+      "who": "z",
+      "text": "« Montrer que » annonce une preuve. Mais pour quels nombres ? Cherche le mot qui le dit.",
+      "say": "Montrer que, annonce une preuve. Mais pour quels nombres ? Cherche le mot qui le dit."
+    },
+    "e2always": {
+      "who": "z",
+      "text": "Oui, « toujours » : pour tous les entiers. Un essai ne suffit donc pas. Plante le drapeau sur le vrai but.",
+      "say": "Oui, toujours : pour tous les entiers. Un essai ne suffit donc pas. Plante le drapeau sur le vrai but."
+    },
+    "e2try": {
+      "who": "z",
+      "text": "Des essais montrent quelques cas, jamais « toujours ». La flèche touche la cible, pas le centre.",
+      "say": "Des essais montrent quelques cas, jamais toujours. La flèche touche la cible, pas le centre."
+    },
+    "e2even": {
+      "who": "z",
+      "text": "Pair ne suffit pas : 6 est pair, et 6 n’est pas un multiple de 4."
+    },
+    "e2form": {
+      "who": "z",
+      "text": "Dans le mille. « Multiple de 4 », en maths, c’est : 4 fois un entier. Appelle $n$ l’entier choisi.",
+      "say": "Dans le mille. Multiple de 4, en maths, c’est : 4 fois un entier. Appelle n l’entier choisi."
+    },
+    "e2d": {
+      "who": "z",
+      "text": "Le programme donne $(n+1)^2 - (n-1)^2$. Développe et réduis. Que trouves-tu ?",
+      "say": "Le programme donne n plus 1, le tout au carré, moins n moins 1, le tout au carré. Développe et réduis. Que trouves-tu ?"
+    },
+    "e2c4n": {
+      "who": "z",
+      "text": "Oui : $n^2 + 2n + 1 - n^2 + 2n - 1 = 4n$. Et $4n = 4 \\times n$ : le but est atteint.",
+      "say": "Oui : n au carré plus 2 n plus 1, moins n au carré plus 2 n moins 1, cela fait 4 n. Et 4 n, c’est 4 fois n : le but est atteint."
+    },
+    "e2c0": {
+      "who": "z",
+      "text": "Zéro ? Tu as oublié les doubles produits, $2n$ et $-2n$. Quand on soustrait, ils ne s’annulent pas.",
+      "say": "Zéro ? Tu as oublié les doubles produits, 2 n et moins 2 n. Quand on soustrait, ils ne s’annulent pas."
+    },
+    "e2csum": {
+      "who": "z",
+      "text": "Ça, c’est la somme des deux carrés. Le programme les soustrait."
+    },
+    "e3a": {
+      "who": "z",
+      "text": "À toi, sans aide. Plante d’abord le drapeau sur le vrai but."
+    },
+    "e3equal": {
+      "who": "z",
+      "text": "C’est un vrai calcul, mais la question parle de 12 entrées, pas du moment où les tarifs s’égalent."
+    },
+    "e3vague": {
+      "who": "z",
+      "text": "C’est la question recopiée. Elle ne dit pas quoi calculer : la flèche finit dans l’herbe."
+    },
+    "e3both": {
+      "who": "z",
+      "text": "Dans le mille. Maintenant, coupe ce but en petits buts sur le chemin."
+    },
+    "tcalc": {
+      "who": "z",
+      "text": "Comparer ou répondre sans les prix ? Les prix se calculent d’abord."
+    },
+    "tcmp": {
+      "who": "z",
+      "text": "Comparer demande les deux prix, et la phrase réponse demande la comparaison."
+    },
+    "tans": {
+      "who": "z",
+      "text": "Répondre avant d’avoir comparé ? Ta phrase dirait quoi ?"
+    },
+    "e3no": {
+      "who": "z",
+      "text": "Pas encore. Relis le tarif et compte bien les 12 entrées."
+    },
+    "e3a96": {
+      "who": "z",
+      "text": "96 euros avec A. Et avec le tarif B ?"
+    },
+    "e3x60": {
+      "who": "z",
+      "text": "60, c’est sans l’abonnement. Il se paie une fois, en plus des entrées."
+    },
+    "e3b90": {
+      "who": "z",
+      "text": "90 euros avec B. Dernier petit but : comparer, puis répondre."
+    },
+    "e3cb": {
+      "who": "z",
+      "text": "Oui. Le but était clair : deux prix, puis une comparaison, et une phrase pour répondre."
+    },
+    "e3ca": {
+      "who": "z",
+      "text": "Pas d’abonnement, mais 96 euros. Regarde les deux prix trouvés."
+    },
+    "e3ce": {
+      "who": "z",
+      "text": "96 et 90 ne sont pas égaux. Lequel est le plus petit ?"
+    },
+    "k1": {
+      "who": "z",
+      "text": "Voilà ta routine Viser. Cherche ce que la question exige, pas son mot."
+    },
+    "k2": {
+      "who": "z",
+      "text": "Écris ton but précis : ce que tu calcules, ou ce que tu prouves."
+    },
+    "k3": {
+      "who": "z",
+      "text": "S’il est long, coupe-le en petits buts, dans l’ordre."
+    },
+    "k4": {
+      "who": "z",
+      "text": "Alors seulement, commence à calculer."
+    },
+    "win": {
+      "who": "z",
+      "text": "Tu gagnes la carte Viser. Dans la prochaine leçon, la lettre R : relier les données à ton but."
+    }
+  },
+  "stages": [
+    {
+      "title": "La situation",
+      "beats": [
+        {
+          "scene": "show",
+          "args": {
+            "board": "cake"
+          }
+        },
+        {
+          "wait": 400
+        },
+        {
+          "say": "hi"
+        },
+        {
+          "scene": "shoot",
+          "args": {
+            "at": "none"
+          }
+        },
+        {
+          "scene": "note",
+          "args": {
+            "text": "Rapporté : des bougies, du sucre glace"
+          }
+        },
+        {
+          "say": "gone"
+        },
+        {
+          "act": "spot",
+          "args": {
+            "hint": "Touche, dans la recette, ce qui manque vraiment.",
+            "good": [
+              "eggs"
+            ],
+            "say": {
+              "flour": "flour",
+              "sugar": "sugar",
+              "eggs": "eggs"
+            }
+          }
+        },
+        {
+          "say": "plant"
+        },
+        {
+          "act": "flag",
+          "args": {
+            "hint": "Fais glisser le drapeau « but » sur une phrase (ou touche-le, puis touche la phrase).",
+            "answer": "eggs4",
+            "say": {
+              "vague": "cvague",
+              "sweet": "csweet",
+              "eggs4": "ceggs"
+            }
+          }
+        },
+        {
+          "scene": "strike"
+        },
+        {
+          "scene": "note",
+          "args": {
+            "text": "Rapporté : 4 œufs ✓",
+            "tone": "ok"
+          }
+        },
+        {
+          "say": "moral"
+        },
+        {
+          "press": "Passer à un exercice de maths ›"
+        }
+      ]
+    },
+    {
+      "title": "Exemple 1 · rectangle ?",
+      "beats": [
+        {
+          "scene": "show",
+          "args": {
+            "board": "tri"
+          }
+        },
+        {
+          "wait": 400
+        },
+        {
+          "say": "e1a"
+        },
+        {
+          "act": "flag",
+          "args": {
+            "hint": "Fais glisser le drapeau « but » sur la phrase la plus précise.",
+            "answer": "pyth",
+            "say": {
+              "vague": "e1vague",
+              "angle": "e1angle",
+              "pyth": "e1pyth"
+            }
+          }
+        },
+        {
+          "scene": "path"
+        },
+        {
+          "act": "path",
+          "args": {
+            "hint": "Pose chaque carte sur une pierre, du départ jusqu’au drapeau.",
+            "say": {
+              "big": "pbig",
+              "sq": "psq",
+              "cmp": "pcmp",
+              "end": "pend"
+            }
+          }
+        },
+        {
+          "scene": "tick",
+          "args": {
+            "n": 1
+          }
+        },
+        {
+          "say": "e1d"
+        },
+        {
+          "type": {
+            "label": "$BC^2 =$",
+            "answer": 169,
+            "wrong": "e1no",
+            "right": "e1bc",
+            "wrongs": [
+              {
+                "is": "26",
+                "say": "e1x26"
+              }
+            ]
+          }
+        },
+        {
+          "scene": "note",
+          "args": {
+            "text": "$BC^2 = 13^2 = 169$"
+          }
+        },
+        {
+          "type": {
+            "label": "$AB^2 + AC^2 =$",
+            "answer": 169,
+            "wrong": "e1no",
+            "right": "e1sum",
+            "wrongs": [
+              {
+                "is": "289",
+                "say": "e1x289"
+              }
+            ]
+          }
+        },
+        {
+          "scene": "note",
+          "args": {
+            "text": "$AB^2 + AC^2 = 25 + 144 = 169$"
+          }
+        },
+        {
+          "scene": "tick",
+          "args": {
+            "n": 2
+          }
+        },
+        {
+          "scene": "tick",
+          "args": {
+            "n": 3
+          }
+        },
+        {
+          "choose": [
+            {
+              "text": "Il est rectangle en A, car $BC^2 = AB^2 + AC^2$.",
+              "say": "e1cca",
+              "ok": true
+            },
+            {
+              "text": "Il est rectangle en B.",
+              "say": "e1ccb"
+            },
+            {
+              "text": "On ne peut pas savoir sans mesurer.",
+              "say": "e1ccm"
+            }
+          ]
+        },
+        {
+          "scene": "tick",
+          "args": {
+            "n": 4
+          }
+        },
+        {
+          "scene": "note",
+          "args": {
+            "text": "égaux : rectangle en A ✓",
+            "tone": "ok"
+          }
+        },
+        {
+          "press": "La règle ›"
+        }
+      ]
+    },
+    {
+      "title": "La règle",
+      "beats": [
+        {
+          "scene": "show",
+          "args": {
+            "board": "tri",
+            "flag": "pyth",
+            "arrow": "pyth",
+            "path": true,
+            "placed": "all",
+            "ticks": "all",
+            "notes": [
+              {
+                "text": "$BC^2 = 13^2 = 169$"
+              },
+              {
+                "text": "$AB^2 + AC^2 = 25 + 144 = 169$"
+              },
+              {
+                "text": "égaux : rectangle en A ✓",
+                "tone": "ok"
+              }
+            ]
+          }
+        },
+        {
+          "rule": {
+            "title": "Viser : je fixe le vrai but",
+            "items": [
+              "Ne commence pas à résoudre avant de savoir exactement ce que tu cherches.",
+              "Ne te perds pas dans les détails : le but n’est pas le mot de la question, c’est ce qu’il faut calculer ou prouver.",
+              "Si le but est long, coupe-le en petits buts dans ton brouillon."
+            ]
+          }
+        },
+        {
+          "reveal": 0
+        },
+        {
+          "say": "r1"
+        },
+        {
+          "reveal": 1
+        },
+        {
+          "say": "r2"
+        },
+        {
+          "reveal": 2
+        },
+        {
+          "say": "r3"
+        },
+        {
+          "press": "Un deuxième exemple ›"
+        },
+        {
+          "rule": null
+        }
+      ]
+    },
+    {
+      "title": "Exemple 2 · toujours",
+      "beats": [
+        {
+          "rule": null
+        },
+        {
+          "scene": "show",
+          "args": {
+            "board": "prog"
+          }
+        },
+        {
+          "wait": 400
+        },
+        {
+          "say": "e2a"
+        },
+        {
+          "type": {
+            "label": "Avec 5 : $6^2 - 4^2 =$",
+            "answer": 20,
+            "wrong": "e2no",
+            "right": "e2ok",
+            "wrongs": [
+              {
+                "is": "4",
+                "say": "e2x4"
+              }
+            ]
+          }
+        },
+        {
+          "scene": "note",
+          "args": {
+            "text": "avec 5 : $36 - 16 = 20 = 4 \\times 5$"
+          }
+        },
+        {
+          "act": "spot",
+          "args": {
+            "hint": "Touche, dans la question, le mot qui dit : pour tous les entiers.",
+            "good": [
+              "always"
+            ],
+            "say": {
+              "show": "e2show",
+              "always": "e2always"
+            }
+          }
+        },
+        {
+          "act": "flag",
+          "args": {
+            "hint": "Fais glisser le drapeau « but » sur le vrai but.",
+            "answer": "form",
+            "say": {
+              "try": "e2try",
+              "even": "e2even",
+              "form": "e2form"
+            }
+          }
+        },
+        {
+          "say": "e2d"
+        },
+        {
+          "choose": [
+            {
+              "text": "$4n$",
+              "say": "e2c4n",
+              "ok": true
+            },
+            {
+              "text": "$0$",
+              "say": "e2c0"
+            },
+            {
+              "text": "$2n^2 + 2$",
+              "say": "e2csum"
+            }
+          ]
+        },
+        {
+          "scene": "note",
+          "args": {
+            "text": "$(n+1)^2 - (n-1)^2 = 4n = 4 \\times n$ ✓",
+            "tone": "ok"
+          }
+        },
+        {
+          "press": "Un dernier exemple ›"
+        }
+      ]
+    },
+    {
+      "title": "Exemple 3 · à toi",
+      "beats": [
+        {
+          "rule": null
+        },
+        {
+          "scene": "show",
+          "args": {
+            "board": "tarif"
+          }
+        },
+        {
+          "wait": 400
+        },
+        {
+          "say": "e3a"
+        },
+        {
+          "act": "flag",
+          "args": {
+            "hint": "Fais glisser le drapeau « but » sur le vrai but.",
+            "answer": "both",
+            "say": {
+              "equal": "e3equal",
+              "vague": "e3vague",
+              "both": "e3both"
+            }
+          }
+        },
+        {
+          "scene": "path"
+        },
+        {
+          "act": "path",
+          "args": {
+            "hint": "Pose chaque carte sur une pierre, du départ jusqu’au drapeau.",
+            "say": {
+              "calc": "tcalc",
+              "cmp": "tcmp",
+              "ans": "tans"
+            }
+          }
+        },
+        {
+          "type": {
+            "label": "Tarif A, 12 entrées, en € :",
+            "answer": 96,
+            "wrong": "e3no",
+            "right": "e3a96"
+          }
+        },
+        {
+          "scene": "note",
+          "args": {
+            "text": "A : $12 \\times 8 = 96$ €"
+          }
+        },
+        {
+          "type": {
+            "label": "Tarif B, 12 entrées, en € :",
+            "answer": 90,
+            "wrong": "e3no",
+            "right": "e3b90",
+            "wrongs": [
+              {
+                "is": "60",
+                "say": "e3x60"
+              }
+            ]
+          }
+        },
+        {
+          "scene": "note",
+          "args": {
+            "text": "B : $30 + 12 \\times 5 = 90$ €"
+          }
+        },
+        {
+          "scene": "tick",
+          "args": {
+            "n": 1
+          }
+        },
+        {
+          "choose": [
+            {
+              "text": "Le tarif B : 90 € coûtent moins que 96 €.",
+              "say": "e3cb",
+              "ok": true
+            },
+            {
+              "text": "Le tarif A : il n’y a pas d’abonnement.",
+              "say": "e3ca"
+            },
+            {
+              "text": "Les deux tarifs se valent.",
+              "say": "e3ce"
+            }
+          ]
+        },
+        {
+          "scene": "tick",
+          "args": {
+            "n": 2
+          }
+        },
+        {
+          "scene": "tick",
+          "args": {
+            "n": 3
+          }
+        },
+        {
+          "scene": "note",
+          "args": {
+            "text": "$90 < 96$ : le tarif B ✓",
+            "tone": "ok"
+          }
+        },
+        {
+          "press": "Je retiens ›"
+        }
+      ]
+    },
+    {
+      "title": "Je retiens",
+      "beats": [
+        {
+          "scene": "show",
+          "args": {
+            "board": "tarif",
+            "flag": "both",
+            "arrow": "both",
+            "path": true,
+            "placed": "all",
+            "ticks": "all",
+            "notes": [
+              {
+                "text": "A : $12 \\times 8 = 96$ €"
+              },
+              {
+                "text": "B : $30 + 12 \\times 5 = 90$ €"
+              },
+              {
+                "text": "$90 < 96$ : le tarif B ✓",
+                "tone": "ok"
+              }
+            ]
+          }
+        },
+        {
+          "rule": {
+            "title": "Ma routine Viser",
+            "items": [
+              "Je cherche ce que la question exige, pas son mot.",
+              "J’écris mon but précis : ce que je calcule ou ce que je prouve.",
+              "S’il est long, je le coupe en petits buts, dans l’ordre.",
+              "Alors seulement, je commence à calculer."
+            ]
+          }
+        },
+        {
+          "reveal": 0
+        },
+        {
+          "say": "k1"
+        },
+        {
+          "reveal": 1
+        },
+        {
+          "say": "k2"
+        },
+        {
+          "reveal": 2
+        },
+        {
+          "say": "k3"
+        },
+        {
+          "reveal": 3
+        },
+        {
+          "say": "k4"
+        },
+        {
+          "press": "Ma carte ›"
+        },
+        {
+          "rule": null
+        },
+        {
+          "say": "win"
+        },
+        {
+          "card": true
+        }
+      ]
+    }
+  ],
+  "card": {
+    "title": "Viser : je sais ce que je cherche",
+    "text": "Avant de calculer, j’écris mon but précis, coupé en petits buts."
+  }
+}

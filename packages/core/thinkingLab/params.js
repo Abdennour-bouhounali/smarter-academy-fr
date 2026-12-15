@@ -10,6 +10,8 @@
  * Ordre des tuples : variables triées par nom, la DERNIÈRE varie le plus vite.
  */
 
+import { evaluateExpression } from './expression.js';
+
 /** FNV-1a 32 bits sur les octets UTF-8 (en PHP : `($h * 16777619) & 0xFFFFFFFF`). */
 export function fnv1a32(text) {
   let h = 0x811c9dc5;
@@ -56,16 +58,37 @@ export function pickParams(params, { userId, challengeId, edition }) {
 }
 
 /**
- * Remplit les `{nom}` d'un texte. `asExpression` entoure chaque valeur de
+ * Un nombre CALCULÉ à partir des nombres de l'élève : « {=h-2} » (2026-12-14, les défis racontés à voix haute — une
+ * phrase dite ne peut pas écrire « 12 − 2 »). Les noms sont remplacés, le calcul est fait par le lecteur d'expressions
+ * du labo ; seul un résultat ENTIER est écrit (exact des deux côtés, PHP et JS). Illisible ou non entier : laissé tel
+ * quel, et le validateur le refuse.
+ */
+function computed(expr, values) {
+  const filled = expr.replace(/[a-zA-Z][a-zA-Z0-9_]*/g, (name) =>
+    Object.prototype.hasOwnProperty.call(values, name) ? `(${values[name]})` : name,
+  );
+  const v = evaluateExpression(filled, {}, []);
+  if (v === null || !Number.isFinite(v) || Math.abs(v - Math.round(v)) > 1e-9) return null;
+  return String(Math.round(v));
+}
+
+/**
+ * Remplit les `{nom}` d'un texte, puis ses `{=calcul}`. `asExpression` entoure chaque valeur de
  * parenthèses (une valeur négative dans « {a}^2 » reste juste). Un `{nom}`
  * qui n'est pas une variable déclarée est laissé tel quel.
  */
 export function fillTemplate(text, values, { asExpression = false } = {}) {
   if (typeof text !== 'string') return text;
-  return text.replace(/\{([a-zA-Z][a-zA-Z0-9_]*)\}/g, (whole, name) => {
-    if (!Object.prototype.hasOwnProperty.call(values, name)) return whole;
-    return asExpression ? `(${values[name]})` : String(values[name]);
-  });
+  return text
+    .replace(/\{=([^{}]+)\}/g, (whole, expr) => {
+      const v = computed(expr, values);
+      if (v === null) return whole;
+      return asExpression ? `(${v})` : v;
+    })
+    .replace(/\{([a-zA-Z][a-zA-Z0-9_]*)\}/g, (whole, name) => {
+      if (!Object.prototype.hasOwnProperty.call(values, name)) return whole;
+      return asExpression ? `(${values[name]})` : String(values[name]);
+    });
 }
 
 /** Les champs d'une réponse qui sont des EXPRESSIONS (remplis entre parenthèses). */

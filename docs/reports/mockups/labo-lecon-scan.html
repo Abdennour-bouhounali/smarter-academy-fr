@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maquette : une leçon de méthode du labo, « S · Scan »</title>
+<link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
+<script src="../../../node_modules/katex/dist/katex.min.js"></script>
+<script src="labo-lecon-scan/lines.js"></script>
+<style>
+:root{--ink:#16203d;--line:#3b6cf6;--line-d:#2a50c8;--cream:#fff;--sun:#ffd25e;--sun-d:#f2b84b;--coral:#e86fa3;--turq:#19a3a8;--leaf:#2fbf71;--plum:#7a6ff0;--soft:#5c6689;--pale:#eef2ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#e9e4ff;color:var(--ink);font-family:"Ubuntu","Ubuntu Sans","Trebuchet MS","Segoe UI",system-ui,sans-serif;font-weight:500}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-align:inherit}
+button:focus-visible{outline:4px dashed var(--ink);outline-offset:4px}
+#proto{position:fixed;inset:0 0 auto 0;height:36px;display:flex;align-items:center;gap:4px;padding:0 10px;background:#fff;color:var(--soft);font-size:13px;z-index:100;white-space:nowrap;border-bottom:1px solid #d5daf0}
+#proto b{color:var(--ink);margin-right:8px}
+#proto button{color:var(--ink);background:#eef1fc;border:1px solid #cdd3ee;border-radius:6px;padding:4px 8px;font-size:12.5px}
+#proto button.on{background:var(--sun);border-color:var(--line-d);font-weight:700}
+#proto span{margin-left:auto}
+#viewport{position:fixed;inset:36px 0 0 0;overflow:hidden}
+#stage{position:absolute;width:1366px;height:732px;transform-origin:0 0;overflow:hidden}
+#scene{position:absolute;inset:0;width:100%;height:100%}
+.toon{font-weight:700;letter-spacing:.5px;line-height:1.05;text-shadow:3px 0 #fff,-3px 0 #fff,0 3px #fff,0 -3px #fff,2px 2px #fff,-2px 2px #fff,2px -2px #fff,-2px -2px #fff,0 7px 0 #c9d6ff,2px 6px 0 #c9d6ff,-2px 6px 0 #c9d6ff}
+.toon .bl{color:var(--line)}
+.pop{animation:pop .5s cubic-bezier(.2,1.5,.4,1) backwards}
+@keyframes pop{from{opacity:0;transform:translateY(26px) scale(.85)}}
+@keyframes bob{to{transform:translateY(-4px)}}
+.hud{position:absolute;top:14px;left:24px;right:24px;height:52px;display:flex;align-items:center;gap:12px;z-index:5}
+.hud .sp{flex:1}
+.chip{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;background:var(--cream);border:3px solid var(--line);box-shadow:0 4px 0 var(--line);font-weight:700;font-size:18px;white-space:nowrap}
+.chip small{font-weight:500;font-size:15px;color:var(--soft)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px}
+.logo i{width:40px;height:40px;border-radius:13px;background:var(--sun);border:3px solid var(--line);box-shadow:0 4px 0 var(--line);display:grid;place-items:center;font-style:normal}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 20px;border-radius:16px;background:var(--cream);border:3px solid var(--line);box-shadow:0 5px 0 var(--line);font-weight:700;font-size:18px;white-space:nowrap;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 0 var(--line)}
+@keyframes pulse{to{opacity:.35}}
+#stage.pick .tick{cursor:pointer}
+#stage.pick .tick .hit{fill:#ffd25e;opacity:.55;animation:pulse .8s ease-in-out infinite alternate}
+#stage.pick .tick:hover .hit{opacity:1;animation:none}
+#clock{position:absolute;left:18px;top:214px;display:grid;gap:8px;z-index:3}
+#clock .chip{height:40px;font-size:17px;padding:0 14px}
+#datac{position:absolute;left:18px;top:330px;display:grid;gap:8px;z-index:3}
+#datac span{display:none;font-weight:700;font-size:16px;border-radius:12px;padding:5px 10px;background:#fff;border:3px solid var(--c);color:var(--ink);white-space:nowrap}
+#stage.d1 #datac .a,#stage.d2 #datac .b,#stage.d3 #datac .c{display:block;animation:pop .5s backwards}
+#stage.data #datac span{box-shadow:0 0 0 5px var(--sun)}
+
+/* Zéro, sur l'herbe, et sa bulle dans le ciel */
+#zero{position:absolute;left:396px;top:68px;width:86px;z-index:3}
+.zw{display:block;width:100%;height:auto;overflow:visible}
+.opt{display:flex;align-items:center;min-height:52px;padding:8px 16px;border-radius:16px;background:#fff;border:3px solid #b9c5f5;font-size:17.5px;line-height:1.3;width:100%;transition:transform .12s,border-color .12s;box-shadow:0 4px 0 #b9c5f5}
+.opt:hover{transform:translateX(5px);border-color:var(--line)}
+.opt.no{border-color:var(--coral);background:#fff4f8;opacity:.55;pointer-events:none;box-shadow:none}
+.opt.yes{border-color:var(--leaf);background:#f1fcf5;box-shadow:0 4px 0 var(--leaf);pointer-events:none}
+#zone.lock .opt{pointer-events:none}
+.over{position:absolute;inset:0;background:rgba(233,228,255,.9);z-index:20;display:none;place-items:center;text-align:center}
+.over.on{display:grid}
+.over h1{font-size:64px;margin-bottom:10px}
+.over p{font-size:20px;margin-bottom:22px;line-height:1.5}
+.mcard{width:260px;height:320px;margin:0 auto 18px;border-radius:24px;background:linear-gradient(160deg,#fff,#eef2ff);border:5px solid var(--ink);box-shadow:0 10px 0 var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;animation:flip .8s cubic-bezier(.2,1.4,.4,1)}
+@keyframes flip{from{transform:rotateY(180deg) scale(.4);opacity:0}}
+.mcard small{font-size:13.5px;font-weight:700;letter-spacing:1px;color:var(--soft);text-transform:uppercase}
+.mcard b{font-size:25px;line-height:1.15}.mcard p{font-size:15.5px;line-height:1.35;color:var(--soft);margin:0}
+.over .row{display:flex;gap:12px;justify-content:center}
+.zwb{animation:bob 1.5s ease-in-out infinite alternate}
+#zero.talk .zwb{animation-duration:.28s}
+.arf{transform-origin:86px 92px;animation:point 1.1s ease-in-out infinite alternate}
+@keyframes point{from{transform:rotate(-8deg)}to{transform:rotate(12deg)}}
+.eye{animation:blink 4s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.bubble{position:absolute;background:#fff;border:3px solid var(--line);border-radius:22px;padding:12px 18px;font-size:19px;line-height:1.38;box-shadow:0 5px 0 var(--line);z-index:4}
+.bubble::after{content:"";position:absolute;width:18px;height:18px;background:inherit;border:3px solid;border-color:inherit;border-top:0;border-left:0;left:-12px;top:30px;transform:rotate(135deg)}
+#zsay.good{border-color:var(--leaf);box-shadow:0 5px 0 var(--leaf);background:#f1fcf5}
+#zsay.bad{border-color:var(--coral);box-shadow:0 5px 0 var(--coral);background:#fff4f8}
+.who{display:block;font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--line);margin-bottom:1px}
+#zsay.good .who{color:#1c9457}#zsay.bad .who{color:#c9447f}
+@keyframes point{from{transform:rotate(-8deg)}to{transform:rotate(12deg)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+/* le décor */
+#sky{position:absolute;inset:0;background:linear-gradient(#e4e0ff,#ffeadb 62%,#f7ecdf)}
+#sky i{position:absolute;border-radius:50%;background:#fff;opacity:.75}
+#sky .sun{left:1190px;top:54px;width:110px;height:110px;background:#fff3c9;opacity:1;box-shadow:inset 0 0 0 16px #fff3c9,inset 0 0 0 60px #ffe08a}
+.smart{display:flex;gap:5px;align-items:center}
+.smart b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:16px;color:#98a2c7;background:#fff;border:2.5px solid #cfd7f6}
+.smart b.on{background:var(--turq);border-color:var(--ink);color:#fff;box-shadow:0 3px 0 var(--ink);width:42px;height:42px;font-size:21px}
+#rail{position:absolute;left:24px;right:24px;top:76px;display:flex;gap:6px;z-index:3}
+#rail span{flex:auto;height:32px;border-radius:999px;background:rgba(255,255,255,.75);border:2.5px solid #cfd7f6;display:grid;place-items:center;font-size:13.5px;font-weight:700;color:#98a2c7;white-space:nowrap}
+#rail span.on{background:var(--turq);border-color:var(--ink);color:#fff;box-shadow:0 3px 0 var(--ink)}
+#rail span.ok{background:#fff;color:var(--ink);border-color:var(--turq)}
+/* la feuille : l'objet de la leçon, la grande moitié */
+#sheet{position:absolute;left:24px;top:122px;width:664px;height:594px;background:#fffdf6;border:4px solid var(--ink);border-radius:10px 26px 26px 10px;box-shadow:0 8px 0 var(--ink);padding:16px 196px 12px 26px;z-index:3;overflow:hidden;
+  background-image:linear-gradient(90deg,transparent 464px,#f3b7c9 464px,#f3b7c9 466px,transparent 466px)}
+#sheet h2{font-size:14px;text-transform:uppercase;letter-spacing:.7px;color:var(--line)}
+#sheet .en{font-size:18.5px;line-height:1.45;margin:4px 0 8px;min-height:84px;display:flex;gap:12px;align-items:center}
+#sheet .en svg{flex:none}
+.q{position:relative;border-radius:14px;padding:11px 14px;margin-top:12px;min-height:128px;border:3px solid transparent;background:#f3f6ff;font-size:19px;line-height:1.45;transition:border-color .2s,background .2s}
+.q>b{color:var(--line)}
+.q .hand{font-family:"Comic Sans MS","Segoe Print","Bradley Hand",cursive;font-size:19px;color:var(--plum);margin-top:4px;min-height:27px;white-space:nowrap}
+.q .hand s{color:#9aa2c0;text-decoration:none;position:relative;display:inline-block}
+.q .hand s::after{content:"";position:absolute;left:-3px;right:-3px;top:52%;border-top:3px solid var(--coral);transform:rotate(-3deg)}
+.q .hand .g{color:#1c9457;font-weight:700}
+.q .tag{display:inline-block;font-size:13px;font-weight:700;background:#dff7ea;color:#1c9457;border-radius:8px;padding:1px 8px;margin-left:6px;animation:pop .4s backwards;white-space:nowrap}
+.flap{position:absolute;inset:-3px;border-radius:14px;border:3px solid var(--line);background:repeating-linear-gradient(-45deg,#dfe7ff 0 14px,#eef2ff 14px 28px);display:grid;place-items:center;font-weight:700;font-size:17px;color:var(--line-d);transition:transform .5s cubic-bezier(.5,0,.3,1),opacity .5s;transform-origin:left center;cursor:default}
+.flap span{background:#fff;border-radius:999px;padding:4px 14px;border:2.5px solid var(--line)}
+.q.open .flap{transform:rotateY(88deg) translateX(-20px);opacity:0;pointer-events:none}
+.flap.can{cursor:pointer;animation:glow .8s ease-in-out infinite alternate}
+@keyframes glow{to{box-shadow:0 0 0 6px var(--sun)}}
+.w{border-radius:7px;padding:0 3px;transition:background .15s}
+#sheet.words .w{background:#fff3c4;box-shadow:inset 0 -3px 0 var(--sun-d);cursor:pointer}
+#sheet.words .w:hover{background:var(--sun)}
+.w.hit{background:#c9f2da!important;box-shadow:inset 0 -3px 0 var(--leaf)!important;font-weight:700}
+.w.miss{background:#ffe3ee!important;box-shadow:inset 0 -3px 0 var(--coral)!important}
+#sheet.qs .q.can{border-color:var(--sun-d);background:#fff8dc;cursor:pointer}
+#sheet.qs .q.can:hover{border-color:var(--line)}
+.q.src{border-color:var(--plum)!important;background:#f3f0ff!important}
+#links{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#links>path{fill:none;stroke:var(--plum);stroke-width:4;stroke-linecap:round;stroke-dasharray:400;stroke-dashoffset:400;animation:draw .8s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+#links text{font-size:13.5px;font-weight:700;fill:#4a3f8f}
+#links rect{fill:#efeaff;stroke:var(--plum);stroke-width:2}
+#links g{animation:pop .5s .5s backwards}
+#scanner{position:absolute;left:10px;right:10px;height:44px;top:0;display:none;z-index:4;cursor:ns-resize;touch-action:none}
+#scanner::before{content:"";position:absolute;left:0;right:0;top:19px;height:6px;border-radius:3px;background:var(--turq);box-shadow:0 0 0 3px rgba(25,163,168,.25),0 0 22px 6px rgba(25,163,168,.5)}
+#scanner b{position:absolute;right:6px;top:2px;height:40px;padding:0 14px;border-radius:999px;background:var(--turq);color:#fff;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);display:flex;align-items:center;gap:6px;font-size:15px;animation:nudge .7s ease-in-out infinite alternate}
+@keyframes nudge{to{transform:translateY(7px)}}
+#scanner.drag b{animation:none}
+/* Zéro, sa bulle, la zone de travail */
+#zero{position:absolute;left:706px;top:114px;width:82px;z-index:3}
+#zsay{left:806px;top:122px;width:536px;min-height:62px;display:none}
+#zone{position:absolute;left:712px;top:292px;width:630px;height:424px;display:flex;flex-direction:column;justify-content:center;gap:10px;z-index:3}
+#zone .end{display:flex;justify-content:flex-end;gap:10px;align-items:center}
+#zone .lbl{font-size:18px;font-weight:700}
+#zone .ask{background:#fff;border:4px solid var(--line);border-radius:22px;box-shadow:0 7px 0 var(--line);padding:16px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:19px;font-weight:700}
+#zone .ask small{flex-basis:100%;font-weight:500;font-size:14px;color:var(--soft)}
+input.n{width:110px;height:54px;border-radius:14px;border:3px solid var(--line);font:inherit;font-weight:700;font-size:26px;text-align:center;color:var(--ink);outline:none;box-shadow:inset 0 4px 0 #e3e9ff;caret-color:var(--line)}
+input.n:focus{background:#f3f6ff}
+.hint{background:rgba(255,255,255,.8);border:2.5px dashed var(--turq);border-radius:16px;padding:12px 16px;font-size:17px;line-height:1.4;text-align:center}
+.rule{background:#fff;border:4px solid var(--turq);border-radius:26px;box-shadow:0 8px 0 var(--turq);padding:18px 22px;animation:pop .5s backwards}
+.rule h3{font-size:15px;text-transform:uppercase;letter-spacing:.7px;color:var(--turq)}
+.rule h4{font-size:27px;line-height:1.15;margin:2px 0 10px}
+.rule p{font-size:18.5px;line-height:1.42;padding:8px 12px;border-radius:14px;margin-top:8px;background:#f1fbfb;opacity:.28;transition:opacity .5s}
+.rule p.in{opacity:1}
+.rule p b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--turq)}
+.rule ol{list-style:none;counter-reset:r;margin-top:6px}
+.rule li{counter-increment:r;font-size:19px;line-height:1.3;padding:7px 10px 7px 50px;position:relative;margin-top:7px;background:#f1fbfb;border-radius:14px;animation:pop .45s backwards}
+.rule li::before{content:counter(r);position:absolute;left:10px;top:5px;width:28px;height:28px;border-radius:50%;background:var(--turq);color:#fff;display:grid;place-items:center;font-weight:700;font-size:16px}
+.sig{display:grid;gap:8px}
+.sig div{display:flex;align-items:center;gap:12px;background:#fff;border:3px solid var(--plum);border-radius:16px;padding:9px 14px;font-size:17px;line-height:1.3;animation:pop .45s backwards}
+.sig div b{flex:none;width:176px;color:#4a3f8f}
+.sig div.todo{border-style:dashed;border-color:#cfd7f6;color:#98a2c7}.sig div.todo b{color:#98a2c7}
+/* le tabouret */
+#stool{width:100%;height:100%}
+#stool .leg,#stool .cush,#stool .shelf{transition:transform .7s cubic-bezier(.5,0,.3,1.3),opacity .4s}
+#stool .leg{transform:translateY(120px) rotate(18deg);opacity:.9;transform-box:fill-box;transform-origin:top center}
+#stool.l .leg{transform:none}
+#stool .cush{transform:translate(170px,150px) rotate(12deg)}
+#stool.c .cush{transform:none}
+#stool.x .shelf{animation:shake .35s ease-in-out 4}
+@keyframes shake{50%{transform:translateX(16px)}}
+#stool.fall .leg{transform:translateY(130px) rotate(-24deg)}
+#stool.fall .cush{transform:translate(-150px,160px) rotate(-16deg)}
+</style>
+</head>
+<body>
+<div id="proto"><b>Maquette · Une leçon du labo</b>
+  <button data-go="intro">La situation</button><button data-go="ex1">Exemple 1</button><button data-go="rule">La règle</button><button data-go="ex2">Exemple 2</button><button data-go="ex3">Exemple 3</button><button data-go="keep">Je retiens</button>
+  <span>leçon 1 sur 5 · la règle vient du livre « Protocole SMART », étape S · rien n'est enregistré</span></div>
+<div id="viewport"><div id="stage">
+<div id="sky"><i class="sun"></i><i style="left:60px;top:96px;width:150px;height:34px"></i><i style="left:980px;top:150px;width:120px;height:26px"></i></div>
+
+<div class="hud">
+  <a class="logo" href="labo-des-enigmes-espace.html#lecons" title="Retour aux leçons de méthode" style="text-decoration:none;color:inherit"><i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#16203d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></i>Le labo des énigmes</a>
+  <span class="chip">Leçon 1 <small>Scan : j'analyse l'exercice</small></span>
+  <span class="smart"><b class="on">S</b><b>M</b><b>A</b><b>R</b><b>T</b></span>
+  <span class="sp"></span>
+  <button class="disc" id="again" title="Réécouter la dernière phrase"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 108-8H7M10 1L7 4l3 3"/></svg></button>
+  <button class="disc" id="snd" title="La voix"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="#ffd25e"/><path d="M17 9a4 4 0 010 6"/></svg></button>
+  <button class="disc" id="full" title="Plein écran"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</div>
+<div id="rail"></div>
+<div id="sheet"></div>
+<div id="zero"></div>
+<div class="bubble" id="zsay"></div>
+<div id="zone"></div>
+
+<div class="over on" id="cover"><div><h1 class="toon">S · <span class="bl">Scan</span></h1>
+  <p>La première leçon de la méthode SMART.<br>Zéro te parle : mets le son. Trois exemples, puis ta carte.</p><button class="btn y" id="start" style="height:60px;font-size:22px;padding:0 34px">Commencer ›</button></div></div>
+<div class="over" id="win"><div><h1 class="toon" style="font-size:46px;margin-bottom:18px">Carte <span class="bl">gagnée</span> !</h1>
+  <div class="mcard"><small>La méthode SMART</small><b style="font-size:70px;color:#19a3a8;line-height:1">S</b><b>Scan : lis tout avant de commencer</b><p>Un exercice est un tout. Une question plus loin est souvent un indice.</p></div>
+  <div class="row"><button class="btn" id="w-all">Rejouer la leçon</button><a class="btn y" href="labo-des-enigmes-espace.html#lecons" style="text-decoration:none;color:inherit">Retour aux leçons ›</a></div></div></div>
+</div></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const st=$('#stage'), ZINK='#16203d', CREAM='#fff', SH=$('#sheet'), Z=$('#zone');
+function tx(s){return String(s).replace(/\$([^$]+)\$/g,(_,m)=>{if(window.katex)try{return katex.renderToString(m,{throwOnError:false})}catch(e){}return m})}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let AC=null, voiceOn=true, tok=0, curA=null, curDone=null, lastId=null, K=1;
+function note(f,d=.12,t='triangle',w=0,v=.1){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),t0=AC.currentTime+w;o.type=t;o.frequency.value=f;
+  g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g).connect(AC.destination);o.start(t0);o.stop(t0+d)}catch(e){}}
+const S={tap:()=>note(520,.06),good:()=>{note(660,.12);note(880,.14,'triangle',.1);note(1175,.2,'triangle',.2)},bad:()=>{note(220,.16,'sawtooth',0,.06);note(180,.2,'sawtooth',.1,.06)},
+  up:()=>[330,392,440,523].forEach((f,i)=>note(f,.1,'sine',i*.09,.07)),down:()=>[392,330,294].forEach((f,i)=>note(f,.12,'sine',i*.1,.06)),win:()=>[523,659,784,1047,1319].forEach((f,i)=>note(f,.22,'triangle',i*.09))};
+S.screw=()=>[0,1,2].forEach(i=>{note(300,.05,'square',i*.16,.05);note(420,.05,'square',i*.16+.06,.05)});S.scan=()=>note(1200,.05,'sine',0,.05);S.link=()=>{note(587,.1,'sine');note(880,.16,'sine',.1)};S.crash=()=>[200,160,120,90].forEach((f,i)=>note(f,.14,'sawtooth',i*.07,.07));
+const est=t=>Math.max(1500,t.length*58);
+const clip=id=>`labo-lecon-scan/voice/zero/${id}.mp3`;
+function talk(on){$('#zero').classList.toggle('talk',on)}
+/** cut : une nouvelle scène commence, tout ce qui attendait est abandonné. hush : le geste de l'élève coupe la phrase, la suite continue. */
+function quiet(){if(curA){curA.onended=curA.onerror=null;curA.pause();curA=null}talk(false)}
+function cut(){tok++;curDone=null;quiet()}
+function hush(){const d=curDone;curDone=null;quiet();if(d)d()}
+const wait=ms=>new Promise(r=>{const my=tok;setTimeout(()=>{if(my===tok)r()},ms)});
+/** Une phrase : sa carte, sa voix. La promesse tient jusqu'au dernier mot (jamais coupée par une étape). */
+function say(id,mood){const l=LINES[id],my=tok;lastId=id;
+  const b=$('#zsay');b.style.display='block';b.className='bubble '+(mood||'');b.innerHTML=`<span class="who">${mood==='good'?'Bonne réponse':mood==='bad'?'Pas encore':'Zéro'}</span>`+tx(l.t);
+  if(mood==='good')S.good();if(mood==='bad')S.bad();
+  return new Promise(res=>{let fin=false;const done=()=>{if(fin)return;fin=true;if(my!==tok)return;curDone=null;talk(false);res()};
+    quiet();talk(true);curDone=done;const sp=l.s||l.t;
+    if(!voiceOn)return setTimeout(done,est(sp));
+    const a=new Audio(clip(id));curA=a;a.onended=()=>{curA=null;done()};a.onerror=()=>{curA=null;setTimeout(done,est(sp))};a.play().catch(()=>{curA=null;setTimeout(done,est(sp))})})}
+$('#snd').onclick=()=>{voiceOn=!voiceOn;$('#snd').classList.toggle('off',!voiceOn);if(!voiceOn&&curA){curA.onended=curA.onerror=null;curA.pause();curA=null;const d=curDone;if(d)setTimeout(d,900)}};
+$('#again').onclick=()=>{if(!lastId||curA||!voiceOn)return;const a=new Audio(clip(lastId));talk(true);a.onended=a.onerror=()=>talk(false);a.play().catch(()=>talk(false))};
+$('#full').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
+
+/* ---------- Zéro ---------- */
+const zHead=(cx,cy,look=8)=>`<line x1="${cx-8}" y1="${cy-26}" x2="${cx-12}" y2="${cy-42}" stroke="${ZINK}" stroke-width="4" stroke-linecap="round"/><circle cx="${cx-12}" cy="${cy-46}" r="6.5" fill="#ffd25e" stroke="${ZINK}" stroke-width="3"/>
+  <rect x="${cx-42}" y="${cy-9}" width="10" height="18" rx="5" fill="#19a3a8" stroke="${ZINK}" stroke-width="3"/><rect x="${cx+32}" y="${cy-9}" width="10" height="18" rx="5" fill="#19a3a8" stroke="${ZINK}" stroke-width="3"/>
+  <ellipse cx="${cx}" cy="${cy}" rx="36" ry="29" fill="${CREAM}" stroke="${ZINK}" stroke-width="4"/><ellipse cx="${cx+look}" cy="${cy+2}" rx="25" ry="19" fill="${ZINK}"/>
+  <ellipse class="eye" cx="${cx+look-9}" cy="${cy}" rx="4.6" ry="6.8" fill="#6ff0ff"/><ellipse class="eye" cx="${cx+look+10}" cy="${cy}" rx="4.6" ry="6.8" fill="#6ff0ff"/>
+  <path d="M${cx+look-7} ${cy+11}q8 6 16 0" fill="none" stroke="#6ff0ff" stroke-width="2.6" stroke-linecap="round"/>`;
+(function(){const L=(d,c,w)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`;
+  $('#zero').innerHTML=`<svg class="zw" viewBox="0 0 130 200"><ellipse cx="62" cy="191" rx="42" ry="6" fill="rgba(22,32,61,.16)"/><g class="zwb">
+   ${L('M54 128L50 182',ZINK,12)}${L('M54 128L50 182','#c7cfea',5)}${L('M42 186h18',ZINK,10)}${L('M70 128L74 182',ZINK,12)}${L('M70 128L74 182',CREAM,5)}${L('M66 186h20',ZINK,10)}${L('M66 186h20','#e86fa3',4)}
+   ${L('M40 92L27 122',ZINK,11)}${L('M40 92L27 122',CREAM,4.5)}<circle cx="26" cy="125" r="7.5" fill="${CREAM}" stroke="${ZINK}" stroke-width="3"/>
+   <rect x="37" y="74" width="50" height="56" rx="21" fill="${CREAM}" stroke="${ZINK}" stroke-width="4"/><ellipse cx="62" cy="102" rx="7.5" ry="9.5" fill="none" stroke="#19a3a8" stroke-width="4.5"/>
+   <g class="arf">${L('M86 92L110 76',ZINK,11)}${L('M86 92L110 76',CREAM,4.5)}<circle cx="113" cy="74" r="7.5" fill="${CREAM}" stroke="${ZINK}" stroke-width="3"/></g>${zHead(62,44,-6)}</g></svg>`})();
+
+/* ---------- la feuille ---------- */
+const STAGES=[['intro','La situation'],['ex1','Exemple 1 · le triangle'],['rule','La règle'],['ex2','Exemple 2 · le théâtre'],['ex3','Exemple 3 · à toi'],['keep','Je retiens']];
+function rail(id){const i=STAGES.findIndex(s=>s[0]===id);$('#rail').innerHTML=STAGES.map((s,k)=>`<span class="${k<i?'ok':k===i?'on':''}">${s[1]}</span>`).join('');
+  $$('#proto button').forEach(b=>b.classList.toggle('on',b.dataset.go===id))}
+/** qs : les questions ; closed : celles qui sont sous un cache. Les mots à toucher sont écrits [[clé|mots]]. */
+function sheet(title,en,qs,closed=[]){SH.className='';const W=s=>tx(s).replace(/\[\[(\w+)\|([^\]]+)\]\]/g,'<span class="w" data-k="$1">$2</span>');
+  SH.innerHTML=`<h2>${title}</h2><div class="en">${W(en)}</div>`+qs.map((q,i)=>`<div class="q ${closed.includes(i+1)?'':'open'}" data-q="${i+1}"><b>${i+1})</b> ${W(q)}<div class="hand"></div><div class="flap"><span>${title.startsWith('Notice')?'Étape':'Question'} ${i+1}</span></div></div>`).join('')
+   +`<svg id="links"><defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7a6ff0"/></marker></defs></svg><div id="scanner"><b>⇕ Scanner</b></div>`}
+const Q=n=>SH.querySelector(`.q[data-q="${n}"]`);
+const hand=(n,html)=>{Q(n).querySelector('.hand').innerHTML=tx(html)};
+const midY=n=>{const e=Q(n);return e.offsetTop+e.offsetHeight/2};
+/** Une flèche dans la marge : de la question a vers la question b, avec son étiquette. */
+function link(a,b,label){S.link();const far=Math.abs(b-a)>1,o=far?34:12,y1=midY(a)+(a<b?o:-o),y2=midY(b)+(a<b?-o:o),x=474,bx=x+30+(far?34:0),my=far?midY((a+b)/2):(y1+y2)/2,w=label.length*7.4+18;
+  $('#links').insertAdjacentHTML('beforeend',`<path d="M${x} ${y1}C${bx+(far?26:10)} ${y1} ${bx+(far?26:10)} ${y2} ${x+6} ${y2}" marker-end="url(#ah)"/><g><rect x="${bx-(far?2:8)}" y="${my-13}" width="${w}" height="26" rx="13"/><text x="${bx+(far?7:1)}" y="${my+5}">${label}</text></g>`)}
+/** Le scanner : l'élève le fait glisser de haut en bas ; chaque cache s'ouvre à son passage (un clic sur un cache l'ouvre aussi). */
+function scan(){const sc=$('#scanner'),qs=$$('#sheet .q:not(.open)');return new Promise(res=>{const my=tok;if(!qs.length)return res();
+  const top=qs[0].offsetTop-30,bot=SH.clientHeight-48;let y=top,drag=false,y0=0,p0=0;sc.style.display='block';sc.style.top=y+'px';
+  const check=()=>{qs.forEach(q=>{if(!q.classList.contains('open')&&y+22>q.offsetTop+q.offsetHeight*.55){q.classList.add('open');S.scan();note(700,.08,'sine',.05)}});
+    if(qs.every(q=>q.classList.contains('open'))){sc.style.display='none';removeEventListener('pointermove',mv);removeEventListener('pointerup',up);qs.forEach(q=>q.querySelector('.flap').onclick=null);if(my===tok)setTimeout(res,500)}};
+  const mv=e=>{if(!drag)return;y=Math.max(top,Math.min(bot,p0+(e.clientY-y0)/K));sc.style.top=y+'px';check()},up=()=>{drag=false;sc.classList.remove('drag')};
+  sc.onpointerdown=e=>{hush();drag=true;y0=e.clientY;p0=y;sc.classList.add('drag');e.preventDefault()};addEventListener('pointermove',mv);addEventListener('pointerup',up);
+  qs.forEach(q=>{const f=q.querySelector('.flap');f.classList.add('can');f.onclick=()=>{hush();q.classList.add('open');S.scan();check()}})})}
+/** L'élève touche des mots de la feuille. good : les clés justes ; fb : la phrase de chaque clé. Chaque mot juste appelle onHit. */
+function pickWords(good,fb,onHit){SH.classList.add('words');return new Promise(res=>{const my=tok,left=new Set(good);let busy=false;
+  SH.onclick=async e=>{const w=e.target.closest('.w');if(!w||busy||my!==tok||w.classList.contains('hit'))return;hush();busy=true;const k=w.dataset.k;
+    if(left.has(k)){left.delete(k);w.classList.add('hit');if(onHit)onHit(k);await say(fb[k],'good')}else{w.classList.add('miss');await say(fb[k],'bad');w.classList.remove('miss')}
+    busy=false;if(!left.size&&my===tok){SH.classList.remove('words');SH.onclick=null;res()}}})}
+/** L'élève touche une question. src : celle dont on parle (marquée) ; ok : la bonne ; fb : la phrase de chaque question. */
+function pickQ(src,ok,fb){SH.classList.add('qs');$$('#sheet .q').forEach(q=>q.classList.toggle('can',+q.dataset.q!==src));Q(src).classList.add('src');return new Promise(res=>{const my=tok;let busy=false;
+  SH.onclick=async e=>{const q=e.target.closest('.q');if(!q||busy||my!==tok)return;hush();busy=true;const n=+q.dataset.q;
+    if(n===ok){await say(fb[n],'good');SH.classList.remove('qs');Q(src).classList.remove('src');SH.onclick=null;busy=false;return res()}
+    await say(fb[n],'bad');busy=false}})}
+/* ---------- la zone de droite ---------- */
+function press(html,sel){Z.className='';Z.innerHTML=html;return new Promise(res=>{const my=tok;$(sel).onclick=()=>{if(my!==tok)return;hush();S.tap();Z.innerHTML='';res()}})}
+const suite=(t='Suite ›')=>press(`<div class="end"><button class="btn y" id="nx">${t}</button></div>`,'#nx');
+const also=(t,go)=>{Z.insertAdjacentHTML('beforeend',`<div class="end" style="margin-top:8px"><button class="btn y" id="nx">${t}</button></div>`);const my=tok;$('#nx').onclick=()=>{if(my!==tok)return;hush();S.tap();go()}};
+const tip=t=>{Z.className='';Z.innerHTML=`<div class="hint">${t}</div>`};
+/** Des choix, redistribués à chaque affichage. Une erreur dit ce qui cloche dans SON choix, jamais la bonne réponse. */
+function choose(opts){Z.className='';Z.innerHTML=shuffle(opts).map(o=>`<button class="opt" data-id="${o.id}">${tx(o.t)}</button>`).join('');return new Promise(res=>{const my=tok;let busy=false;
+  Z.onclick=async e=>{const b=e.target.closest('.opt');if(!b||busy||my!==tok)return;hush();busy=true;const o=opts.find(x=>x.id===b.dataset.id);
+    if(o.ok){b.classList.add('yes');Z.classList.add('lock');await say(o.fb,'good');Z.onclick=null;Z.className='';Z.innerHTML='';return res()}
+    b.classList.add('no');await say(o.fb,'bad');busy=false}})}
+/** Un nombre tapé. verdict(v) rend true, ou l'identifiant de la phrase qui répond à SON nombre. */
+function askNum(label,verdict,okLine,after=''){Z.className='';Z.innerHTML=`<div class="ask">${tx(label)} <input class="n" id="in" inputmode="numeric" autocomplete="off" placeholder="?"> ${after}<button class="btn y" id="ok">Valider</button><small>⌨ tape le nombre, puis Entrée</small></div>`;
+  const I=$('#in');I.focus();return new Promise(res=>{const my=tok;let busy=false;const go=async()=>{const v=I.value.trim().replace(',','.');if(busy||my!==tok||!/^-?\d+(\.\d+)?$/.test(v)){I.focus();return}hush();busy=true;const r=verdict(+v);
+      if(r===true){I.disabled=true;await say(okLine,'good');Z.innerHTML='';return res()}await say(r,'bad');busy=false;I.select()};
+    $('#ok').onclick=go;I.onkeydown=e=>{if(e.key==='Enter')go()}})}
+
+/* ---------- la leçon ---------- */
+const TRI=`<svg width="128" height="92" viewBox="0 0 128 92"><path d="M22 14V74H102Z" fill="#e6edff" stroke="#3b6cf6" stroke-width="3.5" stroke-linejoin="round"/><g font-size="14" font-weight="700" fill="#16203d"><text x="8" y="88">A</text><text x="8" y="14">B</text><text x="106" y="88">C</text></g><g font-size="12.5" fill="#5c6689"><text x="2" y="48">6</text><text x="56" y="89">8</text><text x="66" y="38">10</text></g></svg>`;
+const STOOL=`<svg id="stool" viewBox="0 0 630 424"><ellipse cx="300" cy="392" rx="190" ry="14" fill="rgba(22,32,61,.1)"/>
+  <g stroke="#16203d" stroke-width="4" stroke-linejoin="round"><g fill="#d9b98c"><path class="leg" d="M210 196h22l-16 190h-18z"/><path class="leg" d="M289 196h22l-2 190h-18z"/><path class="leg" d="M368 196h22l12 190h-18z"/></g>
+  <rect x="180" y="170" width="240" height="30" rx="12" fill="#f2cf9b"/><path class="cush" d="M196 172q0-26 26-26h156q26 0 26 26z" fill="#e86fa3"/>
+  <g class="shelf"><rect x="470" y="300" width="130" height="18" rx="7" fill="#f2cf9b"/><text x="535" y="344" text-anchor="middle" font-size="15" font-weight="700" fill="#16203d" stroke="none">la tablette</text></g></g></svg>`;
+
+async function intro(){cut();rail('intro');$('#win').classList.remove('on');
+  sheet('Notice de montage · le tabouret','<span>Trois étapes. Zéro est pressé : il fait chaque étape dès qu’il la lit.</span>',['Visse les trois pieds sous l’assise.','Pose le coussin sur l’assise.','Glisse la tablette entre les pieds. <b style="color:#c9447f">Attention : elle ne passe plus une fois les pieds vissés.</b>'],[1,2,3]);
+  Z.className='';Z.innerHTML=STOOL;const T=$('#stool');
+  const flap=n=>new Promise(res=>{const my=tok,f=Q(n).querySelector('.flap');f.classList.add('can');f.onclick=()=>{if(my!==tok)return;hush();f.onclick=null;Q(n).classList.add('open');S.scan();res()}});
+  await say('z_hi');say('z_step');await flap(1);await wait(500);T.classList.add('l');S.screw();hand(1,'<span class="g">fait ✓</span>');await wait(900);
+  say('z_s1');await flap(2);await wait(500);T.classList.add('c');note(240,.12,'sine');hand(2,'<span class="g">fait ✓</span>');await wait(800);
+  say('z_s2');await flap(3);await wait(700);T.classList.add('x');S.bad();hand(3,'<s>impossible…</s>');await say('z_s3');T.classList.remove('x');T.classList.add('fall');T.classList.remove('l','c');S.crash();hand(1,'<s>fait ✓</s>');hand(2,'<s>fait ✓</s>');
+  await wait(900);await say('z_moral');Z.insertAdjacentHTML('beforeend','<div class="end" style="position:absolute;right:0;bottom:0"><button class="btn y" id="nx">Passer à un exercice de maths ›</button></div>');const my=tok;$('#nx').onclick=()=>{if(my!==tok)return;S.tap();ex1()}}
+
+async function ex1(){cut();rail('ex1');
+  sheet('Exercice 1',TRI+'<span>Le triangle ABC est tel que AB = 6 cm, AC = 8 cm et BC = 10 cm.</span>',['Calculer $AB^2 + AC^2$.','[[montrer|Montrer que]] le triangle ABC est [[rect|rectangle en A]].','Calculer [[aire|l’aire]] du triangle ABC.'],[2,3]);
+  hand(1,'$6^2 + 8^2 = 36 + 60 = 96$');tip('Zéro a répondu à la question 1 sans lire la suite.');
+  await say('z_e1a');say('z_e1b');tip('Fais glisser le <b>scanner</b> vers le bas de la feuille.');await scan();
+  tip('Touche, dans la feuille, les mots qui disent ce que la question 1 doit donner.');say('z_e1c');
+  await pickWords(['rect'],{montrer:'z_e1_montrer',aire:'z_e1_aire',rect:'z_e1_rect'},()=>link(2,1,'donne le résultat'));
+  say('z_e1d');await askNum('La question 1 doit donner',v=>v===100?true:v===96?'z_e1_96':'z_e1_no','z_e1_ok');
+  hand(1,'<s>$36 + 60 = 96$</s> &nbsp; <span class="g">$36 + 64 = 100$ ✓</span>');
+  say('z_e1e');await choose([{id:'a',ok:1,fb:'z_e1_q2',t:'De la question 2 : dans un triangle rectangle en A, l’aire est $AB \\times AC \\div 2$.'},{id:'b',fb:'z_e1_none',t:'D’aucune : une aire se calcule toujours seule.'},{id:'c',fb:'z_e1_q1',t:'De la question 1 : l’aire vaut 100.'}]);
+  link(2,3,'donne l’angle droit');tip('Les trois questions forment une chaîne.');await suite('La règle ›');rule()}
+
+/** La règle, après l'expérience : la feuille reliée reste à gauche, c'est elle que la règle décrit. */
+async function rule(){cut();rail('rule');
+  if(!SH.querySelector('#links path')){sheet('Exercice 1',TRI+'<span>Le triangle ABC est tel que AB = 6 cm, AC = 8 cm et BC = 10 cm.</span>',['Calculer $AB^2 + AC^2$.','Montrer que le triangle ABC est <span class="w hit">rectangle en A</span>.','Calculer l’aire du triangle ABC.']);hand(1,'<span class="g">$36 + 64 = 100$ ✓</span>');link(2,1,'donne le résultat');link(2,3,'donne l’angle droit')}
+  $('#zsay').style.display='none';Z.className='';Z.innerHTML=`<div class="rule"><h3>Méthode SMART · étape S</h3><h4>Scan : j’analyse l’exercice</h4>
+    <p id="r1"><b>La règle</b>Ne lis pas les questions une par une. Un exercice est un tout : les idées de ses questions sont liées.</p>
+    <p id="r2"><b>Comment faire</b>Avant de répondre à la première question, lis les deux ou trois suivantes.</p>
+    <p id="r3"><b>Pourquoi</b>Une question plus loin donne souvent un indice sur le résultat de la question où tu es.</p>
+    <div class="end" style="margin-top:12px"><button class="btn y" id="nx" disabled>Un deuxième exemple ›</button></div></div>`;
+  const my=tok;$('#nx').onclick=()=>{if(my!==tok)return;S.tap();ex2()};
+  for(const i of [1,2,3]){$('#r'+i).classList.add('in');await say('z_r'+i);$('#zsay').style.display='none'}
+  $('#nx').disabled=false}
+
+async function ex2(){cut();rail('ex2');
+  sheet('Exercice 2','<span>Un club de théâtre vend $x$ places à 6 € et paie 150 € de location de salle. Son bénéfice, en euros, est $B(x) = 6x - 150$.</span>',['Calculer $B(20)$.','Résoudre l’équation $6x - 150 = 0$.','À partir de combien de places vendues le club gagne-t-il de l’argent ?'],[1,2,3]);
+  tip('Fais glisser le <b>scanner</b> sur toute la feuille, avant tout calcul.');say('z_e2a');await scan();
+  hand(1,'$B(20) = 6 \\times 20 - 150 = -30$ &nbsp;???');tip('Touche, dans la feuille, la question qui rassure Zéro.');say('z_e2b');
+  await pickQ(1,3,{2:'z_e2_q2',3:'z_e2_q3'});link(3,1,'−30 est normal');hand(1,'$B(20) = 6 \\times 20 - 150 = -30$ <span class="g">✓</span>');
+  tip('Touche la question qui prépare la question 3.');say('z_e2c');await pickQ(3,2,{1:'z_e2_p1',2:'z_e2_p2'});link(2,3,'prépare');
+  say('z_e2d');await choose([{id:'a',ok:1,fb:'z_e2_gt',t:'Plus grande que 20.'},{id:'b',fb:'z_e2_lt',t:'Plus petite que 20.'},{id:'c',fb:'z_e2_dk',t:'Impossible à savoir avant de calculer.'}]);
+  hand(2,'prévision : $x > 20$');say('z_e2e');await askNum('$6x - 150 = 0$ &nbsp; donc &nbsp; $x =$',v=>v===25?true:'z_e2_solno','z_e2_solok');
+  hand(2,'prévision : $x > 20$ &nbsp; <span class="g">$x = 25$ ✓</span>');tip('Scanner, relier, prévoir : le calcul vient en dernier.');await suite('Un dernier exemple ›');ex3()}
+
+async function ex3(){cut();rail('ex3');
+  sheet('Exercice 3','<span>On pose $A = (x + 5)^2$.</span>',['[[dev|Développer et réduire]] $A$.','[[ded|En déduire]], [[calc|sans calculatrice]], la valeur de $105^2$.','[[mq|Montrer que]] $105^2 - 95^2 = 2000$.'],[1,2,3]);
+  tip('Fais glisser le <b>scanner</b> sur toute la feuille.');say('z_e3a');await scan();
+  const row=(k,a,b)=>`<div class="${k}"><b>${a}</b><span>${b}</span></div>`;
+  const board=f=>{Z.className='';Z.innerHTML=`<div class="sig">${f.ded?row('','« En déduire »','La réponse d’avant est l’outil.'):row('todo','Signal 1','à trouver dans la feuille')}${f.mq?row('','« Montrer que … »','Le résultat est donné : tu sais où arriver.'):row('todo','Signal 2','à trouver dans la feuille')}${f.adm?row('','« On admet que … »','Un résultat sans preuve : tu peux continuer, même bloqué avant.'):''}</div>`};
+  const found={};board(found);say('z_e3b');
+  await pickWords(['ded','mq'],{dev:'z_e3_dev',calc:'z_e3_calc',ded:'z_e3_ded',mq:'z_e3_mq'},k=>{found[k]=1;board(found);if(k==='ded')link(1,2,'sert d’outil');else Q(3).insertAdjacentHTML('beforeend','<span class="tag">arrivée : 2000</span>')});
+  say('z_e3c');await askNum('Je remplace &nbsp;$x$&nbsp; par',v=>v===100?true:v===105?'z_e3_105':'z_e3_xno','z_e3_xok');
+  hand(2,'$105^2 = (100 + 5)^2$ &nbsp; <span class="g">$x = 100$ ✓</span>');
+  say('z_e3d');await choose([{id:'a',ok:1,fb:'z_e3_use',t:'À savoir où je dois arriver, et à repérer une erreur.'},{id:'b',fb:'z_e3_nothing',t:'À rien : il faut tout calculer de toute façon.'},{id:'c',fb:'z_e3_copy',t:'À l’écrire directement comme réponse.'}]);
+  found.adm=1;board(found);await say('z_e3e');also('Je retiens ›',keep)}
+
+async function keep(){cut();rail('keep');$('#zsay').style.display='none';
+  Z.className='';Z.innerHTML=`<div class="rule"><h3>Je retiens · ma routine Scan</h3><h4>Avant d’écrire le moindre calcul</h4><ol>
+    <li style="animation-delay:.1s">Je lis <b>tout</b> l’énoncé et <b>toutes</b> les questions.</li><li style="animation-delay:.5s">Je repère les mots-signaux : « en déduire », « montrer que », « on admet que ».</li>
+    <li style="animation-delay:.9s">Je relie les questions : laquelle aide laquelle ?</li><li style="animation-delay:1.3s">Alors seulement, je commence la question 1.</li></ol>
+    <div class="end" style="margin-top:12px"><button class="btn y" id="nx" disabled>Ma carte ›</button></div></div>`;
+  const my=tok;$('#nx').onclick=()=>{if(my!==tok)return;cut();S.win();$('#win').classList.add('on');say('z_win');$('#zsay').style.display='none'};
+  await say('z_k1');$('#zsay').style.display='none';$('#nx').disabled=false}
+
+const GO={intro,ex1,rule,ex2,ex3,keep};
+$$('#proto button').forEach(b=>b.onclick=()=>{$('#cover').classList.remove('on');$('#win').classList.remove('on');GO[b.dataset.go]()});
+$('#start').onclick=()=>{S.tap();$('#cover').classList.remove('on');intro()};
+$('#w-all').onclick=()=>intro();
+function fit(){const v=$('#viewport');K=Math.min(v.clientWidth/1366,v.clientHeight/732);st.style.transform=`translate(${(v.clientWidth-1366*K)/2}px,${(v.clientHeight-732*K)/2}px) scale(${K})`}
+addEventListener('resize',fit);fit();rail('intro');sheet('Notice de montage · le tabouret','',[],[]);
+</script>
+</body>
+</html>

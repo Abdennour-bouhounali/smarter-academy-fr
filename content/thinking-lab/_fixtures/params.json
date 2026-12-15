@@ -1220,5 +1220,75 @@
         "k": "أزرق"
       }
     }
+  ],
+  "computed": [
+    {
+      "text": "Il sort le jour {=h-2}.",
+      "values": {
+        "h": 12
+      },
+      "asExpression": false,
+      "out": "Il sort le jour 10."
+    },
+    {
+      "text": "De {=h-3} m, il monte à {h} m.",
+      "values": {
+        "h": 15
+      },
+      "asExpression": false,
+      "out": "De 12 m, il monte à 15 m."
+    },
+    {
+      "text": "{=a*b} et {=(a+b)/2}",
+      "values": {
+        "a": 4,
+        "b": 6
+      },
+      "asExpression": false,
+      "out": "24 et 5"
+    },
+    {
+      "text": "{=a-b}",
+      "values": {
+        "a": 2,
+        "b": 7
+      },
+      "asExpression": true,
+      "out": "(-5)"
+    },
+    {
+      "text": "{=a-b}^2",
+      "values": {
+        "a": -3,
+        "b": 1
+      },
+      "asExpression": false,
+      "out": "-4^2"
+    },
+    {
+      "text": "{=a/b}",
+      "values": {
+        "a": 1,
+        "b": 2
+      },
+      "asExpression": false,
+      "out": "{=a/b}"
+    },
+    {
+      "text": "{=z+1}",
+      "values": {
+        "a": 1
+      },
+      "asExpression": false,
+      "out": "{=z+1}"
+    },
+    {
+      "text": "{=2*(h-1)+1} pas",
+      "values": {
+        "h": 10
+      },
+      "asExpression": false,
+      "out": "19 pas"
+    }
   ]
 }

@@ -1,0 +1,656 @@
+{
+  "$schema": "../_schema/challenge.schema.json",
+  "id": "snail-in-well",
+  "number": 124,
+  "title": "L’escargot dans le puits",
+  "status": "published",
+  "family": "patterns",
+  "band": "middle",
+  "summit": false,
+  "licence": "FOLK",
+  "source": "folklore: the snail (or frog) climbing out of a well; our own numbers",
+  "examTag": null,
+  "rating": 1000,
+  "statement": "Un escargot est au fond d’un puits de {h} mètres. Chaque jour, il grimpe de 3 mètres. Chaque nuit, il glisse de 2 mètres. Quel jour sort-il du puits ?",
+  "figure": {
+    "kind": "svg",
+    "component": "SnailWell",
+    "props": {
+      "depth": "{h}",
+      "up": 3,
+      "down": 2
+    }
+  },
+  "params": {
+    "vars": {
+      "h": [
+        10,
+        12,
+        15
+      ]
+    }
+  },
+  "answer": {
+    "check": "integer",
+    "value": "{h}-2"
+  },
+  "parts": null,
+  "mistakes": [
+    {
+      "value": "{h}",
+      "reply": "Pas encore. Suis-le jour par jour vers la fin : est-ce qu’il glisse encore, une fois dehors ?"
+    },
+    {
+      "value": "{h}-3",
+      "reply": "Pas encore, mais tu es tout près. Où est-il le matin de ce jour-là, et où arrive-t-il le soir ?"
+    },
+    {
+      "value": "{h}-1",
+      "reply": "Pas encore, mais tu es tout près. Regarde la veille : où était-il le matin, et jusqu’où est-il monté ?"
+    }
+  ],
+  "keys": [
+    {
+      "phase": "S",
+      "text": "Première clé. Où est l’escargot au matin du deuxième jour ? Et le soir de ce jour-là ?"
+    },
+    {
+      "phase": "O",
+      "text": "Deuxième clé. Dessine les derniers mètres. Que se passe-t-il, le jour où il touche le bord ?"
+    },
+    {
+      "phase": "R",
+      "text": "Troisième clé. De quelle hauteur doit-il partir, un matin, pour sortir dans la journée ?"
+    }
+  ],
+  "example": null,
+  "replay": [
+    {
+      "phase": "S",
+      "think": "Je lis : le puits fait {h} m, l’escargot monte de 3 m le jour et glisse de 2 m la nuit. On demande le numéro du jour où il sort.",
+      "layers": [
+        "well",
+        "ruler",
+        "snail"
+      ]
+    },
+    {
+      "phase": "B",
+      "think": "Première idée : un jour et une nuit, il gagne 1 m, donc il lui faut {h} jours. Mais cela suppose qu’il glisse chaque nuit, même la dernière. Je m’arrête et je teste sur le dessin.",
+      "layers": [
+        "well",
+        "ruler",
+        "snail",
+        "deadEnd"
+      ],
+      "math": [
+        "3 − 2 = 1 m par jour complet",
+        "{h} ÷ 1 = {h} ?"
+      ]
+    },
+    {
+      "phase": "O",
+      "think": "Je remarque : le dernier jour, il touche le bord dans la journée et il sort. Il n’y a pas de nuit après. Le dernier jour ne ressemble pas aux autres.",
+      "layers": [
+        "well",
+        "ruler",
+        "snail",
+        "path",
+        "lastDay"
+      ]
+    },
+    {
+      "phase": "R",
+      "think": "Je relie : il sort le premier jour où il part, le matin, de {h} − 3 m. Avec 1 m gagné par jour complet, il y est au matin du jour {=h-2}.",
+      "layers": [
+        "well",
+        "ruler",
+        "path",
+        "threshold",
+        "lastDay"
+      ],
+      "math": [
+        "{=h-3} + 3 = {h}",
+        "matin du jour {=h-2} : {=h-3} m"
+      ]
+    },
+    {
+      "phase": "T",
+      "think": "Je vérifie : le jour {=h-3}, il part de {=h-4} m et arrive à {=h-1} m, pas encore. Le jour {=h-2}, il part de {=h-3} m et atteint {h} m : il sort.",
+      "layers": [
+        "well",
+        "ruler",
+        "path",
+        "lastDay"
+      ]
+    }
+  ],
+  "keyMoves": [
+    "Suis la situation pas à pas avant de diviser.",
+    "La dernière étape peut être différente : ici, pas de nuit après la sortie.",
+    "Demande-toi : d’où une seule montée suffit-elle ?"
+  ],
+  "move": {
+    "id": "last-step-differs",
+    "title": "Regarder la fin de près"
+  },
+  "twin": null,
+  "ceiling": null,
+  "voiced": {
+    "scene": {
+      "family": "well",
+      "props": {
+        "depth": "{h}",
+        "up": 3,
+        "down": 2
+      }
+    },
+    "lines": {
+      "p1": {
+        "who": "z",
+        "text": "Ce matin, au fond d’un vieux puits, un escargot a pris une grande décision : il veut sortir."
+      },
+      "p2": {
+        "who": "z",
+        "text": "Le puits est profond : {h} mètres jusqu’au bord."
+      },
+      "p3": {
+        "who": "z",
+        "text": "Chaque jour, il grimpe de 3 mètres."
+      },
+      "p4": {
+        "who": "z",
+        "text": "Mais chaque nuit, pendant qu’il dort, il glisse de 2 mètres."
+      },
+      "p5": {
+        "who": "z",
+        "text": "Et le lendemain, il recommence."
+      },
+      "p6": {
+        "who": "z",
+        "text": "Voici la question : quel jour l’escargot sortira-t-il du puits ?"
+      },
+      "p7": {
+        "who": "z",
+        "text": "Tu peux jouer les deux premiers jours pour bien comprendre. Ensuite, c’est ta tête qui travaille."
+      },
+      "stop": {
+        "who": "z",
+        "text": "Tu as vu comment il avance. La suite, tu peux la trouver sans la jouer."
+      },
+      "no": {
+        "who": "z",
+        "text": "Pas encore. Teste ta réponse dans l’histoire : est-ce que tout se passe comme tu le dis ?"
+      },
+      "repeat": {
+        "who": "z",
+        "text": "Tu m’as déjà donné cette réponse. Qu’est-ce que tu peux changer dans ta façon de chercher ?"
+      },
+      "soon": {
+        "who": "z",
+        "text": "Prends encore un moment pour chercher. Un essai lancé trop vite ne t’apprend rien."
+      },
+      "draft": {
+        "who": "z",
+        "text": "Avant de valider, écris en une phrase ce que tu as changé cette fois."
+      },
+      "tomorrow": {
+        "who": "z",
+        "text": "Trois essais sincères : tu as vraiment cherché. Laisse reposer jusqu’à demain. Beaucoup d’énigmes se résolvent pendant la nuit."
+      }
+    },
+    "presentation": [
+      {
+        "wait": 400
+      },
+      {
+        "say": "p1"
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "depth",
+          "on": true
+        }
+      },
+      {
+        "scene": "data",
+        "args": {
+          "n": 1
+        }
+      },
+      {
+        "say": "p2"
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "depth",
+          "on": false
+        }
+      },
+      {
+        "scene": "data",
+        "args": {
+          "n": 2
+        }
+      },
+      {
+        "say": "p3",
+        "with": [
+          {
+            "scene": "climb"
+          }
+        ]
+      },
+      {
+        "scene": "data",
+        "args": {
+          "n": 3
+        }
+      },
+      {
+        "say": "p4",
+        "with": [
+          {
+            "scene": "slide"
+          }
+        ]
+      },
+      {
+        "say": "p5",
+        "with": [
+          {
+            "scene": "climb"
+          }
+        ]
+      },
+      {
+        "wait": 700
+      },
+      {
+        "scene": "reset"
+      },
+      {
+        "statement": true
+      },
+      {
+        "say": "p6"
+      },
+      {
+        "search": true
+      },
+      {
+        "say": "p7"
+      }
+    ],
+    "search": {
+      "prompt": "Il sort le jour n°",
+      "sandbox": {
+        "days": 2,
+        "title": "Joue les deux premiers jours",
+        "done": "stop"
+      },
+      "replies": {
+        "generic": "no",
+        "repeat": "repeat",
+        "soon": "soon",
+        "draft": "draft",
+        "tomorrow": "tomorrow"
+      }
+    },
+    "after": {
+      "lines": {
+        "ok": {
+          "who": "z",
+          "text": "Oui ! Il sort le jour {=h-2}. Viens voir maintenant comment une mathématicienne a réfléchi, et compare avec ta méthode."
+        },
+        "td0": {
+          "who": "z",
+          "text": "Voici Sophie. Elle est mathématicienne. Elle va réfléchir tout haut, et toi, tu vas l’aider."
+        },
+        "test": {
+          "who": "z",
+          "text": "Aide Sophie à tester. Fais passer les jours, et regarde bien ce qui arrive à la fin."
+        },
+        "q1": {
+          "who": "z",
+          "text": "Sophie avait dit {h} jours. Pourquoi son calcul était-il faux ?"
+        },
+        "q1ok": {
+          "who": "z",
+          "text": "Exactement. Le dernier jour, il sort avant la nuit : il ne glisse plus."
+        },
+        "q1a": {
+          "who": "z",
+          "text": "Regarde ce qu’il a fait chaque jour : est-ce qu’il a monté de plus de 3 mètres, une seule fois ?"
+        },
+        "q1b": {
+          "who": "z",
+          "text": "Diviser par 3 oublierait les nuits. Est-ce qu’il glisse, les premiers jours ?"
+        },
+        "q2": {
+          "who": "z",
+          "text": "À toi. Touche, sur la règle, la hauteur la plus basse d’où il sort en un seul jour."
+        },
+        "q2low": {
+          "who": "z",
+          "text": "De là, il monte de 3 mètres, et il n’est pas encore dehors. Essaie plus haut."
+        },
+        "q2high": {
+          "who": "z",
+          "text": "De là, il sort, oui. Mais peut-il sortir en partant de plus bas ?"
+        },
+        "q2ok": {
+          "who": "z",
+          "text": "Oui ! {=h-3} mètres. {=h-3} plus 3 : {h}."
+        },
+        "q3": {
+          "who": "z",
+          "text": "Il gagne 1 mètre par jour complet. Alors, quel matin est-il à {=h-3} mètres ?"
+        },
+        "q3no": {
+          "who": "z",
+          "text": "Compte : après {=h-3} jours et {=h-3} nuits, quel matin se lève ?"
+        },
+        "q3ok": {
+          "who": "z",
+          "text": "Oui. Au matin du jour {=h-2}."
+        },
+        "end": {
+          "who": "z",
+          "text": "Tu as vu ? Même une mathématicienne commence par une idée fausse. Ce qui compte, c’est de la tester."
+        },
+        "s1": {
+          "who": "s",
+          "text": "Avant de calculer, je lis. Je vois trois nombres : {h}, 3 et 2. Et une question : quel jour ?"
+        },
+        "s2": {
+          "who": "s",
+          "text": "Le {h}, je le mets de côté : c’est la ligne d’arrivée. Le 3 et le 2, eux, travaillent ensemble."
+        },
+        "s3": {
+          "who": "s",
+          "text": "Une idée me vient tout de suite. Un jour et une nuit : il monte de 3, il glisse de 2. Il gagne 1 mètre."
+        },
+        "s4": {
+          "who": "s",
+          "text": "{h} mètres, 1 mètre par jour : {h} jours. Facile !"
+        },
+        "s5": {
+          "who": "s",
+          "text": "Mais une réponse qui vient si vite, je m’en méfie. Avant de l’écrire, je la teste."
+        },
+        "s6": {
+          "who": "s",
+          "text": "Le jour {=h-2} ! Pas le jour {h}. Mon calcul rapide était faux. Tant mieux : je viens d’apprendre quelque chose."
+        },
+        "s7": {
+          "who": "s",
+          "text": "Le dernier jour ne ressemble pas aux autres. Ce jour-là, le 2 ne sert plus."
+        },
+        "s8": {
+          "who": "s",
+          "text": "Alors je change de question. Je me demande : de quelle hauteur doit-il partir un matin, pour sortir le soir même ?"
+        },
+        "s9": {
+          "who": "s",
+          "text": "{=h-3} mètres. Maintenant, mon gain de 1 mètre par jour peut servir. Mais seulement pour arriver à {=h-3} mètres."
+        },
+        "s10": {
+          "who": "s",
+          "text": "Je vérifie toujours. Matin du jour {=h-2} : {=h-3} mètres. Dans la journée, {=h-3} plus 3 : {h}. Il sort."
+        },
+        "s11": {
+          "who": "s",
+          "text": "Et le jour {=h-3} ? Le matin, {=h-4} mètres. Le soir, {=h-1}. Pas encore. C’est bien le jour {=h-2}."
+        },
+        "s12": {
+          "who": "s",
+          "text": "Ce que je garde : quand une chose se répète, je regarde de près la dernière fois. Elle est souvent différente."
+        }
+      },
+      "solved": "ok",
+      "thoughts": [
+        "Je lis",
+        "Première idée",
+        "Je doute, je teste",
+        "Je change de question",
+        "Je calcule",
+        "Je vérifie",
+        "Je retiens"
+      ],
+      "session": [
+        {
+          "scene": "reset"
+        },
+        {
+          "scene": "data",
+          "args": {
+            "n": 3
+          }
+        },
+        {
+          "wait": 300
+        },
+        {
+          "say": "td0"
+        },
+        {
+          "thought": 0
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "data",
+            "on": true
+          }
+        },
+        {
+          "say": "s1"
+        },
+        {
+          "say": "s2"
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "data",
+            "on": false
+          }
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 1
+        },
+        {
+          "say": "s3"
+        },
+        {
+          "jot": "$3 - 2 = 1$ m gagné par jour"
+        },
+        {
+          "say": "s4"
+        },
+        {
+          "jot": "${h} \\div 1 = {h}$ jours ?",
+          "as": "first"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 2
+        },
+        {
+          "say": "s5"
+        },
+        {
+          "say": "test"
+        },
+        {
+          "press": "▶ Faire passer les jours"
+        },
+        {
+          "act": "run"
+        },
+        {
+          "say": "s6"
+        },
+        {
+          "strike": "first"
+        },
+        {
+          "jot": "Il sort le jour {=h-2}.",
+          "tone": "ok"
+        },
+        {
+          "say": "q1"
+        },
+        {
+          "choose": [
+            {
+              "text": "Le dernier jour, il sort avant la nuit : il ne glisse plus.",
+              "ok": true,
+              "say": "q1ok"
+            },
+            {
+              "text": "À la fin, il monte plus vite que les autres jours.",
+              "say": "q1a"
+            },
+            {
+              "text": "Il fallait diviser {h} par 3, pas par 1.",
+              "say": "q1b"
+            }
+          ]
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 3
+        },
+        {
+          "say": "s7"
+        },
+        {
+          "say": "s8"
+        },
+        {
+          "scene": "reset"
+        },
+        {
+          "say": "q2"
+        },
+        {
+          "act": "pick",
+          "args": {
+            "answer": "{=h-3}",
+            "low": "q2low",
+            "high": "q2high",
+            "right": "q2ok"
+          }
+        },
+        {
+          "jot": "${=h-3} + 3 = {h}$ : de {=h-3} m, il sort."
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 4
+        },
+        {
+          "scene": "reset"
+        },
+        {
+          "say": "s9"
+        },
+        {
+          "say": "q3"
+        },
+        {
+          "type": {
+            "label": "Il est à {=h-3} m au matin du jour n°",
+            "answer": "{=h-2}",
+            "wrong": "q3no",
+            "right": "q3ok"
+          }
+        },
+        {
+          "jot": "Matin du jour {=h-2} : {=h-3} m",
+          "tone": "ok"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 5
+        },
+        {
+          "scene": "reset",
+          "args": {
+            "day": "{=h-2}",
+            "height": "{=h-3}"
+          }
+        },
+        {
+          "say": "s10",
+          "with": [
+            {
+              "wait": 3200
+            },
+            {
+              "scene": "climb"
+            }
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "scene": "reset",
+          "args": {
+            "day": "{=h-3}",
+            "height": "{=h-4}"
+          }
+        },
+        {
+          "say": "s11",
+          "with": [
+            {
+              "wait": 2400
+            },
+            {
+              "scene": "climb"
+            }
+          ]
+        },
+        {
+          "jot": "Jour {=h-3} : de {=h-4} m à {=h-1} m. Pas encore."
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 6
+        },
+        {
+          "say": "s12"
+        },
+        {
+          "say": "end"
+        },
+        {
+          "card": true
+        }
+      ],
+      "card": {
+        "title": "Regarder la fin de près",
+        "text": "Quand une chose se répète, la dernière fois est souvent différente."
+      }
+    }
+  }
+}

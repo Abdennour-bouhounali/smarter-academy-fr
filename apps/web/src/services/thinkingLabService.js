@@ -1,3 +1,4 @@
+import { apiBlob } from './apiClient';
 import { call, get, send } from './teacher/teacherClient';
 
 /**
@@ -29,3 +30,27 @@ export const fetchReplay = (token, challengeId) => call(`/thinking-lab/challenge
 /** « Monte la barre » (kind = 'ceiling') ou une suite de sommet (kind = 'part', index). */
 export const checkExtra = (token, challengeId, kind, answer, index = 0) =>
   call(`/thinking-lab/challenges/${id(challengeId)}/extra`, send('POST', token, { kind, index, answer }), KEY);
+
+/**
+ * La VOIX d'une phrase d'un défi raconté (THINKING_LAB.md « Voiced challenges ») : un clip que le serveur ne rend que si
+ * la phrase peut être entendue maintenant par cet élève (une phrase de la séance, une clé fermée : refusées). → un Blob.
+ */
+export const fetchVoiceClip = (token, challengeId, line) =>
+  apiBlob(`/thinking-lab/challenges/${id(challengeId)}/voice/${encodeURIComponent(line)}`, get(token));
+
+/** Une LEÇON DE MÉTHODE (THINKING_LAB.md « Lessons of method ») : servie entière, avec l'étape où l'élève en est. */
+export const fetchLesson = (token, lessonId) => call(`/thinking-lab/lessons/${id(lessonId)}`, get(token), KEY);
+
+/** Il a atteint une étape, ou fini la leçon (le serveur ne recule jamais). */
+export const saveLessonProgress = (token, lessonId, stage, done = false) =>
+  call(`/thinking-lab/lessons/${id(lessonId)}/progress`, send('POST', token, { stage, done }), KEY);
+
+export const fetchLessonClip = (token, lessonId, line) => apiBlob(`/thinking-lab/lessons/${id(lessonId)}/voice/${encodeURIComponent(line)}`, get(token));
+
+/**
+ * L'APERÇU DU PROFESSEUR, nouveau format (THINKING_LAB.md §8bis, phase 5) : les leçons de méthode lues comme un
+ * script, sans étape d'élève (`can:teacher`). Les défis passent par services/teacher/thinkingLabTeacherService.js.
+ */
+export const fetchTeacherLessons = (token) => call('/teacher/thinking-lab/lessons', get(token), KEY);
+
+export const fetchTeacherLesson = (token, lessonId) => call(`/teacher/thinking-lab/lessons/${id(lessonId)}`, get(token), KEY);

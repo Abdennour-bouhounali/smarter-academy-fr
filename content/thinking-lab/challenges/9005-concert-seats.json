@@ -1,0 +1,985 @@
+{
+  "$schema": "../_schema/challenge.schema.json",
+  "id": "concert-seats",
+  "number": 9005,
+  "title": "Le concert du collège",
+  "status": "published",
+  "family": "algebra",
+  "band": "programme",
+  "summit": false,
+  "licence": "TYPE",
+  "source": "type brevet: a hall full at two prices, the takings known; how many at each price — put into an equation with one unknown; our own story and numbers",
+  "examTag": "bem",
+  "rating": 1100,
+  "track": {
+    "kind": "programme",
+    "grade": "3e",
+    "unitCode": "resoudre-des-equations",
+    "unit": "Résoudre des équations",
+    "title": "Le concert du collège",
+    "tagline": "Une salle pleine, deux tarifs : combien d’adultes ?"
+  },
+  "statement": "Le collège donne son concert de fin d’année dans la salle des fêtes, qui compte 150 places. Une place coûte 5 € pour un élève et 7 € pour un adulte. Toutes les places sont vendues, et la recette du soir est de {r} €.\n1) Calculer la recette si toutes les places avaient été vendues au tarif élève, puis au tarif adulte.\n2) On note x le nombre de places vendues au tarif adulte. Écrire une équation qui traduit la situation.\n3) Combien de places ont été vendues au tarif adulte ?",
+  "figure": null,
+  "params": {
+    "vars": {
+      "r": [
+        840,
+        924,
+        1008
+      ]
+    }
+  },
+  "answer": {
+    "check": "integer",
+    "value": "({r}-750)/2"
+  },
+  "parts": null,
+  "mistakes": [
+    {
+      "value": "150-({r}-750)/2",
+      "reply": "Pas encore. Relis la question : ton nombre compte-t-il les adultes, ou les élèves ? Calcule la recette avec lui."
+    },
+    {
+      "value": "{r}/12",
+      "reply": "Pas encore. Avec ton calcul, chaque spectateur paierait 5 € et 7 €. Si x places sont adultes, combien de places restent aux élèves ?"
+    },
+    {
+      "value": "{r}/6",
+      "reply": "Pas encore. Partager la recette par un prix moyen, c’est supposer autant d’élèves que d’adultes. Le sait-on ?"
+    },
+    {
+      "value": "{r}/7",
+      "reply": "Pas encore. Diviser la recette par 7, c’est faire comme si tout le monde payait le tarif adulte. Et les élèves ?"
+    }
+  ],
+  "keys": [
+    {
+      "phase": "S",
+      "text": "Première clé. Et si toutes les places étaient vendues au tarif élève, que dirait la caisse ?"
+    },
+    {
+      "phase": "O",
+      "text": "Deuxième clé. Quand une place élève devient une place adulte, de combien la recette change-t-elle ?"
+    },
+    {
+      "phase": "R",
+      "text": "Troisième clé. Combien d’euros manque-t-il entre la caisse tout au tarif élève et la vraie recette ? Combien d’échanges faut-il pour les combler ?"
+    }
+  ],
+  "example": null,
+  "replay": [
+    {
+      "phase": "S",
+      "think": "Je lis tout : 150 places, toutes vendues, à 5 € ou à 7 €, et {r} € de recette. On cherche les places adultes."
+    },
+    {
+      "phase": "B",
+      "think": "Première idée : 75 et 75. La caisse dirait 900 €, pas {r} € : rien ne disait qu’il y avait autant d’élèves que d’adultes.",
+      "math": [
+        "75 × 5 + 75 × 7 = 900"
+      ]
+    },
+    {
+      "phase": "O",
+      "think": "Je suppose tout au tarif élève : 750 €. Il manque {=r-750} €.",
+      "math": [
+        "150 × 5 = 750",
+        "{r} − 750 = {=r-750}"
+      ]
+    },
+    {
+      "phase": "M",
+      "think": "Un adulte à la place d’un élève ajoute 2 €. J’écris x places adultes, et 150 − x places élèves.",
+      "math": [
+        "5(150 − x) + 7x = {r}",
+        "750 + 2x = {r}"
+      ]
+    },
+    {
+      "phase": "T",
+      "think": "2x = {=r-750}, donc x = {=(r-750)/2}. Je vérifie avec la caisse : elle tombe juste.",
+      "math": [
+        "5 × {=150-(r-750)/2} + 7 × {=(r-750)/2} = {r}"
+      ]
+    }
+  ],
+  "keyMoves": [
+    "Suppose d’abord que tout le monde paie le même prix.",
+    "Compte ce que rapporte un seul échange.",
+    "L’écart divisé par ce gain donne le nombre d’échanges ; vérifie avec la caisse."
+  ],
+  "move": {
+    "id": "suppose-then-correct",
+    "title": "Supposer, puis corriger"
+  },
+  "twin": null,
+  "ceiling": null,
+  "voiced": {
+    "scene": {
+      "family": "hall",
+      "props": {
+        "title": "Salle des fêtes",
+        "seats": 150,
+        "rows": 10,
+        "low": 5,
+        "high": 7,
+        "lowName": "élève",
+        "highName": "adulte",
+        "takings": "{r}"
+      }
+    },
+    "lines": {
+      "p1": {
+        "who": "z",
+        "text": "Ce soir, c’est le concert du collège. La salle des fêtes compte 150 places."
+      },
+      "p2": {
+        "who": "z",
+        "text": "Au guichet, deux tarifs : 5 euros pour un élève, 7 euros pour un adulte."
+      },
+      "p3": {
+        "who": "z",
+        "text": "Le public arrive. Toutes les places sont vendues : la salle est complète."
+      },
+      "p4": {
+        "who": "z",
+        "text": "Après le concert, la caisse imprime la recette du soir : {r} euros."
+      },
+      "p5": {
+        "who": "z",
+        "text": "Combien d’adultes dans la salle ? Trois questions t’attendent, comme au brevet. Tu peux d’abord essayer la caisse : fais passer quelques places au tarif adulte."
+      },
+      "free": {
+        "who": "z",
+        "text": "Tu as changé tes places. Regarde ce que la caisse a fait à chaque fois."
+      },
+      "q1": {
+        "who": "z",
+        "text": "Question 1. Si toutes les places étaient vendues au tarif élève, quelle serait la recette ? Et toutes au tarif adulte ?"
+      },
+      "q1add": {
+        "who": "z",
+        "text": "150 places, chacune à ce prix : additionne-t-on, ou multiplie-t-on ?"
+      },
+      "q1real": {
+        "who": "z",
+        "text": "Ça, c’est la vraie recette. Ici, on imagine que tout le monde paie le même prix."
+      },
+      "q1swap": {
+        "who": "z",
+        "text": "Ça, c’est si tout le monde payait 7 euros. Ici, c’est le tarif élève."
+      },
+      "q1same": {
+        "who": "z",
+        "text": "Ça, c’est au tarif élève. Ici, chaque place paie 7 euros."
+      },
+      "q1no": {
+        "who": "z",
+        "text": "Pas encore. 150 places, à 5 euros chacune."
+      },
+      "q1no7": {
+        "who": "z",
+        "text": "Pas encore. 150 places, à 7 euros chacune."
+      },
+      "q1aok": {
+        "who": "z",
+        "text": "Oui. Et si toutes étaient au tarif adulte ?"
+      },
+      "q1ok": {
+        "who": "z",
+        "text": "Oui. La vraie recette est entre les deux : il y a des élèves et des adultes."
+      },
+      "q2": {
+        "who": "z",
+        "text": "Question 2. On note x le nombre de places adultes. Choisis l’équation qui traduit la situation."
+      },
+      "q2ok": {
+        "who": "z",
+        "text": "Oui. x places à 7 euros, et le reste, 150 moins x, à 5 euros."
+      },
+      "q2rest": {
+        "who": "z",
+        "text": "Ici, chaque spectateur paierait 5 euros et 7 euros. Si x places sont adultes, combien restent aux élèves ?"
+      },
+      "q2swap": {
+        "who": "z",
+        "text": "Relis : x compte les adultes. Quel prix paient-ils ?"
+      },
+      "q2mean": {
+        "who": "z",
+        "text": "6 euros, c’est un prix moyen. Il suppose autant d’élèves que d’adultes. Le sait-on ?"
+      },
+      "no": {
+        "who": "z",
+        "text": "Pas encore. Calcule la recette avec ton nombre d’adultes. Tombe-t-elle juste ?"
+      },
+      "repeat": {
+        "who": "z",
+        "text": "Tu m’as déjà donné cette réponse. Qu’est-ce que tu peux changer dans ta façon de chercher ?"
+      },
+      "soon": {
+        "who": "z",
+        "text": "Prends encore un moment pour chercher. Un essai lancé trop vite ne t’apprend rien."
+      },
+      "draft": {
+        "who": "z",
+        "text": "Avant de valider, écris en une phrase ce que tu as changé cette fois."
+      },
+      "tomorrow": {
+        "who": "z",
+        "text": "Trois essais sincères : tu as vraiment cherché. Laisse reposer jusqu’à demain. Sophie t’attendra."
+      }
+    },
+    "presentation": [
+      {
+        "scene": "reset",
+        "args": {
+          "sold": 0
+        }
+      },
+      {
+        "wait": 400
+      },
+      {
+        "say": "p1",
+        "with": [
+          {
+            "wait": 1800
+          },
+          {
+            "scene": "mark",
+            "args": {
+              "what": "seats",
+              "on": true
+            }
+          },
+          {
+            "wait": 1400
+          },
+          {
+            "scene": "mark",
+            "args": {
+              "what": "seats",
+              "on": false
+            }
+          }
+        ]
+      },
+      {
+        "say": "p2",
+        "with": [
+          {
+            "wait": 600
+          },
+          {
+            "scene": "mark",
+            "args": {
+              "what": "desk",
+              "on": true
+            }
+          }
+        ]
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "desk",
+          "on": false
+        }
+      },
+      {
+        "say": "p3",
+        "with": [
+          {
+            "wait": 600
+          },
+          {
+            "scene": "sell",
+            "args": {
+              "to": 150
+            }
+          }
+        ]
+      },
+      {
+        "say": "p4",
+        "with": [
+          {
+            "wait": 1500
+          },
+          {
+            "scene": "goal",
+            "args": {
+              "on": true
+            }
+          },
+          {
+            "scene": "mark",
+            "args": {
+              "what": "goal",
+              "on": true
+            }
+          }
+        ]
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "goal",
+          "on": false
+        }
+      },
+      {
+        "statement": true
+      },
+      {
+        "say": "p5"
+      },
+      {
+        "search": true
+      }
+    ],
+    "search": {
+      "prompt": "3) Places adultes",
+      "sandbox": {
+        "title": "Fais passer quelques places au tarif adulte",
+        "seats": 6,
+        "done": "free"
+      },
+      "copy": [
+        {
+          "title": "question 1",
+          "beats": [
+            {
+              "say": "q1"
+            },
+            {
+              "type": {
+                "label": "Toutes au tarif élève (€) :",
+                "answer": "750",
+                "wrongs": [
+                  {
+                    "is": "155",
+                    "say": "q1add"
+                  },
+                  {
+                    "is": "{r}",
+                    "say": "q1real"
+                  },
+                  {
+                    "is": "1050",
+                    "say": "q1swap"
+                  }
+                ],
+                "wrong": "q1no",
+                "right": "q1aok"
+              }
+            },
+            {
+              "type": {
+                "label": "Toutes au tarif adulte (€) :",
+                "answer": "1050",
+                "wrongs": [
+                  {
+                    "is": "157",
+                    "say": "q1add"
+                  },
+                  {
+                    "is": "{r}",
+                    "say": "q1real"
+                  },
+                  {
+                    "is": "750",
+                    "say": "q1same"
+                  }
+                ],
+                "wrong": "q1no7",
+                "right": "q1ok"
+              }
+            }
+          ],
+          "keep": "1) tout au tarif élève : 150 × 5 = 750 € · tout au tarif adulte : 150 × 7 = 1 050 €"
+        },
+        {
+          "title": "question 2",
+          "beats": [
+            {
+              "say": "q2"
+            },
+            {
+              "choose": [
+                {
+                  "text": "$5(150 - x) + 7x = {r}$",
+                  "ok": true,
+                  "say": "q2ok"
+                },
+                {
+                  "text": "$5x + 7x = {r}$",
+                  "say": "q2rest"
+                },
+                {
+                  "text": "$5x + 7(150 - x) = {r}$",
+                  "say": "q2swap"
+                },
+                {
+                  "text": "$\\tfrac{5 + 7}{2}\\,x = {r}$",
+                  "say": "q2mean"
+                }
+              ]
+            }
+          ],
+          "keep": "2) $5(150 - x) + 7x = {r}$"
+        }
+      ],
+      "last": "question 3",
+      "replies": {
+        "generic": "no",
+        "repeat": "repeat",
+        "soon": "soon",
+        "draft": "draft",
+        "tomorrow": "tomorrow"
+      }
+    },
+    "after": {
+      "lines": {
+        "ok": {
+          "who": "z",
+          "text": "Oui, {=(r-750)/2} places adultes. Tu as trouvé. Regarde maintenant comment une mathématicienne s’y prend."
+        },
+        "td0": {
+          "who": "z",
+          "text": "Voici Sophie. Elle est mathématicienne. Elle va résoudre ce problème en pensant tout haut. Parfois, c’est toi qui travailles."
+        },
+        "s1": {
+          "who": "s",
+          "text": "Je lis tout. 150 places, toutes vendues. Deux prix : 5 et 7 euros. Une recette de {r} euros. On cherche les places adultes."
+        },
+        "t0": {
+          "who": "z",
+          "text": "Dans ce problème, qu’est-ce qui est inconnu ?"
+        },
+        "s2": {
+          "who": "s",
+          "text": "Oui. Le total, je le connais : 150. C’est le partage entre les deux tarifs qui manque."
+        },
+        "t0n": {
+          "who": "z",
+          "text": "Il est donné : 150 places. Relis le début."
+        },
+        "t0r": {
+          "who": "z",
+          "text": "La recette est donnée : regarde le ticket de la caisse."
+        },
+        "s3": {
+          "who": "s",
+          "text": "Première idée : moitié-moitié. 75 places élèves, 75 places adultes. Ça me paraît raisonnable."
+        },
+        "t1": {
+          "who": "z",
+          "text": "Pose l’idée de Sophie : tape 75 places adultes, puis Poser."
+        },
+        "t1no": {
+          "who": "z",
+          "text": "Tape le nombre de Sophie : 75."
+        },
+        "t1ok": {
+          "who": "z",
+          "text": "Regarde la caisse, puis le ticket."
+        },
+        "s4": {
+          "who": "s",
+          "text": "La caisse dit 900 euros. Le ticket dit {r}. Ce n’est pas le même nombre : mon idée est fausse."
+        },
+        "s5": {
+          "who": "s",
+          "text": "Moitié-moitié, c’était une envie, pas une raison. Rien ne dit qu’il y a autant d’élèves que d’adultes."
+        },
+        "s6": {
+          "who": "s",
+          "text": "Je change de question. Pas : combien d’adultes ? Mais : que dirait la caisse si tout le monde payait le même prix ?"
+        },
+        "t2": {
+          "who": "z",
+          "text": "Fais payer toute la salle au même tarif : celui de l’élève."
+        },
+        "t2high": {
+          "who": "z",
+          "text": "Tout au tarif adulte : la caisse dépasse le ticket. Essaie le tarif élève."
+        },
+        "t2ok": {
+          "who": "z",
+          "text": "La caisse affiche 750 euros. Garde ce nombre."
+        },
+        "t3": {
+          "who": "z",
+          "text": "Combien d’euros manque-t-il entre la caisse et le ticket ?"
+        },
+        "t3till": {
+          "who": "z",
+          "text": "Ça, c’est un des deux nombres. On cherche l’écart entre eux."
+        },
+        "t3no": {
+          "who": "z",
+          "text": "Pas encore. Du ticket, enlève ce que dit la caisse."
+        },
+        "s7": {
+          "who": "s",
+          "text": "Il manque {=r-750} euros. Ce sont les adultes qui les apportent."
+        },
+        "t4": {
+          "who": "z",
+          "text": "Fais passer trois places au tarif adulte, une par une. Touche une place bleu clair."
+        },
+        "t4again": {
+          "who": "z",
+          "text": "Celle-ci paie déjà le tarif adulte. Touche une place bleu clair."
+        },
+        "t4ok": {
+          "who": "z",
+          "text": "Trois places changées. Regarde la caisse."
+        },
+        "t5": {
+          "who": "z",
+          "text": "À chaque place passée au tarif adulte, combien la caisse gagne-t-elle ?"
+        },
+        "t5full": {
+          "who": "z",
+          "text": "7 euros, c’est le prix adulte entier. Mais cette place rapportait déjà 5 euros."
+        },
+        "t5three": {
+          "who": "z",
+          "text": "Ça, c’est pour les trois places ensemble. Et pour une seule ?"
+        },
+        "t5no": {
+          "who": "z",
+          "text": "Pas encore. Une place payait 5 euros, elle en paie maintenant 7."
+        },
+        "s8": {
+          "who": "s",
+          "text": "2 euros par échange. Toujours 2 euros, quelle que soit la place. Je peux maintenant tout écrire."
+        },
+        "s9": {
+          "who": "s",
+          "text": "x places adultes à 7 euros. Le reste, $150 - x$ places, à 5 euros.",
+          "say": "x places adultes à 7 euros. Le reste, 150 moins x places, à 5 euros."
+        },
+        "s10": {
+          "who": "s",
+          "text": "Je développe : $750 - 5x + 7x$. Il reste $750 + 2x = {r}$ : la caisse tout au tarif élève, plus 2 euros par adulte.",
+          "say": "Je développe : 750 moins 5 x plus 7 x. Il reste : 750 plus 2 x égale {r}. La caisse tout au tarif élève, plus 2 euros par adulte."
+        },
+        "t6": {
+          "who": "z",
+          "text": "Alors, combien de places adultes ?"
+        },
+        "t6gap": {
+          "who": "z",
+          "text": "Ça, ce sont des euros. Chaque adulte n’en ajoute que 2."
+        },
+        "t6kids": {
+          "who": "z",
+          "text": "Ça, ce sont les places à 5 euros. On demande les adultes."
+        },
+        "t6rest": {
+          "who": "z",
+          "text": "Tu as fait payer 5 et 7 euros à chaque adulte. Où sont passés les élèves ?"
+        },
+        "t6no": {
+          "who": "z",
+          "text": "Pas encore. Deux euros par adulte, et il en manque {=r-750} : partage."
+        },
+        "s11": {
+          "who": "s",
+          "text": "{=(r-750)/2} places adultes. Mais je ne crois rien sans vérifier."
+        },
+        "t7": {
+          "who": "z",
+          "text": "Pose ce nombre de places adultes, et regarde la caisse."
+        },
+        "t7low": {
+          "who": "z",
+          "text": "La caisse reste sous le ticket. Il faut plus d’adultes."
+        },
+        "t7high": {
+          "who": "z",
+          "text": "La caisse dépasse le ticket. Il y a moins d’adultes."
+        },
+        "s12": {
+          "who": "s",
+          "text": "La caisse tombe pile sur le ticket. Et il reste {=150-(r-750)/2} places élèves. Tout colle."
+        },
+        "t8": {
+          "who": "z",
+          "text": "Choisis la conclusion de la copie."
+        },
+        "t8x": {
+          "who": "z",
+          "text": "C’est un calcul. La copie attend une phrase qui répond à la question."
+        },
+        "t8kids": {
+          "who": "z",
+          "text": "Relis : ce nombre-là, ce sont les places élèves."
+        },
+        "s13": {
+          "who": "s",
+          "text": "Voilà une copie complète : une phrase, le nombre, et la preuve."
+        },
+        "s14": {
+          "who": "s",
+          "text": "Ce que je garde : je suppose d’abord tout au même prix. Puis je compte ce que rapporte un échange. L’écart, divisé par ce gain, donne la réponse."
+        },
+        "end": {
+          "who": "z",
+          "text": "Tu gagnes la carte de Sophie : supposer, puis corriger."
+        }
+      },
+      "solved": "ok",
+      "thoughts": [
+        "Je lis tout",
+        "Première idée",
+        "Je doute",
+        "Je change de question",
+        "J’essaie petit",
+        "Je mets en équation",
+        "Je vérifie",
+        "Je retiens"
+      ],
+      "session": [
+        {
+          "scene": "reset",
+          "args": {
+            "sold": 150,
+            "goal": true
+          }
+        },
+        {
+          "wait": 300
+        },
+        {
+          "say": "td0"
+        },
+        {
+          "thought": 0
+        },
+        {
+          "say": "s1"
+        },
+        {
+          "jot": "150 places · 5 € ou 7 € · recette {r} €"
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "seats",
+            "on": true
+          }
+        },
+        {
+          "say": "t0"
+        },
+        {
+          "choose": [
+            {
+              "text": "Combien de places à 5 €, et combien à 7 €.",
+              "ok": true,
+              "say": "s2"
+            },
+            {
+              "text": "Le nombre de places de la salle.",
+              "say": "t0n"
+            },
+            {
+              "text": "La recette du soir.",
+              "say": "t0r"
+            }
+          ]
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "seats",
+            "on": false
+          }
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 1
+        },
+        {
+          "say": "s3"
+        },
+        {
+          "jot": "idée : 75 élèves et 75 adultes ?",
+          "as": "idea"
+        },
+        {
+          "say": "t1"
+        },
+        {
+          "act": "block",
+          "args": {
+            "answer": 75,
+            "wrong": "t1no",
+            "right": "t1ok"
+          }
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 2
+        },
+        {
+          "scene": "gap",
+          "args": {
+            "on": true
+          }
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "gap",
+            "on": true
+          }
+        },
+        {
+          "say": "s4"
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "gap",
+            "on": false
+          }
+        },
+        {
+          "strike": "idea"
+        },
+        {
+          "say": "s5"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 3
+        },
+        {
+          "scene": "gap",
+          "args": {
+            "on": false
+          }
+        },
+        {
+          "scene": "hide"
+        },
+        {
+          "say": "s6"
+        },
+        {
+          "say": "t2"
+        },
+        {
+          "act": "all",
+          "args": {
+            "answer": "low",
+            "say": {
+              "high": "t2high"
+            },
+            "right": "t2ok"
+          }
+        },
+        {
+          "scene": "gap",
+          "args": {
+            "on": true
+          }
+        },
+        {
+          "say": "t3"
+        },
+        {
+          "type": {
+            "label": "Il manque (€) :",
+            "answer": "{=r-750}",
+            "wrongs": [
+              {
+                "is": "750",
+                "say": "t3till"
+              },
+              {
+                "is": "{r}",
+                "say": "t3till"
+              }
+            ],
+            "wrong": "t3no",
+            "right": "s7"
+          }
+        },
+        {
+          "jot": "tout au tarif élève : 750 € → il manque {=r-750} €"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 4
+        },
+        {
+          "say": "t4"
+        },
+        {
+          "act": "one",
+          "args": {
+            "count": 3,
+            "right": "t4ok",
+            "say": {
+              "again": "t4again"
+            }
+          }
+        },
+        {
+          "say": "t5"
+        },
+        {
+          "type": {
+            "label": "La caisse gagne, par place (€) :",
+            "answer": "2",
+            "wrongs": [
+              {
+                "is": "7",
+                "say": "t5full"
+              },
+              {
+                "is": "6",
+                "say": "t5three"
+              }
+            ],
+            "wrong": "t5no",
+            "right": "s8"
+          }
+        },
+        {
+          "jot": "1 place élève → adulte : + 2 €"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 5
+        },
+        {
+          "say": "s9"
+        },
+        {
+          "jot": "$5(150 - x) + 7x = {r}$"
+        },
+        {
+          "say": "s10"
+        },
+        {
+          "jot": "$750 + 2x = {r}$"
+        },
+        {
+          "say": "t6"
+        },
+        {
+          "type": {
+            "label": "Places au tarif adulte :",
+            "answer": "{=(r-750)/2}",
+            "wrongs": [
+              {
+                "is": "{=r-750}",
+                "say": "t6gap"
+              },
+              {
+                "is": "{=150-(r-750)/2}",
+                "say": "t6kids"
+              },
+              {
+                "is": "{=r/12}",
+                "say": "t6rest"
+              }
+            ],
+            "wrong": "t6no",
+            "right": "s11"
+          }
+        },
+        {
+          "jot": "$2x = {=r-750}$ donc $x = {=(r-750)/2}$"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 6
+        },
+        {
+          "scene": "set",
+          "args": {
+            "hi": 3,
+            "instant": true
+          }
+        },
+        {
+          "say": "t7"
+        },
+        {
+          "act": "block",
+          "args": {
+            "answer": "{=(r-750)/2}",
+            "low": "t7low",
+            "high": "t7high",
+            "right": "s12"
+          }
+        },
+        {
+          "say": "t8"
+        },
+        {
+          "choose": [
+            {
+              "text": "{=(r-750)/2} places ont été vendues au tarif adulte : $5 \\times {=150-(r-750)/2} + 7 \\times {=(r-750)/2} = {r}$.",
+              "ok": true,
+              "say": "s13"
+            },
+            {
+              "text": "$x = {=(r-750)/2}$",
+              "say": "t8x"
+            },
+            {
+              "text": "{=150-(r-750)/2} places ont été vendues au tarif adulte.",
+              "say": "t8kids"
+            }
+          ]
+        },
+        {
+          "jot": "réponse : {=(r-750)/2} places au tarif adulte",
+          "tone": "ok"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 7
+        },
+        {
+          "say": "s14"
+        },
+        {
+          "say": "end"
+        },
+        {
+          "card": true
+        }
+      ],
+      "card": {
+        "title": "Supposer, puis corriger",
+        "text": "Tout au même prix d’abord. Puis chaque échange corrige l’écart du même montant."
+      }
+    }
+  }
+}

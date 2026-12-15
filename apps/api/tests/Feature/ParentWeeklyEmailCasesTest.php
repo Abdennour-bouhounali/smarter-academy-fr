@@ -8,6 +8,9 @@ use App\Models\CompassSession;
 use App\Models\StudyPlan;
 use App\Models\StudySession;
 use App\Models\StudyTimeDay;
+use App\Models\ThinkingLabAttempt;
+use App\Models\ThinkingLabLesson;
+use App\Models\ThinkingLabProgress;
 use App\Models\Unit;
 use App\Models\User;
 use App\Notifications\ParentWeeklyReportNotification;
@@ -16,6 +19,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 use Tests\Support\CommercialFixtures;
+use Tests\Support\ThinkingLabFixtures;
 use Tests\TestCase;
 
 /**
@@ -31,6 +35,7 @@ class ParentWeeklyEmailCasesTest extends TestCase
 {
     use CommercialFixtures;
     use RefreshDatabase;
+    use ThinkingLabFixtures;
 
     private User $parent;
 
@@ -132,6 +137,7 @@ class ParentWeeklyEmailCasesTest extends TestCase
         $this->assertStringContainsString("Lucas n’a pas travaillé cette semaine (0\u{00A0}séance sur 3).", $m['text']);
         $this->assertStringContainsString('Rien n’a été travaillé cette semaine.', $m['text']);
         $this->assertStringContainsString('Quel moment de la semaine te va le mieux', $m['text']);
+        $this->assertStringNotContainsString('labo des énigmes', $m['text'], 'rien au labo : aucune ligne');
     }
 
     public function test_a_plan_started_mid_week_counts_only_the_sessions_planned_since(): void
@@ -216,5 +222,47 @@ class ParentWeeklyEmailCasesTest extends TestCase
         $this->assertNotNull($event, 'le rapport du dimanche n’est pas planifié');
         $this->assertSame('0 18 * * 0', $event->expression);
         $this->assertSame('Europe/Paris', (string) $event->timezone);
+    }
+
+    /** Le labo des énigmes : une énigme trouvée sans aide (essai faux puis juste) et une leçon de méthode finie. */
+    private function searched(User $student): void
+    {
+        $this->useThinkingLabFixture(space: true);
+        $p = ThinkingLabProgress::create([
+            'user_id' => $student->id, 'challenge_id' => 'tl-second', 'state' => ThinkingLabProgress::SOLVED, 'outcome' => 'alone',
+            'attempts_counted' => 2, 'solved_at' => Carbon::parse('2026-12-10 18:05', 'Europe/Paris'),
+        ]);
+        foreach ([['SECRET-WRONG-ANSWER', false, '2026-12-10 18:00'], ['7777', true, '2026-12-10 18:05']] as [$raw, $correct, $at]) {
+            ThinkingLabAttempt::create(['progress_id' => $p->id, 'answer_raw' => $raw, 'correct' => $correct, 'counted' => true,
+                'draft' => 'SECRET-DRAFT-TEXT', 'created_at' => Carbon::parse($at, 'Europe/Paris')]);
+        }
+        ThinkingLabLesson::create(['user_id' => $student->id, 'lesson_id' => 'scan', 'stage' => 3, 'done_at' => Carbon::parse('2026-12-11 17:00', 'Europe/Paris')]);
+    }
+
+    public function test_the_thinking_lab_line_follows_the_work_and_never_holds_an_answer(): void
+    {
+        $student = $this->lucas(['2026-12-07', '2026-12-09'], ['2026-12-07', '2026-12-09']);
+        $this->searched($student);
+        $m = $this->mail($student, '5-labo');
+
+        $line = "Cette semaine au labo des énigmes\u{00A0}: 1\u{00A0}énigme cherchée, 1\u{00A0}trouvée sans aide, 1\u{00A0}leçon de méthode terminée, 1\u{00A0}carte du mathématicien gagnée.";
+        $this->assertStringContainsString($line, $m['text']);
+        // Juste après son travail, avant « Une chose à lui dire ».
+        $this->assertTrue(mb_strpos($m['text'], "2\u{00A0}jours sur 7") < mb_strpos($m['text'], $line));
+        $this->assertTrue(mb_strpos($m['text'], $line) < mb_strpos($m['text'], 'Une chose à lui dire'));
+        foreach (['SECRET', '7777', 'tl-second', 'LESSON-CARD'] as $needle) {
+            $this->assertStringNotContainsString($needle, $m['html']);
+        }
+    }
+
+    public function test_a_week_spent_only_in_the_lab_is_not_called_nothing(): void
+    {
+        // Le labo n'est pas une surface d'étude : aucun jour de travail, mais il a cherché.
+        $student = $this->lucas([], [], null);
+        $this->searched($student);
+        $m = $this->mail($student, '6-labo-seul');
+
+        $this->assertStringContainsString('Cette semaine au labo des énigmes', $m['text']);
+        $this->assertStringNotContainsString('Rien n’a été travaillé cette semaine.', $m['text']);
     }
 }

@@ -1,0 +1,31 @@
+/* THE SCENE FAMILY « fence » (scenes/fence.jsx): a field's edge, its graduated ground and the posts he plants. Every
+   class starts with `tlp-fc-`; the shared pieces (.tlp-card, .tlp-btn, .tlp-play) come from player.css. Margins and
+   paddings are written here explicitly (the player's reset is a :where rule). */
+.tlp .tlp-fc-sky{position:absolute;inset:0;margin:0;padding:0;background:linear-gradient(#e4e0ff,#ffeadb 62%,#f7ecdf)}
+.tlp .tlp-fc-box{position:absolute;left:18px;top:76px;width:370px;height:640px;margin:0;padding:0;border-radius:26px;border:4px solid var(--ink);box-shadow:0 8px 0 var(--ink);background:#f7f4ff;overflow:hidden;z-index:2}
+.tlp .tlp-fc-box>svg{display:block;width:100%;height:100%;fill:#16203d}
+.tlp-fc-box text{font-family:inherit}
+.tlp-fc-box .tlp-fc-t11{font-size:11px;font-weight:700}
+.tlp-fc-box .tlp-fc-t12{font-size:12px;font-weight:700}
+.tlp-fc-box .tlp-fc-t13{font-size:13px;font-weight:700}
+.tlp-fc-box .tlp-fc-t14{font-size:14px;font-weight:700}
+.tlp-fc-box .tlp-fc-t15{font-size:15px;font-weight:700}
+.tlp-fc-box .tlp-fc-t16{font-size:16px;font-weight:700}
+.tlp-fc-drop{animation:tlp-fc-drop .45s cubic-bezier(.3,1.5,.5,1) backwards}
+@keyframes tlp-fc-drop{from{transform:translateY(-60px);opacity:0}}
+.tlp-fc-wire line,.tlp-fc-wire path{stroke-dasharray:400;animation:tlp-fc-wire .5s ease-out backwards}
+@keyframes tlp-fc-wire{from{stroke-dashoffset:400}}
+.tlp-fc-hit .area{fill:transparent}
+.tlp-fc-hit.can{cursor:pointer}
+.tlp-fc-hit .glow{fill:#ffd25e;opacity:.6;animation:tlp-pulse .8s ease-in-out infinite alternate}
+.tlp-fc-hit.can:hover .glow{opacity:1;animation:none}
+.tlp-fc-post.is-no rect,.tlp-fc-post.is-no circle{stroke:#e86fa3;animation:tlp-pulse .5s ease-in-out 3 alternate}
+.tlp-fc-len.is-marked rect,.tlp-fc-ends.is-marked path,.tlp-fc-grad.is-marked line,.tlp-fc-gap circle{animation:tlp-pulse .7s ease-in-out infinite alternate}
+.tlp-fc-box.is-lit .tlp-fc-chip rect{stroke:#ffd25e;stroke-width:5}
+.tlp-fc-box.is-count .tlp-fc-counts rect{animation:tlp-pulse .7s ease-in-out infinite alternate}
+.tlp-fc-chip,.tlp-fc-row,.tlp-fc-barrow{animation:tlp-pop .5s backwards}
+.tlp-fc-plot{fill:#e3f3dc;stroke:#cfe8c6;stroke-width:3;transition:fill .5s}
+.tlp-fc-plot.is-closed{fill:#d2efc6}
+.tlp .tlp-fc-ctl{position:absolute;left:12px;right:12px;top:58px;margin:0;padding:0;display:flex;justify-content:center;z-index:2}
+.tlp .tlp-fc-ctl .tlp-btn{height:44px;font-size:17px;padding:0 16px}
+.tlp .tlp-fc-sbc{display:inline-flex;align-items:center;height:48px;margin:0;padding:0 16px;border-radius:14px;background:#fff6d6;border:3px solid var(--line);font-weight:700;font-size:18px}

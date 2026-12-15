@@ -11,7 +11,7 @@ use Illuminate\Notifications\Notification;
 /**
  * LE RAPPORT DU DIMANCHE (PARENT_SPACE.md §5 ; maquette docs/reports/mockups/espace-parent.html, écran 6) : la semaine
  * d'UN enfant, écrite pour un parent qui n'a pas le temps. La réponse est déjà dans l'objet ; le corps tient en sept
- * choses, dans cet ordre : UNE phrase, son travail, ce qui est acquis, où il en est pour le brevet, le prochain
+ * choses, dans cet ordre : UNE phrase, son travail (puis la ligne du labo des énigmes, s'il y a cherché), ce qui est acquis, où il en est pour le brevet, le prochain
  * point, UNE chose à lui dire, la signature. Ouvrir l'espace est facultatif.
  *
  * Jamais un reproche, jamais « faible » : une semaine sans travail est dite telle quelle, et le niveau reste le
@@ -47,11 +47,17 @@ class ParentWeeklyReportNotification extends Notification
             ->line('**'.$h['verdict'].'**')
             ->line('Semaine '.self::period($r['weekStart'], $r['weekEnd']).'.');
 
+        // Le labo des énigmes (ThinkingWeek) : UNE ligne de comptes, jamais une réponse ; absente quand il n'y a rien fait.
+        $thinking = $r['thinking']['line'] ?? null;
         if ($days > 0) {
             $message->line('**Son travail :** '.self::count($days, 'jour', 'jours').' sur 7, '.self::duration((int) $r['time']['studySeconds']).' de vrai travail.'
                 .($h['revision'] ? ' '.$h['revision'] : ''));
-        } elseif ((int) ($r['sessions']['done'] ?? 0) === 0) {
+        } elseif ((int) ($r['sessions']['done'] ?? 0) === 0 && $thinking === null) {
+            // Le labo n'est pas une surface d'étude (/espace/enigmes compte en « other ») : s'il y a cherché, on ne dit pas « rien ».
             $message->line('Rien n’a été travaillé cette semaine. Ce qui suit est le dernier niveau mesuré.');
+        }
+        if ($thinking !== null) {
+            $message->line($thinking);
         }
         if ($h['planNote'] !== null) {
             $message->line($h['planNote']);

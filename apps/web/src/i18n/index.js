@@ -71,6 +71,7 @@ const ON_DEMAND_NAMESPACES = {
   // « Le labo des énigmes » : l'échelle des défis, l'espace de travail, la relecture (THINKING_LAB.md).
   // Lu seulement sous la frontière paresseuse de /espace/enigmes ; le libellé de navigation vit dans `nav`.
   thinking: () => import('./locales/fr/thinking.json'),
+  thinkingSpace: () => import('./locales/fr/thinkingSpace.json'),
   // « Ma boussole » : la jauge de départ, le rapport et la semaine (YEAR_COMPASS.md). Lu seulement sous la
   // frontière paresseuse de /espace/boussole ; la carte de l'accueil lit `student.compassCard`.
   compass: () => import('./locales/fr/compass.json'),

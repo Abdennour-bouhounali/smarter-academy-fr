@@ -59,7 +59,7 @@ class ThinkingLabFlowTest extends TestCase
         Carbon::setTestNow(now()->addMinutes($minutes));
     }
 
-    /** Débloque #318 sur l'échelle : une tentative honnête sur chacun des numéros précédents. */
+    /** Une tentative honnête sur chacun des numéros avant #318 (depuis 2026-12-15 tout est ouvert : elle n'ouvre plus rien, elle occupe deux places en cours). */
     private function reach318(?User $user = null): void
     {
         $this->attempt('tl-first', '1', null, $user)->assertOk();
@@ -153,24 +153,37 @@ class ThinkingLabFlowTest extends TestCase
         $this->attempt('four-arcs-area', 'x^2*(1+pi/3-sqrt(3))')->assertJsonPath('challenge.state.outcome', 'keys');
     }
 
-    public function test_the_ladder_opens_the_next_number_after_one_honest_attempt(): void
+    /** 2026-12-15 (décision du fondateur) : plus aucun verrou sur l'échelle — remplace « le numéro suivant s'ouvre après une tentative ». */
+    public function test_every_ladder_challenge_is_open(): void
     {
         $home = $this->as($this->student, 'GET', '')->assertOk();
-        $this->assertSame(['open', 'locked', 'locked', 'locked'], array_column($home->json('trail'), 'status'));
-        $this->as($this->student, 'GET', '/challenges/tl-second')->assertStatus(403)->assertJsonPath('reason', 'locked');
-        $this->attempt('tl-second', '1')->assertStatus(403);
+        $this->assertSame(['open', 'open', 'open', 'open'], array_column($home->json('trail'), 'status'));
+        // l'île (niveau, par tranche de 100 de rating) et la place du plus facile au plus difficile, jamais le rating
+        $this->assertSame([3, 3, 7, 3], array_column($home->json('trail'), 'level'));
+        $this->assertSame([1, 2, 4, 3], array_column($home->json('trail'), 'rank'));
+        $this->assertArrayNotHasKey('rating', $home->json('trail.0'));
+        $home->assertJsonPath('next.id', 'tl-first')->assertJsonPath('maxOpen', 0);
 
-        $this->attempt('tl-first', 'abc'); // illisible : ne fait pas avancer
-        $this->assertSame('locked', $this->as($this->student, 'GET', '')->json('trail.1.status'));
-        $this->attempt('tl-first', '1');
+        // un numéro lointain s'ouvre et se tente sans rien avant lui
+        $this->as($this->student, 'GET', '/challenges/tl-second')->assertOk();
+        $this->attempt('four-arcs-area', 'x^2')->assertOk();
         $home = $this->as($this->student, 'GET', '');
-        $this->assertSame(['trying', 'open', 'locked', 'locked'], array_column($home->json('trail'), 'status'));
-        $home->assertJsonPath('next.id', 'tl-second');
+        $this->assertSame(['open', 'open', 'trying', 'open'], array_column($home->json('trail'), 'status'));
         $this->as($this->student, 'GET', '/n/150')->assertOk()->assertJsonPath('id', 'tl-second');
         $this->as($this->student, 'GET', '/n/999')->assertNotFound();
     }
 
-    public function test_open_places_are_limited_and_postpone_frees_one(): void
+    /** 2026-12-15 : `max_open` vaut 0 par défaut, « pas de limite » — remplace « les places ouvertes sont limitées ». */
+    public function test_a_fourth_challenge_can_be_started(): void
+    {
+        foreach (['tl-first', 'tl-second', 'tl-twin', 'four-arcs-area'] as $id) {
+            $this->attempt($id, '1')->assertOk();
+        }
+        $this->assertSame(4, $this->as($this->student, 'GET', '')->json('openCount'));
+    }
+
+    /** Le chemin du plafond reste pour une configuration non nulle : reporter libère une place. */
+    public function test_a_non_zero_max_open_still_limits_and_postpone_frees_one(): void
     {
         config(['thinking_lab.max_open' => 2]);
         $this->reach318();

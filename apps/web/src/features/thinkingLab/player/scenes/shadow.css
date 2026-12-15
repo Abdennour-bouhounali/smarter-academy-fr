@@ -1,0 +1,32 @@
+/* THE SCENE FAMILY « shadow » (scenes/shadow.jsx): the school's park, a tree, a stick, a sun he moves. Every class
+   starts with `tlp-sw-`; the shared pieces (.tlp-card, .tlp-btn, .tlp-play) come from player.css. Margins and paddings
+   are written here explicitly (the player's reset is a :where rule). */
+.tlp-sw-sky{position:absolute;inset:0;margin:0;padding:0;background:linear-gradient(#e6e2ff,#fff0e4 58%,#eef7ea)}
+.tlp-sw-park{position:absolute;left:18px;top:76px;width:396px;height:640px;margin:0;padding:0;border-radius:26px;border:4px solid var(--ink);box-shadow:0 8px 0 var(--ink);background:#f6f1ff;overflow:hidden;z-index:2}
+.tlp-sw-park>svg{display:block;width:100%;height:100%}
+.tlp-sw-park text{font-family:inherit}
+.tlp-sw-in{animation:tlp-pop .5s backwards}
+.tlp-sw-sun{transition:transform .6s cubic-bezier(.4,0,.2,1)}
+.tlp-sw-sun.is-marked circle,.tlp-sw-tree.is-marked .crown,.tlp-sw-stick.is-marked rect,.mark-shadows [data-tl-shadow]{animation:tlp-pulse .7s ease-in-out infinite alternate}
+.tlp-sw-tape.unroll rect:first-child{transform-box:fill-box;transform-origin:left center;animation:tlp-sw-unroll .7s ease-out backwards}
+@keyframes tlp-sw-unroll{from{transform:scaleX(0)}}
+.tlp-sw-meet{animation:tlp-pulse .6s ease-in-out infinite alternate}
+.tlp-sw-grow{animation:tlp-sw-grow .5s cubic-bezier(.2,1.3,.4,1) backwards}
+@keyframes tlp-sw-grow{from{opacity:0}}
+.tlp-sw-grow.is-ok path{stroke:#2fbf71;fill:#2fbf71}
+.tlp-sw-hits .hit{fill:#ffd25e;fill-opacity:.35;stroke:#c99a2e;stroke-width:2;stroke-dasharray:5 4;cursor:pointer;animation:tlp-pulse .9s ease-in-out infinite alternate}
+.tlp-sw-hits .hit.soft{fill:#ffffff;fill-opacity:.25;stroke:#b9c5f5}
+.tlp-sw-hits .hit:hover{fill-opacity:.7;animation:none}
+.tlp-sw-hits .hit.spot{fill-opacity:.12;stroke-dasharray:none;stroke-width:1;animation:none}
+.tlp-sw-hits .hit.spot:hover,.tlp-sw-hits .hit.spot.on{fill-opacity:.75}
+.tlp-sw-sunb{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border-radius:50%;background:#fff6d6;border:3px dashed #f2b84b;font-size:22px;line-height:1;display:grid;place-items:center;z-index:3;cursor:pointer;animation:tlp-pulse .9s ease-in-out infinite alternate}
+.tlp .tlp-sw-sunb{text-align:center}
+.tlp-sw-sunb:hover{animation:none;background:#ffd25e}
+.tlp-sw-sunb.on{opacity:0;pointer-events:none}
+.tlp-sw-ctl{position:absolute;left:10px;right:10px;top:54px;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;z-index:3}
+.tlp-sw-num{width:34px;height:34px;margin:0;padding:0;border-radius:11px;background:#fff;border:3px solid var(--line);box-shadow:0 3px 0 var(--line);font-weight:700;font-size:14px;display:grid;place-items:center;transition:transform .12s}
+.tlp .tlp-sw-num{text-align:center}
+.tlp-sw-num:hover{transform:translateY(-2px);background:#fff6d6}
+.tlp-sw-num.on{background:var(--sun);border-color:var(--line-d)}
+.tlp .tlp-sw-sbtn{height:42px;padding:0 12px;font-size:15px}
+.tlp .tlp-sw-sbtn.on{background:#fff6d6}

@@ -9,8 +9,11 @@ use App\Domain\ThinkingLab\ChallengeRepository;
 use App\Domain\ThinkingLab\GateService;
 use App\Domain\ThinkingLab\LadderService;
 use App\Domain\ThinkingLab\ThinkingLabException;
+use App\Domain\ThinkingLab\VoicedChallenge;
+use App\Models\ThinkingLabLesson;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
 
 /**
  * « مختبر التفكير » — l'échelle des défis, côté élève (THINKING_LAB.md §6–§8).
@@ -135,6 +138,91 @@ class ThinkingLabController extends Controller
         } catch (ThinkingLabException $e) {
             return self::refuse($e);
         }
+    }
+
+    /**
+     * La VOIX d'une phrase d'un défi raconté (VoicedChallenge) : le clip de CET élève (ses nombres), rendu seulement
+     * si la phrase peut être entendue maintenant — une phrase de la séance, une clé fermée, la réponse d'une erreur
+     * qu'il n'a pas faite sont refusées comme la relecture l'est (403). Jamais dans le dossier public du site.
+     */
+    public function voice(Request $request, string $id, string $line): Response
+    {
+        $this->allow($request);
+        try {
+            $user = $request->user();
+            $challenge = $this->gate->challengeOrFail($id);
+            if (! $this->ladder->isReachable($user, $id)) {
+                throw new ThinkingLabException(ThinkingLabException::LOCKED);
+            }
+            $p = $this->gate->progress($user, $id);
+            $found = VoicedChallenge::line($this->gate->filled($user, $challenge, $p), $line);
+            if ($found === null) {
+                throw new ThinkingLabException(ThinkingLabException::NOT_FOUND);
+            }
+            if (! VoicedChallenge::mayHear($found, $p, $this->gate->canReplay($p, $challenge))) {
+                throw new ThinkingLabException(str_starts_with($found['needs'], 'key') ? ThinkingLabException::KEY_LOCKED : ThinkingLabException::GATE_CLOSED);
+            }
+            $path = VoicedChallenge::clipPath($id, $found) ?? throw new ThinkingLabException(ThinkingLabException::NOT_FOUND);
+
+            // PRIVÉ : un clip de la séance ne doit jamais rester dans un cache partagé (BinaryFileResponse est public par défaut).
+            return response()->file($path, ['Content-Type' => 'audio/mpeg'])->setPrivate()->setMaxAge(86400);
+        } catch (ThinkingLabException $e) {
+            return self::refuse($e);
+        }
+    }
+
+    /** Où CET élève en est d'une leçon : la plus haute étape atteinte, finie ou non. */
+    private static function lessonProgress(Request $request, string $id): array
+    {
+        $mine = ThinkingLabLesson::query()->where('user_id', $request->user()->id)->where('lesson_id', $id)->first();
+
+        return ['stage' => (int) ($mine?->stage ?? 0), 'done' => $mine?->done_at !== null];
+    }
+
+    /**
+     * Une LEÇON DE MÉTHODE (THINKING_LAB.md « Lessons of method ») : servie entière — elle n'a ni réponse ni porte —
+     * avec l'étape où l'élève en est.
+     */
+    public function lesson(Request $request, string $id): JsonResponse
+    {
+        $this->allow($request);
+        $lesson = $this->challenges->lesson($id);
+
+        return $lesson === null
+            ? response()->json(['message' => 'not_found', 'reason' => 'not_found'], 404)
+            : response()->json(['lesson' => $lesson, 'progress' => self::lessonProgress($request, $id)]);
+    }
+
+    /** Il a atteint une étape, ou fini la leçon. Ne recule jamais : une étape rouverte ne lui retire rien. */
+    public function lessonProgressed(Request $request, string $id): JsonResponse
+    {
+        $this->allow($request);
+        $lesson = $this->challenges->lesson($id);
+        if ($lesson === null) {
+            return response()->json(['message' => 'not_found', 'reason' => 'not_found'], 404);
+        }
+        $data = $request->validate(['stage' => ['required', 'integer', 'min:0', 'max:'.(count($lesson['stages']) - 1)], 'done' => ['sometimes', 'boolean']]);
+        $mine = ThinkingLabLesson::query()->firstOrNew(['user_id' => $request->user()->id, 'lesson_id' => $id]);
+        $mine->stage = max((int) $mine->stage, (int) $data['stage']);
+        // Finie : seulement depuis sa dernière étape — la carte ne se gagne pas en sautant.
+        if (($data['done'] ?? false) && (int) $data['stage'] === count($lesson['stages']) - 1 && $mine->done_at === null) {
+            $mine->done_at = now();
+        }
+        $mine->save();
+
+        return response()->json(['progress' => self::lessonProgress($request, $id)]);
+    }
+
+    /** La voix d'une phrase d'une leçon : aucun secret, mais jamais dans le dossier public (le même chemin que les défis). */
+    public function lessonVoice(Request $request, string $id, string $line): Response
+    {
+        $this->allow($request);
+        $said = ($this->challenges->lesson($id) ?? [])['lines'][$line] ?? null;
+        $path = $said === null ? null : VoicedChallenge::clipPath('lesson-'.$id, ['who' => $said['who'], 'spoken' => $said['say'] ?? $said['text']]);
+
+        return $path === null
+            ? response()->json(['message' => 'not_found', 'reason' => 'not_found'], 404)
+            : response()->file($path, ['Content-Type' => 'audio/mpeg'])->setPrivate()->setMaxAge(86400);
     }
 
     /** « ارفع السقف » (kind = ceiling) ou une suite de sommet (kind = part, index). */

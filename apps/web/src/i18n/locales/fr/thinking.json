@@ -5,7 +5,6 @@
     "challengeTitle": "Énigme {{number}}"
   },
   "brand": "Le labo des énigmes",
-  "ladderName": "L’échelle des énigmes",
   "challengeNumber": "Énigme {{number}}",
   "summit": "Sommet",
   "examTag": {
@@ -25,13 +24,10 @@
     "intro": "Chaque énigme n’est qu’un numéro. Essaie d’abord seul : la solution ne s’ouvre qu’après trois essais sincères et une journée de réflexion.",
     "next": "L’énigme suivante",
     "start": "Commencer l’énigme {{number}}",
-    "openTitle": "Tes énigmes ouvertes",
     "openCount": "Ouvertes : {{count}} sur {{max}}",
-    "noneOpen": "Aucune énigme ouverte pour l’instant. Commence par la suivante.",
     "full": "Tu as {{max}} énigmes ouvertes : résous-en une ou mets-la de côté pour en ouvrir une nouvelle.",
     "resume": "Reprendre",
     "trail": "Le chemin",
-    "trailHint": "Chaque pierre est une énigme. La suivante s’ouvre après un essai sincère sur celle d’avant.",
     "status": {
       "solved": "Résolue",
       "learned": "Apprise",
@@ -40,11 +36,7 @@
       "open": "Disponible",
       "locked": "Fermée"
     },
-    "totals": "Résolues : {{solved}} · dont {{alone}} sans aide · apprises : {{learned}}",
-    "waitingTitle": "En attendant",
-    "waitingHint": "L’idée mûrit pendant que tu fais quelque chose de léger. Essaie :",
-    "waitingGames": "un petit jeu de maths",
-    "waitingEasier": "une autre énigme ouverte"
+    "totals": "Résolues : {{solved}} · dont {{alone}} sans aide · apprises : {{learned}}"
   },
   "state": {
     "attempts": "Essai {{count}} sur {{total}}",
@@ -61,7 +53,7 @@
     "postponed": "Mise de côté"
   },
   "workspace": {
-    "back": "L’échelle",
+    "back": "L’archipel",
     "example": "D’abord un exemple résolu",
     "exampleHint": "Lis cet exemple, puis attaque l’énigme : elle lui ressemble, avec d’autres nombres.",
     "exampleAnswer": "Réponse : {{answer}}",
@@ -73,7 +65,7 @@
     "check": "Vérifier",
     "checking": "…",
     "postpone": "Mettre de côté",
-    "postponed": "Énigme mise de côté. Tu la retrouves sur ton échelle quand tu veux.",
+    "postponed": "Énigme mise de côté. Tu la retrouves dans l’archipel quand tu veux.",
     "keysTitle": "Les clés",
     "keysHint": "Une clé s’ouvre après chaque essai. Chaque clé est une question qui te guide, pas une réponse.",
     "keyLocked": "S’ouvre après l’essai {{k}}",
@@ -122,7 +114,7 @@
     "extraCheck": "Vérifier",
     "extraRight": "Juste !",
     "extraNotYet": "Pas encore. Réfléchis encore un peu et réessaie.",
-    "backToLadder": "Retour à l’échelle"
+    "backToLadder": "Retour à l’archipel"
   },
   "replay": {
     "title": "Le raisonnement pas à pas",
@@ -150,7 +142,8 @@
       "primary": "Primaire",
       "middle": "Collège",
       "secondary": "Lycée",
-      "university": "Université"
+      "university": "Université",
+      "programme": "Programme"
     },
     "family": {
       "logic": "Logique",
@@ -201,5 +194,154 @@
     "example": "L’exemple résolu (pour le primaire)",
     "replayShow": "Voir le raisonnement",
     "replayHide": "Masquer le raisonnement"
+  },
+  "voiced": {
+    "back": "‹ Le labo des énigmes",
+    "number": "Énigme {{number}}",
+    "skip": "Passer la présentation ›",
+    "again": "Réécouter la dernière phrase",
+    "voice": "La voix de Zéro et de Sophie",
+    "full": "Plein écran",
+    "coverTitle": "Énigme",
+    "coverA": "Zéro te raconte le problème. Tu cherches seul.",
+    "coverB": "Puis une mathématicienne te montre comment elle a réfléchi.",
+    "start": "Commencer ›",
+    "hearAgain": "Réécouter la présentation",
+    "seeSession": "Voir la séance de Sophie ›",
+    "reviewSession": "Revoir la séance",
+    "backLadder": "Retour à l’archipel ›",
+    "statement": "Le problème",
+    "answerTitle": "Ta réponse",
+    "check": "Valider",
+    "typeHint": "⌨ tape le nombre",
+    "draft": "Qu’as-tu changé cette fois ? Écris une phrase.",
+    "tries_one": "{{count}} essai sur {{max}}",
+    "tries_other": "{{count}} essais sur {{max}}",
+    "tries_zero": "{{count}} essai sur {{max}}",
+    "nextCounted": "Ton prochain essai comptera à partir de {{time}}.",
+    "gateWait": "La séance de Sophie s’ouvre {{day}} à {{time}}.",
+    "gateWaitMore": "D’ici là, tu peux encore trouver.",
+    "gateSolved": "Tu as trouvé !",
+    "gateOpen": "Tu as vraiment cherché.",
+    "gateInvite": "Regarde maintenant comment une mathématicienne a réfléchi.",
+    "keysTitle": "Les trois clés",
+    "keysHint": "Une clé s’ouvre après chaque essai. C’est une question, jamais la réponse.",
+    "keyLocked": "S’ouvre après l’essai {{k}}",
+    "keyOpen": "Ouvrir la clé {{k}}",
+    "keyAgain": "Réécouter la clé {{k}}",
+    "zero": "Zéro",
+    "good": "Bonne réponse",
+    "bad": "Pas encore",
+    "sophie": "Sophie",
+    "mathematician": "mathématicienne",
+    "notebook": "Le carnet de Sophie",
+    "next": "Suite ›",
+    "cardWonA": "Carte",
+    "cardWonB": "gagnée !",
+    "tool": "Outil du mathématicien",
+    "backProgramme": "‹ Les défis du programme",
+    "backProgrammeList": "Retour aux défis ›",
+    "coverProgramme": "Un problème du programme · {{unit}}. Zéro te le raconte. Tu cherches seul.",
+    "copyTitle": "Ta copie · {{title}}",
+    "keysTitleLast": "Les trois clés de la {{title}}"
+  },
+  "lesson": {
+    "back": "‹ Les leçons de méthode",
+    "chip": "{{letter}} · {{title}}",
+    "coverA": "Une étape de la méthode, vécue sur de vrais exercices.",
+    "coverB": "Zéro te guide. Tu agis à chaque pas.",
+    "start": "Commencer ›",
+    "resume": "Reprendre ›",
+    "restart": "Recommencer au début",
+    "wonA": "Leçon",
+    "wonB": "terminée !",
+    "again": "Revoir la leçon",
+    "backList": "Retour aux leçons ›",
+    "notebook": "À retenir",
+    "stageLocked": "Cette étape s’ouvre quand tu y arrives.",
+    "loading": "La leçon arrive…",
+    "missing": "Cette leçon n’existe pas encore."
+  },
+  "teacherScript": {
+    "groups": {
+      "lessons": "Les leçons de méthode",
+      "ladder": "L’archipel des énigmes",
+      "programme": "Les défis du programme"
+    },
+    "groupHint": {
+      "lessons": "Les étapes de la méthode, vécues sur de vrais exercices. Pas de porte : l’élève les suit quand il veut.",
+      "ladder": "Des énigmes numérotées, de plus en plus difficiles. Chaque élève avance à son rythme.",
+      "programme": "Des problèmes de type brevet, rangés par chapitre, toujours ouverts."
+    },
+    "noneYet": "Rien pour l’instant.",
+    "voicedChip": "Racontée",
+    "stages_one": "{{count}} étape",
+    "stages_other": "{{count}} étapes",
+    "world": "Sceau : {{label}}",
+    "programmeChip": "{{grade}} · {{unit}}",
+    "intro": "Voici, dans l’ordre, tout ce que l’élève voit et entend. Rien n’est enregistré.",
+    "numbers": "Nombres de cette version : {{values}} ({{n}} sur {{count}}). Chaque élève reçoit l’une des versions.",
+    "prevVersion": "Version précédente",
+    "nextVersion": "Version suivante",
+    "moments": {
+      "tell": "Zéro raconte",
+      "search": "L’élève cherche seul",
+      "session": "La séance guidée de Sophie"
+    },
+    "momentHint": {
+      "tell": "Zéro présente le problème à voix haute, sur une scène animée.",
+      "search": "L’élève cherche sans aide ; il peut ouvrir les clés une à une.",
+      "session": "Sophie, une mathématicienne, réfléchit tout haut ; Zéro fait agir l’élève à chaque pas."
+    },
+    "gateDay": "La séance guidée s’ouvre après {{tries}} essais sincères et un jour de réflexion.",
+    "gateHours": "La séance guidée s’ouvre après {{tries}} essais sincères et {{hours}} h de réflexion.",
+    "gateNow": "La séance guidée s’ouvre après {{tries}} essais sincères.",
+    "who": {
+      "z": "Zéro",
+      "s": "Sophie"
+    },
+    "student": "L’élève",
+    "does": {
+      "choose": "il choisit",
+      "type": "il tape un nombre",
+      "act": "il agit sur la scène",
+      "press": "il appuie sur « {{label}} »"
+    },
+    "statement": "L’énoncé s’affiche",
+    "searchOpens": "La recherche s’ouvre : l’élève est seul.",
+    "jot": "Carnet :",
+    "strike": "Barré :",
+    "right": "La bonne réponse",
+    "shuffled": "Les choix sont mélangés à chaque affichage ; un choix faux reçoit sa propre réponse, jamais la bonne.",
+    "ifRight": "S’il trouve :",
+    "ifWrong": "Sinon :",
+    "ifValue": "S’il tape {{value}} :",
+    "rule": "La fenêtre de la règle",
+    "sheet": "La feuille",
+    "cardWon": "Il gagne la carte de l’outil.",
+    "sandbox": "Avant de chercher, il peut jouer sur la scène : « {{title}} ».",
+    "copyQuestion": "Dans sa copie : {{title}}",
+    "kept": "Reste écrit :",
+    "lastQuestion": "La dernière question ({{last}}) : jugée par le serveur, avec les essais, les clés et la porte",
+    "theAnswer": "Sa réponse : jugée par le serveur, avec les essais, les clés et la porte",
+    "prompt": "Il complète :",
+    "keys": "Les trois clés (il les ouvre une à une)",
+    "replies": {
+      "title": "Ce que Zéro dit pendant la recherche",
+      "generic": "Réponse fausse :",
+      "repeat": "Même réponse deux fois :",
+      "soon": "Essai trop rapide :",
+      "draft": "Brouillon trop court :",
+      "tomorrow": "Après le dernier essai :"
+    },
+    "solved": "Quand il trouve :",
+    "thought": "Pensée {{n}} · {{label}}",
+    "opening": "Sophie arrive",
+    "toolCard": "La carte de l’outil",
+    "technical": "Fiche technique",
+    "technicalHint": "Tester une réponse avec le juge de l’élève, le raisonnement écrit",
+    "lessonEyebrow": "Leçon de méthode n° {{n}}",
+    "lessonNoGate": "Une leçon de méthode n’a pas de porte : l’élève la suit d’un bout à l’autre et reprend où il s’était arrêté.",
+    "lessonNotFound": "Cette leçon n’existe pas."
   }
 }

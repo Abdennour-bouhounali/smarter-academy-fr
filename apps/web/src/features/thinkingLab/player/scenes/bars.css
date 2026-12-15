@@ -1,0 +1,36 @@
+/* THE SCENE FAMILY « bars » (scenes/bars.jsx): the bar model — Tom's bar and Lina's bar made of equal parts. Every
+   class starts with `tlp-br-`; the shared pieces (.tlp-card, .tlp-btn, .tlp-play) come from player.css. Margins and
+   paddings are written here explicitly (the player's reset is a :where rule). */
+.tlp-br-sky{position:absolute;inset:0;margin:0;padding:0;background:linear-gradient(#e4e0ff,#ffeadb 62%,#f7ecdf)}
+.tlp-br-room{position:absolute;left:18px;top:76px;width:396px;height:640px;margin:0;padding:0;border-radius:26px;border:4px solid var(--ink);box-shadow:0 8px 0 var(--ink);background:#fbf8ff;overflow:hidden;z-index:2;touch-action:none}
+.tlp-br-room>svg{display:block;width:100%;height:100%;margin:0;padding:0}
+.tlp-br-room text{font-family:inherit}
+.tlp-br-name{font-size:14px;font-weight:700;fill:#5c6689}
+.tlp-br-val{font-size:17px;font-weight:700}
+.tlp-br-count{font-size:19px;font-weight:700;fill:#16203d;animation:tlp-pop .4s backwards}
+.tlp-br-cap{font-size:14.5px;fill:#16203d}
+.tlp-br-capb{font-size:16px;font-weight:700;fill:#16203d}
+.tlp-br-caps{animation:tlp-pop .5s backwards}
+.tlp-br-lit .tlp-br-cap{fill:#2a50c8;font-weight:700}
+.tlp-br-pop{animation:tlp-br-in .45s cubic-bezier(.3,1.5,.5,1) backwards;transform-box:fill-box;transform-origin:left center}
+@keyframes tlp-br-in{from{transform:scaleX(.2);opacity:0}}
+.tlp-br-fly{animation:tlp-br-fly .9s cubic-bezier(.45,0,.25,1) backwards}
+@keyframes tlp-br-fly{0%{transform:translate(var(--dx),var(--dy))}35%{transform:translate(var(--dx),calc(var(--dy) - 40px))}}
+.tlp-br-marble{animation:tlp-br-drop .5s cubic-bezier(.3,1.4,.5,1) backwards}
+@keyframes tlp-br-drop{from{transform:translateY(-60px);opacity:0}}
+.tlp-br-hit{fill:transparent;stroke:none}
+.tlp-br-hit.can{fill:#ffd25e;opacity:.28;cursor:pointer;animation:tlp-pulse .8s ease-in-out infinite alternate}
+.tlp-br-hit.can:hover{opacity:.45;animation:none}
+.is-marked>g>rect:first-child,.tlp-br-kid.is-marked circle,.tlp-br-gap.is-marked rect{animation:tlp-pulse .7s ease-in-out infinite alternate}
+.tlp-br-eq{animation:tlp-pulse .8s ease-in-out infinite alternate}
+.tlp-br-ctl{position:absolute;left:12px;right:12px;top:58px;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;z-index:2}
+.tlp-br-ctl .tlp-btn{height:44px;font-size:16px;padding:0 12px;margin:0}
+.tlp-br-tray{position:absolute;left:12px;right:12px;top:516px;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;z-index:2}
+.tlp .tlp-br-chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:70px;height:60px;margin:0;padding:4px 8px;border-radius:14px;background:#fff;border:3px solid #e86fa3;box-shadow:0 4px 0 #e86fa3;font-weight:700;font-size:14px;text-align:center;cursor:grab;touch-action:none;transition:transform .12s}
+.tlp-br-chip:hover{transform:translateY(-2px)}
+.tlp-br-chip .bit{display:block;height:16px;margin:0;padding:0;border-radius:4px;background:#ffe1ec;border:2.5px solid #e86fa3}
+.tlp .tlp-br-chip.on{background:#fff6d6;border-color:var(--line-d);box-shadow:0 4px 0 var(--line-d)}
+.tlp .tlp-br-chip.last{outline:3px dashed #7a6ff0;outline-offset:2px}
+.tlp-br-chip.lift{opacity:.4}
+.tlp-br-chip[disabled]{opacity:.5;pointer-events:none}
+.tlp-br-ghost{position:absolute;margin:0;padding:0;border-radius:6px;background:#ffe1ec;border:3px solid #e86fa3;opacity:.85;pointer-events:none;z-index:4}

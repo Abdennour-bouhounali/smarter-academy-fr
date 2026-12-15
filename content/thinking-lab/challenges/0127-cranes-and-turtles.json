@@ -1,0 +1,886 @@
+{
+  "$schema": "../_schema/challenge.schema.json",
+  "id": "cranes-and-turtles",
+  "number": 127,
+  "title": "Les grues et les tortues",
+  "status": "published",
+  "family": "logic",
+  "band": "middle",
+  "summit": false,
+  "licence": "FOLK",
+  "source": "folklore: the Japanese tsurukamezan (cranes and turtles, heads and legs), a classic of Japanese primary schools solved by supposing all are cranes; our own story and numbers",
+  "examTag": null,
+  "rating": 1150,
+  "world": {
+    "country": "jp",
+    "label": "Japon"
+  },
+  "statement": "Au bord d’un étang, il y a des grues et des tortues. Une grue a 2 pattes, une tortue a 4 pattes. On compte 18 têtes et {p} pattes en tout.\nCombien y a-t-il de tortues ?",
+  "figure": null,
+  "params": {
+    "vars": {
+      "p": [
+        52,
+        56,
+        60
+      ]
+    }
+  },
+  "answer": {
+    "check": "integer",
+    "value": "({p}-2*18)/2"
+  },
+  "parts": null,
+  "mistakes": [
+    {
+      "value": "{p}/4",
+      "reply": "Pas encore. Diviser les pattes par 4, c’est faire comme si tous les animaux étaient des tortues. Et les grues ?"
+    },
+    {
+      "value": "18/2",
+      "reply": "Pas encore. Moitié grues, moitié tortues : compte les pattes de ce rivage. Tombes-tu sur le bon nombre ?"
+    },
+    {
+      "value": "(4*18-{p})/2",
+      "reply": "Pas encore. Relis la question : ton nombre compte quels animaux ?"
+    },
+    {
+      "value": "{p}-2*18",
+      "reply": "Pas encore. Ton nombre compte des pattes, pas des animaux. Combien de pattes de plus apporte chaque tortue ?"
+    }
+  ],
+  "keys": [
+    {
+      "phase": "S",
+      "text": "Première clé. Et si tous les animaux étaient des grues ? Combien de pattes compterais-tu ?"
+    },
+    {
+      "phase": "O",
+      "text": "Deuxième clé. Si une grue devient une tortue, que deviennent le nombre de têtes et le nombre de pattes ?"
+    },
+    {
+      "phase": "R",
+      "text": "Troisième clé. Combien de pattes manque-t-il à ton rivage de grues, et combien de changements faut-il pour les trouver ?"
+    }
+  ],
+  "example": null,
+  "replay": [
+    {
+      "phase": "S",
+      "think": "Je lis : 18 têtes, donc 18 animaux, et {p} pattes. Une grue a 2 pattes, une tortue 4. On demande le nombre de tortues."
+    },
+    {
+      "phase": "B",
+      "think": "Première idée : moitié-moitié, 9 grues et 9 tortues. Je compte : 9 × 2 + 9 × 4 = 54 pattes, pas {p}. C’était une devinette.",
+      "math": [
+        "9 × 2 + 9 × 4 = 54"
+      ]
+    },
+    {
+      "phase": "M",
+      "think": "Je suppose plus simple : toutes des grues. 18 × 2 = 36 pattes. Il en manque {=p-36}.",
+      "math": [
+        "18 × 2 = 36",
+        "{p} − 36 = {=p-36}"
+      ]
+    },
+    {
+      "phase": "O",
+      "think": "Je remarque : changer une grue en tortue garde les 18 têtes et ajoute 2 pattes. Chaque changement fait pareil.",
+      "ask": {
+        "q": "Quand une grue devient une tortue, que se passe-t-il ?",
+        "options": [
+          "Les têtes restent 18, les pattes augmentent de 2.",
+          "Les têtes et les pattes augmentent de 2.",
+          "Les pattes augmentent de 4."
+        ],
+        "correct": 0,
+        "why": "La tortue a 4 pattes, la grue en avait 2 : 2 de plus, et toujours une seule tête."
+      }
+    },
+    {
+      "phase": "R",
+      "think": "Il faut donc {=p-36} ÷ 2 = {=(p-36)/2} changements : {=(p-36)/2} tortues.",
+      "math": [
+        "{=p-36} ÷ 2 = {=(p-36)/2}"
+      ]
+    },
+    {
+      "phase": "T",
+      "think": "Je vérifie : {=(p-36)/2} tortues et {=(72-p)/2} grues, {=(p-36)/2} × 4 + {=(72-p)/2} × 2 = {p} pattes, et {=(p-36)/2} + {=(72-p)/2} = 18 têtes.",
+      "math": [
+        "{=(p-36)/2} × 4 + {=(72-p)/2} × 2 = {p}"
+      ]
+    }
+  ],
+  "keyMoves": [
+    "Quand tu ne sais pas, suppose que tout est pareil.",
+    "Mesure l’écart entre ta supposition et la réalité.",
+    "Trouve ce que change un seul échange, puis compte les échanges."
+  ],
+  "move": {
+    "id": "suppose-all-same",
+    "title": "Supposer que tout est pareil, puis corriger"
+  },
+  "twin": null,
+  "ceiling": null,
+  "voiced": {
+    "scene": {
+      "family": "shore",
+      "props": {
+        "heads": 18,
+        "legs": "{p}"
+      }
+    },
+    "lines": {
+      "p1": {
+        "who": "z",
+        "text": "Au bord d’un étang, des grues et des tortues se reposent au soleil."
+      },
+      "p2": {
+        "who": "z",
+        "text": "Les roseaux sont hauts : on ne voit que leurs têtes. On en compte 18."
+      },
+      "p3": {
+        "who": "z",
+        "text": "Une grue tient sur 2 pattes. Une tortue marche sur 4 pattes."
+      },
+      "p4": {
+        "who": "z",
+        "text": "Sous les roseaux, on a compté toutes les pattes : {p} en tout."
+      },
+      "p5": {
+        "who": "z",
+        "text": "Voici la question : combien y a-t-il de tortues ?"
+      },
+      "p6": {
+        "who": "z",
+        "text": "Au Japon, on appelle ce problème « tsurukamezan », le calcul des grues et des tortues : les écoliers le résolvent sans équation, en imaginant d’abord que tous les animaux sont des grues, puis en les changeant un par un.",
+        "say": "Au Japon, on appelle ce problème tsouroukamézane, le calcul des grues et des tortues : les écoliers le résolvent sans équation, en imaginant d’abord que tous les animaux sont des grues, puis en les changeant un par un."
+      },
+      "p7": {
+        "who": "z",
+        "text": "Le petit rivage, en bas, est à toi : touche un animal pour le changer, et regarde ses pattes."
+      },
+      "stop": {
+        "who": "z",
+        "text": "Tu as vu ce que change un seul animal. Le grand rivage, c’est ta tête qui va le résoudre."
+      },
+      "no": {
+        "who": "z",
+        "text": "Pas encore. Teste ta réponse : avec ce nombre de tortues, combien de pattes compterais-tu ?"
+      },
+      "repeat": {
+        "who": "z",
+        "text": "Tu m’as déjà donné cette réponse. Qu’est-ce que tu peux changer dans ta façon de chercher ?"
+      },
+      "soon": {
+        "who": "z",
+        "text": "Prends encore un moment pour chercher. Un essai lancé trop vite ne t’apprend rien."
+      },
+      "draft": {
+        "who": "z",
+        "text": "Avant de valider, écris en une phrase ce que tu as changé cette fois."
+      },
+      "tomorrow": {
+        "who": "z",
+        "text": "Trois essais sincères : tu as vraiment cherché. Laisse reposer jusqu’à demain. Beaucoup d’énigmes se résolvent pendant la nuit."
+      }
+    },
+    "presentation": [
+      {
+        "wait": 400
+      },
+      {
+        "scene": "reset",
+        "args": {
+          "fill": "hidden"
+        }
+      },
+      {
+        "say": "p1"
+      },
+      {
+        "scene": "data",
+        "args": {
+          "n": 1
+        }
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "heads",
+          "on": true
+        }
+      },
+      {
+        "say": "p2"
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "heads",
+          "on": false
+        }
+      },
+      {
+        "scene": "data",
+        "args": {
+          "n": 2
+        }
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "legend",
+          "on": true
+        }
+      },
+      {
+        "say": "p3"
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "legend",
+          "on": false
+        }
+      },
+      {
+        "scene": "data",
+        "args": {
+          "n": 3
+        }
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "gauge",
+          "on": true
+        }
+      },
+      {
+        "say": "p4"
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "gauge",
+          "on": false
+        }
+      },
+      {
+        "statement": true
+      },
+      {
+        "say": "p5"
+      },
+      {
+        "say": "p6"
+      },
+      {
+        "search": true
+      },
+      {
+        "say": "p7"
+      }
+    ],
+    "search": {
+      "prompt": "Nombre de tortues :",
+      "sandbox": {
+        "title": "Ton petit rivage : 3 animaux",
+        "done": "stop"
+      },
+      "replies": {
+        "generic": "no",
+        "repeat": "repeat",
+        "soon": "soon",
+        "draft": "draft",
+        "tomorrow": "tomorrow"
+      }
+    },
+    "after": {
+      "lines": {
+        "ok": {
+          "who": "z",
+          "text": "Oui ! Il y a {=(p-36)/2} tortues. Viens voir maintenant comment une mathématicienne a réfléchi, et compare avec ta méthode."
+        },
+        "td0": {
+          "who": "z",
+          "text": "Voici Sophie. Elle est mathématicienne. Elle va réfléchir tout haut, et toi, tu vas l’aider."
+        },
+        "s1": {
+          "who": "s",
+          "text": "Je lis. 18 têtes, {p} pattes. Une grue a 2 pattes, une tortue 4. On me demande les tortues."
+        },
+        "s2": {
+          "who": "s",
+          "text": "Chaque animal a une seule tête. Donc 18 têtes, c’est 18 animaux. Les pattes, elles, dépendent de l’espèce."
+        },
+        "s3": {
+          "who": "s",
+          "text": "Une idée me vient tout de suite : moitié grues, moitié tortues. 9 et 9. Ça a l’air équilibré."
+        },
+        "s4": {
+          "who": "s",
+          "text": "Mais rien dans l’énoncé ne dit cela. Avant de l’écrire, je compte les pattes de mon rivage."
+        },
+        "test": {
+          "who": "z",
+          "text": "Aide Sophie : fais compter les têtes et les pattes de son rivage."
+        },
+        "s5": {
+          "who": "s",
+          "text": "54 pattes, pas {p}. Ma moitié-moitié était une devinette. Et changer au hasard, ce serait encore deviner."
+        },
+        "q1": {
+          "who": "z",
+          "text": "Pourquoi l’idée moitié-moitié était-elle mauvaise ?"
+        },
+        "q1ok": {
+          "who": "z",
+          "text": "Exactement. Rien ne dit qu’il y a autant de grues que de tortues : Sophie l’avait supposé au hasard."
+        },
+        "q1a": {
+          "who": "z",
+          "text": "Les têtes, on les connaît déjà : 18. Est-ce qu’elles disent combien il y a de chaque espèce ?"
+        },
+        "q1b": {
+          "who": "z",
+          "text": "Si, 18 se partage en deux : 9 et 9. Le problème est ailleurs. Qui a dit que les deux espèces étaient aussi nombreuses ?"
+        },
+        "s6": {
+          "who": "s",
+          "text": "Je change de question. Au lieu de deviner le mélange, je fais une supposition simple, même fausse : tous sont des grues."
+        },
+        "q2": {
+          "who": "z",
+          "text": "À toi. Change tout le rivage en grues."
+        },
+        "q3": {
+          "who": "z",
+          "text": "Rien que des grues. Combien de pattes, maintenant ?"
+        },
+        "q3four": {
+          "who": "z",
+          "text": "Ça, ce serait 18 tortues. Une grue n’a que 2 pattes."
+        },
+        "q3no": {
+          "who": "z",
+          "text": "Lis la jauge, ou compte : 18 grues, 2 pattes chacune."
+        },
+        "q3ok": {
+          "who": "z",
+          "text": "Oui : 36 pattes. Il en manque {=p-36} pour arriver à {p}."
+        },
+        "s7": {
+          "who": "s",
+          "text": "Ma supposition est fausse, mais elle m’apprend quelque chose : je sais exactement combien de pattes il me manque."
+        },
+        "q4": {
+          "who": "z",
+          "text": "Touche une grue, une seule, pour la changer en tortue."
+        },
+        "q5": {
+          "who": "z",
+          "text": "De combien de pattes le rivage a-t-il augmenté ?"
+        },
+        "q5four": {
+          "who": "z",
+          "text": "La tortue a 4 pattes, oui. Mais la grue en avait déjà 2. Combien de plus ?"
+        },
+        "q5no": {
+          "who": "z",
+          "text": "Compare la jauge avant et après ton changement."
+        },
+        "q5ok": {
+          "who": "z",
+          "text": "Oui : 2 pattes de plus, et toujours 18 têtes. Chaque changement fait exactement pareil."
+        },
+        "s8": {
+          "who": "s",
+          "text": "Il manquait {=p-36} pattes. Chaque grue changée en tortue en apporte 2. Je n’ai plus à deviner."
+        },
+        "q6": {
+          "who": "z",
+          "text": "Alors, combien de grues faut-il changer en tortues, en tout ?"
+        },
+        "q6miss": {
+          "who": "z",
+          "text": "{=p-36}, ce sont les pattes qui manquent. Un changement en apporte combien ?"
+        },
+        "q6one": {
+          "who": "z",
+          "text": "Compte aussi celle que tu as déjà changée : on demande le nombre en tout."
+        },
+        "q6no": {
+          "who": "z",
+          "text": "Les pattes qui manquent, partagées entre les changements : chacun en apporte 2."
+        },
+        "q6ok": {
+          "who": "z",
+          "text": "Oui, {=(p-36)/2}. Regarde le rivage les changer."
+        },
+        "s9": {
+          "who": "s",
+          "text": "Je vérifie toujours. Je recompte tout, sans rien supposer."
+        },
+        "q7": {
+          "who": "z",
+          "text": "Recompte avec Sophie : les têtes, puis les pattes."
+        },
+        "s10": {
+          "who": "s",
+          "text": "18 têtes, {p} pattes : c’est juste. {=(p-36)/2} tortues et {=(72-p)/2} grues."
+        },
+        "s11": {
+          "who": "s",
+          "text": "Attention, la question demande les tortues. Les {=(72-p)/2} grues, c’est l’autre nombre, pas la réponse."
+        },
+        "s12": {
+          "who": "s",
+          "text": "Ce que je garde : quand je ne sais pas, je suppose que tout est pareil. Puis je corrige, un pas après l’autre. Chaque pas change le total d’autant."
+        },
+        "look": {
+          "who": "z",
+          "text": "Regarde la jauge : le compte ne tombe pas sur la marque rose."
+        },
+        "allc": {
+          "who": "z",
+          "text": "Les têtes n’ont pas bougé : toujours 18. Seules les pattes ont changé."
+        },
+        "s7b": {
+          "who": "s",
+          "text": "Une grue de moins, une tortue de plus : la jauge avance d’un petit pas. Et les têtes ne bougent pas."
+        },
+        "conv": {
+          "who": "z",
+          "text": "Chaque nouvelle tortue apporte ses 2 pattes. Regarde la jauge arriver sur la marque."
+        },
+        "pile": {
+          "who": "z",
+          "text": "Pile sur la marque rose."
+        },
+        "s13": {
+          "who": "s",
+          "text": "Et j’aurais pu supposer l’inverse : rien que des tortues. La même idée, à l’envers. Essayons."
+        },
+        "q8": {
+          "who": "z",
+          "text": "Rien que des tortues : combien de pattes ?"
+        },
+        "q8two": {
+          "who": "z",
+          "text": "Ça, ce seraient des grues. Une tortue a 4 pattes."
+        },
+        "q8no": {
+          "who": "z",
+          "text": "18 tortues, 4 pattes chacune."
+        },
+        "q8ok": {
+          "who": "z",
+          "text": "Oui, 72. Cette fois, il y a des pattes en trop : {=72-p}."
+        },
+        "q9": {
+          "who": "z",
+          "text": "Chaque tortue changée en grue en enlève 2. Combien de grues y a-t-il, alors ?"
+        },
+        "q9miss": {
+          "who": "z",
+          "text": "{=72-p}, ce sont les pattes en trop. Un changement en enlève combien ?"
+        },
+        "q9no": {
+          "who": "z",
+          "text": "Les pattes en trop, partagées entre les changements : chacun en enlève 2."
+        },
+        "q9ok": {
+          "who": "z",
+          "text": "Oui, {=(72-p)/2} grues. Et 18 moins {=(72-p)/2}, on retrouve bien {=(p-36)/2} tortues."
+        },
+        "conv2": {
+          "who": "z",
+          "text": "Les grues reviennent, deux pattes de moins à chaque fois, jusqu’à la marque."
+        },
+        "end": {
+          "who": "z",
+          "text": "Tu as vu ? Sophie a d’abord deviné. Ce qui l’a sauvée, c’est de tester, puis de supposer plus simple."
+        }
+      },
+      "solved": "ok",
+      "thoughts": [
+        "Je lis",
+        "Première idée",
+        "Je doute, je teste",
+        "Je change de question",
+        "Je calcule",
+        "Je vérifie",
+        "Je retourne l’idée",
+        "Je retiens"
+      ],
+      "session": [
+        {
+          "scene": "reset",
+          "args": {
+            "fill": "hidden"
+          }
+        },
+        {
+          "scene": "data",
+          "args": {
+            "n": 3
+          }
+        },
+        {
+          "wait": 300
+        },
+        {
+          "say": "td0"
+        },
+        {
+          "thought": 0
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "heads",
+            "on": true
+          }
+        },
+        {
+          "say": "s1"
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "heads",
+            "on": false
+          }
+        },
+        {
+          "say": "s2"
+        },
+        {
+          "jot": "18 têtes → 18 animaux"
+        },
+        {
+          "jot": "grue : 2 pattes · tortue : 4 pattes"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 1
+        },
+        {
+          "say": "s3",
+          "with": [
+            {
+              "wait": 1400
+            },
+            {
+              "scene": "reveal",
+              "args": {
+                "turtles": 9
+              }
+            }
+          ]
+        },
+        {
+          "jot": "Moitié-moitié : 9 grues et 9 tortues ?",
+          "as": "first"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 2
+        },
+        {
+          "say": "s4"
+        },
+        {
+          "say": "test"
+        },
+        {
+          "act": "count"
+        },
+        {
+          "say": "look"
+        },
+        {
+          "say": "s5"
+        },
+        {
+          "strike": "first"
+        },
+        {
+          "jot": "$9 \\times 2 + 9 \\times 4 = 54$ pattes, pas {p}"
+        },
+        {
+          "say": "q1"
+        },
+        {
+          "choose": [
+            {
+              "text": "Rien ne dit qu’il y a autant de grues que de tortues.",
+              "ok": true,
+              "say": "q1ok"
+            },
+            {
+              "text": "Il fallait compter les têtes avant les pattes.",
+              "say": "q1a"
+            },
+            {
+              "text": "18 ne se partage pas en deux.",
+              "say": "q1b"
+            }
+          ]
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 3
+        },
+        {
+          "say": "s6"
+        },
+        {
+          "say": "q2"
+        },
+        {
+          "act": "cranes"
+        },
+        {
+          "say": "allc"
+        },
+        {
+          "say": "q3"
+        },
+        {
+          "type": {
+            "label": "Rien que des grues : pattes =",
+            "answer": "36",
+            "wrongs": [
+              {
+                "is": "72",
+                "say": "q3four"
+              }
+            ],
+            "wrong": "q3no",
+            "right": "q3ok"
+          }
+        },
+        {
+          "jot": "Tout en grues : $18 \\times 2 = 36$ pattes"
+        },
+        {
+          "jot": "Il manque ${p} - 36 = {=p-36}$ pattes"
+        },
+        {
+          "say": "s7"
+        },
+        {
+          "say": "q4"
+        },
+        {
+          "act": "change",
+          "args": {
+            "times": 1
+          }
+        },
+        {
+          "say": "s7b"
+        },
+        {
+          "say": "q5"
+        },
+        {
+          "type": {
+            "label": "Une grue devient tortue : pattes en plus =",
+            "answer": "2",
+            "wrongs": [
+              {
+                "is": "4",
+                "say": "q5four"
+              }
+            ],
+            "wrong": "q5no",
+            "right": "q5ok"
+          }
+        },
+        {
+          "jot": "grue → tortue : +2 pattes, mêmes têtes"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 4
+        },
+        {
+          "say": "s8"
+        },
+        {
+          "say": "q6"
+        },
+        {
+          "type": {
+            "label": "Grues à changer en tortues, en tout :",
+            "answer": "{=(p-36)/2}",
+            "wrongs": [
+              {
+                "is": "{=p-36}",
+                "say": "q6miss"
+              },
+              {
+                "is": "{=(p-36)/2-1}",
+                "say": "q6one"
+              }
+            ],
+            "wrong": "q6no",
+            "right": "q6ok"
+          }
+        },
+        {
+          "say": "conv",
+          "with": [
+            {
+              "scene": "convert",
+              "args": {
+                "to": "{=(p-36)/2}"
+              }
+            }
+          ]
+        },
+        {
+          "jot": "${=p-36} \\div 2 = {=(p-36)/2}$ changements",
+          "tone": "ok"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 5
+        },
+        {
+          "say": "s9"
+        },
+        {
+          "say": "q7"
+        },
+        {
+          "act": "count"
+        },
+        {
+          "say": "pile"
+        },
+        {
+          "say": "s10"
+        },
+        {
+          "jot": "${=(p-36)/2} \\times 4 + {=(72-p)/2} \\times 2 = {p}$ pattes",
+          "tone": "ok"
+        },
+        {
+          "jot": "${=(p-36)/2} + {=(72-p)/2} = 18$ têtes",
+          "tone": "ok"
+        },
+        {
+          "say": "s11"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 6
+        },
+        {
+          "say": "s13",
+          "with": [
+            {
+              "wait": 2600
+            },
+            {
+              "scene": "convert",
+              "args": {
+                "to": 18
+              }
+            }
+          ]
+        },
+        {
+          "say": "q8"
+        },
+        {
+          "type": {
+            "label": "Rien que des tortues : pattes =",
+            "answer": "72",
+            "wrongs": [
+              {
+                "is": "36",
+                "say": "q8two"
+              }
+            ],
+            "wrong": "q8no",
+            "right": "q8ok"
+          }
+        },
+        {
+          "jot": "Tout en tortues : $18 \\times 4 = 72$ pattes, {=72-p} de trop"
+        },
+        {
+          "say": "q9"
+        },
+        {
+          "type": {
+            "label": "Nombre de grues :",
+            "answer": "{=(72-p)/2}",
+            "wrongs": [
+              {
+                "is": "{=72-p}",
+                "say": "q9miss"
+              }
+            ],
+            "wrong": "q9no",
+            "right": "q9ok"
+          }
+        },
+        {
+          "say": "conv2",
+          "with": [
+            {
+              "scene": "convert",
+              "args": {
+                "to": "{=(p-36)/2}"
+              }
+            }
+          ]
+        },
+        {
+          "jot": "${=72-p} \\div 2 = {=(72-p)/2}$ grues, donc {=(p-36)/2} tortues",
+          "tone": "ok"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 7
+        },
+        {
+          "say": "s12"
+        },
+        {
+          "say": "end"
+        },
+        {
+          "card": true
+        }
+      ],
+      "card": {
+        "title": "Supposer que tout est pareil, puis corriger",
+        "text": "Je suppose que tout est pareil, je mesure l’écart, puis je corrige pas à pas : chaque pas comble le même morceau."
+      }
+    }
+  }
+}

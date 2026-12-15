@@ -9,11 +9,11 @@ use Illuminate\Support\Collection;
 /**
  * « سُلَّم التحدّيات » — qui peut ouvrir quel numéro (THINKING_LAB.md §5).
  *
- *   - le premier numéro est toujours atteint ;
- *   - le numéro suivant s'ouvre après UNE tentative honnête sur le précédent (ou s'il est résolu/appris) :
- *     l'élève n'est jamais bloqué derrière un défi ;
- *   - le JUMEAU d'un défi franchi est atteint aussitôt (on le propose après la relecture) ;
- *   - au plus `max_open` défis ouverts (en cours, non reportés) à la fois.
+ *   - TOUT est ouvert (décision du fondateur, 2026-12-15) : un défi de l'échelle jamais touché est `open`, aucun
+ *     n'est jamais `locked` ; l'échelle est rangée par difficulté en îles (le client groupe par `rating`) ;
+ *   - aucune limite de défis en cours par défaut : `max_open` vaut 0 (« pas de limite ») ; une valeur non nulle
+ *     dans la configuration remet le plafond (GateService le vérifie alors) ;
+ *   - la porte de CHAQUE défi (trois tentatives comptées + une journée, les clés) ne change pas.
  *
  * Rien n'est caché que le contenu : le client reçoit des numéros et des états, jamais une tranche.
  */
@@ -31,29 +31,28 @@ class LadderService
     public function statuses(User $user, ?Collection $progress = null): array
     {
         $progress ??= $this->progressOf($user);
-        $twinsOfDone = [];
-        foreach ($progress as $p) {
-            if ($p->isDone()) {
-                $twin = $this->challenges->find($p->challenge_id)['twin'] ?? null;
-                if ($twin) {
-                    $twinsOfDone[$twin] = true;
-                }
-            }
-        }
 
         $out = [];
-        $previousMoved = true; // le premier numéro est atteint
         foreach ($this->challenges->all() as $c) {
             $p = $progress->get($c['id']);
+            if (ChallengeRepository::isProgramme($c)) {
+                // Hors de l'échelle (son propre écran) : jamais « reporté ».
+                $out[$c['id']] = match (true) {
+                    $p === null => 'open',
+                    $p->state === ThinkingLabProgress::SOLVED => 'solved',
+                    $p->state === ThinkingLabProgress::LEARNED => 'learned',
+                    default => 'trying',
+                };
+
+                continue;
+            }
             $out[$c['id']] = match (true) {
-                $p !== null && $p->state === ThinkingLabProgress::SOLVED => 'solved',
-                $p !== null && $p->state === ThinkingLabProgress::LEARNED => 'learned',
-                $p !== null && $p->postponed_at !== null => 'postponed',
-                $p !== null => 'trying',
-                $previousMoved || isset($twinsOfDone[$c['id']]) => 'open',
-                default => 'locked',
+                $p === null => 'open',
+                $p->state === ThinkingLabProgress::SOLVED => 'solved',
+                $p->state === ThinkingLabProgress::LEARNED => 'learned',
+                $p->postponed_at !== null => 'postponed',
+                default => 'trying',
             };
-            $previousMoved = $p !== null && ($p->isDone() || $p->attempts_counted > 0);
         }
 
         return $out;
@@ -71,12 +70,14 @@ class LadderService
             ->where('user_id', $user->id)
             ->where('state', ThinkingLabProgress::TRYING)
             ->whereNull('postponed_at')
+            ->whereNotIn('challenge_id', $this->challenges->programmeIds())
             ->when($except, fn ($q) => $q->where('challenge_id', '!=', $except))
             ->count();
     }
 
+    /** Le plafond de défis en cours ; 0 = pas de limite (le défaut depuis 2026-12-15). */
     public function maxOpen(): int
     {
-        return (int) config('thinking_lab.max_open', 3);
+        return max(0, (int) config('thinking_lab.max_open', 0));
     }
 }

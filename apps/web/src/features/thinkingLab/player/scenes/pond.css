@@ -1,0 +1,36 @@
+/* THE SCENE FAMILY « pond » (scenes/pond.jsx): the park's pond, its lilies, its calendar and the arrows of time. Every
+   class starts with `tlp-pd-`; the shared pieces (.tlp-card, .tlp-btn, .tlp-play) come from player.css. Margins and
+   paddings are written here explicitly (the player's reset is a :where and loses to these rules anyway). */
+.tlp-pd-sky{position:absolute;inset:0;background:linear-gradient(#e4e0ff,#ffeadb 62%,#f7ecdf)}
+.tlp-pd-box{position:absolute;left:18px;top:76px;width:396px;height:640px;margin:0;padding:0;border-radius:26px;border:4px solid var(--ink);box-shadow:0 8px 0 var(--ink);background:#f4fbf2;overflow:hidden;z-index:2}
+.tlp-pd-box>svg{display:block;width:100%;height:420px;margin:0}
+.tlp-pd-box text{font-family:inherit}
+.tlp-pd-pad{transform-box:fill-box;transform-origin:center;animation:tlp-pd-bloom .45s cubic-bezier(.3,1.6,.5,1) backwards}
+@keyframes tlp-pd-bloom{from{transform:scale(0);opacity:0}}
+.tlp-pd-chip{animation:tlp-pd-tick .35s ease-out}
+@keyframes tlp-pd-tick{40%{transform:translateY(-4px)}}
+.tlp-pd-num{animation:tlp-pop .35s backwards}
+.tlp-pd-loupe{animation:tlp-pop .45s backwards}
+.tlp-pd-cap{animation:tlp-pop .5s backwards}
+.tlp-pd-box.is-pond .tlp-pd-bank,.tlp-pd-box.is-data .tlp-pd-cap .brd,.tlp-pd-box.is-frac .tlp-pd-frac .brd{animation:tlp-pulse .7s ease-in-out infinite alternate}
+.tlp-pd-cal{position:absolute;left:14px;right:14px;top:424px;margin:0;padding:0}
+.tlp-pd-calh{height:22px;margin:0;padding:0 0 0 4px;font-size:13px;font-weight:700;letter-spacing:.4px;color:var(--soft);text-transform:uppercase;white-space:nowrap;overflow:hidden}
+.tlp-pd-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:0;padding:0}
+.tlp .tlp-pd-day{height:28px;margin:0;padding:0;border-radius:9px;background:#fff;border:2.5px solid #cfd7f6;font-size:14px;font-weight:700;color:var(--ink);text-align:center;display:grid;place-items:center;transition:transform .12s,background .2s}
+.tlp-pd-box.is-sandbox .tlp-pd-day{color:#b7bfdc;background:#f2f4fb}
+.tlp .tlp-pd-day.seen{background:#e9f8ee;border-color:#7fd39b}
+.tlp .tlp-pd-day.full{border-color:#2f9e5f}
+.tlp .tlp-pd-day.on{background:var(--line);border-color:var(--line-d);color:#fff;box-shadow:0 3px 0 var(--line-d)}
+.tlp .tlp-pd-day.picked:not(.on){border-color:var(--coral)}
+.tlp .tlp-pd-day[disabled]{cursor:default}
+.tlp .tlp-pd-day:not([disabled]){cursor:pointer;border-color:var(--line)}
+.tlp .tlp-pd-day:not([disabled]):hover{transform:translateY(-2px);background:#fff6d6}
+.tlp-pd-box.is-cal .tlp-pd-grid{animation:tlp-pulse .7s ease-in-out infinite alternate}
+.tlp-pd-arrows{position:absolute;left:14px;right:14px;bottom:12px;display:flex;gap:8px;margin:0;padding:0}
+.tlp .tlp-pd-arrow{flex:1;height:44px;margin:0;padding:0 8px;border-radius:14px;background:#fff;border:3px solid #cfd7f6;font-size:15.5px;font-weight:700;color:#98a2c7;text-align:center;white-space:nowrap;transition:transform .12s,box-shadow .12s}
+.tlp .tlp-pd-arrow.go{border-color:var(--line);color:var(--ink);box-shadow:0 5px 0 var(--line);background:#fff6d6;animation:tlp-pd-call 1s ease-in-out infinite alternate}
+.tlp .tlp-pd-arrow.go:hover{transform:translateY(-3px)}
+.tlp .tlp-pd-arrow.go:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.tlp .tlp-pd-arrow[disabled]{cursor:default}
+.tlp .tlp-pd-arrow.go[disabled]{animation:none;opacity:.6}
+@keyframes tlp-pd-call{to{box-shadow:0 5px 0 var(--line),0 0 0 6px rgba(255,210,94,.7)}}

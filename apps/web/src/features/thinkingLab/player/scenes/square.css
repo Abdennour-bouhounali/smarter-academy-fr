@@ -1,0 +1,51 @@
+/* THE SCENE FAMILY « square » (scenes/square.jsx): the magic square on the turtle's shell, its tiles and its sums.
+   Every class starts with `tlp-sq-`; the shared pieces (.tlp-card, .tlp-btn, .tlp-play) come from player.css.
+   Margins and paddings are written explicitly (the player's reset is a :where rule). */
+.tlp-sq-sky{position:absolute;inset:0;background:linear-gradient(#e4e0ff,#ffeadb 62%,#f7ecdf)}
+.tlp-sq-box{position:absolute;left:18px;top:76px;width:396px;height:640px;margin:0;padding:0;border-radius:26px;border:4px solid var(--ink);box-shadow:0 8px 0 var(--ink);background:#f4fbff;overflow:hidden;z-index:2;touch-action:none}
+.tlp-sq-box>svg{position:absolute;left:0;top:0;display:block;width:100%;height:100%}
+.tlp-sq-box text{font-family:inherit}
+.tlp-sq-in{animation:tlp-pop .5s backwards}
+.tlp-sq-turtle{transition:opacity .4s}
+.tlp-sq-turtle.is-marked ellipse{animation:tlp-pulse .7s ease-in-out infinite alternate}
+.tlp-sq-cellr{fill:#f3f6ff;stroke:#b9c5f5;stroke-width:2.5}
+.tlp-sq-cellr.mid{fill:#fff6d6;stroke:#f2b84b}
+.tlp-sq-cellr.is-marked{stroke:#f2b84b;stroke-width:6;animation:tlp-pulse .7s ease-in-out infinite alternate}
+.tlp-sq-cellr.thru{fill:#efeaff}
+.tlp-sq-cellr.aim{stroke:#3b6cf6;stroke-width:4;stroke-dasharray:7 5}
+.tlp-sq-lit{stroke:#7a6ff0;stroke-width:14;stroke-linecap:round;opacity:.28}
+.tlp-sq-lit.bad{stroke:#e86fa3;opacity:.4}
+.tlp-sq-ray{fill:none;stroke:#b9c5f5;stroke-width:2.5;stroke-dasharray:5 5}
+.tlp-sq-ray.ok{stroke:#2fbf71}
+.tlp-sq-ray.bad{stroke:#e86fa3}
+.tlp-sq-sum rect{fill:#fff;stroke:#b9c5f5;stroke-width:2.5;transition:fill .25s,stroke .25s}
+.tlp-sq-sum text{font-size:16px;font-weight:700;fill:#98a2c7}
+.tlp-sq-sum.part text{fill:#5c6689}
+.tlp-sq-sum.full rect{stroke:#3b6cf6}
+.tlp-sq-sum.full text{fill:#16203d}
+.tlp-sq-sum.ok rect{fill:#e3f8ec;stroke:#2fbf71;stroke-width:3.5}
+.tlp-sq-sum.ok text{fill:#1c9457}
+.tlp-sq-sum.bad rect{fill:#ffe6f0;stroke:#e86fa3;stroke-width:3.5}
+.tlp-sq-sum.bad text{fill:#b8386f}
+.tlp-sq-arc{fill:none;stroke-width:3.5;stroke-linecap:round;animation:tlp-sq-draw .6s ease-out backwards}
+.tlp-sq-arc.p0{stroke:#3b6cf6}.tlp-sq-arc.p1{stroke:#7a6ff0}.tlp-sq-arc.p2{stroke:#19a3a8}.tlp-sq-arc.p3{stroke:#e86fa3}
+@keyframes tlp-sq-draw{from{opacity:0}}
+.tlp-sq-cell{position:absolute;margin:0;padding:0;z-index:1}
+.tlp-sq-tray{position:absolute;margin:0;padding:0;z-index:1}
+.tlp .tlp-sq-tile{position:absolute;margin:0;padding:0;z-index:2;display:grid;place-items:center;text-align:center;border-radius:11px;background:#fff;border:3px solid #3b6cf6;box-shadow:0 4px 0 #3b6cf6;font-weight:700;font-size:20px;color:#16203d;cursor:grab;touch-action:none;
+  transition:left .3s cubic-bezier(.3,1.3,.5,1),top .3s cubic-bezier(.3,1.3,.5,1),width .3s,height .3s,font-size .3s,transform .12s}
+.tlp .tlp-sq-tile.big{font-size:32px;border-radius:16px;box-shadow:0 5px 0 #3b6cf6}
+.tlp .tlp-sq-tile:hover{transform:translateY(-2px)}
+.tlp .tlp-sq-tile.sel{background:#ffd25e;border-color:#2a50c8;transform:translateY(-4px)}
+.tlp .tlp-sq-tile.lift{opacity:.3}
+.tlp .tlp-sq-tile.pop{animation:tlp-sq-pop .4s cubic-bezier(.2,1.6,.4,1)}
+@keyframes tlp-sq-pop{from{transform:scale(.7)}}
+.tlp .tlp-sq-tile.shake{animation:tlp-sq-shake .4s;border-color:#e86fa3;box-shadow:0 4px 0 #e86fa3}
+@keyframes tlp-sq-shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.tlp .tlp-sq-tile.paired.p0{border-color:#3b6cf6;background:#e3ebff}
+.tlp .tlp-sq-tile.paired.p1{border-color:#7a6ff0;background:#efeaff;box-shadow:0 4px 0 #7a6ff0}
+.tlp .tlp-sq-tile.paired.p2{border-color:#19a3a8;background:#e2f6f6;box-shadow:0 4px 0 #19a3a8}
+.tlp .tlp-sq-tile.paired.p3{border-color:#e86fa3;background:#ffeef5;box-shadow:0 4px 0 #e86fa3}
+.tlp .tlp-sq-tile.is-marked{animation:tlp-pulse .7s ease-in-out infinite alternate}
+.tlp-sq-ghost{position:absolute;margin:0;padding:0;width:52px;height:56px;border-radius:14px;background:#ffd25e;border:3px solid #2a50c8;box-shadow:0 8px 14px rgba(22,32,61,.25);display:grid;place-items:center;font-weight:700;font-size:26px;color:#16203d;pointer-events:none;z-index:4}
+.tlp-sq-note{font-size:15.5px;font-weight:700;color:#16203d;margin:0;padding:0}

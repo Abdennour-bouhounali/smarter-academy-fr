@@ -5,49 +5,207 @@
   "description": "One challenge of « سُلَّم التحدّيات » (path 1 of « مختبر التفكير »). Contract: docs/architecture/THINKING_LAB.md §3. Checked by scripts/validate-thinking-lab.mjs, which also checks what a schema cannot express: the answer is readable by checkAnswer, each declared mistake is refused, nothing shown before the gate leaks the answer, the band matches the number, forbidden words.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "number", "title", "status", "family", "band", "summit", "licence", "source", "examTag", "rating", "statement", "figure", "params", "answer", "parts", "mistakes", "keys", "example", "replay", "keyMoves", "move", "twin", "ceiling"],
+  "required": [
+    "id",
+    "number",
+    "title",
+    "status",
+    "family",
+    "band",
+    "summit",
+    "licence",
+    "source",
+    "examTag",
+    "rating",
+    "statement",
+    "figure",
+    "params",
+    "answer",
+    "parts",
+    "mistakes",
+    "keys",
+    "example",
+    "replay",
+    "keyMoves",
+    "move",
+    "twin",
+    "ceiling"
+  ],
   "properties": {
-    "$schema": { "type": "string" },
-    "id": { "description": "Stable slug: never changes, even when the edition renumbers the ladder.", "$ref": "#/$defs/slug" },
-    "number": { "description": "Position in the current edition (« التحدّي 318 »). The file name starts with it on 4 digits.", "type": "integer", "minimum": 1, "maximum": 9999 },
-    "title": { "description": "Arabic title, for authors and teachers. Students see the number.", "type": "string", "minLength": 3 },
-    "status": { "type": "string", "enum": ["draft", "published"] },
-    "family": { "type": "string", "enum": ["logic", "numbers", "patterns", "algebra", "geometry", "counting", "probability", "functions", "analysis", "invariants", "critical"] },
-    "band": { "description": "HIDDEN from students. Must match the number (validator).", "type": "string", "enum": ["primary", "middle", "secondary", "university"] },
-    "summit": { "description": "true exactly for multiples of 25.", "type": "boolean" },
-    "licence": { "description": "PD | FOLK | TYPE (challenge bank §1).", "type": "string", "enum": ["PD", "FOLK", "TYPE"] },
-    "source": { "description": "What inspired it. Never a copied statement.", "type": "string", "minLength": 3 },
-    "examTag": { "type": ["string", "null"], "enum": ["bem", "bac", null] },
-    "rating": { "description": "Initial author estimate (Elo scale). Then maintained server-side.", "type": "integer", "minimum": 400, "maximum": 3000 },
-    "statement": { "description": "Arabic text. {name} placeholders are filled from params.", "type": "string", "minLength": 10 },
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "description": "Stable slug: never changes, even when the edition renumbers the ladder.",
+      "$ref": "#/$defs/slug"
+    },
+    "number": {
+      "description": "Position in the current edition (« التحدّي 318 »). The file name starts with it on 4 digits.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9999
+    },
+    "title": {
+      "description": "Arabic title, for authors and teachers. Students see the number.",
+      "type": "string",
+      "minLength": 3
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "published"
+      ]
+    },
+    "family": {
+      "type": "string",
+      "enum": [
+        "logic",
+        "numbers",
+        "patterns",
+        "algebra",
+        "geometry",
+        "counting",
+        "probability",
+        "functions",
+        "analysis",
+        "invariants",
+        "critical"
+      ]
+    },
+    "band": {
+      "description": "HIDDEN from students. Must match the number (validator).",
+      "type": "string",
+      "enum": [
+        "primary",
+        "middle",
+        "secondary",
+        "university",
+        "programme"
+      ]
+    },
+    "summit": {
+      "description": "true exactly for multiples of 25.",
+      "type": "boolean"
+    },
+    "licence": {
+      "description": "PD | FOLK | TYPE (challenge bank §1).",
+      "type": "string",
+      "enum": [
+        "PD",
+        "FOLK",
+        "TYPE"
+      ]
+    },
+    "source": {
+      "description": "What inspired it. Never a copied statement.",
+      "type": "string",
+      "minLength": 3
+    },
+    "examTag": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "bem",
+        "bac",
+        null
+      ]
+    },
+    "rating": {
+      "description": "Initial author estimate (Elo scale). Then maintained server-side.",
+      "type": "integer",
+      "minimum": 400,
+      "maximum": 3000
+    },
+    "statement": {
+      "description": "Arabic text. {name} placeholders are filled from params.",
+      "type": "string",
+      "minLength": 10
+    },
     "figure": {
-      "type": ["object", "null"],
+      "type": [
+        "object",
+        "null"
+      ],
       "additionalProperties": false,
-      "required": ["kind", "component", "props"],
+      "required": [
+        "kind",
+        "component",
+        "props"
+      ],
       "properties": {
-        "kind": { "type": "string", "enum": ["svg"] },
-        "component": { "description": "An SVG component of apps/web/src/features/thinkingLab/figures/ (phase 1). Drawn in code, never a raster image.", "type": "string", "pattern": "^[A-Z][A-Za-z0-9]+$" },
-        "props": { "type": "object" }
+        "kind": {
+          "type": "string",
+          "enum": [
+            "svg"
+          ]
+        },
+        "component": {
+          "description": "An SVG component of apps/web/src/features/thinkingLab/figures/ (phase 1). Drawn in code, never a raster image.",
+          "type": "string",
+          "pattern": "^[A-Z][A-Za-z0-9]+$"
+        },
+        "props": {
+          "type": "object"
+        }
       }
     },
     "whiteboard": {
-      "type": ["object", "null"],
+      "type": [
+        "object",
+        "null"
+      ],
       "additionalProperties": false,
-      "required": ["seed", "observe"],
+      "required": [
+        "seed",
+        "observe"
+      ],
       "properties": {
-        "seed": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]+$" },
+        "seed": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Za-z0-9]+$"
+        },
         "observe": {
           "type": "array",
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["id", "kind", "through"],
+            "required": [
+              "id",
+              "kind",
+              "through"
+            ],
             "properties": {
-              "id": { "$ref": "#/$defs/slug" },
-              "kind": { "type": "string", "enum": ["segment", "triangle", "angle"] },
-              "through": { "type": "array", "minItems": 2, "maxItems": 3, "items": { "type": "string", "minLength": 1 } },
-              "toleranceDeg": { "type": "number", "minimum": 0 },
-              "tolerance": { "type": "number", "minimum": 0 }
+              "id": {
+                "$ref": "#/$defs/slug"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "segment",
+                  "triangle",
+                  "angle"
+                ]
+              },
+              "through": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 3,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "toleranceDeg": {
+                "type": "number",
+                "minimum": 0
+              },
+              "tolerance": {
+                "type": "number",
+                "minimum": 0
+              }
             }
           }
         }
@@ -55,26 +213,56 @@
     },
     "params": {
       "description": "Per-student numbers: one tuple per student, chosen by fnv1a32(userId:challengeId:edition).",
-      "type": ["object", "null"],
+      "type": [
+        "object",
+        "null"
+      ],
       "additionalProperties": false,
-      "required": ["vars"],
+      "required": [
+        "vars"
+      ],
       "properties": {
         "vars": {
           "type": "object",
-          "additionalProperties": { "type": "array", "minItems": 1, "items": { "type": ["number", "string"] } }
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": [
+                "number",
+                "string"
+              ]
+            }
+          }
         }
       }
     },
-    "answer": { "$ref": "#/$defs/answer" },
+    "answer": {
+      "$ref": "#/$defs/answer"
+    },
     "parts": {
       "description": "Summits: follow-up questions, shown once the main answer is solved or the gate is open (the main `answer` alone drives the gate).",
-      "type": ["array", "null"],
+      "type": [
+        "array",
+        "null"
+      ],
       "minItems": 1,
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["prompt", "answer"],
-        "properties": { "prompt": { "type": "string", "minLength": 3 }, "answer": { "$ref": "#/$defs/answer" } }
+        "required": [
+          "prompt",
+          "answer"
+        ],
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "minLength": 3
+          },
+          "answer": {
+            "$ref": "#/$defs/answer"
+          }
+        }
       }
     },
     "mistakes": {
@@ -83,13 +271,38 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["value", "reply"],
+        "required": [
+          "value",
+          "reply"
+        ],
         "properties": {
-          "value": { "type": ["string", "number"] },
-          "scaleWith": { "type": "string" },
-          "outside": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } },
-          "at": { "type": "object", "additionalProperties": { "type": "number" } },
-          "reply": { "type": "string", "minLength": 3 }
+          "value": {
+            "type": [
+              "string",
+              "number"
+            ]
+          },
+          "scaleWith": {
+            "type": "string"
+          },
+          "outside": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number"
+            }
+          },
+          "at": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "reply": {
+            "type": "string",
+            "minLength": 3
+          }
         }
       }
     },
@@ -101,19 +314,48 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["phase", "text"],
-        "properties": { "phase": { "$ref": "#/$defs/phase" }, "text": { "type": "string", "minLength": 3 } }
+        "required": [
+          "phase",
+          "text"
+        ],
+        "properties": {
+          "phase": {
+            "$ref": "#/$defs/phase"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 3
+          }
+        }
       }
     },
     "example": {
       "description": "Primary band (example-first): a worked example shown BEFORE trying. Required for the primary band, null otherwise.",
-      "type": ["object", "null"],
+      "type": [
+        "object",
+        "null"
+      ],
       "additionalProperties": false,
-      "required": ["statement", "steps", "answer"],
+      "required": [
+        "statement",
+        "steps",
+        "answer"
+      ],
       "properties": {
-        "statement": { "type": "string", "minLength": 3 },
-        "steps": { "type": "array", "minItems": 1, "items": { "type": "string" } },
-        "answer": { "type": "string" }
+        "statement": {
+          "type": "string",
+          "minLength": 3
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "answer": {
+          "type": "string"
+        }
       }
     },
     "replay": {
@@ -123,84 +365,533 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["phase", "think"],
+        "required": [
+          "phase",
+          "think"
+        ],
         "properties": {
-          "phase": { "$ref": "#/$defs/phase" },
-          "think": { "type": "string", "minLength": 3 },
-          "layers": { "type": "array", "items": { "type": "string" } },
-          "math": { "type": "array", "items": { "type": "string" } },
+          "phase": {
+            "$ref": "#/$defs/phase"
+          },
+          "think": {
+            "type": "string",
+            "minLength": 3
+          },
+          "layers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "math": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "ask": {
             "description": "« اشرح لنفسك »: the replay waits for an answer.",
             "type": "object",
             "additionalProperties": false,
-            "required": ["q", "options", "correct", "why"],
+            "required": [
+              "q",
+              "options",
+              "correct",
+              "why"
+            ],
             "properties": {
-              "q": { "type": "string", "minLength": 3 },
-              "options": { "type": "array", "minItems": 2, "maxItems": 4, "items": { "type": "string" } },
-              "correct": { "type": "integer", "minimum": 0 },
-              "why": { "type": "string", "minLength": 3 }
+              "q": {
+                "type": "string",
+                "minLength": 3
+              },
+              "options": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 4,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "correct": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "why": {
+                "type": "string",
+                "minLength": 3
+              }
             }
           }
         }
       }
     },
-    "keyMoves": { "description": "The short replay for students who solved alone.", "type": "array", "minItems": 1, "maxItems": 3, "items": { "type": "string", "minLength": 3 } },
+    "keyMoves": {
+      "description": "The short replay for students who solved alone.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": {
+        "type": "string",
+        "minLength": 3
+      }
+    },
     "move": {
       "description": "The thinking move collected as a card (« أدوات الرياضي »).",
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "title"],
-      "properties": { "id": { "$ref": "#/$defs/slug" }, "title": { "type": "string", "minLength": 3 } }
+      "required": [
+        "id",
+        "title"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/slug"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3
+        }
+      }
     },
-    "twin": { "description": "id of the twin challenge (same idea, other context).", "type": ["string", "null"], "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "twin": {
+      "description": "id of the twin challenge (same idea, other context).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
     "ceiling": {
       "description": "« ارفع السقف »: a harder question on the same idea.",
-      "type": ["object", "null"],
+      "type": [
+        "object",
+        "null"
+      ],
       "additionalProperties": false,
-      "required": ["statement", "answer"],
-      "properties": { "statement": { "type": "string", "minLength": 10 }, "answer": { "$ref": "#/$defs/answer" } }
+      "required": [
+        "statement",
+        "answer"
+      ],
+      "properties": {
+        "statement": {
+          "type": "string",
+          "minLength": 10
+        },
+        "answer": {
+          "$ref": "#/$defs/answer"
+        }
+      }
+    },
+    "voiced": {
+      "description": "A challenge TOLD and GUIDED aloud (2026-12-14, THINKING_LAB.md « Voiced challenges »): a living scene, Zéro's presentation, the search, then — behind the gate — a guided session where a mathematician thinks aloud. null or absent: the text challenge. Everything under `after` holds the answer and is served only once the gate is open.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "scene",
+        "lines",
+        "presentation",
+        "search",
+        "after"
+      ],
+      "properties": {
+        "scene": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "family",
+            "props"
+          ],
+          "properties": {
+            "family": {
+              "description": "A scene family of apps/web/src/features/thinkingLab/player/scenes/<family>.jsx.",
+              "$ref": "#/$defs/slug"
+            },
+            "props": {
+              "type": "object"
+            }
+          }
+        },
+        "lines": {
+          "description": "The sentences said BEFORE the gate (presentation, search). Never the answer (validator).",
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/line"
+          }
+        },
+        "presentation": {
+          "$ref": "#/$defs/beats"
+        },
+        "search": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "prompt",
+            "replies"
+          ],
+          "properties": {
+            "prompt": {
+              "description": "The words before the answer field.",
+              "type": "string",
+              "minLength": 2
+            },
+            "sandbox": {
+              "description": "What the scene family lets him play before answering (its own settings).",
+              "type": "object"
+            },
+            "replies": {
+              "description": "Line ids: generic (a wrong answer no declared mistake names), repeat, soon, draft (the honest-attempt refusals), tomorrow (three attempts, the session opens after the thinking time).",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "generic",
+                "repeat",
+                "soon",
+                "draft",
+                "tomorrow"
+              ],
+              "properties": {
+                "generic": {
+                  "type": "string"
+                },
+                "repeat": {
+                  "type": "string"
+                },
+                "soon": {
+                  "type": "string"
+                },
+                "draft": {
+                  "type": "string"
+                },
+                "tomorrow": {
+                  "type": "string"
+                }
+              }
+            },
+            "copy": {
+              "description": "A problem in several questions: the questions BEFORE the last one, judged on the screen (their answers are not the gate's secret). Each is a title, the beats that ask it (say, scene, wait, choose, type, act), and `keep`: the line of his copy once it is done. The last question is the challenge's `answer`, judged by the server.",
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "title",
+                  "beats",
+                  "keep"
+                ],
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 2
+                  },
+                  "beats": {
+                    "$ref": "#/$defs/beats"
+                  },
+                  "keep": {
+                    "type": "string",
+                    "minLength": 2
+                  }
+                }
+              }
+            },
+            "last": {
+              "description": "The title of the last question in his copy (« question 3 »).",
+              "type": "string",
+              "minLength": 2
+            }
+          }
+        },
+        "after": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "lines",
+            "solved",
+            "thoughts",
+            "session",
+            "card"
+          ],
+          "properties": {
+            "lines": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/line"
+              }
+            },
+            "solved": {
+              "description": "The line said when he finds the answer.",
+              "type": "string"
+            },
+            "thoughts": {
+              "description": "The labels of the thinker's thoughts (the rail). Not the SMART letters: those live in the lessons.",
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 8,
+              "items": {
+                "type": "string",
+                "minLength": 2
+              }
+            },
+            "session": {
+              "$ref": "#/$defs/beats"
+            },
+            "card": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "title",
+                "text"
+              ],
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 3
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 3
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "track": {
+      "description": "Absent or null: a stone of the ladder. { kind: 'programme' }: a problem of the school programme (« Les défis du programme »), off the ladder — always reachable, numbered 9001+, band `programme`; the student sees its title.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "grade",
+        "unitCode",
+        "unit",
+        "title",
+        "tagline"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "programme"
+          ]
+        },
+        "grade": {
+          "type": "string",
+          "enum": [
+            "6e",
+            "5e",
+            "4e",
+            "3e"
+          ]
+        },
+        "unitCode": {
+          "description": "The chapter's code in the curriculum (packages/core/curriculum/fr/units_<grade>_….json): what links the problem to its chapter's street.",
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "unit": {
+          "description": "The chapter's name as the student reads it.",
+          "type": "string",
+          "minLength": 3
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3
+        },
+        "tagline": {
+          "type": "string",
+          "minLength": 3
+        }
+      }
+    },
+    "world": {
+      "description": "A puzzle of the world on the ladder: the country whose seal its stone carries. Absent or null otherwise. Folklore and public-domain classics, rewritten — never a copied exam.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "country",
+        "label"
+      ],
+      "properties": {
+        "country": {
+          "type": "string",
+          "pattern": "^[a-z]{2}$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 3
+        }
+      }
     }
   },
   "$defs": {
-    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
-    "phase": { "description": "SMART phases + O (👁 observation) + B (↩ dead end).", "type": "string", "enum": ["S", "M", "A", "R", "T", "O", "B"] },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "phase": {
+      "description": "SMART phases + O (👁 observation) + B (↩ dead end).",
+      "type": "string",
+      "enum": [
+        "S",
+        "M",
+        "A",
+        "R",
+        "T",
+        "O",
+        "B"
+      ]
+    },
     "answer": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["check", "value"],
+      "required": [
+        "check",
+        "value"
+      ],
       "properties": {
-        "check": { "type": "string", "enum": ["integer", "number", "rational", "expression", "choice"] },
-        "value": { "type": ["string", "number"] },
-        "vars": { "description": "expression: one letter each, never « e ».", "type": "array", "items": { "type": "string", "pattern": "^[a-df-zA-Z]$" } },
-        "samples": { "type": "integer", "minimum": 1, "maximum": 50 },
-        "relTol": { "type": "number", "minimum": 0 },
-        "absTol": { "type": "number", "minimum": 0 },
-        "seed": { "type": "integer", "minimum": 1 },
+        "check": {
+          "type": "string",
+          "enum": [
+            "integer",
+            "number",
+            "rational",
+            "expression",
+            "choice"
+          ]
+        },
+        "value": {
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "vars": {
+          "description": "expression: one letter each, never « e ».",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-df-zA-Z]$"
+          }
+        },
+        "samples": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "relTol": {
+          "type": "number",
+          "minimum": 0
+        },
+        "absTol": {
+          "type": "number",
+          "minimum": 0
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 1
+        },
         "domain": {
           "type": "object",
           "additionalProperties": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["min", "max"],
+            "required": [
+              "min",
+              "max"
+            ],
             "properties": {
-              "min": { "type": "number" },
-              "max": { "type": "number" },
-              "exclude": { "type": "array", "items": { "type": "number" } }
+              "min": {
+                "type": "number"
+              },
+              "max": {
+                "type": "number"
+              },
+              "exclude": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              }
             }
           }
         },
-        "tolerance": { "description": "rational: exact tolerance written as a rational.", "type": "string" },
-        "percent": { "description": "number: the answer is a percentage — « −4 % » is read −4, not −0.04.", "type": "boolean" },
+        "tolerance": {
+          "description": "rational: exact tolerance written as a rational.",
+          "type": "string"
+        },
+        "percent": {
+          "description": "number: the answer is a percentage — « −4 % » is read −4, not −0.04.",
+          "type": "boolean"
+        },
         "choices": {
           "type": "array",
           "minItems": 2,
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["id", "text"],
-            "properties": { "id": { "type": "string", "pattern": "^[A-Z]$" }, "text": { "type": "string" } }
+            "required": [
+              "id",
+              "text"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Z]$"
+              },
+              "text": {
+                "type": "string"
+              }
+            }
           }
         }
+      }
+    },
+    "line": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "who",
+        "text"
+      ],
+      "properties": {
+        "who": {
+          "description": "z = Zéro (he tells and asks), s = Sophie (she thinks aloud).",
+          "type": "string",
+          "enum": [
+            "z",
+            "s"
+          ]
+        },
+        "text": {
+          "description": "What the bubble shows AND what the voice says.",
+          "type": "string",
+          "minLength": 3
+        },
+        "say": {
+          "description": "What is spoken, when it differs from the text shown.",
+          "type": "string",
+          "minLength": 3
+        }
+      }
+    },
+    "beats": {
+      "description": "A script: beats played in order by the player (features/thinkingLab/player). Checked by the validator: one verb per beat.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object"
       }
     }
   }

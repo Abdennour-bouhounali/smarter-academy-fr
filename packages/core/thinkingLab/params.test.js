@@ -36,6 +36,10 @@ describe('tuples', () => {
 });
 
 describe('remplissage', () => {
+  it.each(fixture.computed)('nombre calculé « $text » (miroir PHP)', ({ text, values, asExpression, out }) => {
+    expect(fillTemplate(text, values, { asExpression })).toBe(out);
+  });
+
   it('texte : valeur brute ; expression : entre parenthèses', () => {
     expect(fillTemplate('مربّع ضلعه {a} سم', { a: 6 })).toBe('مربّع ضلعه 6 سم');
     expect(fillTemplate('{a}^2', { a: -3 }, { asExpression: true })).toBe('(-3)^2');

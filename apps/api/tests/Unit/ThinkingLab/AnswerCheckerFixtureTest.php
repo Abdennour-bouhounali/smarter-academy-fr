@@ -83,4 +83,13 @@ class AnswerCheckerFixtureTest extends TestCase
         $this->assertSame('ابدأ بـ -3', $f['keys'][0]['text']);
         $this->assertSame($c['params'], $f['params']);
     }
+
+    public function test_every_computed_number_matches_the_javascript_filler(): void
+    {
+        $cases = $this->fixture('params')['computed'];
+        $this->assertGreaterThanOrEqual(8, count($cases));
+        foreach ($cases as $case) {
+            $this->assertSame($case['out'], Params::fillTemplate($case['text'], $case['values'], $case['asExpression']), $case['text']);
+        }
+    }
 }

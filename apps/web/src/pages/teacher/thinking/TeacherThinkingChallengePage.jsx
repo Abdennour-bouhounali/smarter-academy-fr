@@ -6,7 +6,8 @@ import { AuthContext } from '../../../context/AuthContext';
 import { useDocumentMeta } from '../../../hooks/useDocumentMeta';
 import { fetchTeacherChallenge } from '../../../services/teacher/thinkingLabTeacherService';
 import TeacherChallengeView from '../../../features/thinkingLab/teacher/TeacherChallengeView';
-import { Loading, ErrorBox } from '../teacherUi';
+import TeacherVoicedScript from '../../../features/thinkingLab/teacher/TeacherVoicedScript';
+import { Loading, ErrorBox, Fold } from '../teacherUi';
 
 /** « Le labo des énigmes » — un défi en « aperçu du professeur » : tout ouvert, rien d'écrit (THINKING_LAB.md §8bis). */
 export default function TeacherThinkingChallengePage() {
@@ -33,7 +34,18 @@ export default function TeacherThinkingChallengePage() {
           </div>
         )}
         {!challenge && !error && <Loading />}
-        {challenge && <TeacherChallengeView key={challenge.id} challenge={challenge} onTuple={load} />}
+        {challenge && !challenge.script && <TeacherChallengeView key={challenge.id} challenge={challenge} onTuple={load} />}
+        {/* Un défi RACONTÉ : le script lisible d'abord ; la fiche d'avant (tester une réponse, relecture écrite) repliée dessous. */}
+        {challenge?.script && (
+          <div className="space-y-5">
+            <TeacherVoicedScript key={challenge.id} challenge={challenge} onTuple={load} />
+            <div className="mx-auto max-w-4xl">
+              <Fold name="teacher-technical" title={t('teacherScript.technical')} hint={t('teacherScript.technicalHint')}>
+                <TeacherChallengeView challenge={challenge} onTuple={load} />
+              </Fold>
+            </div>
+          </div>
+        )}
       </div>
     </MotionConfig>
   );

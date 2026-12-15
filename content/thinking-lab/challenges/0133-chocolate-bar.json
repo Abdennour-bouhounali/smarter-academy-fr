@@ -1,0 +1,742 @@
+{
+  "$schema": "../_schema/challenge.schema.json",
+  "id": "chocolate-bar",
+  "number": 133,
+  "title": "La tablette de chocolat",
+  "status": "published",
+  "family": "invariants",
+  "band": "middle",
+  "summit": false,
+  "licence": "FOLK",
+  "source": "folklore of invariants: breaking a chocolate bar into squares, one piece at a time; our own story and sizes",
+  "examTag": null,
+  "rating": 1150,
+  "statement": "Inès a une tablette de chocolat de 4 carrés sur {c}. Elle la casse en suivant une rainure, un seul morceau à la fois : elle ne pose jamais deux morceaux l’un sur l’autre. Quel est le plus petit nombre de cassures pour séparer tous les carrés ?",
+  "figure": null,
+  "params": {
+    "vars": {
+      "c": [
+        3,
+        5,
+        6
+      ]
+    }
+  },
+  "answer": {
+    "check": "integer",
+    "value": "4*{c}-1"
+  },
+  "parts": null,
+  "mistakes": [
+    {
+      "value": "(4-1)+({c}-1)",
+      "reply": "Pas encore. Une cassure ne coupe qu’un seul morceau. Après la première, une même rainure traverse deux morceaux : combien de cassures lui faut-il alors ?"
+    },
+    {
+      "value": "4*{c}",
+      "reply": "Pas encore. Prends une tablette de 2 carrés seulement. Combien de cassures pour avoir 2 morceaux ?"
+    },
+    {
+      "value": "4+{c}",
+      "reply": "Pas encore. D’où vient ce nombre ? Casse une petite tablette en comptant chaque cassure, une par une."
+    },
+    {
+      "value": "(4-1)*({c}-1)",
+      "reply": "Pas encore. Ce nombre compte les croisements des rainures. Est-ce qu’on casse à un croisement, ou le long d’une rainure ?"
+    }
+  ],
+  "keys": [
+    {
+      "phase": "S",
+      "text": "Première clé. Sur une petite tablette de 2 carrés sur 3, casse de deux façons différentes. Le nombre de cassures change-t-il ?"
+    },
+    {
+      "phase": "O",
+      "text": "Deuxième clé. Avant la première cassure, combien de morceaux as-tu ? Et juste après ? Que fait chaque cassure au nombre de morceaux ?"
+    },
+    {
+      "phase": "R",
+      "text": "Troisième clé. À la fin, combien de morceaux y a-t-il ? Combien de fois le nombre de morceaux a-t-il dû augmenter ?"
+    }
+  ],
+  "example": null,
+  "replay": [
+    {
+      "phase": "S",
+      "think": "Je lis : une tablette de 4 carrés sur {c}, une cassure le long d’une rainure, un seul morceau à la fois. On demande le plus petit nombre de cassures."
+    },
+    {
+      "phase": "B",
+      "think": "Première idée : casser d’abord en lignes, puis chaque ligne, ce doit être le plus court. Je teste sur 2 carrés sur 3 : 5 cassures. Un autre ordre : 5 aussi. Chercher le meilleur ordre ne mène nulle part."
+    },
+    {
+      "phase": "A",
+      "think": "Je change de question : au lieu de « quel est le meilleur ordre ? », je me demande « que fait UNE cassure, quel que soit l’ordre ? »"
+    },
+    {
+      "phase": "O",
+      "think": "Une cassure prend un morceau et en rend deux : le nombre de morceaux augmente de 1, toujours.",
+      "ask": {
+        "q": "Pourquoi une cassure ajoute-t-elle toujours exactement un morceau ?",
+        "options": [
+          "Elle coupe un seul morceau en deux : un disparaît, deux apparaissent.",
+          "Parce que la tablette est rectangulaire.",
+          "Parce qu’on casse toujours au milieu."
+        ],
+        "correct": 0,
+        "why": "Les morceaux ne sont jamais empilés : une cassure touche un seul morceau, qui devient deux. Où qu’elle soit, cela fait un morceau de plus."
+      }
+    },
+    {
+      "phase": "R",
+      "think": "On part de 1 morceau et on veut {=4*c} morceaux, un par carré. Chaque cassure en ajoute un : il en faut {=4*c-1}, ni plus ni moins, dans n’importe quel ordre.",
+      "math": [
+        "1 + {=4*c-1} = {=4*c}"
+      ]
+    },
+    {
+      "phase": "T",
+      "think": "Je vérifie sur la petite tablette : 2 × 3 = 6 carrés, 6 − 1 = 5 cassures. C’est bien ce que j’avais compté deux fois.",
+      "math": [
+        "2 × 3 − 1 = 5"
+      ]
+    }
+  ],
+  "keyMoves": [
+    "Quand l’ordre ne semble rien changer, cherche ce qui ne change jamais.",
+    "Chaque cassure ajoute exactement un morceau.",
+    "De 1 morceau à tous les carrés : nombre de cassures = nombre de carrés − 1."
+  ],
+  "move": {
+    "id": "find-the-invariant",
+    "title": "Chercher ce qui ne change jamais"
+  },
+  "twin": null,
+  "ceiling": null,
+  "voiced": {
+    "scene": {
+      "family": "chocolate",
+      "props": {
+        "rows": 4,
+        "cols": "{c}"
+      }
+    },
+    "lines": {
+      "p1": {
+        "who": "z",
+        "text": "Pour la fête de la classe, Inès a apporté une tablette de chocolat. Elle veut la séparer en petits carrés, un pour chacun."
+      },
+      "p2": {
+        "who": "z",
+        "text": "Sa tablette a 4 carrés sur {c}."
+      },
+      "p3": {
+        "who": "z",
+        "text": "Pour casser, elle suit une rainure, d’un bord à l’autre du morceau. Crac ! Un morceau devient deux."
+      },
+      "p4": {
+        "who": "z",
+        "text": "Une règle : un seul morceau à la fois. Elle ne pose jamais deux morceaux l’un sur l’autre pour les casser ensemble."
+      },
+      "p5": {
+        "who": "z",
+        "text": "Inès est pressée. Elle veut casser le moins de fois possible."
+      },
+      "p6": {
+        "who": "z",
+        "text": "Voici la question : quel est le plus petit nombre de cassures pour séparer tous les carrés ?"
+      },
+      "p7": {
+        "who": "z",
+        "text": "Tu peux d’abord casser une petite tablette, de 2 carrés sur 2. Regarde bien les compteurs. Ensuite, c’est ta tête qui travaille."
+      },
+      "stop": {
+        "who": "z",
+        "text": "Petite tablette séparée. Pour la grande, cherche sans la casser."
+      },
+      "no": {
+        "who": "z",
+        "text": "Pas encore. Essaie ta façon de compter sur une petite tablette : est-ce que le compte tombe juste ?"
+      },
+      "repeat": {
+        "who": "z",
+        "text": "Tu m’as déjà donné cette réponse. Qu’est-ce que tu peux changer dans ta façon de chercher ?"
+      },
+      "soon": {
+        "who": "z",
+        "text": "Prends encore un moment pour chercher. Un essai lancé trop vite ne t’apprend rien."
+      },
+      "draft": {
+        "who": "z",
+        "text": "Avant de valider, écris en une phrase ce que tu as changé cette fois."
+      },
+      "tomorrow": {
+        "who": "z",
+        "text": "Trois essais sincères : tu as vraiment cherché. Laisse reposer jusqu’à demain. Sophie t’attendra."
+      }
+    },
+    "presentation": [
+      {
+        "scene": "reset"
+      },
+      {
+        "wait": 400
+      },
+      {
+        "say": "p1"
+      },
+      {
+        "scene": "data",
+        "args": {
+          "n": 1
+        }
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "data",
+          "on": true
+        }
+      },
+      {
+        "say": "p2"
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "data",
+          "on": false
+        }
+      },
+      {
+        "say": "p3",
+        "with": [
+          {
+            "wait": 1800
+          },
+          {
+            "scene": "snap",
+            "args": {
+              "dir": "h",
+              "at": 2
+            }
+          }
+        ]
+      },
+      {
+        "say": "p4",
+        "with": [
+          {
+            "wait": 2200
+          },
+          {
+            "scene": "snap",
+            "args": {
+              "dir": "v",
+              "at": 1,
+              "along": 0
+            }
+          }
+        ]
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "counters",
+          "on": true
+        }
+      },
+      {
+        "say": "p5"
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "counters",
+          "on": false
+        }
+      },
+      {
+        "wait": 500
+      },
+      {
+        "scene": "reset"
+      },
+      {
+        "statement": true
+      },
+      {
+        "say": "p6"
+      },
+      {
+        "search": true
+      },
+      {
+        "say": "p7"
+      }
+    ],
+    "search": {
+      "prompt": "Nombre de cassures :",
+      "sandbox": {
+        "rows": 2,
+        "cols": 2,
+        "title": "Casse une petite tablette de 2 sur 2",
+        "done": "stop"
+      },
+      "replies": {
+        "generic": "no",
+        "repeat": "repeat",
+        "soon": "soon",
+        "draft": "draft",
+        "tomorrow": "tomorrow"
+      }
+    },
+    "after": {
+      "lines": {
+        "ok": {
+          "who": "z",
+          "text": "Oui ! {=4*c-1} cassures. Viens voir comment une mathématicienne a réfléchi, et compare avec ta méthode."
+        },
+        "td0": {
+          "who": "z",
+          "text": "Voici Sophie. Elle est mathématicienne. Elle va réfléchir tout haut, et toi, tu vas l’aider."
+        },
+        "s1": {
+          "who": "s",
+          "text": "Je lis. Une tablette de 4 carrés sur {c}. On casse un seul morceau à la fois, le long d’une rainure."
+        },
+        "s2": {
+          "who": "s",
+          "text": "On demande le plus petit nombre de cassures. Alors je pense : il existe sûrement une façon plus rapide que les autres."
+        },
+        "s3": {
+          "who": "s",
+          "text": "Avant la grande tablette, je joue avec une petite. 2 carrés sur 3, c’est plus facile à suivre."
+        },
+        "q1": {
+          "who": "z",
+          "text": "À toi. Casse cette petite tablette comme tu veux, jusqu’à séparer les six carrés."
+        },
+        "q2": {
+          "who": "z",
+          "text": "Combien de cassures as-tu faites ? Lis le compteur."
+        },
+        "q2no": {
+          "who": "z",
+          "text": "Regarde le compteur des cassures, en haut à gauche de la tablette."
+        },
+        "q2ok": {
+          "who": "z",
+          "text": "Oui, 5 cassures."
+        },
+        "s4": {
+          "who": "s",
+          "text": "Une idée me vient. Je casse d’abord en lignes, puis chaque ligne. C’est sûrement le plus court !"
+        },
+        "q3": {
+          "who": "z",
+          "text": "Sophie croit qu’un ordre est plus court. Recommence la petite tablette dans un autre ordre, et essaie de battre 5."
+        },
+        "q3same": {
+          "who": "z",
+          "text": "Tu as commencé par la même cassure que tout à l’heure. Essaie un autre début."
+        },
+        "s5": {
+          "who": "s",
+          "text": "Encore 5 ! Et moi, avec mes lignes d’abord, j’ai fait 5 aussi. Mon idée ne gagne rien."
+        },
+        "s6": {
+          "who": "s",
+          "text": "Deux ordres différents, le même nombre. C’est un hasard ? Ou bien ce nombre ne dépend pas de l’ordre ?"
+        },
+        "q4": {
+          "who": "z",
+          "text": "Qu’en penses-tu ?"
+        },
+        "q4ok": {
+          "who": "z",
+          "text": "C’est ce que Sophie soupçonne. Mais il faut le comprendre, pas seulement le croire."
+        },
+        "q4a": {
+          "who": "z",
+          "text": "Tu as peut-être cassé au milieu, et tu as trouvé 5 quand même. Qu’est-ce que ça a changé ?"
+        },
+        "q4b": {
+          "who": "z",
+          "text": "Peut-être. Mais deux essais très différents ont donné 5. Qu’est-ce qui pourrait les forcer à tomber pareil ?"
+        },
+        "s7": {
+          "who": "s",
+          "text": "Je change de question. Je ne cherche plus le meilleur ordre. Je me demande : que fait une seule cassure, à chaque fois ?"
+        },
+        "q5": {
+          "who": "z",
+          "text": "Sur la grande tablette, fais trois cassures où tu veux. Après chacune, regarde les deux compteurs."
+        },
+        "q6": {
+          "who": "z",
+          "text": "Une cassure, combien de morceaux ajoute-t-elle ?"
+        },
+        "q6no": {
+          "who": "z",
+          "text": "Regarde le compteur des morceaux juste avant et juste après une cassure."
+        },
+        "q6two": {
+          "who": "z",
+          "text": "Deux morceaux apparaissent, c’est vrai. Mais le morceau que tu as cassé, existe-t-il encore ?"
+        },
+        "q6ok": {
+          "who": "z",
+          "text": "Oui. Un morceau disparaît, deux apparaissent : un de plus, à chaque fois."
+        },
+        "s8": {
+          "who": "s",
+          "text": "Voilà ce qui ne change jamais. Chaque cassure ajoute exactement un morceau, quel que soit l’ordre, quel que soit l’endroit."
+        },
+        "s9": {
+          "who": "s",
+          "text": "Au début, j’ai 1 morceau. À la fin, j’en veux {=4*c}, un par carré."
+        },
+        "q7": {
+          "who": "z",
+          "text": "Combien de cassures pour passer de 1 morceau à {=4*c} ?"
+        },
+        "q7no": {
+          "who": "z",
+          "text": "Pars de 1 morceau. Chaque cassure en ajoute un. Combien d’ajouts pour arriver à {=4*c} ?"
+        },
+        "q7all": {
+          "who": "z",
+          "text": "Avec {=4*c} cassures, compte les morceaux à partir de 1. En aurais-tu trop, ou pas assez ?"
+        },
+        "q7ok": {
+          "who": "z",
+          "text": "Oui. {=4*c-1} cassures, dans n’importe quel ordre. Il n’existe pas de façon plus courte."
+        },
+        "s10": {
+          "who": "s",
+          "text": "Je vérifie. Zéro casse toute la tablette, dans un ordre à lui. Le compteur s’arrête sur {=4*c-1}."
+        },
+        "s11": {
+          "who": "s",
+          "text": "Et sur la petite tablette : 2 fois 3, six carrés. 6 moins 1 : 5 cassures. C’est bien ce que tu as compté, deux fois.",
+          "say": "Et sur la petite tablette : deux fois trois, six carrés. Six moins un : cinq cassures. C’est bien ce que tu as compté, deux fois."
+        },
+        "s12": {
+          "who": "s",
+          "text": "Ce que je garde : quand la façon de faire ne change pas le résultat, je cherche ce qui ne change jamais, à chaque pas."
+        },
+        "end": {
+          "who": "z",
+          "text": "Tu as vu ? Sophie a cru qu’un ordre serait plus court. Elle a testé, et elle a trouvé mieux qu’un ordre : une raison."
+        }
+      },
+      "solved": "ok",
+      "thoughts": [
+        "Je lis",
+        "Je joue petit",
+        "Première idée",
+        "Je doute",
+        "Je change de question",
+        "Je calcule",
+        "Je vérifie",
+        "Je retiens"
+      ],
+      "session": [
+        {
+          "scene": "reset"
+        },
+        {
+          "scene": "data",
+          "args": {
+            "n": 1
+          }
+        },
+        {
+          "wait": 300
+        },
+        {
+          "say": "td0"
+        },
+        {
+          "thought": 0
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "bar",
+            "on": true
+          }
+        },
+        {
+          "say": "s1"
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "bar",
+            "on": false
+          }
+        },
+        {
+          "say": "s2"
+        },
+        {
+          "jot": "Le plus petit nombre de cassures ?"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 1
+        },
+        {
+          "scene": "reset",
+          "args": {
+            "rows": 2,
+            "cols": 3
+          }
+        },
+        {
+          "say": "s3"
+        },
+        {
+          "say": "q1"
+        },
+        {
+          "act": "split",
+          "args": {
+            "rows": 2,
+            "cols": 3
+          }
+        },
+        {
+          "say": "q2"
+        },
+        {
+          "type": {
+            "label": "Cassures pour la tablette $2 \\times 3$ :",
+            "answer": "5",
+            "wrong": "q2no",
+            "right": "q2ok"
+          }
+        },
+        {
+          "jot": "Tablette $2 \\times 3$ : 5 cassures"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 2
+        },
+        {
+          "say": "s4"
+        },
+        {
+          "jot": "Lignes d’abord : le plus court ?",
+          "as": "first"
+        },
+        {
+          "say": "q3"
+        },
+        {
+          "act": "split",
+          "args": {
+            "rows": 2,
+            "cols": 3,
+            "other": true,
+            "say": {
+              "same": "q3same"
+            }
+          }
+        },
+        {
+          "say": "s5"
+        },
+        {
+          "strike": "first"
+        },
+        {
+          "jot": "Autre ordre : encore 5 cassures",
+          "tone": "ok"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 3
+        },
+        {
+          "say": "s6"
+        },
+        {
+          "say": "q4"
+        },
+        {
+          "choose": [
+            {
+              "text": "Peut-être que l’ordre ne change jamais le nombre de cassures.",
+              "ok": true,
+              "say": "q4ok"
+            },
+            {
+              "text": "Il faut casser au milieu pour aller plus vite.",
+              "say": "q4a"
+            },
+            {
+              "text": "Il existe un ordre plus court : on ne l’a pas encore trouvé.",
+              "say": "q4b"
+            }
+          ]
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 4
+        },
+        {
+          "say": "s7"
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "counters",
+            "on": true
+          }
+        },
+        {
+          "say": "q5"
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "counters",
+            "on": false
+          }
+        },
+        {
+          "act": "breaks",
+          "args": {
+            "count": 3,
+            "rows": 4,
+            "cols": "{c}"
+          }
+        },
+        {
+          "say": "q6"
+        },
+        {
+          "type": {
+            "label": "Morceaux en plus après une cassure :",
+            "answer": "1",
+            "wrong": "q6no",
+            "wrongs": [
+              {
+                "is": "2",
+                "say": "q6two"
+              }
+            ],
+            "right": "q6ok"
+          }
+        },
+        {
+          "scene": "diff",
+          "args": {
+            "on": true
+          }
+        },
+        {
+          "say": "s8"
+        },
+        {
+          "jot": "1 cassure : 1 morceau de plus",
+          "tone": "ok"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 5
+        },
+        {
+          "scene": "reset"
+        },
+        {
+          "say": "s9"
+        },
+        {
+          "jot": "Début : 1 morceau. Fin : {=4*c} morceaux."
+        },
+        {
+          "say": "q7"
+        },
+        {
+          "type": {
+            "label": "Cassures pour passer de 1 à {=4*c} morceaux :",
+            "answer": "{=4*c-1}",
+            "wrong": "q7no",
+            "wrongs": [
+              {
+                "is": "{=4*c}",
+                "say": "q7all"
+              }
+            ],
+            "right": "q7ok"
+          }
+        },
+        {
+          "jot": "${=4*c} - 1 = {=4*c-1}$ cassures",
+          "tone": "ok"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 6
+        },
+        {
+          "scene": "reset"
+        },
+        {
+          "say": "s10",
+          "with": [
+            {
+              "wait": 1200
+            },
+            {
+              "scene": "crumble"
+            }
+          ]
+        },
+        {
+          "say": "s11"
+        },
+        {
+          "jot": "$2 \\times 3 - 1 = 5$ : juste.",
+          "tone": "ok"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 7
+        },
+        {
+          "say": "s12"
+        },
+        {
+          "say": "end"
+        },
+        {
+          "card": true
+        }
+      ],
+      "card": {
+        "title": "Chercher ce qui ne change jamais",
+        "text": "Quand l’ordre ne change pas le résultat, cherche ce que chaque pas change toujours de la même façon."
+      }
+    }
+  }
+}

@@ -4,6 +4,7 @@ namespace App\Domain\ThinkingLab;
 
 use App\Domain\Practice\Support\Rational;
 use App\Models\ThinkingLabAttempt;
+use App\Models\ThinkingLabLesson;
 use App\Models\ThinkingLabProgress;
 use App\Models\User;
 use Carbon\CarbonImmutable;
@@ -14,7 +15,8 @@ use Carbon\CarbonImmutable;
  * défi quotidien. AVANT la porte, jamais :
  *   la réponse, ses tolérances ni son domaine ; les valeurs des erreurs déclarées ; le texte
  *   d'une clé non ouverte ; la relecture, les « keyMoves », la carte du mouvement ; les réponses
- *   du plafond et des suites ; la tranche, la famille, la note, la source, le titre.
+ *   du plafond et des suites ; la tranche, la famille, la note, la source, le titre ; la séance guidée
+ *   d'un défi raconté (`voiced.after`).
  * ThinkingLabLeakTest balaie chaque réponse de l'API à la recherche de ces chaînes.
  */
 class ChallengePresenter
@@ -82,7 +84,8 @@ class ChallengePresenter
             return null;
         }
         if ($a->mistake_index !== null && isset($filled['mistakes'][$a->mistake_index])) {
-            return ['kind' => 'mistake', 'text' => $filled['mistakes'][$a->mistake_index]['reply']];
+            // `voice` : le nom du clip de cette réponse (défi raconté) — VoicedChallenge::line le rend une fois l'erreur commise.
+            return ['kind' => 'mistake', 'text' => $filled['mistakes'][$a->mistake_index]['reply'], 'voice' => "mistake-{$a->mistake_index}"];
         }
         $spec = $filled['answer'];
         if (in_array($spec['check'], ['integer', 'number', 'rational'], true) && $a->answer_norm !== null) {
@@ -148,9 +151,14 @@ class ChallengePresenter
             'number' => $challenge['number'],
             'summit' => (bool) ($challenge['summit'] ?? false),
             'examTag' => $challenge['examTag'] ?? null,
+            // Un problème du programme porte un titre que l'élève lit ; une énigme du monde, son pays.
+            'track' => $f['track'] ?? null,
+            'world' => $challenge['world'] ?? null,
             'statement' => $f['statement'],
             'figure' => $f['figure'] ?? null,
             'example' => $f['example'] ?? null,
+            // Un défi raconté : la scène, la présentation et la recherche. JAMAIS `after` (la séance porte la réponse).
+            'voiced' => VoicedChallenge::before($f),
             'answer' => self::answerFormat($f['answer']),
             'keys' => $keys,
             'state' => $state,
@@ -177,6 +185,8 @@ class ChallengePresenter
             'figure' => $f['figure'] ?? null,
             'answer' => ['check' => $f['answer']['check'], 'value' => self::displayValue($f['answer']), 'choices' => $f['answer']['choices'] ?? null],
             'replay' => $f['replay'],
+            // Un défi raconté, porte ouverte : la séance guidée, ses phrases, la carte gagnée.
+            'voiced' => VoicedChallenge::after($f),
             'keyMoves' => $f['keyMoves'] ?? [],
             'move' => $f['move'] ?? null,
             'keys' => array_map(static fn ($k) => ['phase' => $k['phase'], 'text' => $k['text']], $f['keys']),
@@ -195,6 +205,33 @@ class ChallengePresenter
         ];
     }
 
+    /**
+     * L'île d'un défi de l'échelle (2026-12-15, décision du fondateur : « rangées par difficulté, chaque île un
+     * niveau ») : une tranche de 100 points de `rating` — niveau 1 sous 1100, niveau 2 de 1100 à 1199, niveau 3 de
+     * 1200 à 1299… Le client reçoit le NIVEAU, jamais le `rating` lui-même (ThinkingLabLeakTest le tient caché).
+     */
+    public static function levelOf(mixed $rating): int
+    {
+        return is_numeric($rating) ? max(1, intdiv((int) $rating, 100) - 9) : 1;
+    }
+
+    /**
+     * La place de chaque défi de l'échelle du plus facile (1) au plus difficile : `rating` croissant, puis numéro.
+     *
+     * @return array<string, int> challenge_id → rang
+     */
+    public static function ranks(array $all): array
+    {
+        $ladder = array_values(array_filter($all, static fn ($c) => ! ChallengeRepository::isProgramme($c)));
+        usort($ladder, static fn ($a, $b) => [(int) ($a['rating'] ?? 0), $a['number']] <=> [(int) ($b['rating'] ?? 0), $b['number']]);
+        $out = [];
+        foreach ($ladder as $i => $c) {
+            $out[$c['id']] = $i + 1;
+        }
+
+        return $out;
+    }
+
     /** L'échelle (écran 1). */
     public function home(User $user): array
     {
@@ -203,9 +240,21 @@ class ChallengePresenter
         $trail = [];
         $open = [];
         $next = null;
+        $programme = [];
+        $cards = [];
+        $rank = self::ranks($this->challenges->all());
         foreach ($this->challenges->all() as $c) {
             $status = $statuses[$c['id']];
-            $trail[] = ['id' => $c['id'], 'number' => $c['number'], 'summit' => (bool) ($c['summit'] ?? false), 'status' => $status];
+            $card = ($c['voiced'] ?? null)['after']['card'] ?? null;
+            if ($card !== null && in_array($status, ['solved', 'learned'], true)) {
+                $cards[] = ['from' => $c['id'], 'title' => $card['title'], 'text' => $card['text']];
+            }
+            if (ChallengeRepository::isProgramme($c)) {
+                $programme[] = ['id' => $c['id'], 'grade' => $c['track']['grade'], 'unitCode' => $c['track']['unitCode'] ?? null, 'unit' => $c['track']['unit'], 'title' => $c['track']['title'], 'tagline' => $c['track']['tagline'], 'status' => $status];
+
+                continue;
+            }
+            $trail[] = ['id' => $c['id'], 'number' => $c['number'], 'level' => self::levelOf($c['rating'] ?? null), 'rank' => $rank[$c['id']], 'summit' => (bool) ($c['summit'] ?? false), 'status' => $status, 'voiced' => isset($c['voiced']), 'world' => $c['world'] ?? null];
             $p = $progress->get($c['id']);
             if ($p !== null && in_array($status, ['trying', 'postponed'], true)) {
                 $open[] = ['id' => $c['id'], 'number' => $c['number'], 'summit' => (bool) ($c['summit'] ?? false), 'state' => $this->state($user, $c, $p)];
@@ -215,9 +264,25 @@ class ChallengePresenter
             }
         }
         $done = $progress->filter(fn ($p) => $p->isDone());
+        $seen = ThinkingLabLesson::query()->where('user_id', $user->id)->get()->keyBy('lesson_id');
+        $lessons = [];
+        foreach ($this->challenges->lessons() as $l) {
+            $mine = $seen->get($l['id']);
+            $lessons[] = [
+                'id' => $l['id'], 'order' => $l['order'], 'letter' => $l['letter'], 'title' => $l['title'], 'tagline' => $l['tagline'],
+                'stages' => count($l['stages']), 'stage' => (int) ($mine?->stage ?? 0), 'done' => $mine?->done_at !== null,
+            ];
+            if ($mine?->done_at !== null) {
+                $cards[] = ['from' => 'lesson-'.$l['id'], 'title' => $l['card']['title'], 'text' => $l['card']['text']];
+            }
+        }
 
         return [
             'trail' => $trail,
+            'programme' => $programme,
+            'lessons' => $lessons,
+            // Les cartes « outil du mathématicien » gagnées : un défi raconté fini, une leçon finie.
+            'cards' => $cards,
             'open' => $open,
             'next' => $next,
             'openCount' => $this->ladder->openCount($user),
@@ -227,6 +292,7 @@ class ChallengePresenter
                 'solvedAlone' => $done->where('outcome', 'alone')->count(),
                 'learned' => $done->where('state', ThinkingLabProgress::LEARNED)->count(),
                 'challenges' => count($trail),
+                'programme' => count($programme),
             ],
         ];
     }

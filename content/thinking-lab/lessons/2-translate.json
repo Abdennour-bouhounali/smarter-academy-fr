@@ -1,0 +1,844 @@
+{
+  "id": "translate",
+  "order": 2,
+  "letter": "M",
+  "title": "Traduis",
+  "tagline": "Des mots aux maths",
+  "status": "published",
+  "source": "Livre « Protocole SMART » (fr), Méthodologie, « Deuxième étape : traduire l’exercice et la question (Math Translate) » (Methodology_1692–1708) : la règle (traduire le langage ordinaire en langage mathématique est la première étape vers la compréhension d’un problème et l’amorce de sa solution ; lire attentivement la question et traduire chaque affirmation en une relation mathématique claire dans le brouillon) et la forme du tableau à deux colonnes « Déclaration → Traduction mathématique », reprise par le dictionnaire. Les exemples du livre (lycée : tangente horizontale, centre de symétrie, croissance, suite géométrique, limite) ne sont pas repris : le message de Léa et la balance, le nombre caché, le dictionnaire de 3e (Pythagore, pourcentage d’évolution, entiers consécutifs, nombre pair, pièges « 3 de moins que » et « le double de x plus 3 ») et l’exercice 3 sont écrits à neuf ; le geste de couper la phrase en morceaux est ajouté.",
+  "scene": {
+    "family": "phrasebook",
+    "props": {
+      "pages": {
+        "cake": {
+          "kind": "bench",
+          "title": "Le message de Léa",
+          "sentence": "Pour le gâteau : 100 g de sucre. La farine : [[dbl|le double du sucre]], [[plus|augmenté de 50 g]].",
+          "answers": {
+            "dbl": "t2x100",
+            "plus": "tp50"
+          },
+          "tiles": {
+            "t2x150": "$2 \\times (100 + 50)$",
+            "tp50": "$+\\,50$",
+            "t100p2": "$100 + 2$",
+            "t2x100": "$2 \\times 100$",
+            "tx50": "$\\times 50$"
+          },
+          "line": [
+            "$F =$",
+            "@dbl",
+            "@plus"
+          ],
+          "drawing": {
+            "kind": "scale",
+            "label": "la farine"
+          }
+        },
+        "ex1": {
+          "kind": "bench",
+          "title": "Exercice 1 · le nombre caché",
+          "sentence": "Je pense à [[nb|un nombre]]. [[dbl|Son double]], [[plus|augmenté de 3]], [[eq|est égal à 17]].",
+          "answers": {
+            "nb": "tx",
+            "dbl": "t2x",
+            "plus": "tp3",
+            "eq": "te17"
+          },
+          "tiles": {
+            "t2xp3": "$2(x + 3)$",
+            "tx": "$x$",
+            "txp2": "$x + 2$",
+            "te17": "$= 17$",
+            "t2x": "$2x$",
+            "tp17": "$+\\,17$",
+            "tp3": "$+\\,3$"
+          },
+          "line": [
+            "Soit",
+            "@nb",
+            ":",
+            "@dbl",
+            "@plus",
+            "@eq"
+          ]
+        },
+        "ex3": {
+          "kind": "bench",
+          "title": "Exercice 3 · à toi",
+          "sentence": "Je pense à un nombre $x$. [[moins|3 de moins que ce nombre]], [[fois|multiplié par 4]], [[eq|donne 20]].",
+          "answers": {
+            "moins": "txm3",
+            "fois": "tx4",
+            "eq": "te20"
+          },
+          "tiles": {
+            "tx4": "$\\times 4$",
+            "t3mx": "$(3 - x)$",
+            "te20": "$= 20$",
+            "txm3": "$(x - 3)$",
+            "tp4": "$+\\,4$"
+          },
+          "line": [
+            "@moins",
+            "@fois",
+            "@eq"
+          ]
+        },
+        "dict": {
+          "kind": "dict",
+          "title": "Mon dictionnaire de traduction",
+          "rows": [
+            {
+              "key": "rect",
+              "words": "ABC est rectangle en A",
+              "math": "mrect"
+            },
+            {
+              "key": "prix",
+              "words": "le prix augmente de 20 %",
+              "math": "mx12"
+            },
+            {
+              "key": "cons",
+              "words": "trois entiers consécutifs",
+              "math": "mcons"
+            },
+            {
+              "key": "pair",
+              "words": "un nombre pair",
+              "math": "m2n"
+            },
+            {
+              "key": "moins",
+              "words": "3 de moins que $x$",
+              "math": "mxm3"
+            },
+            {
+              "key": "dbl",
+              "words": "le double de $x$, plus 3",
+              "math": "m2xp3"
+            }
+          ],
+          "tiles": {
+            "mp20": "$+\\,20$",
+            "mrect": "$BC^2 = AB^2 + AC^2$",
+            "m2n": "$2n$",
+            "mcons2": "$n$, $n + 2$, $n + 4$",
+            "mx12": "$\\times 1{,}2$",
+            "mpyth": "$AB^2 = BC^2 + AC^2$",
+            "mcons": "$n$, $n + 1$, $n + 2$",
+            "m3mx": "$3 - x$",
+            "mxm3": "$x - 3$",
+            "m2xp3b": "$2(x + 3)$",
+            "m2xp3": "$2x + 3$"
+          }
+        }
+      }
+    }
+  },
+  "lines": {
+    "hi": {
+      "who": "z",
+      "text": "Bienvenue dans la deuxième leçon de méthode. M, comme traduire en maths. D’abord, aide-moi : je fais un gâteau, et Léa m’a laissé ce message."
+    },
+    "pour": {
+      "who": "z",
+      "text": "100 g de sucre, c’est fait. Pour la farine, je lis vite : le double du sucre augmenté de 50… Je verse.",
+      "say": "Cent grammes de sucre, c’est fait. Pour la farine, je lis vite : le double du sucre augmenté de cinquante… Je verse."
+    },
+    "brick": {
+      "who": "z",
+      "text": "300 grammes de farine. Ma pâte est une brique ! J’ai lu des mots, sans les traduire. Aide-moi : coupe la phrase de Léa en morceaux. Touche l’endroit où couper."
+    },
+    "cutdbl": {
+      "who": "z",
+      "text": "« Le double du sucre » va d’un bloc. Le double, mais de quoi ? Ne le coupe pas.",
+      "say": "Le double du sucre va d’un bloc. Le double, mais de quoi ? Ne le coupe pas."
+    },
+    "cutplus": {
+      "who": "z",
+      "text": "« Augmenté de 50 g » va d’un bloc : il dit quoi faire et de combien. Ne le coupe pas.",
+      "say": "Augmenté de cinquante grammes va d’un bloc : il dit quoi faire et de combien. Ne le coupe pas."
+    },
+    "build1": {
+      "who": "z",
+      "text": "Maintenant, traduis. Sous chaque morceau, glisse la tuile de maths qui dit la même chose."
+    },
+    "tp2": {
+      "who": "z",
+      "text": "Plus 2, c’est ajouter deux grammes. Le double, c’est multiplier par deux.",
+      "say": "Plus deux, c’est ajouter deux grammes. Le double, c’est multiplier par deux."
+    },
+    "t2x150": {
+      "who": "z",
+      "text": "Cette tuile double aussi les 50 grammes. C’est ce que j’ai versé ! Ce morceau ne double que le sucre."
+    },
+    "tx50": {
+      "who": "z",
+      "text": "Fois 50, c’est cinquante fois plus. « Augmenté de », c’est une addition.",
+      "say": "Fois cinquante, c’est cinquante fois plus. Augmenté de, c’est une addition."
+    },
+    "mis": {
+      "who": "z",
+      "text": "Cette tuile est juste, mais elle traduit un autre morceau. Regarde sa couleur."
+    },
+    "lock1": {
+      "who": "z",
+      "text": "La ligne est traduite : $F = 2 \\times 100 + 50$. Combien de grammes de farine faut-il ?",
+      "say": "La ligne est traduite : F égale deux fois cent, plus cinquante. Combien de grammes de farine faut-il ?"
+    },
+    "g300": {
+      "who": "z",
+      "text": "300, c’est ma brique : là, les 50 grammes sont doublés aussi. Suis la ligne traduite."
+    },
+    "gno": {
+      "who": "z",
+      "text": "Pas encore. Fais d’abord deux fois cent, puis ajoute 50."
+    },
+    "gok": {
+      "who": "z",
+      "text": "250 grammes. La phrase de Léa était claire. C’est moi qui ne l’avais pas traduite."
+    },
+    "moral": {
+      "who": "z",
+      "text": "Des mots, chacun les lit à sa façon. Une ligne de maths ne se lit que d’une façon. Dans un exercice, c’est pareil : traduis d’abord."
+    },
+    "e1a": {
+      "who": "z",
+      "text": "Voici un énoncé de maths. Je l’ai déjà coupé en quatre morceaux. Traduis chacun."
+    },
+    "e1xp2": {
+      "who": "z",
+      "text": "$x + 2$, c’est le nombre plus deux. Le double, c’est deux fois le nombre.",
+      "say": "x plus deux, c’est le nombre plus deux. Le double, c’est deux fois le nombre."
+    },
+    "e1par": {
+      "who": "z",
+      "text": "Avec ces parenthèses, le 3 est doublé lui aussi. Ici, seul le nombre est doublé ; le 3 vient après.",
+      "say": "Avec ces parenthèses, le trois est doublé lui aussi. Ici, seul le nombre est doublé ; le trois vient après."
+    },
+    "e1p17": {
+      "who": "z",
+      "text": "Plus 17 ajouterait encore 17. « Est égal à », c’est le signe égal.",
+      "say": "Plus dix-sept ajouterait encore dix-sept. Est égal à, c’est le signe égal."
+    },
+    "e1lock": {
+      "who": "z",
+      "text": "La phrase est devenue une équation : $2x + 3 = 17$. Elle ne se lit plus que d’une façon. Résous-la : combien vaut le nombre ?",
+      "say": "La phrase est devenue une équation : deux x plus trois égale dix-sept. Elle ne se lit plus que d’une façon. Résous-la : combien vaut le nombre ?"
+    },
+    "e1x14": {
+      "who": "z",
+      "text": "14, c’est le double du nombre. Le nombre, c’est sa moitié."
+    },
+    "e1no": {
+      "who": "z",
+      "text": "Pas encore. Enlève d’abord 3 à 17, puis partage en deux."
+    },
+    "e1ok": {
+      "who": "z",
+      "text": "7. Je vérifie avec les mots : le double de 7, c’est 14 ; augmenté de 3, ça fait 17. Juste."
+    },
+    "r1": {
+      "who": "z",
+      "text": "Voici la règle. Traduire les mots en maths, c’est le premier pas pour comprendre un problème, et pour commencer à le résoudre."
+    },
+    "r2": {
+      "who": "z",
+      "text": "Lis la question attentivement, et coupe chaque phrase en morceaux. Un morceau dit une seule chose."
+    },
+    "r3": {
+      "who": "z",
+      "text": "Traduis chaque morceau en une relation claire, et écris-la dans ton brouillon, avant de calculer."
+    },
+    "d1": {
+      "who": "z",
+      "text": "Certaines phrases reviennent dans tous les exercices. Leur traduction, on la range dans un dictionnaire. Relie chaque phrase à sa traduction."
+    },
+    "drect": {
+      "who": "z",
+      "text": "Oui. L’angle droit est en A, donc le plus grand côté est en face : $BC$. Il est seul d’un côté de l’égalité.",
+      "say": "Oui. L’angle droit est en A, donc le plus grand côté est en face : B C. Il est seul d’un côté de l’égalité."
+    },
+    "dprix": {
+      "who": "z",
+      "text": "Oui. Augmenter de 20 %, c’est garder 100 % du prix et ajouter 20 % : fois 1,2.",
+      "say": "Oui. Augmenter de vingt pour cent, c’est garder cent pour cent du prix et ajouter vingt pour cent : fois un virgule deux."
+    },
+    "dcons": {
+      "who": "z",
+      "text": "Oui. Des entiers consécutifs se suivent : un de plus à chaque fois."
+    },
+    "dpair": {
+      "who": "z",
+      "text": "Oui. Un nombre pair, c’est deux fois un entier."
+    },
+    "mp20": {
+      "who": "z",
+      "text": "Plus 20, c’est 20 euros de plus, quel que soit le prix. 20 %, ça dépend du prix : 20 euros pour 100 euros.",
+      "say": "Plus vingt, c’est vingt euros de plus, quel que soit le prix. Vingt pour cent, ça dépend du prix : vingt euros pour cent euros."
+    },
+    "mpyth": {
+      "who": "z",
+      "text": "Avec cette égalité, le plus grand côté serait $AB$. Mais en face de l’angle droit en A, il y a $BC$.",
+      "say": "Avec cette égalité, le plus grand côté serait A B. Mais en face de l’angle droit en A, il y a B C."
+    },
+    "mcons": {
+      "who": "z",
+      "text": "Ceux-là sautent de deux en deux. Des entiers consécutifs se suivent, sans en sauter."
+    },
+    "dmis": {
+      "who": "z",
+      "text": "Cette traduction est bien dans le dictionnaire, mais pour une autre phrase. Relis ta phrase, mot par mot."
+    },
+    "d2": {
+      "who": "z",
+      "text": "Essayons le dictionnaire. Un jean coûte 40 euros. Son prix augmente de 20 %. Quel est son nouveau prix ?",
+      "say": "Essayons le dictionnaire. Un jean coûte quarante euros. Son prix augmente de vingt pour cent. Quel est son nouveau prix ?"
+    },
+    "d60": {
+      "who": "z",
+      "text": "60, c’est 40 plus 20. Regarde ton dictionnaire : augmenter de 20 %, c’est multiplier par 1,2.",
+      "say": "Soixante, c’est quarante plus vingt. Regarde ton dictionnaire : augmenter de vingt pour cent, c’est multiplier par un virgule deux."
+    },
+    "dno": {
+      "who": "z",
+      "text": "Pas encore. Multiplie 40 par 1,2 : c’est 40, plus un cinquième de 40.",
+      "say": "Pas encore. Multiplie quarante par un virgule deux : c’est quarante, plus un cinquième de quarante."
+    },
+    "d48": {
+      "who": "z",
+      "text": "48 euros : 40 fois 1,2. La traduction a fait la moitié du travail.",
+      "say": "Quarante-huit euros : quarante fois un virgule deux. La traduction a fait la moitié du travail."
+    },
+    "e3a": {
+      "who": "z",
+      "text": "À toi, avec moins d’aide. Coupe cette phrase en morceaux."
+    },
+    "e3cm": {
+      "who": "z",
+      "text": "« 3 de moins », mais de moins que quoi ? Le morceau va jusqu’à « ce nombre ».",
+      "say": "Trois de moins, mais de moins que quoi ? Le morceau va jusqu’à : ce nombre."
+    },
+    "e3c": {
+      "who": "z",
+      "text": "Ces mots vont ensemble. Coupés là, ils ne disent plus rien de précis."
+    },
+    "e3b": {
+      "who": "z",
+      "text": "Traduis chaque morceau."
+    },
+    "e33x": {
+      "who": "z",
+      "text": "$3 - x$, c’est partir de 3 et enlever le nombre. Ici, on part du nombre, et on enlève 3.",
+      "say": "Trois moins x, c’est partir de trois et enlever le nombre. Ici, on part du nombre, et on enlève trois."
+    },
+    "e3p4": {
+      "who": "z",
+      "text": "« Multiplié par », c’est une multiplication, pas une addition.",
+      "say": "Multiplié par, c’est une multiplication, pas une addition."
+    },
+    "e3lock": {
+      "who": "z",
+      "text": "Ta ligne : $(x - 3) \\times 4 = 20$. Pourquoi des parenthèses autour de $x - 3$ ?",
+      "say": "Ta ligne : x moins trois, le tout multiplié par quatre, égale vingt. Pourquoi des parenthèses autour de x moins trois ?"
+    },
+    "e3pok": {
+      "who": "z",
+      "text": "Oui. Sans elles, la multiplication passerait d’abord, et seul le 3 serait multiplié par 4. Résous : combien vaut le nombre ?",
+      "say": "Oui. Sans elles, la multiplication passerait d’abord, et seul le trois serait multiplié par quatre. Résous : combien vaut le nombre ?"
+    },
+    "e3pno": {
+      "who": "z",
+      "text": "Essaie avec 10 : $(10 - 3) \\times 4$ fait 28, mais $10 - 3 \\times 4$ fait $-2$. Ce n’est pas pareil.",
+      "say": "Essaie avec dix : dix moins trois, le tout fois quatre, fait vingt-huit. Mais dix moins trois fois quatre fait moins deux. Ce n’est pas pareil."
+    },
+    "e3x5": {
+      "who": "z",
+      "text": "5, c’est $x - 3$. Le nombre, lui, a 3 de plus.",
+      "say": "Cinq, c’est x moins trois. Le nombre, lui, a trois de plus."
+    },
+    "e3xm2": {
+      "who": "z",
+      "text": "$-2$ viendrait de $3 - x$. Relis ta ligne : c’est $x - 3$.",
+      "say": "Moins deux viendrait de trois moins x. Relis ta ligne : c’est x moins trois."
+    },
+    "e3xno": {
+      "who": "z",
+      "text": "Pas encore. Divise 20 par 4, puis ajoute 3."
+    },
+    "e3xok": {
+      "who": "z",
+      "text": "8. Je vérifie : 3 de moins que 8, c’est 5, et 5 fois 4, c’est 20. Juste."
+    },
+    "k0": {
+      "who": "z",
+      "text": "Ton dictionnaire garde aussi les pièges du jour. Ajoute ces deux phrases."
+    },
+    "m3x": {
+      "who": "z",
+      "text": "$3 - x$, c’est 3 moins le nombre. La phrase part du nombre.",
+      "say": "Trois moins x, c’est trois moins le nombre. La phrase part du nombre."
+    },
+    "m2p": {
+      "who": "z",
+      "text": "Avec les parenthèses, le 3 est doublé aussi. La phrase double $x$ seul, puis ajoute 3.",
+      "say": "Avec les parenthèses, le trois est doublé aussi. La phrase double x seul, puis ajoute trois."
+    },
+    "k1": {
+      "who": "z",
+      "text": "Voilà ta routine. Je lis la question lentement."
+    },
+    "k2": {
+      "who": "z",
+      "text": "Je la coupe en morceaux."
+    },
+    "k3": {
+      "who": "z",
+      "text": "Je traduis chaque morceau, avec mon dictionnaire."
+    },
+    "k4": {
+      "who": "z",
+      "text": "J’écris la ligne de maths dans mon brouillon. Alors seulement, je calcule."
+    },
+    "win": {
+      "who": "z",
+      "text": "Tu gagnes la carte Traduire. Dans la prochaine leçon, la lettre A : trouver le vrai but de la question."
+    }
+  },
+  "stages": [
+    {
+      "title": "La situation",
+      "beats": [
+        {
+          "scene": "show",
+          "args": {
+            "page": "cake",
+            "cut": false,
+            "scale": {
+              "grams": 0
+            }
+          }
+        },
+        {
+          "wait": 400
+        },
+        {
+          "say": "hi"
+        },
+        {
+          "say": "pour",
+          "with": [
+            {
+              "wait": 1500
+            },
+            {
+              "scene": "pour",
+              "args": {
+                "grams": 300,
+                "tone": "bad",
+                "note": "pâte trop épaisse"
+              }
+            }
+          ]
+        },
+        {
+          "say": "brick"
+        },
+        {
+          "act": "cut",
+          "args": {
+            "hint": "Touche l’endroit où couper la phrase de Léa.",
+            "say": {
+              "dbl": "cutdbl",
+              "plus": "cutplus"
+            }
+          }
+        },
+        {
+          "say": "build1"
+        },
+        {
+          "act": "build",
+          "args": {
+            "hint": "Glisse une tuile sous chaque morceau (ou touche la tuile, puis la case).",
+            "say": {
+              "t100p2": "tp2",
+              "t2x150": "t2x150",
+              "tx50": "tx50",
+              "misplaced": "mis",
+              "done": "lock1"
+            }
+          }
+        },
+        {
+          "type": {
+            "label": "Farine, en grammes",
+            "answer": 250,
+            "wrong": "gno",
+            "wrongs": [
+              {
+                "is": "300",
+                "say": "g300"
+              }
+            ],
+            "right": "gok"
+          }
+        },
+        {
+          "scene": "pour",
+          "args": {
+            "grams": 250,
+            "tone": "ok",
+            "note": "pâte parfaite"
+          }
+        },
+        {
+          "say": "moral"
+        },
+        {
+          "press": "Passer à un exercice de maths ›"
+        }
+      ]
+    },
+    {
+      "title": "Exemple 1 · le nombre",
+      "beats": [
+        {
+          "scene": "show",
+          "args": {
+            "page": "ex1"
+          }
+        },
+        {
+          "wait": 400
+        },
+        {
+          "say": "e1a"
+        },
+        {
+          "act": "build",
+          "args": {
+            "hint": "Glisse une tuile sous chaque morceau.",
+            "say": {
+              "txp2": "e1xp2",
+              "t2xp3": "e1par",
+              "tp17": "e1p17",
+              "misplaced": "mis",
+              "done": "e1lock"
+            }
+          }
+        },
+        {
+          "type": {
+            "label": "$2x + 3 = 17$ donc $x =$",
+            "answer": 7,
+            "wrong": "e1no",
+            "wrongs": [
+              {
+                "is": "14",
+                "say": "e1x14"
+              }
+            ],
+            "right": "e1ok"
+          }
+        },
+        {
+          "press": "La règle ›"
+        }
+      ]
+    },
+    {
+      "title": "La règle",
+      "beats": [
+        {
+          "scene": "show",
+          "args": {
+            "page": "ex1",
+            "done": true
+          }
+        },
+        {
+          "rule": {
+            "title": "Traduire : des mots aux maths",
+            "items": [
+              "Traduire les mots en maths est le premier pas pour comprendre un problème et commencer à le résoudre.",
+              "Lis la question attentivement et coupe chaque phrase en morceaux.",
+              "Traduis chaque morceau en une relation claire, écrite dans ton brouillon."
+            ]
+          }
+        },
+        {
+          "reveal": 0
+        },
+        {
+          "say": "r1"
+        },
+        {
+          "reveal": 1
+        },
+        {
+          "say": "r2"
+        },
+        {
+          "reveal": 2
+        },
+        {
+          "say": "r3"
+        },
+        {
+          "press": "Un deuxième exemple ›"
+        },
+        {
+          "rule": null
+        }
+      ]
+    },
+    {
+      "title": "Exemple 2 · dictionnaire",
+      "beats": [
+        {
+          "rule": null
+        },
+        {
+          "scene": "show",
+          "args": {
+            "page": "dict",
+            "rows": [
+              "rect",
+              "prix",
+              "cons",
+              "pair"
+            ],
+            "pool": [
+              "mp20",
+              "mrect",
+              "m2n",
+              "mcons2",
+              "mx12",
+              "mpyth",
+              "mcons"
+            ]
+          }
+        },
+        {
+          "wait": 400
+        },
+        {
+          "say": "d1"
+        },
+        {
+          "act": "link",
+          "args": {
+            "hint": "Touche une phrase, puis sa traduction (ou glisse la tuile sur la phrase).",
+            "say": {
+              "rect": "drect",
+              "prix": "dprix",
+              "cons": "dcons",
+              "pair": "dpair",
+              "mp20": "mp20",
+              "mpyth": "mpyth",
+              "mcons2": "mcons",
+              "misplaced": "dmis"
+            }
+          }
+        },
+        {
+          "say": "d2"
+        },
+        {
+          "type": {
+            "label": "Nouveau prix, en euros",
+            "answer": 48,
+            "wrong": "dno",
+            "wrongs": [
+              {
+                "is": "60",
+                "say": "d60"
+              }
+            ],
+            "right": "d48"
+          }
+        },
+        {
+          "press": "Un dernier exemple ›"
+        }
+      ]
+    },
+    {
+      "title": "Exemple 3 · à toi",
+      "beats": [
+        {
+          "rule": null
+        },
+        {
+          "scene": "show",
+          "args": {
+            "page": "ex3",
+            "cut": false
+          }
+        },
+        {
+          "wait": 400
+        },
+        {
+          "say": "e3a"
+        },
+        {
+          "act": "cut",
+          "args": {
+            "hint": "Touche les endroits où couper.",
+            "say": {
+              "moins": "e3cm",
+              "*": "e3c"
+            }
+          }
+        },
+        {
+          "say": "e3b"
+        },
+        {
+          "act": "build",
+          "args": {
+            "hint": "Une tuile sous chaque morceau.",
+            "say": {
+              "t3mx": "e33x",
+              "tp4": "e3p4",
+              "misplaced": "mis",
+              "done": "e3lock"
+            }
+          }
+        },
+        {
+          "choose": [
+            {
+              "text": "Pour multiplier tout le morceau par 4, pas seulement le 3.",
+              "ok": true,
+              "say": "e3pok"
+            },
+            {
+              "text": "Pour rien : $x - 3 \\times 4$, c’est pareil.",
+              "say": "e3pno"
+            }
+          ]
+        },
+        {
+          "type": {
+            "label": "$(x - 3) \\times 4 = 20$ donc $x =$",
+            "answer": 8,
+            "wrong": "e3xno",
+            "wrongs": [
+              {
+                "is": "5",
+                "say": "e3x5"
+              },
+              {
+                "is": "-2",
+                "say": "e3xm2"
+              }
+            ],
+            "right": "e3xok"
+          }
+        },
+        {
+          "press": "Je retiens ›"
+        }
+      ]
+    },
+    {
+      "title": "Je retiens",
+      "beats": [
+        {
+          "rule": null
+        },
+        {
+          "scene": "show",
+          "args": {
+            "page": "dict",
+            "linked": [
+              "rect",
+              "prix",
+              "cons",
+              "pair"
+            ],
+            "pool": [
+              "m3mx",
+              "mxm3",
+              "m2xp3b",
+              "m2xp3"
+            ]
+          }
+        },
+        {
+          "wait": 400
+        },
+        {
+          "say": "k0"
+        },
+        {
+          "act": "link",
+          "args": {
+            "hint": "Relie chaque phrase à sa traduction.",
+            "say": {
+              "m3mx": "m3x",
+              "m2xp3b": "m2p",
+              "misplaced": "dmis"
+            }
+          }
+        },
+        {
+          "rule": {
+            "title": "Ma routine Traduire",
+            "items": [
+              "Je lis la question lentement.",
+              "Je la coupe en morceaux : un morceau dit une seule chose.",
+              "Je traduis chaque morceau : une lettre, un nombre, un signe.",
+              "J’écris la ligne de maths dans mon brouillon, puis je calcule."
+            ]
+          }
+        },
+        {
+          "reveal": 0
+        },
+        {
+          "say": "k1"
+        },
+        {
+          "reveal": 1
+        },
+        {
+          "say": "k2"
+        },
+        {
+          "reveal": 2
+        },
+        {
+          "say": "k3"
+        },
+        {
+          "reveal": 3
+        },
+        {
+          "say": "k4"
+        },
+        {
+          "press": "Ma carte ›"
+        },
+        {
+          "rule": null
+        },
+        {
+          "say": "win"
+        },
+        {
+          "card": true
+        }
+      ]
+    }
+  ],
+  "card": {
+    "title": "Traduire : des mots aux maths",
+    "text": "Coupe chaque phrase en morceaux et écris sa ligne de maths avant de calculer."
+  }
+}

@@ -1,0 +1,1024 @@
+{
+  "$schema": "../_schema/challenge.schema.json",
+  "id": "ladder-wall",
+  "number": 9003,
+  "title": "L’échelle du peintre",
+  "status": "published",
+  "family": "geometry",
+  "band": "programme",
+  "summit": false,
+  "licence": "TYPE",
+  "source": "type brevet: a ladder against a wall, a safety angle with the ground, cosine of an acute angle in a right triangle; our own story and numbers",
+  "examTag": "bem",
+  "rating": 1200,
+  "track": {
+    "kind": "programme",
+    "grade": "3e",
+    "unitCode": "trigonometrie",
+    "unit": "Trigonométrie",
+    "title": "L’échelle du peintre",
+    "tagline": "Jusqu’où peut-on éloigner le pied ?"
+  },
+  "statement": "Nadia, la gardienne du collège, appuie une échelle de {l} m contre un mur vertical pour repeindre un volet. Règle de sécurité : l’échelle doit faire avec le sol un angle compris entre 65° et 75°. On note S le pied de l’échelle, H son sommet et M le pied du mur.\n1) Dans le triangle SMH rectangle en M, quelle est l’hypoténuse ? Quel rapport de l’angle MSH relie SM et SH ?\n2) Le pied est à {=190+50*(l-4)-5*(l-4)*(l-5)/2} cm du mur. Calculer l’angle MSH, arrondi au degré. La règle est-elle respectée ?\n3) Quelle est la plus grande distance SM permise par la règle ? Arrondir au cm.",
+  "figure": null,
+  "params": {
+    "vars": {
+      "l": [
+        4,
+        5,
+        8
+      ]
+    }
+  },
+  "answer": {
+    "check": "integer",
+    "value": "169+42*({l}-4)+({l}-4)*({l}-5)/12"
+  },
+  "parts": null,
+  "mistakes": [
+    {
+      "value": "104+25*({l}-4)+({l}-4)*({l}-5)/4",
+      "reply": "Pas encore. Avec ta distance, l’échelle est presque droite. Est-ce vraiment le plus loin du mur ? Pose le pied plus loin et regarde l’angle."
+    },
+    {
+      "value": "363+90*({l}-4)+({l}-4)*({l}-5)/6",
+      "reply": "Pas encore. Ton calcul donne-t-il SM, ou la hauteur MH sur le mur ? Lequel des deux touche l’angle en S ?"
+    },
+    {
+      "value": "42*{l}",
+      "reply": "Pas encore, mais tout près. À quel moment as-tu arrondi ? Garde toute la précision de la calculatrice jusqu’au bout."
+    },
+    {
+      "value": "225+56*({l}-4)+({l}-4)*({l}-5)/12",
+      "reply": "Pas encore. Ta calculatrice est-elle réglée en degrés ? Le cosinus de 65 degrés peut-il être négatif ?"
+    }
+  ],
+  "keys": [
+    {
+      "phase": "S",
+      "text": "Première clé. Quand le pied s’éloigne du mur, l’échelle se redresse-t-elle ou se couche-t-elle ?"
+    },
+    {
+      "phase": "O",
+      "text": "Deuxième clé. La plus grande distance va-t-elle avec 65 degrés, ou avec 75 degrés ? Essaie deux distances sur le dessin."
+    },
+    {
+      "phase": "R",
+      "text": "Troisième clé. Si tu connais l’angle en S et l’hypoténuse, quel rapport donne le côté SM ?"
+    }
+  ],
+  "example": null,
+  "replay": [
+    {
+      "phase": "S",
+      "think": "Je lis tout : la règle parle de l’angle avec le SOL. Le triangle SMH est rectangle en M, l’échelle [SH] est l’hypoténuse, le sol [SM] le côté adjacent à l’angle en S."
+    },
+    {
+      "phase": "M",
+      "think": "Question 2 : cos S = {=190+50*(l-4)-5*(l-4)*(l-5)/2} ÷ {=100*l}, donc S ≈ {=62-(l-4)+5*(l-4)*(l-5)/12}°. C’est moins que 65° : la règle n’est pas respectée.",
+      "math": [
+        "cos S = {=190+50*(l-4)-5*(l-4)*(l-5)/2} ÷ {=100*l}",
+        "S ≈ {=62-(l-4)+5*(l-4)*(l-5)/12}°"
+      ]
+    },
+    {
+      "phase": "B",
+      "think": "Première idée : la plus grande distance avec le plus grand angle, 75°. J’obtiens {=104+25*(l-4)+(l-4)*(l-5)/4} cm… mais à {=35*l} cm l’échelle est encore dans la règle. Mon idée est fausse.",
+      "math": [
+        "{=100*l} × cos 75° ≈ {=104+25*(l-4)+(l-4)*(l-5)/4}"
+      ]
+    },
+    {
+      "phase": "O",
+      "think": "Quand le pied s’éloigne, l’angle diminue. La plus grande distance va donc avec le plus petit angle permis : 65°."
+    },
+    {
+      "phase": "T",
+      "think": "SM = {=100*l} × cos 65° ≈ {=169+42*(l-4)+(l-4)*(l-5)/12} cm, arrondi seulement à la fin. À {=169+42*(l-4)+(l-4)*(l-5)/12} cm l’angle vaut 65°, juste après il passe sous 65°.",
+      "math": [
+        "SM = {=100*l} × cos 65° ≈ {=169+42*(l-4)+(l-4)*(l-5)/12}"
+      ]
+    }
+  ],
+  "keyMoves": [
+    "Repère l’angle dont parle la question, puis nomme les côtés depuis cet angle.",
+    "Avant de choisir une borne, regarde dans quel sens tout varie.",
+    "Arrondis seulement à la fin, et vérifie à la limite puis juste après."
+  ],
+  "move": {
+    "id": "check-the-direction",
+    "title": "Regarder le sens de variation"
+  },
+  "twin": null,
+  "ceiling": null,
+  "voiced": {
+    "scene": {
+      "family": "ladder",
+      "props": {
+        "l": "{l}",
+        "d": "{=190+50*(l-4)-5*(l-4)*(l-5)/2}",
+        "lo": 65,
+        "hi": 75,
+        "who": "Nadia"
+      }
+    },
+    "lines": {
+      "p1": {
+        "who": "z",
+        "text": "Nadia, la gardienne du collège, doit repeindre un volet, tout en haut du mur."
+      },
+      "p2": {
+        "who": "z",
+        "text": "Elle prend une échelle de {l} mètres et l’appuie contre le mur."
+      },
+      "p3": {
+        "who": "z",
+        "text": "Une règle de sécurité : l’échelle doit faire avec le sol un angle entre 65 et 75 degrés."
+      },
+      "p4": {
+        "who": "z",
+        "text": "Nadia a posé le pied de l’échelle à {=190+50*(l-4)-5*(l-4)*(l-5)/2} centimètres du mur. Est-ce sûr ? Et jusqu’où peut-elle l’éloigner ?"
+      },
+      "p5": {
+        "who": "z",
+        "text": "Trois questions t’attendent, comme au brevet. Lis-les toutes. Tu peux poser le pied de l’échelle à plusieurs distances."
+      },
+      "stop": {
+        "who": "z",
+        "text": "Tu as vu du vert et de l’orange. La suite se trouve en calculant."
+      },
+      "q1": {
+        "who": "z",
+        "text": "Question 1. Touche l’hypoténuse du triangle S M H, sur le dessin."
+      },
+      "q1side": {
+        "who": "z",
+        "text": "Ce côté touche l’angle droit. L’hypoténuse lui fait face."
+      },
+      "q1hok": {
+        "who": "z",
+        "text": "Oui : l’échelle, S H, en face de l’angle droit."
+      },
+      "q1r": {
+        "who": "z",
+        "text": "Maintenant, quel rapport de l’angle en S relie S M et S H ?"
+      },
+      "q1ok": {
+        "who": "z",
+        "text": "Oui. S M touche l’angle en S : c’est l’adjacent. Adjacent sur hypoténuse : le cosinus."
+      },
+      "q1sin": {
+        "who": "z",
+        "text": "Le sinus prend le côté opposé à l’angle. S M est-il en face de l’angle en S, ou contre lui ?"
+      },
+      "q1tan": {
+        "who": "z",
+        "text": "La tangente n’utilise pas l’hypoténuse. Or S H est l’hypoténuse."
+      },
+      "q1inv": {
+        "who": "z",
+        "text": "L’hypoténuse est le plus long côté. Ce quotient serait plus grand que 1. Un cosinus peut-il l’être ?"
+      },
+      "q2": {
+        "who": "z",
+        "text": "Question 2. Calcule l’angle en S, arrondi au degré, et tape-le."
+      },
+      "q2wall": {
+        "who": "z",
+        "text": "Ton angle est celui du haut, contre le mur. Le rapport S M sur S H, c’est le cosinus de quel angle ?"
+      },
+      "q2rad": {
+        "who": "z",
+        "text": "Un angle de 1 degré ? Ta calculatrice est sans doute en radians. Passe-la en degrés."
+      },
+      "q2no": {
+        "who": "z",
+        "text": "Pas encore. Mets les deux longueurs dans la même unité : {l} mètres, c’est {=100*l} centimètres."
+      },
+      "q2ok": {
+        "who": "z",
+        "text": "Oui, environ {=62-(l-4)+5*(l-4)*(l-5)/12} degrés."
+      },
+      "q2r": {
+        "who": "z",
+        "text": "La règle de sécurité est-elle respectée ?"
+      },
+      "q2rok": {
+        "who": "z",
+        "text": "Exact. L’échelle est trop couchée : son pied risque de glisser."
+      },
+      "q2acute": {
+        "who": "z",
+        "text": "Aigu ne suffit pas. La règle demande un angle entre 65 et 75 degrés."
+      },
+      "q2gt": {
+        "who": "z",
+        "text": "Compare encore : {=62-(l-4)+5*(l-4)*(l-5)/12}, est-ce plus grand que 75 ?"
+      },
+      "no": {
+        "who": "z",
+        "text": "Pas encore. Pose le pied à plusieurs distances et regarde l’angle."
+      },
+      "repeat": {
+        "who": "z",
+        "text": "Tu m’as déjà donné cette réponse. Qu’est-ce que tu peux changer dans ta façon de chercher ?"
+      },
+      "soon": {
+        "who": "z",
+        "text": "Prends encore un moment pour chercher. Un essai lancé trop vite ne t’apprend rien."
+      },
+      "draft": {
+        "who": "z",
+        "text": "Avant de valider, écris en une phrase ce que tu as changé cette fois."
+      },
+      "tomorrow": {
+        "who": "z",
+        "text": "Trois essais sincères : tu as vraiment cherché. Laisse reposer jusqu’à demain. Sophie t’attendra."
+      }
+    },
+    "presentation": [
+      {
+        "scene": "reset",
+        "args": {
+          "ladder": false
+        }
+      },
+      {
+        "scene": "data",
+        "args": {
+          "n": 0
+        }
+      },
+      {
+        "wait": 400
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "window",
+          "on": true
+        }
+      },
+      {
+        "say": "p1"
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "window",
+          "on": false
+        }
+      },
+      {
+        "scene": "data",
+        "args": {
+          "n": 1
+        }
+      },
+      {
+        "say": "p2",
+        "with": [
+          {
+            "wait": 900
+          },
+          {
+            "scene": "lean",
+            "args": {
+              "d": "{=20*l}"
+            }
+          }
+        ]
+      },
+      {
+        "scene": "data",
+        "args": {
+          "n": 2
+        }
+      },
+      {
+        "say": "p3",
+        "with": [
+          {
+            "wait": 1800
+          },
+          {
+            "scene": "mark",
+            "args": {
+              "what": "band",
+              "on": true
+            }
+          }
+        ]
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "band",
+          "on": false
+        }
+      },
+      {
+        "scene": "data",
+        "args": {
+          "n": 3
+        }
+      },
+      {
+        "say": "p4",
+        "with": [
+          {
+            "wait": 600
+          },
+          {
+            "scene": "lean",
+            "args": {
+              "d": "{=190+50*(l-4)-5*(l-4)*(l-5)/2}"
+            }
+          },
+          {
+            "scene": "mark",
+            "args": {
+              "what": "dist",
+              "on": true
+            }
+          }
+        ]
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "dist",
+          "on": false
+        }
+      },
+      {
+        "wait": 300
+      },
+      {
+        "statement": true
+      },
+      {
+        "say": "p5"
+      },
+      {
+        "search": true
+      }
+    ],
+    "search": {
+      "prompt": "3) SM (cm) :",
+      "sandbox": {
+        "title": "Pose le pied de l’échelle",
+        "done": "stop"
+      },
+      "copy": [
+        {
+          "title": "question 1",
+          "beats": [
+            {
+              "scene": "tri",
+              "args": {
+                "on": true
+              }
+            },
+            {
+              "say": "q1"
+            },
+            {
+              "act": "touch",
+              "args": {
+                "answer": "ladder",
+                "right": "q1hok",
+                "say": {
+                  "ground": "q1side",
+                  "wall": "q1side"
+                }
+              }
+            },
+            {
+              "say": "q1r"
+            },
+            {
+              "choose": [
+                {
+                  "text": "$\\cos \\widehat{S} = \\tfrac{SM}{SH}$",
+                  "ok": true,
+                  "say": "q1ok"
+                },
+                {
+                  "text": "$\\sin \\widehat{S} = \\tfrac{SM}{SH}$",
+                  "say": "q1sin"
+                },
+                {
+                  "text": "$\\tan \\widehat{S} = \\tfrac{SM}{SH}$",
+                  "say": "q1tan"
+                },
+                {
+                  "text": "$\\cos \\widehat{S} = \\tfrac{SH}{SM}$",
+                  "say": "q1inv"
+                }
+              ]
+            }
+          ],
+          "keep": "1) hypoténuse [SH] · $\\cos \\widehat{S} = \\tfrac{SM}{SH}$"
+        },
+        {
+          "title": "question 2",
+          "beats": [
+            {
+              "scene": "lean",
+              "args": {
+                "d": "{=190+50*(l-4)-5*(l-4)*(l-5)/2}"
+              }
+            },
+            {
+              "scene": "mark",
+              "args": {
+                "what": "dist",
+                "on": true
+              }
+            },
+            {
+              "say": "q2"
+            },
+            {
+              "scene": "mark",
+              "args": {
+                "what": "dist",
+                "on": false
+              }
+            },
+            {
+              "type": {
+                "label": "Angle en S, au degré (°) :",
+                "answer": "{=62-(l-4)+5*(l-4)*(l-5)/12}",
+                "wrongs": [
+                  {
+                    "is": "{=90-(62-(l-4)+5*(l-4)*(l-5)/12)}",
+                    "say": "q2wall"
+                  },
+                  {
+                    "is": "1",
+                    "say": "q2rad"
+                  }
+                ],
+                "wrong": "q2no",
+                "right": "q2ok"
+              }
+            },
+            {
+              "scene": "angle",
+              "args": {
+                "on": true
+              }
+            },
+            {
+              "say": "q2r"
+            },
+            {
+              "choose": [
+                {
+                  "text": "Non : {=62-(l-4)+5*(l-4)*(l-5)/12}° < 65°, l’échelle est trop couchée.",
+                  "ok": true,
+                  "say": "q2rok"
+                },
+                {
+                  "text": "Oui : {=62-(l-4)+5*(l-4)*(l-5)/12}° est un angle aigu.",
+                  "say": "q2acute"
+                },
+                {
+                  "text": "Non : {=62-(l-4)+5*(l-4)*(l-5)/12}° > 75°, l’échelle est trop droite.",
+                  "say": "q2gt"
+                }
+              ]
+            }
+          ],
+          "keep": "2) angle en S ≈ {=62-(l-4)+5*(l-4)*(l-5)/12}° < 65° : règle non respectée"
+        }
+      ],
+      "last": "question 3",
+      "replies": {
+        "generic": "no",
+        "repeat": "repeat",
+        "soon": "soon",
+        "draft": "draft",
+        "tomorrow": "tomorrow"
+      }
+    },
+    "after": {
+      "lines": {
+        "ok": {
+          "who": "z",
+          "text": "Oui, {=169+42*(l-4)+(l-4)*(l-5)/12} centimètres. Tu as trouvé. Regarde maintenant comment une mathématicienne s’y prend."
+        },
+        "td0": {
+          "who": "z",
+          "text": "Voici Sophie. Elle est mathématicienne. Elle va résoudre ce problème en pensant tout haut. Parfois, c’est toi qui travailles."
+        },
+        "s1": {
+          "who": "s",
+          "text": "Je lis tout, jusqu’à la question 3. La règle parle de l’angle avec le sol, pas avec le mur."
+        },
+        "t0": {
+          "who": "z",
+          "text": "Touche l’angle dont parle la règle."
+        },
+        "t0top": {
+          "who": "z",
+          "text": "Cet angle-là est en haut, entre l’échelle et le mur. La règle parle du sol."
+        },
+        "s2": {
+          "who": "s",
+          "text": "Oui, l’angle en S, au pied de l’échelle. Le volet, lui, ne compte pas."
+        },
+        "s3": {
+          "who": "s",
+          "text": "Mur, sol, échelle : un triangle rectangle en M. Je nomme ses côtés depuis l’angle en S."
+        },
+        "t1": {
+          "who": "z",
+          "text": "Touche l’hypoténuse."
+        },
+        "t1ok": {
+          "who": "z",
+          "text": "Oui : l’échelle, en face de l’angle droit."
+        },
+        "t2": {
+          "who": "z",
+          "text": "Et le côté adjacent à l’angle en S ?"
+        },
+        "t2opp": {
+          "who": "z",
+          "text": "Le mur est en face de l’angle en S : c’est le côté opposé."
+        },
+        "t2hyp": {
+          "who": "z",
+          "text": "L’échelle, c’est l’hypoténuse. Cherche l’autre côté qui touche l’angle en S."
+        },
+        "s4": {
+          "who": "s",
+          "text": "Le sol, S M, est le côté adjacent. Adjacent et hypoténuse : c’est le cosinus."
+        },
+        "s5": {
+          "who": "s",
+          "text": "Question 2. J’écris tout en centimètres : {l} mètres, c’est {=100*l} centimètres."
+        },
+        "t3": {
+          "who": "z",
+          "text": "Calcule l’angle en S, arrondi au degré."
+        },
+        "t3no": {
+          "who": "z",
+          "text": "Pas encore. Le cosinus vaut {=190+50*(l-4)-5*(l-4)*(l-5)/2} divisé par {=100*l}. Puis la touche cosinus moins un."
+        },
+        "s6": {
+          "who": "s",
+          "text": "Environ {=62-(l-4)+5*(l-4)*(l-5)/12} degrés : moins que 65. Trop couchée, la règle n’est pas respectée."
+        },
+        "s7": {
+          "who": "s",
+          "text": "Question 3. La règle va de 65 à 75 degrés. La plus grande distance ? Je prends le plus grand angle, 75."
+        },
+        "s8": {
+          "who": "s",
+          "text": "$SM = {=100*l} \\times \\cos 75°$, environ {=104+25*(l-4)+(l-4)*(l-5)/4} centimètres.",
+          "say": "S M égale {=100*l} fois cosinus 75 degrés : environ {=104+25*(l-4)+(l-4)*(l-5)/4} centimètres."
+        },
+        "s9": {
+          "who": "s",
+          "text": "À {=104+25*(l-4)+(l-4)*(l-5)/4} centimètres, l’échelle est presque droite. Est-ce vraiment le plus loin ?"
+        },
+        "t4": {
+          "who": "z",
+          "text": "Éloigne le pied du mur. Touche une distance plus grande où l’échelle reste dans le vert."
+        },
+        "t4same": {
+          "who": "z",
+          "text": "C’est la place de Sophie. Essaie plus loin du mur."
+        },
+        "t4far": {
+          "who": "z",
+          "text": "Orange : l’échelle est trop couchée. Essaie moins loin."
+        },
+        "s10": {
+          "who": "s",
+          "text": "{=35*l} centimètres, et toujours dans le vert ! Mon idée était fausse."
+        },
+        "s11": {
+          "who": "s",
+          "text": "Je change de question : quand le pied s’éloigne, que devient l’angle ?"
+        },
+        "t5": {
+          "who": "z",
+          "text": "Quand le pied s’éloigne du mur, l’angle au sol…"
+        },
+        "t5up": {
+          "who": "z",
+          "text": "Regarde le dessin : plus loin du mur, l’angle affiché est plus petit."
+        },
+        "t5same": {
+          "who": "z",
+          "text": "Compare les angles affichés pour deux distances."
+        },
+        "s12": {
+          "who": "s",
+          "text": "Plus loin, plus couchée. La plus grande distance va donc avec le plus petit angle : 65 degrés."
+        },
+        "t6": {
+          "who": "z",
+          "text": "Calcule S M pour un angle de 65 degrés, arrondi au centimètre."
+        },
+        "t6c75": {
+          "who": "z",
+          "text": "C’est le cosinus de 75 degrés, l’idée de Sophie. Ici, l’angle vaut 65."
+        },
+        "t6sin": {
+          "who": "z",
+          "text": "Le sinus donne M H, la hauteur sur le mur. Pour S M, au sol, c’est le cosinus."
+        },
+        "t6early": {
+          "who": "z",
+          "text": "Tout près ! Tu as arrondi le cosinus trop tôt. Garde toute la précision jusqu’au bout."
+        },
+        "t6no": {
+          "who": "z",
+          "text": "Pas encore. Multiplie {=100*l} par cosinus 65 degrés, sans arrondir avant la fin."
+        },
+        "s13": {
+          "who": "s",
+          "text": "{=169+42*(l-4)+(l-4)*(l-5)/12} centimètres. J’arrondis seulement à la fin : avec 0,42, j’aurais trouvé {=42*l}.",
+          "say": "{=169+42*(l-4)+(l-4)*(l-5)/12} centimètres. J’arrondis seulement à la fin : avec zéro virgule quarante-deux, j’aurais trouvé {=42*l}."
+        },
+        "s14": {
+          "who": "s",
+          "text": "Je vérifie sur le dessin : à la limite, et juste après."
+        },
+        "t7": {
+          "who": "z",
+          "text": "Place le pied à la plus grande distance permise."
+        },
+        "t7low": {
+          "who": "z",
+          "text": "Encore dans le vert. Peux-tu aller plus loin ?"
+        },
+        "t7high": {
+          "who": "z",
+          "text": "Orange : trop couchée. La limite est avant."
+        },
+        "s15": {
+          "who": "s",
+          "text": "À {=169+42*(l-4)+(l-4)*(l-5)/12} centimètres : 65 degrés, juste dans le vert. Un peu plus loin, orange. C’est la limite."
+        },
+        "t8": {
+          "who": "z",
+          "text": "Choisis la conclusion de la copie."
+        },
+        "s16": {
+          "who": "s",
+          "text": "Voilà une réponse complète : une phrase, un nombre, une unité."
+        },
+        "t8c75": {
+          "who": "z",
+          "text": "C’est la plus petite distance, à 75 degrés. La question demande la plus grande."
+        },
+        "t8angle": {
+          "who": "z",
+          "text": "C’est vrai, mais la question demande une distance."
+        },
+        "s17": {
+          "who": "s",
+          "text": "Ce que je garde : avant de choisir une borne, je regarde dans quel sens tout varie."
+        },
+        "end": {
+          "who": "z",
+          "text": "Tu gagnes la carte de Sophie : regarder le sens de variation."
+        }
+      },
+      "solved": "ok",
+      "thoughts": [
+        "Je lis",
+        "Je repère le triangle",
+        "Je calcule",
+        "Première idée",
+        "Je doute",
+        "Je change de question",
+        "Je vérifie",
+        "Je retiens"
+      ],
+      "session": [
+        {
+          "scene": "reset",
+          "args": {
+            "d": "{=190+50*(l-4)-5*(l-4)*(l-5)/2}"
+          }
+        },
+        {
+          "scene": "data",
+          "args": {
+            "n": 3
+          }
+        },
+        {
+          "wait": 300
+        },
+        {
+          "say": "td0"
+        },
+        {
+          "thought": 0
+        },
+        {
+          "say": "s1"
+        },
+        {
+          "jot": "la règle : angle avec le SOL, 65° à 75°"
+        },
+        {
+          "say": "t0"
+        },
+        {
+          "act": "touch",
+          "args": {
+            "answer": "foot",
+            "right": "s2",
+            "say": {
+              "top": "t0top"
+            }
+          }
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 1
+        },
+        {
+          "scene": "tri",
+          "args": {
+            "on": true
+          }
+        },
+        {
+          "say": "s3"
+        },
+        {
+          "say": "t1"
+        },
+        {
+          "act": "touch",
+          "args": {
+            "answer": "ladder",
+            "right": "t1ok",
+            "say": {
+              "ground": "q1side",
+              "wall": "q1side"
+            }
+          }
+        },
+        {
+          "say": "t2"
+        },
+        {
+          "act": "touch",
+          "args": {
+            "answer": "ground",
+            "right": "s4",
+            "say": {
+              "wall": "t2opp",
+              "ladder": "t2hyp"
+            }
+          }
+        },
+        {
+          "scene": "tri",
+          "args": {
+            "on": true,
+            "roles": true
+          }
+        },
+        {
+          "jot": "$\\cos \\widehat{S} = SM / SH$"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 2
+        },
+        {
+          "say": "s5"
+        },
+        {
+          "say": "t3"
+        },
+        {
+          "type": {
+            "label": "Angle en S, au degré (°) :",
+            "answer": "{=62-(l-4)+5*(l-4)*(l-5)/12}",
+            "wrongs": [
+              {
+                "is": "{=90-(62-(l-4)+5*(l-4)*(l-5)/12)}",
+                "say": "q2wall"
+              },
+              {
+                "is": "1",
+                "say": "q2rad"
+              }
+            ],
+            "wrong": "t3no",
+            "right": "s6"
+          }
+        },
+        {
+          "scene": "angle",
+          "args": {
+            "on": true
+          }
+        },
+        {
+          "jot": "cos S = {=190+50*(l-4)-5*(l-4)*(l-5)/2} ÷ {=100*l}, S ≈ {=62-(l-4)+5*(l-4)*(l-5)/12}° : trop couchée"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 3
+        },
+        {
+          "say": "s7"
+        },
+        {
+          "say": "s8"
+        },
+        {
+          "jot": "SM = {=100*l} × cos 75° ≈ {=104+25*(l-4)+(l-4)*(l-5)/4} cm ?",
+          "as": "idea"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 4
+        },
+        {
+          "scene": "lean",
+          "args": {
+            "d": "{=104+25*(l-4)+(l-4)*(l-5)/4}"
+          }
+        },
+        {
+          "say": "s9"
+        },
+        {
+          "say": "t4"
+        },
+        {
+          "act": "foot",
+          "args": {
+            "marks": [
+              "{=104+25*(l-4)+(l-4)*(l-5)/4}",
+              "{=35*l}",
+              "{=50*l}"
+            ],
+            "answer": "{=35*l}",
+            "low": "t4same",
+            "high": "t4far",
+            "right": "s10"
+          }
+        },
+        {
+          "strike": "idea"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 5
+        },
+        {
+          "say": "s11"
+        },
+        {
+          "say": "t5"
+        },
+        {
+          "choose": [
+            {
+              "text": "diminue : l’échelle se couche.",
+              "ok": true,
+              "say": "s12"
+            },
+            {
+              "text": "augmente : l’échelle se redresse.",
+              "say": "t5up"
+            },
+            {
+              "text": "ne change pas.",
+              "say": "t5same"
+            }
+          ]
+        },
+        {
+          "jot": "plus loin ⇒ angle plus petit : je prends 65°"
+        },
+        {
+          "say": "t6"
+        },
+        {
+          "type": {
+            "label": "SM = {=100*l} × cos 65° ≈ (cm)",
+            "answer": "{=169+42*(l-4)+(l-4)*(l-5)/12}",
+            "wrongs": [
+              {
+                "is": "{=104+25*(l-4)+(l-4)*(l-5)/4}",
+                "say": "t6c75"
+              },
+              {
+                "is": "{=363+90*(l-4)+(l-4)*(l-5)/6}",
+                "say": "t6sin"
+              },
+              {
+                "is": "{=42*l}",
+                "say": "t6early"
+              },
+              {
+                "is": "{=225+56*(l-4)+(l-4)*(l-5)/12}",
+                "say": "q2rad"
+              }
+            ],
+            "wrong": "t6no",
+            "right": "s13"
+          }
+        },
+        {
+          "jot": "SM max ≈ {=169+42*(l-4)+(l-4)*(l-5)/12} cm",
+          "tone": "ok"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 6
+        },
+        {
+          "say": "s14"
+        },
+        {
+          "say": "t7"
+        },
+        {
+          "act": "foot",
+          "args": {
+            "marks": [
+              "{=40*l}",
+              "{=169+42*(l-4)+(l-4)*(l-5)/12}",
+              "{=45*l}"
+            ],
+            "answer": "{=169+42*(l-4)+(l-4)*(l-5)/12}",
+            "low": "t7low",
+            "high": "t7high",
+            "right": "s15"
+          }
+        },
+        {
+          "say": "t8"
+        },
+        {
+          "choose": [
+            {
+              "text": "Le pied doit être à {=169+42*(l-4)+(l-4)*(l-5)/12} cm du mur au plus.",
+              "ok": true,
+              "say": "s16"
+            },
+            {
+              "text": "Le pied doit être à {=104+25*(l-4)+(l-4)*(l-5)/4} cm du mur au plus.",
+              "say": "t8c75"
+            },
+            {
+              "text": "L’angle doit valoir 65°.",
+              "say": "t8angle"
+            }
+          ]
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 7
+        },
+        {
+          "say": "s17"
+        },
+        {
+          "say": "end"
+        },
+        {
+          "card": true
+        }
+      ],
+      "card": {
+        "title": "Le sens de variation",
+        "text": "Avant de choisir une borne, regarde dans quel sens tout bouge : le plus loin ne va pas toujours avec le plus grand."
+      }
+    }
+  }
+}

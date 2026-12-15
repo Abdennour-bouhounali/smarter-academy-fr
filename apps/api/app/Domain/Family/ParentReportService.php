@@ -5,6 +5,7 @@ namespace App\Domain\Family;
 use App\Domain\Progress\Engine\MasteryState;
 use App\Domain\Progress\Outcome;
 use App\Domain\StudyPlan\StudyPlanService;
+use App\Domain\ThinkingLab\ThinkingWeek;
 use App\Models\CompassSession;
 use App\Models\LearningPoint;
 use App\Models\LearningPointStateTransition;
@@ -34,7 +35,7 @@ class ParentReportService
 
     private const MASTERED_LIMIT = 20;
 
-    public function __construct(private StudyPlanService $plans) {}
+    public function __construct(private StudyPlanService $plans, private ThinkingWeek $thinking) {}
 
     /** @return array<string, mixed> */
     public function week(User $student, int $weeksBack = 0): array
@@ -62,6 +63,11 @@ class ParentReportService
                 $report['sessions'] = ['done' => $week['done'], 'total' => $week['total']];
                 $report['planWeek'] = ['startedOn' => $week['startedOn'], 'items' => $week['items']];
             }
+        }
+        // Le labo des énigmes : des comptes et UNE ligne, jamais une réponse (ThinkingWeek) — absent quand il n'y a rien fait.
+        $thinking = $this->thinking->forReport($student, $fromUtc, $toUtc);
+        if ($thinking !== null) {
+            $report['thinking'] = $thinking;
         }
         // LA phrase de la semaine — la même dans le courriel du dimanche et en tête d'« Aujourd'hui ».
         $first = trim((string) ($student->first_name ?? '')) ?: trim((string) ($student->last_name ?? ''));

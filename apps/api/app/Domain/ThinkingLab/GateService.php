@@ -139,7 +139,8 @@ class GateService
             if ($p?->isDone()) {
                 throw new ThinkingLabException(ThinkingLabException::CLOSED);
             }
-            if (($p === null || $p->postponed_at !== null) && $this->ladder->openCount($user, $challenge['id']) >= $this->ladder->maxOpen()) {
+            // `max_open` à 0 (le défaut) : pas de limite ; une valeur non nulle remet le plafond.
+            if ($this->ladder->maxOpen() > 0 && ! ChallengeRepository::isProgramme($challenge) && ($p === null || $p->postponed_at !== null) && $this->ladder->openCount($user, $challenge['id']) >= $this->ladder->maxOpen()) {
                 throw new ThinkingLabException(ThinkingLabException::TOO_MANY_OPEN, ['maxOpen' => $this->ladder->maxOpen()]);
             }
             if ($p === null) {

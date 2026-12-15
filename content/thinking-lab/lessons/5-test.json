@@ -1,0 +1,1030 @@
+{
+  "id": "test",
+  "order": 5,
+  "letter": "T",
+  "title": "Teste ton résultat",
+  "tagline": "Zéro se trompe : trouve où",
+  "status": "published",
+  "source": "Livre « Protocole SMART » (fr), Méthodologie, « Cinquième étape : vérification du résultat (test) » (Methodology_1916–1931) : vérifier avec des valeurs numériques simples (substituer), les critères de vérification logique (une probabilité ne dépasse pas 1, un résultat ne contredit pas le reste de l’exercice), et « quelques secondes de filtre logique » qui évitent de perdre les points ; « Vrai ou faux ? Révéler la contradiction » (Methodology_1932–1937) donne la forme du tampon « tient / ne tient pas ». Les exemples du livre (lycée : probabilité 1,2, tableau de variations, limites, logarithmes) ne sont pas repris : le ticket de caisse, l’identité $(x+3)^2$, l’équation $3x - 5 = 10$, les cars, la moyenne et les pourcentages sont écrits à neuf pour la 3e, avec l’idée du propriétaire « Zéro se trompe ».",
+  "scene": {
+    "family": "testbench",
+    "props": {
+      "cards": {
+        "receipt": {
+          "title": "Ticket de caisse · boulangerie",
+          "text": "3 croissants : 315,00 €",
+          "scale": {
+            "label": "Prix de 3 croissants, en euros",
+            "min": 0,
+            "max": 400,
+            "step": 50,
+            "value": 315,
+            "chip": "315 €",
+            "tol": 15,
+            "band": [
+              1,
+              10
+            ],
+            "bandLabel": "possible : de 1 € à 10 €"
+          }
+        },
+        "id1": {
+          "title": "Zéro a développé $(x+3)^2$",
+          "text": "$(x+3)^2 = x^2 + 9$",
+          "test": {
+            "var": "x",
+            "range": [
+              -9,
+              9
+            ],
+            "left": {
+              "tex": "(x+3)^2",
+              "sub": "({x}+3)^2",
+              "of": {
+                "pow": [
+                  {
+                    "poly": [
+                      3,
+                      1
+                    ]
+                  },
+                  2
+                ]
+              }
+            },
+            "right": {
+              "tex": "x^2 + 9",
+              "sub": "{x}^2 + 9",
+              "of": {
+                "poly": [
+                  9,
+                  0,
+                  1
+                ]
+              }
+            }
+          }
+        },
+        "id2": {
+          "title": "Zéro corrige",
+          "text": "$(x+3)^2 = x^2 + 6x + 9$",
+          "test": {
+            "var": "x",
+            "range": [
+              -9,
+              9
+            ],
+            "left": {
+              "tex": "(x+3)^2",
+              "sub": "({x}+3)^2",
+              "of": {
+                "pow": [
+                  {
+                    "poly": [
+                      3,
+                      1
+                    ]
+                  },
+                  2
+                ]
+              }
+            },
+            "right": {
+              "tex": "x^2 + 6x + 9",
+              "sub": "{x}^2 + 6 \\times {x} + 9",
+              "of": {
+                "poly": [
+                  9,
+                  6,
+                  1
+                ]
+              }
+            }
+          }
+        },
+        "eq": {
+          "title": "Zéro a résolu $3x - 5 = 10$",
+          "text": "Solution : $x = 4$",
+          "test": {
+            "var": "x",
+            "range": [
+              -9,
+              9
+            ],
+            "left": {
+              "tex": "3x - 5",
+              "sub": "3 \\times {x} - 5",
+              "of": {
+                "poly": [
+                  -5,
+                  3
+                ]
+              }
+            },
+            "right": {
+              "tex": "10",
+              "sub": "10",
+              "of": 10
+            }
+          }
+        },
+        "bus": {
+          "title": "170 élèves, des cars de 50 places",
+          "text": "Il faut $3{,}4$ cars.",
+          "statement": "[[eleves|170 élèves]] partent en sortie. Un car a [[places|50 places]]. [[cars|Combien de cars]] faut-il réserver ?"
+        },
+        "mean": {
+          "title": "Notes de Léa : 8, 11, 12 et 13",
+          "text": "Moyenne : $14{,}5$",
+          "scale": {
+            "label": "Les notes de Léa, sur 20",
+            "min": 0,
+            "max": 20,
+            "step": 2,
+            "value": 14.5,
+            "chip": "$14{,}5$",
+            "tol": 0.75,
+            "band": [
+              8,
+              13
+            ],
+            "bandLabel": "possible : de 8 à 13",
+            "dots": [
+              8,
+              11,
+              12,
+              13
+            ]
+          }
+        },
+        "pct": {
+          "title": "Un prix : +20 %, puis −20 %",
+          "text": "En tout : −4 %",
+          "test": {
+            "var": "p",
+            "range": [
+              1,
+              999
+            ],
+            "unit": "€",
+            "left": {
+              "tex": "p \\times 1{,}2 \\times 0{,}8",
+              "sub": "{x} \\times 1{,}2 \\times 0{,}8",
+              "of": {
+                "mul": [
+                  "x",
+                  1.2,
+                  0.8
+                ]
+              }
+            },
+            "right": {
+              "tex": "p \\times 0{,}96",
+              "sub": "{x} \\times 0{,}96",
+              "of": {
+                "mul": [
+                  "x",
+                  0.96
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "lines": {
+    "hi": {
+      "who": "z",
+      "text": "Leçon T, comme Test. À la boulangerie, j’ai pris trois croissants, et la caisse affiche 315 euros. Une machine ne se trompe pas. Je paie ?"
+    },
+    "s1go": {
+      "who": "z",
+      "text": "Tu doutes ? Glisse ce prix sur la règle, à sa place."
+    },
+    "below": {
+      "who": "z",
+      "text": "Ta marque est trop à gauche : la valeur est plus grande."
+    },
+    "above": {
+      "who": "z",
+      "text": "Ta marque est trop à droite : la valeur est plus petite."
+    },
+    "s1out": {
+      "who": "z",
+      "text": "Trois croissants coûtent quelques euros, pas des centaines. 315 tombe très loin de la zone verte. Tamponne le ticket."
+    },
+    "s1holds": {
+      "who": "z",
+      "text": "Tient ? Tu paierais 315 euros pour trois croissants ?"
+    },
+    "s1breaks": {
+      "who": "z",
+      "text": "Ne tient pas. Sur l’étiquette, un croissant coûte 1,05 euro. Combien coûtent les trois, en centimes ?",
+      "say": "Ne tient pas. Sur l’étiquette, un croissant coûte un euro cinq. Combien coûtent les trois, en centimes ?"
+    },
+    "s1no": {
+      "who": "z",
+      "text": "Pas encore. Un croissant, c’est 105 centimes. Et trois ?"
+    },
+    "s1x105": {
+      "who": "z",
+      "text": "105 centimes, c’est un seul croissant. J’en ai pris trois."
+    },
+    "s1ok": {
+      "who": "z",
+      "text": "315 centimes, c’est 3,15 euros. La caisse a perdu la virgule, et moi, je l’ai crue.",
+      "say": "315 centimes, c’est 3 euros 15. La caisse a perdu la virgule, et moi, je l’ai crue."
+    },
+    "moral": {
+      "who": "z",
+      "text": "Une caisse, une calculatrice, une intelligence artificielle ou moi : un résultat ne se croit pas, il se teste. Le testeur, c’est toi."
+    },
+    "e1a": {
+      "who": "z",
+      "text": "J’ai développé $(x+3)^2$ et j’ai trouvé $x^2 + 9$. Teste-moi : tape un nombre entier pour $x$, entre −9 et 9.",
+      "say": "J’ai développé x plus 3, le tout au carré, et j’ai trouvé x au carré plus 9. Teste-moi : tape un nombre entier pour x, entre moins 9 et 9."
+    },
+    "e1agree": {
+      "who": "z",
+      "text": "Les deux cadrans sont d’accord pour ce nombre. Mais un seul accord ne prouve rien. Essaie un autre nombre."
+    },
+    "e1crack": {
+      "who": "z",
+      "text": "Les deux cadrans ne sont pas d’accord. Un seul test qui échoue suffit : mon égalité est fausse."
+    },
+    "range": {
+      "who": "z",
+      "text": "La machine attend un nombre entier, entre les limites écrites sous la case."
+    },
+    "e1lie": {
+      "who": "z",
+      "text": "Regarde ce que la machine dit avec 0 : 9 des deux côtés. Si tu n’avais testé que 0, tu m’aurais cru. Un test qui réussit ne prouve pas ; un test qui échoue suffit.",
+      "say": "Regarde ce que la machine dit avec zéro : 9 des deux côtés. Si tu n’avais testé que zéro, tu m’aurais cru. Un test qui réussit ne prouve pas ; un test qui échoue suffit."
+    },
+    "e1holds": {
+      "who": "z",
+      "text": "Un de tes tests a échoué. Une égalité qui échoue une seule fois ne tient pas."
+    },
+    "e1breaks": {
+      "who": "z",
+      "text": "Ne tient pas. J’avais oublié le double produit. Je corrige."
+    },
+    "e1b": {
+      "who": "z",
+      "text": "Nouvelle carte : $(x+3)^2 = x^2 + 6x + 9$. Fais trois tests, avec trois nombres différents.",
+      "say": "Nouvelle carte : x plus 3, le tout au carré, égale x au carré plus 6 x plus 9. Fais trois tests, avec trois nombres différents."
+    },
+    "same": {
+      "who": "z",
+      "text": "Ce nombre, tu l’as déjà testé. Prends-en un autre."
+    },
+    "e1three": {
+      "who": "z",
+      "text": "Trois tests réussis : rassurant, pas une preuve. La preuve, c’est le calcul : $(x+3)^2 = x^2 + 2 \\times 3 \\times x + 9$.",
+      "say": "Trois tests réussis : rassurant, pas une preuve. La preuve, c’est le calcul : x plus 3 au carré égale x au carré, plus 2 fois 3 fois x, plus 9."
+    },
+    "e1nobreak": {
+      "who": "z",
+      "text": "Aucun de tes tests n’a échoué, et le calcul le confirme. Regarde encore les cadrans."
+    },
+    "e1tient": {
+      "who": "z",
+      "text": "Tient. Une question : avec 0, ma première égalité avait réussi le test. Qu’est-ce que ça prouvait ?",
+      "say": "Tient. Une question : avec zéro, ma première égalité avait réussi le test. Qu’est-ce que ça prouvait ?"
+    },
+    "e1qok": {
+      "who": "z",
+      "text": "Exact. Pour prouver, il faut un calcul. Pour trouver une erreur, un seul test raté suffit."
+    },
+    "e1qall": {
+      "who": "z",
+      "text": "Pour tous les nombres ? Avec un autre nombre, tu l’as cassée."
+    },
+    "e1qbad": {
+      "who": "z",
+      "text": "0 est souvent trop facile, c’est vrai. Mais même avec un bon nombre, un test réussi ne prouve rien.",
+      "say": "Zéro est souvent trop facile, c’est vrai. Mais même avec un bon nombre, un test réussi ne prouve rien."
+    },
+    "r1": {
+      "who": "z",
+      "text": "Voici la règle du Test. Remplace par des valeurs simples. Un test qui échoue suffit à trouver une erreur ; un test qui réussit ne prouve pas."
+    },
+    "r2": {
+      "who": "z",
+      "text": "Utilise le bon sens. Une probabilité est entre 0 et 1 ; un côté est plus court que l’hypoténuse ; un prix a un ordre de grandeur."
+    },
+    "r3": {
+      "who": "z",
+      "text": "Relis l’énoncé. Ton résultat doit être d’accord avec lui, avec son unité, et avec les autres questions."
+    },
+    "e2a": {
+      "who": "z",
+      "text": "Deuxième exemple. J’ai résolu $3x - 5 = 10$ et je trouve $x = 4$. Quel nombre dois-tu remplacer ? Tape-le.",
+      "say": "Deuxième exemple. J’ai résolu 3 x moins 5 égale 10, et je trouve x égale 4. Quel nombre dois-tu remplacer ? Tape-le."
+    },
+    "e2other": {
+      "who": "z",
+      "text": "Ce n’est pas mon résultat. C’est ma solution qu’il faut remplacer dans l’équation."
+    },
+    "e2crack": {
+      "who": "z",
+      "text": "$3 \\times 4 - 5$ fait 7, pas 10. Ma solution ne tient pas.",
+      "say": "3 fois 4 moins 5 fait 7, pas 10. Ma solution ne tient pas."
+    },
+    "e2holds": {
+      "who": "z",
+      "text": "Le cadran de gauche affiche 7, celui de droite 10. Sont-ils d’accord ?"
+    },
+    "e2breaks": {
+      "who": "z",
+      "text": "Ne tient pas. Trouve la vraie solution, et tape-la."
+    },
+    "e2no": {
+      "who": "z",
+      "text": "Pas encore. Ajoute 5 aux deux côtés, puis divise par 3."
+    },
+    "e2x4": {
+      "who": "z",
+      "text": "4, c’est ma solution, celle que tu viens de casser."
+    },
+    "e2ok": {
+      "who": "z",
+      "text": "5. Testons-la. Pour une équation, ce test suffit : si les deux côtés sont égaux, c’est une solution."
+    },
+    "e2e": {
+      "who": "z",
+      "text": "Autre carte. 170 élèves, des cars de 50 places. J’ai divisé : il faut 3,4 cars. Quelle condition de l’énoncé ma carte ne respecte-t-elle pas ?",
+      "say": "Autre carte. 170 élèves, des cars de 50 places. J’ai divisé : il faut 3 virgule 4 cars. Quelle condition de l’énoncé ma carte ne respecte-t-elle pas ?"
+    },
+    "e2heleves": {
+      "who": "z",
+      "text": "170 élèves : mon calcul s’en sert bien. Regarde ce que l’énoncé demande."
+    },
+    "e2hplaces": {
+      "who": "z",
+      "text": "50 places : je m’en suis servi aussi. Regarde la question."
+    },
+    "e2hcars": {
+      "who": "z",
+      "text": "Voilà. On réserve des cars entiers : 3,4 cars, ça n’existe pas.",
+      "say": "Voilà. On réserve des cars entiers : 3 virgule 4 cars, ça n’existe pas."
+    },
+    "e2bholds": {
+      "who": "z",
+      "text": "Peux-tu réserver quatre dixièmes de car ?"
+    },
+    "e2bbreaks": {
+      "who": "z",
+      "text": "Ne tient pas : le calcul est juste, la réponse non. Combien de cars faut-il réserver ?"
+    },
+    "e2f3": {
+      "who": "z",
+      "text": "3 cars, c’est 150 places. 20 élèves resteraient sur le trottoir."
+    },
+    "e2fno": {
+      "who": "z",
+      "text": "Pas encore. Il faut assez de places pour les 170 élèves, sans car de trop."
+    },
+    "e2fok": {
+      "who": "z",
+      "text": "4 cars, 200 places. Tout le monde part."
+    },
+    "e3a": {
+      "who": "z",
+      "text": "À toi, sans mon aide. Les notes de Léa : 8, 11, 12 et 13. J’annonce une moyenne de 14,5. Choisis la machine qui me teste.",
+      "say": "À toi, sans mon aide. Les notes de Léa : 8, 11, 12 et 13. J’annonce une moyenne de 14 virgule 5. Choisis la machine qui me teste."
+    },
+    "e3fswap": {
+      "who": "z",
+      "text": "Il n’y a pas de lettre à remplacer. Regarde plutôt la taille de ma moyenne."
+    },
+    "e3fread": {
+      "who": "z",
+      "text": "Aucune condition à relire ici. Regarde la taille de ma moyenne."
+    },
+    "e3out": {
+      "who": "z",
+      "text": "Une moyenne est toujours entre la plus petite note et la plus grande. 14,5 est au-dessus de toutes.",
+      "say": "Une moyenne est toujours entre la plus petite note et la plus grande. 14 virgule 5 est au-dessus de toutes."
+    },
+    "e3holds": {
+      "who": "z",
+      "text": "Ma moyenne dépasse la meilleure note de Léa. Est-ce possible ?"
+    },
+    "e3breaks": {
+      "who": "z",
+      "text": "Ne tient pas. Calcule la vraie moyenne."
+    },
+    "e3no": {
+      "who": "z",
+      "text": "Pas encore. Additionne les quatre notes, puis divise par 4."
+    },
+    "e3x44": {
+      "who": "z",
+      "text": "44, c’est la somme. Il reste à la partager entre les quatre notes."
+    },
+    "e3ok": {
+      "who": "z",
+      "text": "11. Bien dans la zone verte, cette fois."
+    },
+    "e3c": {
+      "who": "z",
+      "text": "Dernière carte. Un prix augmente de 20 %, puis baisse de 20 %. J’annonce : en tout, il a baissé de 4 %. Quelle machine ?",
+      "say": "Dernière carte. Un prix augmente de 20 pour cent, puis baisse de 20 pour cent. J’annonce : en tout, il a baissé de 4 pour cent. Quelle machine ?"
+    },
+    "e3gsense": {
+      "who": "z",
+      "text": "Une baisse de 4 %, c’est possible. Mais possible ne veut pas dire juste. Teste avec des nombres.",
+      "say": "Une baisse de 4 pour cent, c’est possible. Mais possible ne veut pas dire juste. Teste avec des nombres."
+    },
+    "e3gread": {
+      "who": "z",
+      "text": "Aucune condition à relire ici. Choisis des prix, et calcule."
+    },
+    "e3two": {
+      "who": "z",
+      "text": "Deux tests, deux accords. Par exemple, 100 euros devient 120, puis 96 : 4 % de moins.",
+      "say": "Deux tests, deux accords. Par exemple, 100 euros devient 120, puis 96 : 4 pour cent de moins."
+    },
+    "e3nobreak": {
+      "who": "z",
+      "text": "Aucun de tes tests n’a échoué. Pour dire « ne tient pas », il faut avoir trouvé une erreur.",
+      "say": "Aucun de tes tests n’a échoué. Pour dire ne tient pas, il faut avoir trouvé une erreur."
+    },
+    "e3tient": {
+      "who": "z",
+      "text": "Tient. Et le calcul le prouve : $1{,}2 \\times 0{,}8 = 0{,}96$. C’est toi qui l’as vérifié.",
+      "say": "Tient. Et le calcul le prouve : 1 virgule 2, fois 0 virgule 8, égale 0 virgule 96. C’est toi qui l’as vérifié."
+    },
+    "k1": {
+      "who": "z",
+      "text": "Voilà ta routine Test. Ne crois pas un résultat sur parole, même celui d’une machine."
+    },
+    "k2": {
+      "who": "z",
+      "text": "Remplace par des valeurs simples."
+    },
+    "k3": {
+      "who": "z",
+      "text": "Vérifie le bon sens."
+    },
+    "k4": {
+      "who": "z",
+      "text": "Relis l’énoncé."
+    },
+    "win": {
+      "who": "z",
+      "text": "Tu gagnes la carte Test. Et souviens-toi : moi aussi, je me trompe. Teste-moi toujours."
+    }
+  },
+  "stages": [
+    {
+      "title": "La situation",
+      "beats": [
+        {
+          "scene": "show",
+          "args": {
+            "card": "receipt",
+            "machine": "sense"
+          }
+        },
+        {
+          "wait": 400
+        },
+        {
+          "say": "hi"
+        },
+        {
+          "say": "s1go"
+        },
+        {
+          "act": "place",
+          "args": {
+            "hint": "Fais glisser le prix sur la règle, à sa place.",
+            "say": {
+              "below": "below",
+              "above": "above"
+            }
+          }
+        },
+        {
+          "say": "s1out"
+        },
+        {
+          "act": "stamp",
+          "args": {
+            "hint": "Glisse un tampon sur la carte : « tient » ou « ne tient pas ».",
+            "answer": "breaks",
+            "say": {
+              "holds": "s1holds",
+              "breaks": "s1breaks"
+            }
+          }
+        },
+        {
+          "type": {
+            "label": "3 croissants, en centimes :",
+            "answer": 315,
+            "wrong": "s1no",
+            "wrongs": [
+              {
+                "is": "105",
+                "say": "s1x105"
+              }
+            ],
+            "right": "s1ok"
+          }
+        },
+        {
+          "scene": "fix",
+          "args": {
+            "text": "$3{,}15$ € ✓"
+          }
+        },
+        {
+          "say": "moral"
+        },
+        {
+          "press": "Passer aux maths ›"
+        }
+      ]
+    },
+    {
+      "title": "Exemple 1 · l’identité",
+      "beats": [
+        {
+          "scene": "show",
+          "args": {
+            "card": "id1",
+            "machine": "swap"
+          }
+        },
+        {
+          "wait": 400
+        },
+        {
+          "say": "e1a"
+        },
+        {
+          "act": "swap",
+          "args": {
+            "hint": "Tape un nombre pour x, puis « Tester ».",
+            "until": "differ",
+            "say": {
+              "agree": "e1agree",
+              "differ": "e1crack",
+              "range": "range"
+            }
+          }
+        },
+        {
+          "scene": "swap",
+          "args": {
+            "x": 0
+          }
+        },
+        {
+          "say": "e1lie"
+        },
+        {
+          "act": "stamp",
+          "args": {
+            "hint": "Glisse un tampon sur la carte : « tient » ou « ne tient pas ».",
+            "answer": "breaks",
+            "say": {
+              "holds": "e1holds",
+              "breaks": "e1breaks"
+            }
+          }
+        },
+        {
+          "scene": "show",
+          "args": {
+            "card": "id2",
+            "machine": "swap"
+          }
+        },
+        {
+          "say": "e1b"
+        },
+        {
+          "act": "swap",
+          "args": {
+            "hint": "Trois tests, trois nombres différents.",
+            "until": "tests",
+            "n": 3,
+            "say": {
+              "range": "range",
+              "same": "same",
+              "done": "e1three"
+            }
+          }
+        },
+        {
+          "act": "stamp",
+          "args": {
+            "hint": "Glisse un tampon sur la carte : « tient » ou « ne tient pas ».",
+            "answer": "holds",
+            "say": {
+              "breaks": "e1nobreak",
+              "holds": "e1tient"
+            }
+          }
+        },
+        {
+          "choose": [
+            {
+              "text": "Rien : un test réussi ne prouve pas qu’une égalité est vraie.",
+              "ok": true,
+              "say": "e1qok"
+            },
+            {
+              "text": "Qu’elle était vraie pour tous les nombres.",
+              "say": "e1qall"
+            },
+            {
+              "text": "Que 0 est un nombre interdit pour tester.",
+              "say": "e1qbad"
+            }
+          ]
+        },
+        {
+          "press": "La règle ›"
+        }
+      ]
+    },
+    {
+      "title": "La règle",
+      "beats": [
+        {
+          "scene": "show",
+          "args": {
+            "card": "id1",
+            "machine": "swap",
+            "tests": [
+              2,
+              0
+            ],
+            "stamp": "breaks"
+          }
+        },
+        {
+          "rule": {
+            "title": "Test : je vérifie mon résultat",
+            "items": [
+              "Je remplace par des valeurs simples. Un test qui échoue suffit ; un test qui réussit ne prouve pas.",
+              "J’utilise le bon sens : une probabilité est entre 0 et 1, un côté est plus court que l’hypoténuse.",
+              "Je relis l’énoncé : mon résultat doit être d’accord avec lui et avec les autres questions."
+            ]
+          }
+        },
+        {
+          "reveal": 0
+        },
+        {
+          "say": "r1"
+        },
+        {
+          "reveal": 1
+        },
+        {
+          "say": "r2"
+        },
+        {
+          "reveal": 2
+        },
+        {
+          "say": "r3"
+        },
+        {
+          "press": "Un deuxième exemple ›"
+        },
+        {
+          "rule": null
+        }
+      ]
+    },
+    {
+      "title": "Exemple 2 · deux cartes",
+      "beats": [
+        {
+          "rule": null
+        },
+        {
+          "scene": "show",
+          "args": {
+            "card": "eq",
+            "machine": "swap"
+          }
+        },
+        {
+          "wait": 400
+        },
+        {
+          "say": "e2a"
+        },
+        {
+          "act": "swap",
+          "args": {
+            "hint": "Tape le nombre à remplacer, puis « Tester ».",
+            "until": "differ",
+            "at": 4,
+            "say": {
+              "other": "e2other",
+              "differ": "e2crack",
+              "range": "range"
+            }
+          }
+        },
+        {
+          "act": "stamp",
+          "args": {
+            "hint": "Glisse un tampon sur la carte : « tient » ou « ne tient pas ».",
+            "answer": "breaks",
+            "say": {
+              "holds": "e2holds",
+              "breaks": "e2breaks"
+            }
+          }
+        },
+        {
+          "type": {
+            "label": "$3x - 5 = 10$ donc $x =$",
+            "answer": 5,
+            "wrong": "e2no",
+            "wrongs": [
+              {
+                "is": "4",
+                "say": "e2x4"
+              }
+            ],
+            "right": "e2ok"
+          }
+        },
+        {
+          "scene": "swap",
+          "args": {
+            "x": 5
+          }
+        },
+        {
+          "scene": "fix",
+          "args": {
+            "text": "$x = 5$ ✓"
+          }
+        },
+        {
+          "scene": "show",
+          "args": {
+            "card": "bus",
+            "machine": "read"
+          }
+        },
+        {
+          "say": "e2e"
+        },
+        {
+          "act": "read",
+          "args": {
+            "hint": "Glisse la carte sur la condition qu’elle ne respecte pas.",
+            "good": "cars",
+            "say": {
+              "eleves": "e2heleves",
+              "places": "e2hplaces",
+              "cars": "e2hcars"
+            }
+          }
+        },
+        {
+          "act": "stamp",
+          "args": {
+            "hint": "Glisse un tampon sur la carte : « tient » ou « ne tient pas ».",
+            "answer": "breaks",
+            "say": {
+              "holds": "e2bholds",
+              "breaks": "e2bbreaks"
+            }
+          }
+        },
+        {
+          "type": {
+            "label": "Nombre de cars à réserver :",
+            "answer": 4,
+            "wrong": "e2fno",
+            "wrongs": [
+              {
+                "is": "3",
+                "say": "e2f3"
+              }
+            ],
+            "right": "e2fok"
+          }
+        },
+        {
+          "scene": "fix",
+          "args": {
+            "text": "4 cars ✓"
+          }
+        },
+        {
+          "press": "Un dernier exemple ›"
+        }
+      ]
+    },
+    {
+      "title": "Exemple 3 · à toi",
+      "beats": [
+        {
+          "rule": null
+        },
+        {
+          "scene": "show",
+          "args": {
+            "card": "mean"
+          }
+        },
+        {
+          "wait": 400
+        },
+        {
+          "say": "e3a"
+        },
+        {
+          "act": "feed",
+          "args": {
+            "hint": "Glisse la carte sur une machine.",
+            "good": [
+              "sense"
+            ],
+            "say": {
+              "swap": "e3fswap",
+              "read": "e3fread"
+            }
+          }
+        },
+        {
+          "act": "place",
+          "args": {
+            "hint": "Fais glisser la moyenne sur la règle, à sa place.",
+            "say": {
+              "below": "below",
+              "above": "above"
+            }
+          }
+        },
+        {
+          "say": "e3out"
+        },
+        {
+          "act": "stamp",
+          "args": {
+            "hint": "Glisse un tampon sur la carte : « tient » ou « ne tient pas ».",
+            "answer": "breaks",
+            "say": {
+              "holds": "e3holds",
+              "breaks": "e3breaks"
+            }
+          }
+        },
+        {
+          "type": {
+            "label": "La vraie moyenne de Léa :",
+            "answer": 11,
+            "wrong": "e3no",
+            "wrongs": [
+              {
+                "is": "44",
+                "say": "e3x44"
+              }
+            ],
+            "right": "e3ok"
+          }
+        },
+        {
+          "scene": "fix",
+          "args": {
+            "text": "$11$ ✓"
+          }
+        },
+        {
+          "scene": "show",
+          "args": {
+            "card": "pct"
+          }
+        },
+        {
+          "say": "e3c"
+        },
+        {
+          "act": "feed",
+          "args": {
+            "hint": "Glisse la carte sur une machine.",
+            "good": [
+              "swap"
+            ],
+            "say": {
+              "sense": "e3gsense",
+              "read": "e3gread"
+            }
+          }
+        },
+        {
+          "act": "swap",
+          "args": {
+            "hint": "Deux tests, avec des prix de ton choix.",
+            "until": "tests",
+            "n": 2,
+            "say": {
+              "range": "range",
+              "same": "same",
+              "done": "e3two"
+            }
+          }
+        },
+        {
+          "act": "stamp",
+          "args": {
+            "hint": "Glisse un tampon sur la carte : « tient » ou « ne tient pas ».",
+            "answer": "holds",
+            "say": {
+              "breaks": "e3nobreak",
+              "holds": "e3tient"
+            }
+          }
+        },
+        {
+          "press": "Je retiens ›"
+        }
+      ]
+    },
+    {
+      "title": "Je retiens",
+      "beats": [
+        {
+          "scene": "show",
+          "args": {
+            "card": "pct",
+            "machine": "swap",
+            "tests": [
+              100,
+              50
+            ],
+            "stamp": "holds"
+          }
+        },
+        {
+          "rule": {
+            "title": "Ma routine Test",
+            "items": [
+              "Je ne crois pas un résultat sur parole, même celui d’une machine.",
+              "Je remplace par des valeurs simples.",
+              "Je vérifie le bon sens : ordre de grandeur, valeurs possibles.",
+              "Je relis l’énoncé : unité, nombre entier, signe, autres questions."
+            ]
+          }
+        },
+        {
+          "reveal": 0
+        },
+        {
+          "say": "k1"
+        },
+        {
+          "reveal": 1
+        },
+        {
+          "say": "k2"
+        },
+        {
+          "reveal": 2
+        },
+        {
+          "say": "k3"
+        },
+        {
+          "reveal": 3
+        },
+        {
+          "say": "k4"
+        },
+        {
+          "press": "Ma carte ›"
+        },
+        {
+          "rule": null
+        },
+        {
+          "say": "win"
+        },
+        {
+          "card": true
+        }
+      ]
+    }
+  ],
+  "card": {
+    "title": "Tester : je ne crois pas, je vérifie",
+    "text": "Un test qui échoue suffit à trouver une erreur ; un test qui réussit ne prouve pas."
+  }
+}

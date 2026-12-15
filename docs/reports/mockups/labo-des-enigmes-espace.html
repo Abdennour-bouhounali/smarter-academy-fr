@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maquette : le labo des énigmes, l'espace pour apprendre à réfléchir</title>
+<link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
+<script src="../../../node_modules/katex/dist/katex.min.js"></script>
+<style>
+:root{
+  --ink:#16203d; --line:#3b6cf6; --line-d:#2a50c8; --cream:#ffffff; --sun:#ffd25e; --sun-d:#f2b84b;
+  --coral:#e86fa3; --turq:#19a3a8; --leaf:#2fbf71; --plum:#7a6ff0; --soft:#5c6689; --pale:#eef2ff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#e9e4ff;color:var(--ink);
+  font-family:"Ubuntu","Ubuntu Sans","Trebuchet MS","Segoe UI",system-ui,sans-serif;font-weight:500}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-align:inherit}
+button:focus-visible{outline:4px dashed var(--ink);outline-offset:4px}
+
+/* ---------- barre de maquette (hors design) ---------- */
+#proto{position:fixed;inset:0 0 auto 0;height:36px;display:flex;align-items:center;gap:4px;padding:0 10px;
+  background:#fff;color:var(--soft);font-size:13px;z-index:100;white-space:nowrap;border-bottom:1px solid #d5daf0}
+#proto b{color:var(--ink);margin-right:8px}
+#proto button{color:var(--ink);background:#eef1fc;border:1px solid #cdd3ee;border-radius:6px;padding:4px 8px;font-size:12.5px}
+#proto button.on{background:var(--sun);border-color:var(--line-d);font-weight:700}
+#proto span{margin-left:auto}
+#viewport{position:fixed;inset:36px 0 0 0;overflow:hidden}
+#stage{position:absolute;width:1366px;height:732px;transform-origin:0 0;overflow:hidden}
+
+/* ---------- socle ---------- */
+.scene{position:absolute;inset:0;width:100%;height:100%}
+.screen{position:absolute;inset:0;display:none;z-index:2}
+.screen.active{display:block}
+.toon{font-weight:700;letter-spacing:.5px;line-height:1.05;
+  text-shadow:3px 0 #fff,-3px 0 #fff,0 3px #fff,0 -3px #fff,2px 2px #fff,-2px 2px #fff,2px -2px #fff,-2px -2px #fff,
+   0 7px 0 #c9d6ff,2px 6px 0 #c9d6ff,-2px 6px 0 #c9d6ff}
+.toon .bl{color:var(--line)}
+.pop{animation:pop .55s cubic-bezier(.2,1.5,.4,1) backwards;animation-delay:calc(var(--d,0)*1ms)}
+@keyframes pop{from{opacity:0;transform:translateY(34px) scale(.78)}}
+@keyframes bob{to{transform:translateY(-4px)}}
+.hud{position:absolute;top:14px;left:24px;right:24px;height:52px;display:flex;align-items:center;gap:12px;z-index:5}
+.hud .sp{flex:1}
+.chip{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;background:var(--cream);
+  border:3px solid var(--line);box-shadow:0 4px 0 var(--line);font-weight:700;font-size:18px;white-space:nowrap}
+.chip svg{width:24px;height:24px}
+.chip small{font-weight:500;font-size:14px;color:var(--soft)}
+.chip.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.25) rotate(-4deg);background:var(--sun)}}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px}
+.logo i{width:40px;height:40px;border-radius:13px;background:var(--sun);border:3px solid var(--line);box-shadow:0 4px 0 var(--line);
+  display:grid;place-items:center;font-style:normal}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 20px;border-radius:16px;background:var(--cream);
+  border:3px solid var(--line);box-shadow:0 5px 0 var(--line);font-weight:700;font-size:18px;white-space:nowrap;
+  transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 0 var(--line)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.btn.y{background:var(--sun)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.disc{width:46px;height:46px;border-radius:50%;background:var(--cream);border:3px solid var(--line);box-shadow:0 5px 0 var(--line);
+  display:grid;place-items:center;flex:none;transition:transform .12s}
+.disc svg{width:24px;height:24px}
+.disc:hover{transform:translateY(-3px) rotate(-10deg)}
+.disc.off{opacity:.5}
+#back{display:none}
+.ph{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#fff;font-weight:700;font-size:20px;
+  border:3px solid var(--ink);flex:none;background:var(--c)}
+.ph.sm{width:30px;height:30px;font-size:15px;border-width:2.5px}
+.ph.sm svg{width:17px;height:17px}
+
+/* ---------- Zéro ---------- */
+.zw{display:block;width:100%;height:auto;overflow:visible}
+.zwb{animation:bob 1.5s ease-in-out infinite alternate}
+.arf{transform-origin:86px 92px;animation:point 1.1s ease-in-out infinite alternate}
+@keyframes point{from{transform:rotate(-8deg)}to{transform:rotate(12deg)}}
+.zw.cheer .arf{animation:cheer .28s ease-in-out 6 alternate}
+.zw.cheer .arb{transform-origin:40px 92px;animation:cheer2 .28s ease-in-out 6 alternate}
+@keyframes cheer{from{transform:rotate(-30deg)}to{transform:rotate(-62deg)}}
+@keyframes cheer2{from{transform:rotate(60deg)}to{transform:rotate(110deg)}}
+.zw.cheer .zwb{animation:hop .28s ease-out 6 alternate}
+@keyframes hop{to{transform:translateY(-12px)}}
+.zw.oops .zwb{animation:shake .12s linear 5 alternate}
+@keyframes shake{from{transform:translateX(-4px)}to{transform:translateX(4px)}}
+.eye{animation:blink 4s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.bubble{position:absolute;background:#fff;border:3px solid var(--line);border-radius:22px;padding:14px 18px;font-size:18px;line-height:1.4;
+  box-shadow:0 5px 0 var(--line)}
+.bubble::after{content:"";position:absolute;width:20px;height:20px;background:#fff;border:3px solid var(--line);border-top:0;border-left:0}
+.bubble.dn::after{left:60px;bottom:-13px;transform:rotate(45deg)}
+.bubble.lf::after{left:-13px;top:28px;transform:rotate(135deg)}
+.bubble.good{border-color:var(--leaf);box-shadow:0 5px 0 var(--leaf);background:#f1fcf5}.bubble.good::after{border-color:var(--leaf);background:#f1fcf5}
+.bubble.bad{border-color:var(--coral);box-shadow:0 5px 0 var(--coral);background:#fff4f8}.bubble.bad::after{border-color:var(--coral);background:#fff4f8}
+.bubble b.tag{display:block;font-size:14px;letter-spacing:.4px;text-transform:uppercase;margin-bottom:3px}
+.bubble.good b.tag{color:#1c9457}.bubble.bad b.tag{color:#c9447f}
+
+/* ---------- 1. le hall ---------- */
+#s-hub h1{position:absolute;top:82px;left:0;right:0;text-align:center;font-size:56px}
+#s-hub .lead{position:absolute;top:150px;left:0;right:0;text-align:center;font-size:19px;color:var(--ink)}
+.strip{position:absolute;top:190px;left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;white-space:nowrap;
+  background:rgba(255,255,255,.82);border-radius:999px;padding:7px 18px 7px 8px;border:2px solid #d5dcfb}
+.strip>span{display:inline-flex;align-items:center;gap:7px;font-size:15.5px;font-weight:700;margin-right:6px}
+.strip i{font-style:normal;color:#aab3d6;font-weight:700}
+.tile{position:absolute;top:262px;width:296px;height:300px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;border-radius:28px;background:#fff;border:4px solid var(--line);
+  box-shadow:0 9px 0 var(--line);overflow:hidden;transition:transform .16s,box-shadow .16s}
+.tile:hover{transform:translateY(-10px) rotate(-1deg);box-shadow:0 19px 0 var(--line)}
+.tile:active{transform:translateY(5px);box-shadow:0 3px 0 var(--line)}
+.tile svg{display:block;width:100%;height:158px;flex:none}
+.tile h2{font-size:22px;line-height:1.15;padding:12px 18px 4px}
+.tile p{font-size:15.5px;line-height:1.35;padding:0 18px;color:var(--soft)}
+.tile .go{position:absolute;right:14px;bottom:12px;font-size:14.5px;font-weight:700;color:var(--line);background:var(--pale);border-radius:999px;padding:5px 12px}
+.tile .n{position:absolute;left:18px;bottom:16px;font-size:14.5px;font-weight:700;color:var(--ink)}
+#hubz{position:absolute;left:40px;bottom:-12px;width:104px}
+#hubsay{left:154px;bottom:34px;max-width:none;padding:10px 18px 12px}
+#hubsay .steps{display:flex;align-items:center;gap:10px;margin-top:6px;white-space:nowrap}
+#hubsay .steps span{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:700;background:var(--pale);border-radius:999px;padding:5px 14px 5px 5px}
+#hubsay .steps span b{width:28px;height:28px;border-radius:50%;background:var(--sun);border:2.5px solid var(--ink);display:grid;place-items:center;font-size:14px}
+#hubsay .steps i{font-style:normal;color:#aab3d6;font-weight:700}
+.grp{position:absolute;top:236px;height:22px;display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:700;letter-spacing:1.2px;color:var(--ink)}
+.grp::after{content:"";flex:1;border-top:3px dashed var(--c);opacity:.7}
+.grp b{background:var(--c);color:#fff;border-radius:999px;padding:2px 12px;border:2.5px solid var(--ink)}
+.grp small{font-size:13px;letter-spacing:0;font-weight:500;color:var(--soft)}
+
+/* ---------- 2. l'école SMART ---------- */
+.head{position:absolute;top:80px;left:40px;right:40px;display:flex;align-items:baseline;gap:18px}
+.head h1{font-size:42px;white-space:nowrap}
+.head p{font-size:18px;color:var(--ink)}
+.door{position:absolute;top:168px;width:200px;height:404px;border-radius:26px 26px 18px 18px;background:#fff;border:4px solid var(--ink);
+  box-shadow:0 9px 0 rgba(22,32,61,.85);overflow:hidden;transition:transform .16s;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start}
+.door:hover{transform:translateY(-10px)}
+.door .top{height:150px;flex:none;background:var(--c);display:grid;place-items:center;position:relative}
+.door .top b{font-size:104px;color:#fff;line-height:1;text-shadow:0 6px 0 rgba(22,32,61,.25)}
+.door .top::after{content:"";position:absolute;right:16px;bottom:-9px;width:18px;height:18px;border-radius:50%;background:var(--sun);border:3px solid var(--ink)}
+.door h3{font-size:14.5px;color:var(--c);filter:brightness(.8);padding:16px 14px 0;text-transform:uppercase;letter-spacing:.4px}
+.door h2{font-size:21px;padding:2px 14px 6px}
+.door p{font-size:15px;line-height:1.35;color:var(--soft);padding:0 14px}
+.door .st{position:absolute;left:14px;right:14px;bottom:12px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:700;font-size:16px;
+  background:var(--pale);color:var(--line)}
+.door.done .st{background:#dff7ea;color:#1c9457}
+#ecz{position:absolute;left:36px;bottom:-12px;width:112px}
+#ecsay{left:152px;bottom:44px;max-width:760px}
+
+/* ---------- 3. l'échelle ---------- */
+.stone{position:absolute;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:23px;
+  background:#fff;border:4px solid var(--line);box-shadow:0 7px 0 var(--line);transition:transform .14s}
+.stone:hover{transform:translateY(-6px) scale(1.06)}
+.stone.done{background:#dff7ea;border-color:var(--leaf);box-shadow:0 7px 0 var(--leaf);color:#1c9457}
+.stone.open{background:var(--sun)}
+.stone.open::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:3px dashed var(--line);animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stone.lock{background:#eef1fa;border-color:#b8c1e2;box-shadow:0 7px 0 #b8c1e2;color:#98a2c7;pointer-events:none}
+.stone.voice::before{content:"";position:absolute;right:-10px;top:-10px;width:30px;height:30px;border-radius:50%;background:#7a6ff0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9v6h3l5 4V5L8 9z' fill='%23fff'/%3E%3Cpath d='M17 9a4 4 0 010 6'/%3E%3C/svg%3E") center/18px no-repeat;border:3px solid var(--ink)}
+.stone.top{width:96px;height:96px;margin:-48px 0 0 -48px;font-size:26px;border-radius:26px}
+.stone small{position:absolute;left:100%;margin-left:14px;top:50%;margin-top:-6px;font-size:13.5px;white-space:nowrap;color:var(--ink);background:rgba(255,255,255,.9);border-radius:999px;padding:2px 9px}
+.side{position:absolute;right:28px;top:150px;width:330px;background:rgba(255,255,255,.93);border:3px solid var(--line);border-radius:24px;
+  box-shadow:0 6px 0 var(--line);padding:16px 18px}
+.side h3{font-size:17px;margin-bottom:6px}
+.side p{font-size:15.5px;line-height:1.4;color:var(--ink)}
+.side ol{list-style:none;margin-top:6px}
+.side li{display:flex;align-items:center;gap:10px;font-size:15.5px;padding:6px 8px;border-radius:10px}
+.side li.me{background:var(--sun);font-weight:700}
+.side li b{width:22px;text-align:center}.side li span{margin-left:auto;font-weight:700}
+.side hr{border:0;border-top:2px dashed #cfd7f6;margin:12px 0}
+.stone .seal{position:absolute;z-index:2;left:-17px;top:-17px;width:32px;height:32px;border-radius:50%;border:3px solid var(--ink);color:#fff;font-style:normal;font-size:12.5px;display:grid;place-items:center;letter-spacing:.3px}
+#wslots{display:flex;gap:8px;margin-top:8px}
+#wslots i{width:40px;height:40px;border-radius:50%;border:2.5px dashed #b8c1e2;color:#98a2c7;font-style:normal;font-size:12.5px;font-weight:700;display:grid;place-items:center}
+#wslots i.on{background:var(--c);border:3px solid var(--ink);color:#fff}
+#laz{position:absolute;width:86px;transition:left .6s,top .6s}
+
+/* ---------- 5. le programme ---------- */
+.pcard{position:absolute;top:176px;width:300px;height:330px;border-radius:24px;background:#fff;border:4px solid var(--line);box-shadow:0 8px 0 var(--line);
+  padding:18px;transition:transform .16s;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start}
+.pcard:hover{transform:translateY(-8px)}
+.pcard h3{font-size:14px;text-transform:uppercase;letter-spacing:.5px;color:var(--line)}
+.pcard h2{font-size:23px;margin:4px 0 8px}
+.pcard p{font-size:15.5px;line-height:1.4;color:var(--soft)}
+.pcard .row{position:absolute;left:18px;right:18px;bottom:16px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pcard .row span.t{flex-basis:100%;font-weight:700;font-size:15px;color:var(--line);margin-top:8px}
+.pcard.lock{border-color:#b8c1e2;box-shadow:0 8px 0 #b8c1e2;background:#f6f7fc;pointer-events:none}
+.pcard.lock h2,.pcard.lock h3,.pcard.lock .row span.t{color:#98a2c7}
+.pcard.lock .ph{filter:grayscale(1);opacity:.5}
+
+/* ---------- 6. le jeu ---------- */
+#p-z{position:absolute;left:34px;bottom:-12px;width:150px}
+#p-say{left:26px;bottom:238px;width:268px}
+#p-card{position:absolute;left:318px;top:84px;width:722px;height:628px;background:#fff;border:4px solid var(--line);border-radius:28px;
+  box-shadow:0 9px 0 var(--line);padding:20px 26px;display:flex;flex-direction:column}
+#p-top{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:2px dashed #cfd7f6}
+#p-top h2{font-size:23px;line-height:1.1}
+#p-top small{display:block;font-size:14px;font-weight:700;color:var(--c);filter:brightness(.82);text-transform:uppercase;letter-spacing:.5px}
+#p-top .src{margin-left:auto;font-size:13.5px;color:var(--soft);text-align:right;max-width:230px;line-height:1.3}
+#p-body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;padding-top:12px;min-height:0}
+#p-body.lock .hit{pointer-events:none}
+.ask{font-size:19px;font-weight:700;color:var(--line-d)}
+.stmt{font-size:21px;line-height:1.55}
+.stmt .q{display:block;font-weight:700;margin-top:6px}
+.frag{display:inline;padding:3px 6px;border-radius:9px;background:var(--pale);box-shadow:0 0 0 2px #cfd7f6;cursor:pointer;line-height:2.05;transition:background .15s;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone}
+.frag:hover{background:#dfe6ff}
+.frag.x{background:#ffe3ee;box-shadow:0 0 0 2px var(--coral);text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:var(--coral);color:#9aa2c0}
+.frag.wob{background:#fff1c9;box-shadow:0 0 0 3px var(--sun-d)}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 16px;border-radius:16px;background:#fff;border:3px solid #b9c5f5;font-size:19px;
+  transition:transform .12s,border-color .12s}
+.opt:hover{transform:translateX(5px);border-color:var(--line)}
+.opt.sel{border-color:var(--line);background:var(--pale);box-shadow:0 4px 0 var(--line)}
+.opt.no{border-color:var(--coral);background:#fff4f8;opacity:.6;pointer-events:none}
+.opt.yes{border-color:var(--leaf);background:#f1fcf5;box-shadow:0 4px 0 var(--leaf)}
+.opt i{width:22px;height:22px;border-radius:50%;border:3px solid #b9c5f5;flex:none}
+.opt.sel i{border-color:var(--line);background:radial-gradient(var(--line) 45%,#fff 50%)}
+.act{display:flex;align-items:center;gap:12px;justify-content:flex-end}
+.act .hint{margin-right:auto;font-size:15px;color:var(--soft);line-height:1.35}
+.zline{display:flex;align-items:center;gap:12px;padding:9px 14px;border-radius:14px;border:3px solid #cfd7f6;font-size:19px;background:#fafbff;transition:transform .12s}
+.zline:hover{transform:translateX(5px);border-color:var(--line)}
+.zline b{width:28px;height:28px;border-radius:50%;background:var(--pale);display:grid;place-items:center;font-size:15px;flex:none}
+.zline.ok{border-color:#cfd7f6;opacity:.55;pointer-events:none}
+.zline.hitbad{border-color:var(--coral);background:#ffe3ee;box-shadow:0 4px 0 var(--coral)}
+.zhead{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:var(--soft)}
+.slots,.pool{display:grid;gap:8px}
+.slot{display:flex;align-items:center;gap:12px;min-height:50px;padding:6px 14px;border-radius:14px;border:3px dashed #b9c5f5;font-size:18px;color:#98a2c7;width:100%}
+.slot b{width:28px;height:28px;border-radius:50%;background:var(--pale);display:grid;place-items:center;font-size:15px;color:var(--ink);flex:none}
+.slot.full{border-style:solid;border-color:var(--line);background:var(--pale);color:var(--ink);cursor:pointer}
+.slot.bad{border-color:var(--coral);background:#fff4f8}
+.pool{grid-template-columns:1fr 1fr}
+.pc{min-height:50px;padding:6px 12px;border-radius:14px;background:var(--sun);border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);font-size:16.5px;line-height:1.25;
+  display:flex;align-items:center;transition:transform .12s}
+.pc:hover{transform:translateY(-3px)}
+.pc.used{visibility:hidden}
+.num{display:flex;align-items:center;gap:10px}
+.num input{width:170px;height:56px;border-radius:16px;border:3px solid var(--line);font:inherit;font-weight:700;font-size:26px;text-align:center;color:var(--ink);
+  outline:none;box-shadow:inset 0 4px 0 #e3e9ff}
+.num input:focus{background:#f3f6ff}
+.num span{font-size:22px;font-weight:700}
+.fig{display:grid;place-items:center}
+.fig svg{max-width:100%;overflow:visible}
+/* la basse-cour */
+.zoo{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.zoo button{height:96px;border-radius:16px;background:#f5f8ff;border:3px solid #cfd7f6;display:grid;place-items:center;transition:transform .12s}
+.zoo button:hover{transform:translateY(-4px);border-color:var(--line)}
+.zoo button.t{background:#e9f9ef;border-color:var(--leaf)}
+.zoo svg{width:78px;height:74px}
+.count{display:flex;gap:10px;justify-content:center}
+.count .chip.hit2{background:#dff7ea;border-color:var(--leaf);box-shadow:0 4px 0 var(--leaf)}
+/* le carré */
+.magic{display:grid;grid-template-columns:repeat(4,72px);gap:7px;justify-content:center;align-items:center}
+.magic .c{width:72px;height:72px;border-radius:16px;border:3px solid var(--line);background:#fff;font-size:34px;font-weight:700;display:grid;place-items:center}
+.magic .c.g{background:var(--ink);color:#fff;border-color:var(--ink);pointer-events:none}
+.magic .c:not(.g):hover{background:var(--pale)}
+.magic .s{font-size:19px;font-weight:700;color:#98a2c7;text-align:center}
+.magic .s.ok{color:#1c9457}
+.tray{display:flex;gap:8px;justify-content:center}
+.tray button{width:54px;height:54px;border-radius:50%;background:var(--sun);border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);font-weight:700;font-size:24px;display:grid;place-items:center}
+.tray button.sel{transform:translateY(-8px);background:#fff}
+.tray button.used{opacity:.25;pointer-events:none}
+/* la colonne de droite */
+#p-right{position:absolute;right:26px;top:84px;width:278px;display:flex;flex-direction:column;gap:12px}
+.panel{background:rgba(255,255,255,.94);border:3px solid var(--line);border-radius:22px;box-shadow:0 6px 0 var(--line);padding:14px 16px}
+.panel h3{font-size:16px;margin-bottom:8px}
+.panel p{font-size:14.5px;line-height:1.4;color:var(--soft)}
+.rail{list-style:none;display:grid;gap:6px}
+.rail li{display:flex;align-items:center;gap:10px;font-size:15.5px;padding:5px 8px;border-radius:12px;color:#98a2c7}
+.rail li.on{background:var(--pale);color:var(--ink);font-weight:700;box-shadow:0 0 0 2px var(--line)}
+.rail li.ok{color:var(--ink)}
+.rail li:not(.on):not(.ok) .ph{filter:grayscale(1);opacity:.45}
+.rail li.ok::after{content:"✓";margin-left:auto;color:#1c9457;font-weight:700}
+.keyb{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:14px;border:3px solid var(--line);background:#fff;font-size:15.5px;font-weight:700;margin-top:8px;
+  box-shadow:0 4px 0 var(--line)}
+.keyb[disabled]{border-color:#c5cdea;box-shadow:none;color:#98a2c7;pointer-events:none;font-weight:500}
+.keyb.used{background:var(--pale);box-shadow:none}
+.tries{display:flex;gap:8px;align-items:center;font-size:15px;font-weight:700}
+.tries i{width:18px;height:18px;border-radius:50%;border:3px solid var(--line);background:#fff}
+.tries i.u{background:var(--coral);border-color:var(--coral)}
+/* le film de la pensée */
+#p-body.film{justify-content:flex-start}
+.rp{display:grid;gap:9px;overflow:auto;padding-right:4px;flex:1;align-content:start}
+.rs{display:flex;gap:12px;align-items:flex-start;padding:9px 12px;border-radius:14px;background:#fafbff;border:2px solid #e0e6fb;animation:pop .4s backwards}
+.rs.B{background:#f4f5fa;border-style:dashed;border-color:#b8c1e2}
+.rs div{font-size:17.5px;line-height:1.4}
+.rs small{display:block;font-size:13px;font-weight:700;color:var(--c);filter:brightness(.8);text-transform:uppercase;letter-spacing:.4px}
+.rs .m{margin-top:3px;font-size:19px}
+/* la carte gagnée */
+#win{position:absolute;inset:0;background:rgba(233,228,255,.9);z-index:20;display:none;place-items:center}
+#win.on{display:grid}
+#win .box{text-align:center}
+#win h1{font-size:46px;margin-bottom:18px}
+.mcard{width:250px;height:330px;margin:0 auto 20px;border-radius:24px;background:linear-gradient(160deg,#fff,#eef2ff);border:5px solid var(--ink);box-shadow:0 10px 0 var(--ink);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;animation:flip .8s cubic-bezier(.2,1.4,.4,1)}
+@keyframes flip{from{transform:rotateY(180deg) scale(.4);opacity:0}}
+.mcard small{font-size:13.5px;font-weight:700;letter-spacing:1px;color:var(--soft);text-transform:uppercase}
+.mcard b{font-size:25px;line-height:1.15}
+.mcard p{font-size:15.5px;line-height:1.35;color:var(--soft)}
+.mcard .ph{width:74px;height:74px;font-size:38px;border-width:4px}
+.mcard .ph svg{width:44px;height:44px}
+#win .gain{font-size:20px;font-weight:700;margin-bottom:16px}
+.spark{position:absolute;width:12px;height:12px;border-radius:3px;animation:fall 1.4s ease-in forwards;z-index:21}
+@keyframes fall{to{transform:translate(var(--x),520px) rotate(540deg);opacity:0}}
+</style>
+</head>
+<body>
+<div id="proto"><b>Maquette · Le labo des énigmes</b>
+  <button data-go="hub">Le hall</button><button data-go="ecole">Les leçons</button><button data-go="echelle">L'échelle</button>
+  <button data-go="prog">Le programme</button>
+  <span>à voix haute : la leçon S, l'énigme 124, le défi « La salle d'escalade » · le reste est encore en texte</span></div>
+<div id="viewport"><div id="stage">
+
+<svg class="scene" viewBox="0 0 1366 732" preserveAspectRatio="none">
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4e0ff"/><stop offset=".62" stop-color="#fbe9ee"/><stop offset="1" stop-color="#ffe9d6"/></linearGradient></defs>
+  <rect width="1366" height="732" fill="url(#sky)"/>
+  <circle cx="1180" cy="130" r="62" fill="#fff3c9"/><circle cx="1180" cy="130" r="44" fill="#ffe59a"/>
+  <g fill="#fff" opacity=".85"><ellipse cx="220" cy="120" rx="80" ry="22"/><ellipse cx="270" cy="104" rx="50" ry="20"/><ellipse cx="900" cy="86" rx="70" ry="18"/><ellipse cx="1010" cy="236" rx="56" ry="15"/><ellipse cx="520" cy="250" rx="46" ry="13"/></g>
+  <path d="M0 560Q200 470 420 548T860 528T1366 520V732H0Z" fill="#ead9f3"/>
+  <g fill="#dccbee"><rect x="96" y="500" width="34" height="60"/><rect x="134" y="478" width="26" height="82"/><rect x="1100" y="470" width="30" height="70"/><rect x="1134" y="490" width="40" height="50"/><path d="M1090 470l20-22 20 22z"/></g>
+  <path d="M0 620Q260 560 560 612T1366 584V732H0Z" fill="#f4e6ee"/>
+  <path d="M0 676Q340 632 700 668T1366 650V732H0Z" fill="#fdf3ec"/>
+</svg>
+
+<div class="hud">
+  <button class="disc" id="back" title="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5l-7 7 7 7M8 12h11"/></svg></button>
+  <div class="logo"><i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#16203d" stroke-width="2.6" stroke-linecap="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/><path d="M8 15h8"/></svg></i>Le labo des énigmes</div>
+  <span class="sp"></span>
+  <span class="chip" title="Jours de réflexion à la suite"><svg viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 01-12 0c0-3 2-4 2-7 2 1 3 3 3 4 1-3 1-6 1-9z" fill="#ff8a4c" stroke="#16203d" stroke-width="2"/></svg>3 <small>jours de réflexion</small></span>
+  <span class="chip" id="c-cards"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3" fill="#ffd25e" stroke="#16203d" stroke-width="2"/><path d="M9 9h6M9 13h6" stroke="#16203d" stroke-width="2" stroke-linecap="round"/></svg><b id="n-cards">0</b> <small>cartes</small></span>
+  <span class="chip" id="c-pts"><svg viewBox="0 0 24 24"><path d="M12 2l2.6 6.6L21 11l-6.4 2.4L12 20l-2.6-6.6L3 11l6.4-2.4z" fill="#6ff0ff" stroke="#16203d" stroke-width="2" stroke-linejoin="round"/></svg><b id="n-pts">120</b> <small>éclats</small></span>
+  <button class="disc" id="snd" title="Son"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="#ffd25e"/><path d="M17 9a4 4 0 010 6"/></svg></button>
+  <button class="disc" id="full" title="Plein écran"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</div>
+
+<!-- 1. le hall -->
+<section class="screen" id="s-hub">
+  <h1 class="toon pop">Apprends à <span class="bl">réfléchir</span></h1>
+  <p class="lead pop" style="--d:80">Ici, personne ne te donne la réponse. Tu cherches, tu te trompes, tu trouves, avec une méthode&nbsp;:</p>
+  <div class="strip" id="strip"></div>
+  <div id="tiles"></div>
+  <div id="hubz"></div>
+  <div class="grp" style="left:209px;width:296px;--c:#7a6ff0"><b>LES LEÇONS</b></div>
+  <div class="grp" style="left:535px;width:622px;--c:#3b6cf6"><b>LES DÉFIS</b><small>un problème raconté, puis une séance guidée</small></div>
+  <div class="bubble lf" id="hubsay">Une leçon t'apprend un geste de la méthode. Un défi se joue en trois temps&nbsp;:
+    <div class="steps"><span><b>1</b>Je te raconte le problème</span><i>›</i><span><b>2</b>Tu cherches seul</span><i>›</i><span><b>3</b>Sophie te montre comment elle a réfléchi</span></div></div>
+</section>
+
+<!-- 2. l'école SMART -->
+<section class="screen" id="s-ecole">
+  <div class="head"><h1 class="toon">Les leçons de <span class="bl">méthode</span></h1><p>Une leçon par geste de la méthode SMART. Dans cette maquette&nbsp;: le jeu d'entraînement de chaque leçon.</p></div>
+  <div id="doors"></div>
+  <div id="ecz"></div>
+  <div class="bubble lf" id="ecsay">Un mathématicien ne calcule pas tout de suite. Il lit, il traduit, il vise, il relie, il vérifie. Et tout le temps, il observe.</div>
+</section>
+
+<!-- 3. l'échelle -->
+<section class="screen" id="s-echelle">
+  <div class="head"><h1 class="toon">L'échelle des <span class="bl">énigmes</span></h1><p>Chaque énigme n'est qu'un numéro, d'ici ou d'ailleurs. Tu ne sais pas si elle est facile.</p></div>
+  <svg class="scene" viewBox="0 0 1366 732" style="z-index:0">
+    <path d="M560 732L800 300Q880 180 950 300L1010 420L1366 732Z" fill="#d9cdf0" opacity=".7"/>
+    <path d="M838 250Q880 178 918 250L900 262 878 246 858 262Z" fill="#fff"/>
+    <path d="M70 640C200 640 220 560 330 548S480 470 560 440S690 380 730 330S800 250 878 196" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round"/>
+    <path d="M70 640C200 640 220 560 330 548S480 470 560 440S690 380 730 330S800 250 878 196" fill="none" stroke="#b9c5f5" stroke-width="4" stroke-dasharray="3 14" stroke-linecap="round"/>
+    <path d="M878 196v-58" stroke="#16203d" stroke-width="4" stroke-linecap="round"/><path d="M878 138l38 12-38 14z" fill="#e86fa3" stroke="#16203d" stroke-width="3" stroke-linejoin="round"/>
+  </svg>
+  <div id="stones"></div><div id="laz"></div>
+  <div class="side">
+    <h3>Un défi, trois temps</h3>
+    <p><b>1.</b> Zéro te raconte le problème. <b>2.</b> Tu cherches seul&nbsp;: une clé s'ouvre après chaque essai, c'est une question, jamais la réponse. <b>3.</b> La séance guidée de Sophie s'ouvre quand tu as trouvé, ou après <b>trois essais sincères et une journée de réflexion</b>.</p>
+    <hr>
+    <h3>Les énigmes du monde</h3>
+    <p style="font-size:14.5px;color:var(--soft)">Certaines pierres viennent d'ailleurs. Elles sont réécrites pour toi, à la manière du pays.</p>
+    <div id="wslots"></div>
+    <hr>
+    <h3>La ligue de la semaine</h3>
+    <ol><li><b>1</b>Nour<span>212</span></li><li><b>2</b>Gabriel<span>187</span></li><li class="me"><b>3</b>Toi<span id="lg">120</span></li><li><b>4</b>Jade<span>96</span></li></ol>
+  </div>
+</section>
+
+<!-- 5. le programme -->
+<section class="screen" id="s-prog">
+  <div class="head"><h1 class="toon">Les défis du <span class="bl">programme</span></h1><p>Quelques vrais problèmes par chapitre, résolus avec la méthode entière.</p></div>
+  <div id="pcards"></div>
+</section>
+
+<!-- 6. le jeu -->
+<section class="screen" id="s-play">
+  <div class="bubble dn" id="p-say"></div>
+  <div id="p-z"></div>
+  <div id="p-card"><div id="p-top"></div><div id="p-body"></div></div>
+  <div id="p-right"></div>
+</section>
+
+<div id="win"><div class="box"><h1 class="toon" id="w-t"></h1><div class="mcard" id="w-c"></div><p class="gain" id="w-g"></p><button class="btn y" id="w-ok">Continuer</button></div></div>
+</div></div>
+
+<script>
+/* ================= outils ================= */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const ZINK='#16203d', CREAM='#fff';
+const PH={S:{n:'Je lis et je trie',c:'#19a3a8'},M:{n:'Je traduis en maths',c:'#3b6cf6'},A:{n:'Je fixe le but',c:'#f2a93b'},
+  R:{n:'Je relie',c:'#e86fa3'},T:{n:'Je vérifie',c:'#2fbf71'},O:{n:'J’observe',c:'#7a6ff0'},B:{n:'Impasse',c:'#8a93b5'}};
+const EYE='<svg viewBox="0 0 24 24" width="22" height="22"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="12" cy="12" r="3.2" fill="#fff"/></svg>';
+const phl=k=>k==='O'?EYE:k==='B'?'↩':k;
+const ph=(k,sm)=>`<span class="ph ${sm?'sm':''}" style="--c:${PH[k].c}">${phl(k)}</span>`;
+/* maths : KaTeX pour tout symbole ; repli en texte si KaTeX est absent */
+function tx(s){return String(s).replace(/\$([^$]+)\$/g,(_,m)=>{
+  if(window.katex)try{return katex.renderToString(m,{throwOnError:false})}catch(e){}
+  return m.replace(/\\times/g,'×').replace(/\\div/g,'÷').replace(/\\,/g,' ').replace(/[{}\\]/g,'')})}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* son : petites notes de synthèse */
+let AC=null, sndOn=true;
+function note(f,d=.12,t='triangle',w=0,v=.12){if(!sndOn)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+  const o=AC.createOscillator(),g=AC.createGain(),t0=AC.currentTime+w;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);
+  o.connect(g).connect(AC.destination);o.start(t0);o.stop(t0+d)}catch(e){}}
+const S={tap:()=>note(520,.06),sel:()=>note(660,.08),good:()=>{note(660,.12);note(880,.14,'triangle',.1);note(1175,.2,'triangle',.2)},
+  bad:()=>{note(220,.16,'sawtooth',0,.07);note(180,.2,'sawtooth',.1,.07)},win:()=>[523,659,784,1047,1319].forEach((f,i)=>note(f,.22,'triangle',i*.09)),
+  key:()=>{note(990,.1,'sine');note(1320,.16,'sine',.08)},step:()=>note(440,.07,'sine')};
+
+/* Zéro debout */
+const zHead=(cx,cy,look=8)=>`
+  <line x1="${cx-8}" y1="${cy-26}" x2="${cx-12}" y2="${cy-42}" stroke="${ZINK}" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="${cx-12}" cy="${cy-46}" r="6.5" fill="#ffd25e" stroke="${ZINK}" stroke-width="3"/>
+  <rect x="${cx-42}" y="${cy-9}" width="10" height="18" rx="5" fill="#19a3a8" stroke="${ZINK}" stroke-width="3"/>
+  <rect x="${cx+32}" y="${cy-9}" width="10" height="18" rx="5" fill="#19a3a8" stroke="${ZINK}" stroke-width="3"/>
+  <ellipse cx="${cx}" cy="${cy}" rx="36" ry="29" fill="${CREAM}" stroke="${ZINK}" stroke-width="4"/>
+  <path d="M${cx-24} ${cy-16}q10-9 24-9" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="${cx+look}" cy="${cy+2}" rx="25" ry="19" fill="${ZINK}"/>
+  <ellipse class="eye" cx="${cx+look-9}" cy="${cy}" rx="4.6" ry="6.8" fill="#6ff0ff"/>
+  <ellipse class="eye" cx="${cx+look+10}" cy="${cy}" rx="4.6" ry="6.8" fill="#6ff0ff"/>
+  <path d="M${cx+look-7} ${cy+11}q8 6 16 0" fill="none" stroke="#6ff0ff" stroke-width="2.6" stroke-linecap="round"/>`;
+function zw(){const L=(d,c,w)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`;
+  return `<svg class="zw" viewBox="0 0 130 200"><ellipse cx="62" cy="191" rx="42" ry="6" fill="rgba(22,32,61,.16)"/><g class="zwb">
+   ${L('M54 128L50 182',ZINK,12)}${L('M54 128L50 182','#c7cfea',5)}${L('M42 186h18',ZINK,10)}
+   ${L('M70 128L74 182',ZINK,12)}${L('M70 128L74 182',CREAM,5)}${L('M66 186h20',ZINK,10)}${L('M66 186h20','#e86fa3',4)}
+   <g class="arb">${L('M40 92L27 122',ZINK,11)}${L('M40 92L27 122',CREAM,4.5)}<circle cx="26" cy="125" r="7.5" fill="${CREAM}" stroke="${ZINK}" stroke-width="3"/></g>
+   <rect x="37" y="74" width="50" height="56" rx="21" fill="${CREAM}" stroke="${ZINK}" stroke-width="4"/><ellipse cx="62" cy="102" rx="7.5" ry="9.5" fill="none" stroke="#19a3a8" stroke-width="4.5"/>
+   <g class="arf">${L('M86 92L110 76',ZINK,11)}${L('M86 92L110 76',CREAM,4.5)}<circle cx="113" cy="74" r="7.5" fill="${CREAM}" stroke="${ZINK}" stroke-width="3"/></g>
+   ${zHead(62,44,6)}</g></svg>`}
+['#hubz','#ecz','#laz','#p-z'].forEach(s=>$(s).innerHTML=zw());
+function zMood(m){const z=$('#p-z .zw');z.classList.remove('cheer','oops');void z.getBoundingClientRect();if(m)z.classList.add(m)}
+
+/* ================= les figures ================= */
+const FIG={
+ matches(){const m=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#e0a44a" stroke-width="7" stroke-linecap="round"/><circle cx="${x1}" cy="${y1}" r="5.5" fill="#e8553f"/>`;
+   const row=(x,n)=>{let h='',s=46;for(let i=0;i<n;i++){const a=x+i*s;h+=m(a+4,20,a+s-4,20)+m(a+4,66,a+s-4,66)+m(a+s,24,a+s,62)}return h+m(x,24,x,62)
+     +`<text x="${x+n*s/2}" y="100" text-anchor="middle" font-size="17" font-weight="700" fill="#16203d">${n} carré${n>1?'s':''} : ${1+3*n}</text>`};
+   return `<svg viewBox="0 0 520 110" width="520">${row(10,1)}${row(110,2)}${row(260,3)}<text x="462" y="52" font-size="40" font-weight="700" fill="#98a2c7">…</text></svg>`},
+ well(){let t='';for(let i=0;i<=12;i+=3)t+=`<line x1="146" y1="${200-i*14}" x2="158" y2="${200-i*14}" stroke="#16203d" stroke-width="2.5"/><text x="166" y="${205-i*14}" font-size="15" font-weight="700" fill="#16203d">${i} m</text>`;
+   return `<svg viewBox="0 0 300 222" width="250"><rect x="60" y="32" width="86" height="170" fill="#e6ecff" stroke="#16203d" stroke-width="4"/><rect x="46" y="20" width="114" height="14" rx="5" fill="#c9b8a0" stroke="#16203d" stroke-width="3.5"/>
+    <path d="M62 186q41-10 82 0v14H62z" fill="#bfe3f5"/>${t}
+    <g transform="translate(80,164)"><circle cx="18" cy="6" r="13" fill="#f2a93b" stroke="#16203d" stroke-width="3"/><path d="M18 6a6 6 0 106 6" fill="none" stroke="#16203d" stroke-width="2.5"/><path d="M0 20h36q8 0 8-8v-6" fill="none" stroke="#16203d" stroke-width="7" stroke-linecap="round"/><path d="M0 20h36q8 0 8-8v-6" fill="none" stroke="#ffe0b0" stroke-width="3" stroke-linecap="round"/></g>
+    <path d="M104 150v-34m-8 10l8-10 8 10" fill="none" stroke="#2fbf71" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="2" y="120" font-size="15" font-weight="700" fill="#1c9457">jour : +3 m</text>
+    <text x="2" y="146" font-size="15" font-weight="700" fill="#c9447f">nuit : −2 m</text></svg>`},
+ dots(){const sq=(x,n)=>{let h='';for(let i=0;i<n;i++)for(let j=0;j<n;j++)h+=`<circle cx="${x+i*26}" cy="${86-j*26}" r="9" fill="${i===n-1||j===n-1?'#7a6ff0':'#c9c4fb'}" stroke="#16203d" stroke-width="2.5"/>`;
+     return h+`<text x="${x+(n-1)*13}" y="124" text-anchor="middle" font-size="16" font-weight="700" fill="#16203d">étape ${n}</text>`};
+   return `<svg viewBox="0 0 440 132" width="440">${sq(30,1)}${sq(110,2)}${sq(230,3)}<text x="350" y="70" font-size="40" font-weight="700" fill="#98a2c7">…</text></svg>`},
+ bars(){const b=(x,y,c)=>`<rect x="${x}" y="${y}" width="96" height="46" rx="8" fill="${c}" stroke="#16203d" stroke-width="3.5"/><text x="${x+48}" y="${y+30}" text-anchor="middle" font-size="19" font-weight="700" fill="#16203d">?</text>`;
+   return `<svg viewBox="0 0 520 150" width="520"><text x="0" y="40" font-size="19" font-weight="700" fill="#16203d">Inès</text><text x="0" y="110" font-size="19" font-weight="700" fill="#16203d">Hugo</text>
+    ${b(70,10,'#ffd25e')}${b(166,10,'#ffd25e')}${b(262,10,'#ffd25e')}${b(70,80,'#9be3e6')}
+    <path d="M380 12q26 0 26 28v0q0 18 16 18-16 0-16 18v22q0 28-26 28" fill="none" stroke="#16203d" stroke-width="3.5" stroke-linecap="round"/>
+    <text x="434" y="66" font-size="24" font-weight="700" fill="#3b6cf6">48</text><text x="434" y="88" font-size="15" font-weight="700" fill="#5c6689">timbres</text></svg>`}
+};
+const CRANE=`<svg viewBox="0 0 78 74"><path d="M32 52v18M44 52v18" stroke="#16203d" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="38" cy="42" rx="20" ry="13" fill="#fff" stroke="#16203d" stroke-width="3.5"/><path d="M52 36q10-8 6-24" fill="none" stroke="#16203d" stroke-width="8" stroke-linecap="round"/><path d="M52 36q10-8 6-24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="58" cy="10" r="6" fill="#fff" stroke="#16203d" stroke-width="3"/><path d="M54 5q4-4 8 0" stroke="#e8553f" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M64 10l11 3-11 2z" fill="#f2a93b" stroke="#16203d" stroke-width="2"/><path d="M20 40l-12 8 14 2z" fill="#16203d"/></svg>`;
+const TURTLE=`<svg viewBox="0 0 78 74"><path d="M18 56v12M30 58v12M48 58v12M60 56v12" stroke="#16203d" stroke-width="8" stroke-linecap="round"/><path d="M18 56v12M30 58v12M48 58v12M60 56v12" stroke="#9be0b6" stroke-width="3.5" stroke-linecap="round"/><path d="M10 56q0-30 29-30t29 30z" fill="#2fbf71" stroke="#16203d" stroke-width="3.5" stroke-linejoin="round"/><path d="M26 34l6 22M52 34l-6 22M39 27v29" stroke="#16203d" stroke-width="2.2" opacity=".5"/><circle cx="68" cy="46" r="8" fill="#9be0b6" stroke="#16203d" stroke-width="3"/><circle cx="71" cy="44" r="1.8" fill="#16203d"/></svg>`;
+
+/* ================= les activités ================= */
+const ACT={
+ /* ---- l'école SMART ---- */
+ 'ec-S':{zone:'ecole',title:'Le tri',pts:10,card:{k:'S',t:'Trier avant de calculer',d:'Tout ce qui est écrit ne sert pas. La question décide.'},steps:[
+  {type:'strike',ph:'S',say:'Avant de calculer, je trie. Touche ce qui ne sert pas à répondre à la question.',
+   parts:[{t:'Lina achète 3 cahiers à 2,50 € pièce',why:'Le prix des cahiers fait partie de ce qu’elle paie.'},{t:'et 2 stylos à 1,20 € pièce.',why:'Le prix des stylos fait partie de ce qu’elle paie.'},
+     {t:'Elle a 13 ans.',x:1},{t:'La papeterie ferme à 19 h.',x:1},{t:'Elle paie avec un billet de 20 €.',why:'Sans le billet, impossible de savoir ce qu’on lui rend.'}],
+   q:'Combien lui rend-on ?',ok:'Bien trié ! Ni son âge ni l’heure ne changent la monnaie rendue.'},
+  {type:'strike',ph:'S',say:'Plus dur : un nombre peut avoir l’air utile sans l’être. Relis bien la question.',
+   parts:[{t:'Un train part de Lyon à 8 h 15',why:'La question porte sur une durée : il faut l’heure du départ.'},{t:'et arrive à Paris à 10 h 20.',why:'La question porte sur une durée : il faut l’heure d’arrivée.'},
+     {t:'Il transporte 412 voyageurs.',x:1},{t:'Le billet coûte 62 €.',x:1},{t:'Il parcourt 465 km.',x:1}],
+   q:'Combien de temps dure le trajet ?',ok:'Oui ! Même la distance ne sert pas ici : deux heures suffisent pour une durée.'}]},
+ 'ec-M':{zone:'ecole',title:'La traduction',pts:10,card:{k:'M',t:'Traduire mot à mot',d:'Chaque mot de la phrase devient un signe. L’ordre des mots compte.'},steps:[
+  {type:'choice',ph:'M',say:'Une phrase en français, une phrase en maths. Laquelle dit exactement la même chose ?',stem:'« Le triple d’un nombre, augmenté de 5, vaut 26. »',
+   opts:[{t:'$3x + 5 = 26$',ok:1},{t:'$3(x + 5) = 26$',why:'Ici, on ajoute 5 avant de tripler. Relis : qu’est-ce qui est triplé ?'},
+     {t:'$x + 3 + 5 = 26$',why:'« Le triple » n’est pas « plus 3 ». Quelle opération se cache derrière ce mot ?'},{t:'$3x = 26 + 5$',why:'Dans la phrase, de quel côté de « vaut » se trouve le 5 ?'}],
+   ok:'Oui ! On triple d’abord le nombre, puis on ajoute 5.'},
+  {type:'choice',ph:'M',say:'Attention à l’ordre des mots : il se retourne souvent quand on traduit.',stem:'« Sami a 4 ans de moins que le double de l’âge de Zoé. » Zoé a $z$ ans. L’âge de Sami s’écrit…',
+   opts:[{t:'$2z - 4$',ok:1},{t:'$4 - 2z$',why:'« 4 de moins que… » : de quoi enlève-t-on 4 ?'},
+     {t:'$2(z - 4)$',why:'Ici, on enlève 4 avant de doubler. Qu’est-ce qui est doublé dans la phrase ?'},{t:'$2z + 4$',why:'« De moins » : est-ce qu’on ajoute ou est-ce qu’on enlève ?'}],
+   ok:'Oui ! Le double de l’âge de Zoé d’abord, puis 4 de moins.'}]},
+ 'ec-A':{zone:'ecole',title:'La cible',pts:10,card:{k:'A',t:'Découper le but',d:'Un grand but se découpe en petits buts, rangés dans l’ordre.'},steps:[
+  {type:'order',ph:'A',say:'On ne calcule rien. On fixe le but, puis le chemin. Range les étapes de la première à la dernière.',
+   stem:'Un rectangle a un périmètre de 30 cm. Sa longueur est le double de sa largeur. Quelle est son aire ?',
+   items:['Nommer la largeur $x$ : la longueur vaut $2x$','Écrire le périmètre avec $x$','Trouver $x$','Calculer l’aire : longueur × largeur'],
+   ok:'Voilà le plan. Le but était l’aire ; pour l’atteindre, il fallait trois petits buts avant.'}]},
+ 'ec-R':{zone:'ecole',title:'Les jumeaux',pts:10,card:{k:'R',t:'Chercher le jumeau',d:'Un problème nouveau ressemble souvent à un problème déjà résolu.'},steps:[
+  {type:'choice',ph:'R',say:'Deux problèmes peuvent parler de choses différentes et se résoudre pareil. Trouve le jumeau.',
+   stem:'Six amis se retrouvent. Chacun serre la main de tous les autres, une seule fois. Combien de poignées de main ? <b>Quel problème se résout de la même façon ?</b>',
+   opts:[{t:'Un tournoi de 6 équipes : chaque équipe rencontre chaque autre une fois. Combien de matchs ?',ok:1},
+     {t:'6 amis reçoivent chacun 5 bonbons. Combien de bonbons en tout ?',why:'Un bonbon appartient à un seul ami. Une poignée de main, à combien d’amis ?'},
+     {t:'6 amis se rangent en file. Combien de files possibles ?',why:'Dans une file, l’ordre compte. Dans une poignée de main, y a-t-il un premier et un second ?'}],
+   ok:'Oui ! Un match, comme une poignée de main, réunit deux participants et ne se compte qu’une fois.'}]},
+ 'ec-T':{zone:'ecole',title:'Zéro se trompe',pts:15,card:{k:'T',t:'Douter d’une réponse',d:'Une réponse dite avec assurance peut être fausse. Même celle d’un robot.'},steps:[
+  {type:'spot',ph:'T',say:'J’ai trouvé très vite ! Mais j’ai un doute… Touche la première ligne où je me trompe.',
+   stem:'Un blouson coûte 40 €. Il est soldé à −20 %, puis encore à −10 % sur le nouveau prix.',
+   lines:[{t:'−20 % puis −10 %, cela fait −30 %.',bad:1},{t:'30 % de 40 €, c’est 12 €.',why:'Ce calcul est juste : 30 % de 40, c’est bien 12. L’erreur est avant.'},
+     {t:'$40 - 12 = 28$',why:'Cette soustraction est juste. Cherche la première ligne fausse.'},{t:'Le blouson coûte 28 €.',why:'Cette conclusion suit les lignes d’avant. Laquelle a faussé tout le reste ?'}],
+   ok:'Tu m’as eu ! La seconde remise porte sur le nouveau prix, pas sur 40 €. Deux pourcentages qui se suivent ne s’ajoutent pas.'},
+  {type:'number',ph:'T',say:'À toi de me corriger. Quel est le vrai prix du blouson ?',stem:'40 € soldé à −20 %, puis encore à −10 % sur le nouveau prix.',unit:'€',ans:28.8,
+   mis:{28:'C’est mon prix à moi. La seconde remise se calcule sur le prix déjà soldé.',32:'C’est le prix après la première remise. Il reste −10 % à appliquer.',12:'C’est une remise, pas un prix. Et elle est fausse : c’est la mienne.'},
+   ok:'Oui ! 32 € après la première remise, puis 10 % de 32 € en moins.'}]},
+ 'ec-O':{zone:'ecole',title:'J’ai remarqué !',pts:10,card:{k:'O',t:'Regarder avant de compter',d:'Observer une forme évite parfois tout un calcul.'},steps:[
+  {type:'choice',ph:'O',say:'Ne compte pas tout de suite. Regarde. Qu’est-ce que tu remarques ?',fig:'dots',stem:'À chaque étape, on ajoute les points violets.',
+   opts:[{t:'Chaque étape forme un carré plein.',ok:1},{t:'On ajoute 3 points à chaque étape.',why:'De l’étape 1 à l’étape 2, oui. Compte les points ajoutés à l’étape 3.'},
+     {t:'Le nombre de points double à chaque étape.',why:'1, puis 4… Compte les points de l’étape 3 : est-ce le double de 4 ?'}],
+   ok:'Bien vu ! Un carré de côté 1, puis 2, puis 3.'},
+  {type:'number',ph:'O',say:'Sers-toi de ce que tu as remarqué. Pas besoin de dessiner.',fig:'dots',stem:'Combien de points à l’étape 7 ?',unit:'points',ans:49,
+   mis:{14:'Un carré de côté 7 : combien de rangées, et combien de points par rangée ?',21:'Tu as ajouté 3 par étape. Regarde l’étape 3 : en ajoute-t-on 3 ?',28:'Un carré de côté 7 : combien de rangées, et combien de points par rangée ?'},
+   ok:'Oui ! Voir le carré, c’est déjà avoir la formule.'}]},
+
+ /* ---- l'échelle : numéro seul, clés, film de la pensée ---- */
+ 'la-122':{zone:'echelle',num:122,title:'Énigme 122',pts:30,card:{k:'T',t:'Tester sa première idée',d:'La réponse qui vient tout de suite mérite un test avant d’être écrite.'},
+  keys:['Que veut dire exactement « 10 € de plus que le stylo » ?','Choisis un prix pour le stylo et calcule le total. Que remarques-tu quand tu changes ce prix ?','Si le stylo coûte $x$, comment s’écrit le prix du cahier ? Et le total ?'],
+  steps:[{type:'number',say:'Prends ton temps. La réponse qui vient en premier n’est pas toujours la bonne.',
+   stem:'Un cahier et un stylo coûtent ensemble 11 €. Le cahier coûte 10 € de plus que le stylo. Combien coûte le stylo ?',unit:'€',ans:.5,
+   mis:{1:'Teste ta réponse : avec un stylo à 1 €, combien coûte le cahier ? Et les deux ensemble ?',10:'La question porte sur le stylo, le moins cher des deux.'},ok:'Résolue ! Et la réponse rapide, 1 €, était un piège.'}],
+  replay:[{p:'S',t:'Deux informations seulement : le total, 11 €, et l’écart, 10 €.'},
+   {p:'B',t:'Première idée : 1 € et 10 €. Je teste : l’écart vaut 9 €, pas 10 €. Cette réponse rapide est fausse.'},
+   {p:'M',t:'Je nomme le prix du stylo $x$. Le cahier coûte $x + 10$.',m:'$x + (x + 10) = 11$'},
+   {p:'R',t:'Je reconnais un problème « somme et écart » : j’enlève l’écart, il reste deux fois le plus petit.',m:'$2x = 1$'},
+   {p:'T',t:'Stylo : 0,50 €. Cahier : 10,50 €. Total 11 €, écart 10 €. Les deux conditions tiennent.'}]},
+ 'la-123':{zone:'echelle',num:123,title:'Énigme 123',pts:30,card:{k:'O',t:'Chercher ce qui se répète',d:'Quand une figure grandit, on cherche ce que chaque étape ajoute.'},
+  keys:['Que se passe-t-il exactement quand on ajoute un carré au bout de la rangée ?','Regarde 4, 7, 10. De combien augmente-t-on à chaque carré ?','Peux-tu voir la rangée comme une première allumette, puis des paquets tous identiques ?'],
+  steps:[{type:'number',fig:'matches',say:'Regarde bien le dessin avant de multiplier.',
+   stem:'On aligne des carrés collés, faits d’allumettes. Combien d’allumettes pour 20 carrés ?',unit:'allumettes',ans:61,
+   mis:{80:'Regarde deux carrés voisins sur le dessin : ont-ils une allumette en commun ?',60:'Compte les allumettes du tout premier carré.',64:'Le premier carré en a 4. Et chacun des suivants ?'},ok:'Résolue !'}],
+  replay:[{p:'O',t:'4, 7, 10 : chaque nouveau carré ajoute 3 allumettes, pas 4.'},
+   {p:'S',t:'Pourquoi 3 ? Le nouveau carré partage un côté avec son voisin.'},
+   {p:'M',t:'Une allumette de départ, puis 3 par carré.',m:'$1 + 3n$'},
+   {p:'T',t:'Je teste sur un cas connu, 3 carrés.',m:'$1 + 3 \\times 3 = 10$'},
+   {p:'T',t:'La formule tient. Pour 20 carrés :',m:'$1 + 3 \\times 20 = 61$'}]},
+
+ /* ---- les énigmes du monde, sur l'échelle ---- */
+ 'mo-sg':{zone:'echelle',title:'Singapour · Les barres',src:'À Singapour, tous les élèves apprennent à dessiner un problème avec des barres.',pts:20,stamp:'SG',card:{k:'M',t:'Dessiner des barres',d:'Une barre par part : le dessin fait la moitié du travail.'},steps:[
+  {type:'number',ph:'M',fig:'bars',say:'Le dessin dit tout : chaque case vaut la même chose.',stem:'Inès a 3 fois plus de timbres que Hugo. Ensemble, ils ont 48 timbres. Combien vaut une case ?',unit:'timbres',ans:12,
+   mis:{16:'Compte les cases sur le dessin : il n’y en a pas 3 en tout.',24:'Compte les cases sur le dessin : il n’y en a pas 2 en tout.'},ok:'Oui ! 4 cases égales pour 48 timbres.'},
+  {type:'number',ph:'T',fig:'bars',say:'Et maintenant, la question du problème.',stem:'Combien de timbres a Inès ?',unit:'timbres',ans:36,
+   mis:{12:'C’est une case, la part de Hugo. Combien de cases a Inès ?',48:'C’est le total des deux. Combien de cases a Inès ?'},ok:'Oui ! Vérifie : 36 et 12 font bien 48, et 36 est le triple de 12.'}]},
+ 'mo-jp':{zone:'echelle',title:'Japon · Grues et tortues',src:'« Tsurukame-zan » : un classique des écoliers japonais depuis des siècles.',pts:20,stamp:'JP',card:{k:'R',t:'Supposer, puis corriger',d:'On suppose un cas simple, on regarde l’écart, on corrige pas à pas.'},steps:[
+  {type:'zoo',ph:'R',n:10,legs:28,say:'Supposons que ce sont toutes des grues. Touche un animal pour le changer en tortue, et regarde les pattes.',
+   stem:'Dans un jardin, il y a des grues et des tortues : 10 têtes et 28 pattes. Combien de tortues ?',
+   ok:'Oui ! 10 grues font 20 pattes. Il en manque 8, et chaque tortue en ajoute 2.'}]},
+ 'mo-cn':{zone:'echelle',title:'Chine · Le carré de la tortue',src:'Le carré Lo Shu : une énigme née en Chine il y a plus de 2 000 ans.',pts:20,stamp:'CN',card:{k:'O',t:'Commencer par le plus contraint',d:'On remplit d’abord la case qui n’a qu’une seule possibilité.'},steps:[
+  {type:'magic',ph:'O',say:'Choisis un nombre, puis une case. Les sommes s’allument quand elles valent 15.',
+   stem:'Place les nombres de 1 à 9, une fois chacun. Chaque ligne, chaque colonne et chaque diagonale doit faire 15.',
+   ok:'Le carré est complet ! As-tu remarqué quelle case il fallait remplir en premier ?'}]},
+
+ /* ---- le programme : un vrai problème, toute la méthode ---- */
+ 'pr-1':{zone:'prog',title:'La salle d’escalade',src:'3e · Fonctions affines · problème de type brevet',pts:40,card:{k:'A',t:'La méthode entière',d:'Lire, traduire, viser, relier, vérifier : cinq gestes pour un seul problème.'},steps:[
+  {type:'strike',ph:'S',say:'Un vrai problème de brevet. On commence toujours pareil : je lis et je trie.',
+   parts:[{t:'Tarif A : 9 € l’entrée.',why:'C’est l’un des deux tarifs à comparer.'},{t:'Tarif B : un abonnement de 30 €, puis 6 € l’entrée.',why:'C’est l’un des deux tarifs à comparer.'},
+     {t:'Le mur le plus haut mesure 14 m.',x:1},{t:'La salle ouvre à 10 h.',x:1}],
+   q:'À partir de combien d’entrées le tarif B est-il plus avantageux ?',ok:'Bien trié. Il reste deux tarifs et une question.'},
+  {type:'choice',ph:'M',say:'Je traduis. Pour $x$ entrées, comment s’écrivent les deux prix ?',stem:'Tarif A : 9 € l’entrée. Tarif B : 30 € d’abonnement, puis 6 € l’entrée.',
+   opts:[{t:'A : $9x$ &nbsp;et&nbsp; B : $30 + 6x$',ok:1},{t:'A : $9x$ &nbsp;et&nbsp; B : $36x$',why:'Les 30 € se paient-ils à chaque entrée, ou une seule fois ?'},
+     {t:'A : $9 + x$ &nbsp;et&nbsp; B : $30 + 6 + x$',why:'9 € pour chaque entrée : est-ce une addition ou une multiplication ?'},{t:'A : $9x$ &nbsp;et&nbsp; B : $30x + 6$',why:'Qu’est-ce qui se paie une seule fois, et qu’est-ce qui se paie à chaque entrée ?'}],
+   ok:'Oui ! L’abonnement se paie une fois, l’entrée à chaque visite.'},
+  {type:'order',ph:'A',say:'Je fixe le but, puis le chemin. Range le plan.',stem:'But : trouver à partir de combien d’entrées le tarif B coûte moins cher.',
+   items:['Écrire le prix de chaque tarif pour $x$ entrées','Chercher quand les deux prix sont égaux','Tester le nombre d’entrées juste après','Conclure par une phrase'],
+   ok:'Voilà un plan. Maintenant seulement, on calcule.'},
+  {type:'number',ph:'R',say:'Je relie les deux tarifs : quand coûtent-ils exactement pareil ?',stem:'Pour combien d’entrées a-t-on $9x = 30 + 6x$ ?',unit:'entrées',ans:10,
+   mis:{2:'Tu as divisé 30 par 15. Enlève d’abord $6x$ de chaque côté : que reste-t-il à gauche ?',5:'Tu as divisé 30 par 6. Enlève d’abord $6x$ de chaque côté : que reste-t-il à gauche ?'},ok:'Oui ! À 10 entrées, les deux tarifs coûtent 90 €.'},
+  {type:'spot',ph:'T',say:'Je vérifie avec 12 entrées… Bizarre. Touche la ligne où je me trompe.',stem:'Zéro teste les deux tarifs pour 12 entrées.',
+   lines:[{t:'Tarif A : $9 \\times 12 = 108$ €.',why:'Ce calcul est juste. Regarde les lignes suivantes.'},{t:'Tarif B : $30 + 6 \\times 12 = 36 \\times 12 = 432$ €.',bad:1},
+     {t:'$432 > 108$ : l’abonnement n’est jamais avantageux.',why:'Cette conclusion vient d’un nombre faux. D’où sort-il ?'}],
+   ok:'Tu m’as eu ! La multiplication passe avant l’addition : $30 + 72 = 102$ €. Avec 12 entrées, l’abonnement est moins cher.'},
+  {type:'number',ph:'T',say:'Dernière ligne de ta copie : la conclusion.',stem:'À partir de combien d’entrées le tarif B est-il plus avantageux ?',unit:'entrées',ans:11,
+   mis:{10:'Avec 10 entrées, calcule les deux prix. L’un est-il moins cher que l’autre ?',12:'Avec 12 entrées, le tarif B est moins cher, oui. Mais est-ce le premier nombre pour lequel c’est vrai ?'},
+   ok:'Oui ! À partir de 11 entrées, le tarif B est plus avantageux : 96 € contre 99 €.'}]}
+};
+const state={pts:120,done:new Set(),cards:[],stamps:new Set()};
+
+/* ================= les écrans ================= */
+let screen='hub', cur=null;
+function show(id){screen=id;$$('.screen').forEach(s=>s.classList.toggle('active',s.id==='s-'+id));$('#back').style.display=id==='hub'?'none':'grid';
+  $$('#proto button').forEach(b=>b.classList.toggle('on',b.dataset.go===id||(id==='play'&&cur&&b.dataset.go===cur.zone)));
+  ({hub:drawHub,ecole:drawEcole,echelle:drawLadder,prog:drawProg}[id]||(()=>{}))()}
+$('#proto').onclick=e=>{const g=e.target.dataset.go;if(g){S.tap();$('#win').classList.remove('on');show(g)}};
+$('#back').onclick=()=>{S.tap();show(screen==='play'?cur.zone:'hub')};
+$('#snd').onclick=()=>{sndOn=!sndOn;$('#snd').classList.toggle('off',!sndOn);S.tap()};
+$('#full').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
+function hudSync(bump){$('#n-pts').textContent=state.pts;$('#n-cards').textContent=state.cards.length;$('#lg').textContent=state.pts;
+  if(bump)['#c-pts','#c-cards'].forEach(s=>{const c=$(s);c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')})}
+
+/* le hall */
+const TILE={
+ ecole:`<svg viewBox="0 0 296 158"><rect width="296" height="158" fill="#eaf0ff"/><rect x="28" y="50" width="240" height="108" fill="#fff" stroke="#16203d" stroke-width="4"/><path d="M16 52L148 10l132 42z" fill="#ffd25e" stroke="#16203d" stroke-width="4" stroke-linejoin="round"/>
+   ${['S','M','A','R','T'].map((k,i)=>`<path d="M${42+i*44} 158V102a18 18 0 0136 0v56z" fill="${PH[k].c}" stroke="#16203d" stroke-width="3.5"/><text x="${60+i*44}" y="130" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">${k}</text>`).join('')}
+   <circle cx="148" cy="38" r="11" fill="#7a6ff0" stroke="#16203d" stroke-width="3"/><circle cx="148" cy="38" r="4" fill="#fff"/></svg>`,
+ echelle:`<svg viewBox="0 0 296 158"><rect width="296" height="158" fill="#f1ecff"/><path d="M40 158L170 30q20-18 40 0l70 128z" fill="#d9cdf0"/><path d="M170 30q20-18 40 0l-10 14-14-8-14 10z" fill="#fff"/>
+   <path d="M40 140C90 140 96 104 130 100S170 70 190 50" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+   ${[[48,138,'121'],[104,112,'122'],[150,88,'123']].map(([x,y,n],i)=>`<circle cx="${x}" cy="${y}" r="17" fill="${i<2?'#dff7ea':'#ffd25e'}" stroke="${i<2?'#2fbf71':'#3b6cf6'}" stroke-width="3.5"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="13" font-weight="700" fill="#16203d">${n}</text>`).join('')}
+   <path d="M190 50V20" stroke="#16203d" stroke-width="3.5"/><path d="M190 20l22 7-22 8z" fill="#e86fa3" stroke="#16203d" stroke-width="2.5"/><ellipse cx="60" cy="40" rx="34" ry="10" fill="#fff"/><ellipse cx="250" cy="70" rx="26" ry="8" fill="#fff"/></svg>`,
+ prog:`<svg viewBox="0 0 296 158"><rect width="296" height="158" fill="#fff4e3"/><rect x="62" y="22" width="150" height="124" rx="10" fill="#fff" stroke="#16203d" stroke-width="4" transform="rotate(-5 137 84)"/>
+   <g transform="rotate(-5 137 84)" stroke-linecap="round"><path d="M84 52h70" stroke="#3b6cf6" stroke-width="6"/><path d="M84 76h106M84 96h92M84 116h60" stroke="#cfd7f6" stroke-width="6"/><path d="M168 108l10 10 20-24" fill="none" stroke="#2fbf71" stroke-width="7" stroke-linejoin="round"/></g>
+   <g transform="rotate(32 232 80)"><rect x="222" y="26" width="20" height="92" fill="#ffd25e" stroke="#16203d" stroke-width="3.5"/><path d="M222 118l10 20 10-20z" fill="#ffe9c9" stroke="#16203d" stroke-width="3.5" stroke-linejoin="round"/><rect x="222" y="20" width="20" height="12" fill="#e86fa3" stroke="#16203d" stroke-width="3.5"/></g></svg>`,
+ monde:`<svg viewBox="0 0 296 158"><rect width="296" height="158" fill="#e3f4fb"/><circle cx="148" cy="84" r="60" fill="#bfe3f5" stroke="#16203d" stroke-width="4"/><path d="M110 60q24-22 46-4t-4 34-30 4-12-34zM160 104q22-8 30 8t-22 22-8-30z" fill="#f3ecd9" stroke="#16203d" stroke-width="3"/>
+   <ellipse cx="148" cy="84" rx="92" ry="26" fill="none" stroke="#3b6cf6" stroke-width="3.5" stroke-dasharray="3 10" stroke-linecap="round" transform="rotate(-18 148 84)"/>
+   <g transform="translate(232 44) rotate(20)"><path d="M0 0l26 8-26 8 6-8z" fill="#e86fa3" stroke="#16203d" stroke-width="3" stroke-linejoin="round"/></g>
+   <circle cx="50" cy="120" r="20" fill="#fff" stroke="#e86fa3" stroke-width="3.5"/><circle cx="50" cy="120" r="14" fill="none" stroke="#e86fa3" stroke-width="2" stroke-dasharray="3 4"/></svg>`};
+function count(z){const ids=Object.keys(ACT).filter(k=>ACT[k].zone===z),x=z==='echelle'?1:0;return ids.filter(k=>state.done.has(k)).length+' / '+(ids.length+x)}
+function drawHub(){
+  $('#strip').innerHTML=['S','M','A','R','T','O'].map((k,i)=>(i?'<i>›</i>':'')+`<span>${ph(k,1)}${PH[k].n}</span>`).join('');
+  const T=[['ecole','Les leçons de méthode','Six leçons : une pour chaque geste de la méthode SMART.'],['echelle','L’échelle des énigmes','Des énigmes numérotées, d’ici et d’ailleurs. Toujours plus haut.'],
+    ['prog','Les défis du programme','De vrais problèmes de tes chapitres, avec toute la méthode.']];
+  $('#tiles').innerHTML=T.map(([id,t,d],i)=>`<button class="tile pop" style="left:${209+i*326}px;--d:${200+i*90}" data-go="${id}">${TILE[id]}<h2>${t}</h2><p>${d}</p><span class="n">${count(id)}</span><span class="go">Entrer ›</span></button>`).join('');
+  $('#tiles').onclick=e=>{const b=e.target.closest('.tile');if(b){S.sel();show(b.dataset.go)}}}
+
+/* l'école */
+function drawEcole(){const D=[['S','ec-S','Lis tout l’exercice avant de commencer : ses questions sont liées.'],['M','ec-M','Du français vers les maths, sans perdre un mot.'],['A','ec-A','Découpe le but en petits buts, dans l’ordre.'],
+   ['R','ec-R','Retrouve le problème déjà connu qui se cache dessous.'],['T','ec-T','Zéro va vite. Trop vite. Trouve son erreur.'],['O','ec-O','Regarde la figure avant de sortir la calculatrice.']];
+  $('#doors').innerHTML=D.map(([k,id,d],i)=>`<button class="door pop ${state.done.has(id)?'done':''}" style="left:${40+i*216}px;--c:${PH[k].c};--d:${i*70}" data-id="${id}">
+    <span class="top"><b>${k==='O'?EYE.replace('width="22" height="22"','width="110" height="110"'):k}</b></span>
+    <h3>${k==='S'?'Scan · j’analyse':PH[k].n}</h3><h2>${k==='S'?'Lis tout d’abord':ACT[id].title}</h2><p>${d}</p><span class="st"${k==='S'?' style="background:#ffd25e;color:#16203d"':''}>${k==='S'?'🔊 La leçon ›':state.done.has(id)?'✓ Réussi · rejouer':'S’entraîner ›'}</span></button>`).join('');
+  $('#doors').onclick=e=>{const b=e.target.closest('.door');if(b){S.sel();if(b.dataset.id==='ec-S'){location.href='labo-lecon-scan.html';return}play(b.dataset.id)}}}
+
+/* l'échelle */
+/* Les pierres de l'échelle, dans l'ordre de la montée : [numéro, état, activité, pays]. Une énigme du monde porte le sceau de son pays. */
+const STONES=[[120,'done'],[121,'done'],[122,'','la-122'],[123,'','la-123'],[124,'voice'],[125,'','mo-sg',['SG','Singapour','#e86fa3']],[126,'','mo-jp',['JP','Japon','#19a3a8']],[127,'','mo-cn',['CN','Chine','#f2a93b']],[128,'top']];
+const WORLD=STONES.filter(s=>s[3]);
+function drawLadder(){let zx=0,zy=0,first=true;
+  const path=document.querySelector('#s-echelle svg.scene path[stroke="#fff"]'),len=path.getTotalLength(),a=len*.07,b=len*.94;
+  $('#stones').innerHTML=STONES.map(([n,c,id,w],i)=>{const pt=path.getPointAtLength(a+(b-a)*i/(STONES.length-1)),x=Math.round(pt.x),y=Math.round(pt.y);let cls=c||'';
+    if(id){cls=state.done.has(id)?'done':'open';if(cls==='open'&&first){zx=x;zy=y;first=false}}
+    if(c==='top')cls='top lock';if(c==='voice')cls='open voice';
+    return `<button class="stone ${cls} ${w?'world':''}" style="left:${x}px;top:${y}px" ${id?`data-id="${id}"`:''} ${c==='voice'?'data-href="labo-defi-escargot.html"':''}>${n}${w?`<i class="seal" style="background:${w[2]}">${w[0]}</i><small>énigme du monde · ${w[1]}</small>`:''}${c==='top'?'<small>Sommet</small>':c==='voice'?'<small>raconté et guidé à voix haute</small>':''}</button>`}).join('');
+  if(first){zx=742;zy=318}
+  $('#laz').style.cssText=`left:${zx-112}px;top:${zy-128}px`;
+  $('#wslots').innerHTML=WORLD.map(([n,c,id,w])=>`<i class="${state.done.has(id)?'on':''}" style="--c:${w[2]}">${w[0]}</i>`).join('')+'<i>KR</i><i>RU</i><i>US</i>';
+  $('#stones').onclick=e=>{const b=e.target.closest('.stone');if(!b)return;if(b.dataset.href){location.href=b.dataset.href;return}if(b.dataset.id){S.sel();play(b.dataset.id)}}}
+
+/* des pictogrammes */
+const ICON={book:'<svg viewBox="0 0 40 40"><rect x="8" y="7" width="24" height="28" rx="4" fill="#ffd25e" stroke="#16203d" stroke-width="3"/><path d="M14 16h12M14 22h12" stroke="#16203d" stroke-width="3" stroke-linecap="round"/></svg>',
+ bars:'<svg viewBox="0 0 40 40"><rect x="5" y="9" width="30" height="9" rx="2" fill="#ffd25e" stroke="#16203d" stroke-width="2.6"/><rect x="5" y="23" width="12" height="9" rx="2" fill="#9be3e6" stroke="#16203d" stroke-width="2.6"/></svg>',
+ grid:'<svg viewBox="0 0 40 40"><rect x="6" y="6" width="28" height="28" rx="4" fill="#fff" stroke="#16203d" stroke-width="3"/><path d="M15.5 6v28M24.5 6v28M6 15.5h28M6 24.5h28" stroke="#16203d" stroke-width="2.4"/></svg>',
+ crane:CRANE,
+ lock:'<svg viewBox="0 0 40 40"><rect x="9" y="18" width="22" height="16" rx="4" fill="#dfe4f5" stroke="#98a2c7" stroke-width="3"/><path d="M14 18v-5a6 6 0 0112 0v5" fill="none" stroke="#98a2c7" stroke-width="3"/></svg>'};
+/* le programme */
+function drawProg(){const P=[['pr-1','3e · Fonctions affines','La salle d’escalade','Deux tarifs, un abonnement. À partir de combien d’entrées vaut-il le coup ?'],
+   ['','3e · Théorème de Thalès','L’ombre du phare','Mesurer une hauteur impossible à atteindre, avec une ombre et un bâton.'],
+   ['','3e · Probabilités','La roue de la kermesse','Le jeu est-il équitable ? Une affiche promet trop.'],['','4e · Proportionnalité','La recette pour 14','Adapter une recette quand rien ne tombe juste.']];
+  $('#pcards').innerHTML=P.map(([id,ch,t,d],i)=>`<button class="pcard pop ${id?'':'lock'}" style="left:${46+i*322}px;--d:${i*80}" data-id="${id}"><h3>${ch}</h3><h2>${t}</h2><p>${d}</p>
+    <span class="row">${[...'SMART'].map(k=>ph(k,1)).join('')}<span class="t">${id==='pr-1'?'🔊 Raconté et guidé ›':id?(state.done.has(id)?'✓ Résolu · rejouer':'Résoudre ›'):'Non jouable dans la maquette'}</span></span></button>`).join('');
+  $('#pcards').onclick=e=>{const b=e.target.closest('.pcard');if(b&&b.dataset.id){S.sel();if(b.dataset.id==='pr-1'){location.href='labo-defi-escalade.html';return}play(b.dataset.id)}}}
+
+/* ================= le moteur de jeu ================= */
+let si=0, tries=0, keysUsed=0;
+const B=$('#p-body');
+function say(t,mood){const b=$('#p-say');b.className='bubble dn '+(mood||'');b.innerHTML=(mood==='good'?'<b class="tag">Bonne réponse</b>':mood==='bad'?'<b class="tag">Pas encore</b>':'')+tx(t);
+  zMood(mood==='good'?'cheer':mood==='bad'?'oops':'')}
+function play(id){cur=ACT[id];cur.id=id;cur.failed=0;si=0;tries=0;keysUsed=0;show('play');renderStep()}
+function drawTop(){const s=cur.steps[si];
+  $('#p-top').innerHTML=(s.ph?ph(s.ph):`<span class="ph" style="--c:#16203d">?</span>`)+`<div style="--c:${s.ph?PH[s.ph].c:'#5c6689'}"><small>${s.ph?PH[s.ph].n:'À toi de chercher'}</small><h2>${cur.title}</h2></div>`+(cur.src?`<span class="src">${cur.src}</span>`:'')}
+function right(){const R=$('#p-right');
+  if(cur.keys){R.innerHTML=`<div class="panel"><h3>Tes essais</h3><div class="tries">${[0,1,2].map(i=>`<i class="${i<tries?'u':''}"></i>`).join('')}<span>${tries} / 3</span></div>
+     <p style="margin-top:8px">Après trois essais sincères, le raisonnement s'ouvre le lendemain.</p></div>
+    <div class="panel"><h3>Les trois clés</h3><p>Une clé s'ouvre après chaque essai. C'est une question, pas une réponse.</p>
+     ${['S','O','R'].map((k,i)=>{const can=i<tries&&i<=keysUsed;return `<button class="keyb ${i<keysUsed?'used':''}" data-k="${i}" ${can?'':'disabled'}>${ph(k,1)}${i<keysUsed?'Relire la clé '+(i+1):can?'Ouvrir la clé · −5 éclats':'S’ouvre après l’essai '+(i+1)}</button>`}).join('')}</div>`;
+    R.onclick=e=>{const b=e.target.closest('.keyb');if(!b)return;const i=+b.dataset.k;if(i===keysUsed){keysUsed++;state.pts=Math.max(0,state.pts-5);hudSync()}
+      S.key();say('<b>Clé '+(i+1)+'.</b> '+cur.keys[i]);right()}}
+  else{R.onclick=null;R.innerHTML=`<div class="panel"><h3>${cur.steps.length>1?'Le chemin':'Le geste entraîné'}</h3><ul class="rail">${cur.steps.map((s,i)=>{const same=cur.steps.filter(x=>x.ph===s.ph).length,nth=cur.steps.slice(0,i+1).filter(x=>x.ph===s.ph).length;return `<li class="${i<si?'ok':i===si?'on':''}">${ph(s.ph,1)}${PH[s.ph].n}${same>1?' · '+nth:''}</li>`}).join('')}</ul></div>
+    <div class="panel"><p><b style="color:var(--ink)">Ici, pas de chrono.</b><br>Une erreur ne coûte rien : elle te donne un indice, jamais la réponse.</p></div>`}}
+function figure(s){return s.fig?`<div class="fig">${FIG[s.fig]()}</div>`:''}
+function nextBtn(){B.classList.add('lock');const last=si===cur.steps.length-1;
+  B.insertAdjacentHTML('beforeend',`<div class="act pop"><button class="btn y" id="nx">${last?(cur.replay?'Voir le raisonnement du mathématicien':'Terminer'):'Continuer'} ›</button></div>`);
+  $('#nx').onclick=()=>{S.tap();if(!last){si++;renderStep()}else cur.replay?replay():win()}}
+function good(s){S.good();say(s.ok,'good');nextBtn()}
+function bad(msg){S.bad();say(msg,'bad');if(cur.keys){tries++;right();if(tries>=3)tomorrow()}}
+function tomorrow(){B.classList.add('lock');B.onclick=null;const a=$('#p-body .act');if(a)a.remove();
+  B.insertAdjacentHTML('beforeend',`<div class="act pop"><span class="hint">Trois essais sincères. Laisse l'énigme reposer : le raisonnement s'ouvre demain.</span><button class="btn" id="tm">(maquette) Passer à demain ›</button></div>`);
+  say('Tu as vraiment cherché. Dors dessus : beaucoup d’énigmes se résolvent le lendemain matin.');$('#tm').onclick=()=>{cur.failed=1;replay()}}
+function renderStep(){const s=cur.steps[si];B.className='';B.onclick=null;drawTop();right();say(s.say);TYPES[s.type](s)}
+
+const TYPES={
+ strike(s){const P=s.parts.map((p,i)=>({...p,i}));
+   B.innerHTML=`<p class="ask">Touche les informations qui ne servent pas.</p><p class="stmt">${P.map(p=>`<span class="frag hit" data-i="${p.i}">${tx(p.t)}</span>`).join(' ')}<span class="q">${tx(s.q)}</span></p>
+     <div class="act"><span class="hint">Touche de nouveau une information pour la garder.</span><button class="btn y hit" id="ok">Valider</button></div>`;
+   B.onclick=e=>{const f=e.target.closest('.frag');if(f){f.classList.toggle('x');f.classList.remove('wob');S.tap();return}
+     if(e.target.id!=='ok')return;const F=$$('.frag'),X=F.map(f=>f.classList.contains('x'));
+     const wrong=P.find(p=>X[p.i]&&!p.x);if(wrong){const f=F[wrong.i];f.classList.remove('x');f.classList.add('wob');return bad('« '+wrong.t+' » doit rester. '+wrong.why)}
+     const left=P.filter(p=>p.x&&!X[p.i]).length;
+     if(left)return bad(X.some(v=>v)?'Il reste '+(left>1?left+' informations qui ne servent':'une information qui ne sert')+' pas à répondre. Relis la question, puis chaque phrase.':'Relis la question. Puis, pour chaque phrase, demande-toi : en ai-je besoin pour répondre ?');
+     B.onclick=null;$('#ok').parentNode.remove();good(s)}},
+ choice(s){const O=shuffle(s.opts);let sel=-1;
+   B.innerHTML=figure(s)+`<p class="stmt">${tx(s.stem)}</p><div class="opts">${O.map((o,i)=>`<button class="opt hit" data-i="${i}"><i></i><span>${tx(o.t)}</span></button>`).join('')}</div>
+     <div class="act"><button class="btn y hit" id="ok" disabled>Valider</button></div>`;
+   B.onclick=e=>{const b=e.target.closest('.opt');if(b){sel=+b.dataset.i;$$('.opt').forEach(o=>o.classList.toggle('sel',o===b));$('#ok').disabled=false;S.tap();return}
+     if(e.target.id!=='ok'||sel<0)return;const o=O[sel],el=$$('.opt')[sel];
+     if(!o.ok){el.classList.remove('sel');el.classList.add('no');sel=-1;$('#ok').disabled=true;return bad(o.why)}
+     el.classList.add('yes');B.onclick=null;$('#ok').parentNode.remove();good(s)}},
+ order(s){const pool=shuffle(s.items.map((t,i)=>({t,i})));let seq=[];
+   const draw=badK=>{B.innerHTML=`<p class="stmt" style="font-size:19px">${tx(s.stem)}</p><div class="slots">${s.items.map((_,k)=>seq[k]!=null?`<button class="slot full hit ${k===badK?'bad':''}" data-k="${k}"><b>${k+1}</b><span>${tx(s.items[seq[k]])}</span></button>`:`<div class="slot"><b>${k+1}</b>…</div>`).join('')}</div>
+      <div class="pool">${pool.map(p=>`<button class="pc hit ${seq.includes(p.i)?'used':''}" data-i="${p.i}"><span>${tx(p.t)}</span></button>`).join('')}</div>
+      <div class="act"><span class="hint">Touche une étape pour la poser. Touche-la de nouveau pour la reprendre.</span><button class="btn y hit" id="ok" ${seq.length<s.items.length?'disabled':''}>Valider</button></div>`};
+   draw();
+   B.onclick=e=>{const p=e.target.closest('.pc'),sl=e.target.closest('.slot.full');
+     if(p){seq.push(+p.dataset.i);S.tap();return draw()}
+     if(sl){seq.splice(+sl.dataset.k,1);S.tap();return draw()}
+     if(e.target.id!=='ok')return;const k=seq.findIndex((v,i)=>v!==i);
+     if(k>=0){draw(k);return bad('L’étape n° '+(k+1)+' n’est pas à sa place. Demande-toi : de quoi a-t-on besoin avant de pouvoir la faire ?')}
+     B.onclick=null;$('#ok').parentNode.remove();good(s)}},
+ spot(s){B.innerHTML=`<p class="stmt" style="font-size:19px">${tx(s.stem)}</p><p class="zhead">${ph('T',1)} Le raisonnement de Zéro</p><div class="opts">${s.lines.map((l,i)=>`<button class="zline hit" data-i="${i}"><b>${i+1}</b><span>${tx(l.t)}</span></button>`).join('')}</div>`;
+   B.onclick=e=>{const b=e.target.closest('.zline');if(!b)return;const l=s.lines[+b.dataset.i];
+     if(!l.bad){b.classList.add('ok');return bad(l.why)}
+     b.classList.add('hitbad');B.onclick=null;good(s)}},
+ number(s){B.innerHTML=figure(s)+`<p class="stmt">${tx(s.stem)}</p><div class="act" style="justify-content:center"><label class="num"><input class="hit" id="in" inputmode="decimal" autocomplete="off" placeholder="?"><span>${s.unit||''}</span></label><button class="btn y hit" id="ok">Valider</button></div>`;
+   const inp=$('#in');setTimeout(()=>inp.focus(),50);
+   const go=()=>{const raw=inp.value.trim().replace(/\s/g,'').replace(',','.');if(raw===''||isNaN(raw)){say('Écris ta réponse avec des chiffres, puis valide.');return}
+     const v=parseFloat(raw);if(Math.abs(v-s.ans)<1e-9){inp.disabled=true;$('#ok').remove();B.onclick=null;inp.onkeydown=null;return good(s)}
+     bad((s.mis&&s.mis[String(v)])||'Teste ta réponse dans l’énoncé : respecte-t-elle tout ce qui est écrit ?');if(!B.classList.contains('lock'))inp.select()};
+   B.onclick=e=>{if(e.target.id==='ok')go()};inp.onkeydown=e=>{if(e.key==='Enter')go();else S.tap()}},
+ zoo(s){const A=Array(s.n).fill(0);
+   const draw=()=>{const t=A.filter(v=>v).length,legs=2*s.n+2*t;
+     B.innerHTML=`<p class="stmt" style="font-size:19px">${tx(s.stem)}</p><div class="zoo">${A.map((v,i)=>`<button class="hit ${v?'t':''}" data-i="${i}">${v?TURTLE:CRANE}</button>`).join('')}</div>
+      <div class="count"><span class="chip">${s.n} têtes</span><span class="chip ${legs===s.legs?'hit2':''}">${legs} pattes <small>sur ${s.legs}</small></span><span class="chip">${t} tortue${t>1?'s':''}</span></div>
+      <div class="act"><span class="hint">Une grue a 2 pattes, une tortue en a 4.</span><button class="btn y hit" id="ok">Valider</button></div>`;return legs};
+   draw();
+   B.onclick=e=>{const b=e.target.closest('.zoo button');if(b){A[+b.dataset.i]^=1;const l=draw();note(380+(l-20)*35,.09);return}
+     if(e.target.id!=='ok')return;const legs=2*s.n+2*A.filter(v=>v).length;
+     if(legs<s.legs)return bad('Il y a '+legs+' pattes, il en faut '+s.legs+'. Que change une tortue de plus ?');
+     if(legs>s.legs)return bad('Il y a '+legs+' pattes, c’est trop. Que change une tortue de moins ?');
+     B.onclick=null;$('#ok').parentNode.remove();good(s)}},
+ magic(s){const G=[4,0,2,0,0,0,8,0,0],fix=G.map(v=>!!v);let pick=0;
+   const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+   const sum=l=>l.every(i=>G[i])?l.reduce((a,i)=>a+G[i],0):null;
+   const sc=l=>{const v=sum(l);return `<span class="s ${v===15?'ok':''}">${v==null?'·':v}</span>`};
+   const draw=()=>{let h='<span></span><span></span><span></span>'+sc(lines[7]);for(let r=0;r<3;r++){for(let c=0;c<3;c++){const i=r*3+c;h+=`<button class="c hit ${fix[i]?'g':''}" data-i="${i}">${G[i]||''}</button>`}h+=sc(lines[r])}
+     h+=sc(lines[3])+sc(lines[4])+sc(lines[5])+sc(lines[6]);
+     B.innerHTML=`<p class="stmt" style="font-size:19px">${tx(s.stem)}</p><div class="magic">${h}</div>
+       <div class="tray">${[1,2,3,4,5,6,7,8,9].filter(n=>!fix.some((f,i)=>f&&G[i]===n)).map(n=>`<button class="hit ${pick===n?'sel':''} ${G.includes(n)?'used':''}" data-n="${n}">${n}</button>`).join('')}</div>
+       <div class="act"><span class="hint">Autour du carré : la somme de chaque ligne, de chaque colonne, et des deux diagonales dans les coins. Touche une case remplie pour la vider.</span></div>`};
+   draw();
+   B.onclick=e=>{const t=e.target.closest('.tray button'),c=e.target.closest('.c');
+     if(t){pick=+t.dataset.n;S.tap();return draw()}
+     if(!c)return;const i=+c.dataset.i;if(fix[i])return;
+     if(G[i]){G[i]=0;S.tap();return draw()}
+     if(!pick){say('Choisis d’abord un nombre dans la rangée du bas.');return}
+     G[i]=pick;pick=0;draw();note(500+lines.filter(l=>sum(l)===15).length*60,.1);
+     if(G.every(v=>v)){if(lines.every(l=>sum(l)===15)){B.onclick=null;$('.tray').remove();$('#p-body .act').remove();good(s)}
+       else bad('Le carré est plein, mais une somme ne vaut pas 15. Regarde les sommes grises et vide une case.')}}}
+};
+
+/* le film de la pensée (après une énigme de l'échelle) */
+function replay(){let k=0;const R=cur.replay;B.className='film';B.onclick=null;
+  $('#p-right').innerHTML=`<div class="panel"><h3>Le film de la pensée</h3><p>Voici comment un mathématicien a cherché. Les impasses sont montrées aussi : se tromper fait partie du chemin.</p></div>
+    <div class="panel"><ul class="rail">${['S','M','A','R','T','O','B'].map(p=>`<li class="ok" style="padding:2px 8px">${ph(p,1)}${PH[p].n}</li>`).join('')}</ul></div>`;
+  $('#p-right .rail').querySelectorAll('li').forEach(l=>l.classList.remove('ok'));$$('#p-right .rail li').forEach(l=>l.style.color='var(--ink)');$$('#p-right .rail .ph').forEach(p=>p.style.cssText+=';filter:none;opacity:1');
+  $('#p-top').innerHTML=`<span class="ph" style="--c:#16203d">▶</span><div style="--c:#5c6689"><small>Le raisonnement du mathématicien</small><h2>${cur.title}</h2></div>`;
+  B.innerHTML=`<div class="rp" id="rp"></div><div class="act"><span class="hint" id="rh"></span><button class="btn y" id="rn">Suite ›</button></div>`;
+  say(cur.failed?'Regarde chaque pas, et repère celui qui t’a manqué.':'Tu l’as trouvée. Compare maintenant ta méthode à celle-ci.');
+  const add=()=>{const r=R[k++];$('#rp').insertAdjacentHTML('beforeend',`<div class="rs ${r.p}" style="--c:${PH[r.p].c}">${ph(r.p,1)}<div><small>${PH[r.p].n}</small>${tx(r.t)}${r.m?`<div class="m">${tx(r.m)}</div>`:''}</div></div>`);
+    $('#rp').scrollTop=1e4;S.step();$('#rh').textContent='Pas '+k+' sur '+R.length;if(k===R.length)$('#rn').textContent=cur.failed?'Retour à l’échelle ›':'Terminer ›'};
+  add();$('#rn').onclick=()=>{if(k<R.length)return add();if(cur.failed){cur.failed=0;show('echelle')}else win()}}
+
+/* la carte gagnée */
+function win(){const first=!state.done.has(cur.id),gain=first?cur.pts:5;state.done.add(cur.id);state.pts+=gain;
+  if(first&&cur.card)state.cards.push(cur.card);if(cur.stamp)state.stamps.add(cur.stamp);
+  const c=cur.card;$('#w-t').innerHTML=first?'Carte <span class="bl">gagnée</span> !':'Encore <span class="bl">réussi</span> !';
+  $('#w-c').innerHTML=`${ph(c.k)}<small>Outil du mathématicien</small><b>${c.t}</b><p>${c.d}</p>`;
+  $('#w-g').textContent='+ '+gain+' éclats'+(cur.stamp&&first?' · un tampon dans ton passeport':'')+(keysUsed?' · résolue avec '+keysUsed+' clé'+(keysUsed>1?'s':''):'');
+  $('#win').classList.add('on');S.win();hudSync(1);
+  const cols=['#ffd25e','#e86fa3','#19a3a8','#3b6cf6','#2fbf71','#7a6ff0'];
+  for(let i=0;i<34;i++){const d=document.createElement('i');d.className='spark';d.style.cssText=`left:${683+(Math.random()-.5)*300}px;top:${150+Math.random()*60}px;background:${cols[i%6]};--x:${(Math.random()-.5)*700}px;animation-delay:${Math.random()*.3}s`;
+    $('#stage').appendChild(d);setTimeout(()=>d.remove(),1900)}}
+$('#w-ok').onclick=()=>{$('#win').classList.remove('on');S.tap();show(cur.zone)};
+
+/* ================= mise à l'échelle ================= */
+function fit(){const v=$('#viewport'),k=Math.min(v.clientWidth/1366,v.clientHeight/732);
+  $('#stage').style.transform=`translate(${(v.clientWidth-1366*k)/2}px,${(v.clientHeight-732*k)/2}px) scale(${k})`}
+addEventListener('resize',fit);fit();hudSync();show({'#echelle':'echelle','#lecons':'ecole','#programme':'prog'}[location.hash]||'hub');
+</script>
+</body>
+</html>

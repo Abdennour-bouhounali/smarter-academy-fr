@@ -203,12 +203,18 @@ const TeacherChallengeDisplay = lazy(() => import('./pages/teacher/ChallengeDisp
 // « Madar » : le jeu (plein écran, hors des coquilles) et son écran du tableau.
 const MadarPage = lazy(() => import('./pages/student/madar/MadarPage'));
 // « Le labo des énigmes » (THINKING_LAB.md) : trois lots paresseux, sous RequireLargeScreen.
+const ThinkingHallPage = lazy(() => import('./pages/student/thinking/ThinkingHallPage'));
 const ThinkingLadderPage = lazy(() => import('./pages/student/thinking/ThinkingLadderPage'));
+const ThinkingLadderLevelPage = lazy(() => import('./pages/student/thinking/ThinkingLadderLevelPage'));
+const ThinkingLessonsPage = lazy(() => import('./pages/student/thinking/ThinkingLessonsPage'));
+const ThinkingLessonPage = lazy(() => import('./pages/student/thinking/ThinkingLessonPage'));
+const ThinkingProgrammePage = lazy(() => import('./pages/student/thinking/ThinkingProgrammePage'));
 const ThinkingChallengePage = lazy(() => import('./pages/student/thinking/ThinkingChallengePage'));
 const ThinkingNumberPage = lazy(() => import('./pages/student/thinking/ThinkingNumberPage'));
 // … et son « Aperçu du professeur » (lecture seule, /enseignant/enigmes).
 const TeacherThinkingListPage = lazy(() => import('./pages/teacher/thinking/TeacherThinkingListPage'));
 const TeacherThinkingChallengePage = lazy(() => import('./pages/teacher/thinking/TeacherThinkingChallengePage'));
+const TeacherThinkingLessonPage = lazy(() => import('./pages/teacher/thinking/TeacherThinkingLessonPage'));
 const GamesHub = lazy(() => import('./pages/student/madar/GamesHub'));
 const GameSpaceFrame = lazy(() => import('./components/student/GameSpaceFrame'));
 const TrainHome = lazy(() => import('./pages/student/TrainHome'));
@@ -455,7 +461,12 @@ function AppRoutes() {
             {/* « Le labo des énigmes » : l'échelle, un défi (par son id stable), un numéro (« Défi 318 »).
               Le serveur juge, compte et ouvre la porte ; ces pages ne font qu'afficher. */}
             <Route element={<FeatureOutlet feature="thinkingLab" home="/espace" />}>
-              <Route path="enigmes" element={<ThinkingLadderPage />} />
+              <Route path="enigmes" element={<ThinkingHallPage />} />
+              <Route path="enigmes/echelle" element={<ThinkingLadderPage />} />
+              <Route path="enigmes/echelle/niveau/:level" element={<ThinkingLadderLevelPage />} />
+              <Route path="enigmes/methode" element={<ThinkingLessonsPage />} />
+              <Route path="enigmes/methode/:lessonId" element={<ThinkingLessonPage />} />
+              <Route path="enigmes/programme" element={<ThinkingProgrammePage />} />
               <Route path="enigmes/n/:number" element={<ThinkingNumberPage />} />
               <Route path="enigmes/:challengeId" element={<ThinkingChallengePage />} />
             </Route>
@@ -571,6 +582,7 @@ function AppRoutes() {
           <Route element={<RequireLargeScreen />}>
             <Route element={<FeatureOutlet feature="thinkingLab" home="/enseignant" />}>
               <Route path="enigmes" element={<TeacherThinkingListPage />} />
+              <Route path="enigmes/methode/:lessonId" element={<TeacherThinkingLessonPage />} />
               <Route path="enigmes/:challengeId" element={<TeacherThinkingChallengePage />} />
             </Route>
           </Route>

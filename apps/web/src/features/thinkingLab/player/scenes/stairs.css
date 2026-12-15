@@ -1,0 +1,32 @@
+/* THE SCENE FAMILY « stairs » (scenes/stairs.jsx): the school play's decor, a staircase of cubes and its pink twin.
+   Every class starts with `tlp-st-`; the shared pieces (.tlp-card, .tlp-btn, .tlp-play) come from player.css.
+   Margins and paddings are written explicitly: no rule here relies on a reset. */
+.tlp-st-sky{position:absolute;inset:0;margin:0;padding:0;background:linear-gradient(#e4e0ff,#ffeadb 62%,#f7ecdf)}
+.tlp-st-stage{position:absolute;left:18px;top:76px;width:396px;height:640px;margin:0;padding:0;border-radius:26px;border:4px solid var(--ink);box-shadow:0 8px 0 var(--ink);background:#fbf8ff;overflow:hidden;z-index:2;touch-action:none}
+.tlp-st-stage>svg{display:block;width:100%;height:100%;margin:0;padding:0}
+.tlp-st-stage text{font-family:inherit}
+.tlp-st-cube{transition:opacity .3s}
+.tlp-st-drop{animation:tlp-st-fall .32s cubic-bezier(.3,1.5,.5,1) backwards}
+@keyframes tlp-st-fall{from{transform:translateY(-60px);opacity:0}}
+.tlp-st-ghost rect{fill:rgba(59,108,246,.06);stroke:#9fb3f5;stroke-width:2.5;stroke-dasharray:6 5}
+.tlp-st-ghost text{font-size:26px;font-weight:700;fill:#3b6cf6}
+.tlp-st-ghost.next{cursor:pointer}
+.tlp-st-ghost.next rect{fill:#fff6d6;stroke:#f2b84b;stroke-width:3.5;animation:tlp-pulse .8s ease-in-out infinite alternate}
+.tlp-st-ghost.next:hover rect{fill:#ffe9a8}
+.tlp-st-twin{transition:transform .5s cubic-bezier(.3,1.3,.5,1)}
+.tlp-st-twin.can{transition:none;cursor:grab}
+.tlp-st-twin.can:active{cursor:grabbing}
+.tlp-st-turn{transform-box:fill-box;transform-origin:center;transition:transform .55s cubic-bezier(.4,1.4,.5,1)}
+.tlp-st-turn.is-flip{transform:rotate(180deg)}
+.tlp-st-knife{cursor:grab}
+.tlp-st-knife text{fill:#b8386f}
+.tlp-st-pulse{animation:tlp-pulse .7s ease-in-out infinite alternate}
+.tlp-st-pop{animation:tlp-pop .5s backwards}
+.tlp-st-run{font-size:15px;font-weight:700;fill:#2a50c8}
+.tlp-st-cap{font-size:14px;font-weight:700;fill:#5c6689}
+.tlp-st-capb{font-size:16px;font-weight:700;fill:#16203d}
+.tlp-st-side{font-size:24px;font-weight:700;fill:#4a3f8f}
+.tlp-st-sum{font-size:18px;font-weight:700;fill:#16203d}
+.tlp-st-dots{font-size:34px;font-weight:700;fill:#2a50c8}
+.tlp-st-ctl{position:absolute;margin:0;padding:0;z-index:3}
+.tlp-st-ctl .tlp-btn{height:44px;font-size:17px;padding:0 16px;margin:0}

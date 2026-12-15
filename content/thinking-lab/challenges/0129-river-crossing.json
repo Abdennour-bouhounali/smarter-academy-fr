@@ -1,0 +1,449 @@
+{
+  "$schema": "../_schema/challenge.schema.json",
+  "id": "river-crossing",
+  "number": 129,
+  "title": "La traversée de la rivière",
+  "status": "published",
+  "family": "logic",
+  "band": "middle",
+  "summit": false,
+  "licence": "FOLK",
+  "source": "folklore: the wolf, the goat and the cabbage (Alcuin, Propositiones ad acuendos iuvenes); our own story: Inès, a fox, a hen and a sack of grain",
+  "examTag": null,
+  "rating": 1050,
+  "statement": "Inès doit faire passer la rivière à un renard, une poule et un sac de grain. Sa barque ne porte qu’Inès et une seule chose à la fois. Sans Inès à côté, le renard mange la poule, et la poule mange le grain. Le renard ne touche pas au grain. Quel est le plus petit nombre de traversées, allers et retours comptés, pour que tout arrive sain et sauf sur l’autre rive ?",
+  "figure": null,
+  "params": null,
+  "answer": {
+    "check": "integer",
+    "value": "7"
+  },
+  "parts": null,
+  "mistakes": [
+    {
+      "value": "3",
+      "reply": "Pas encore. Après le premier aller, la barque est sur l’autre rive. Comment revient-elle chercher la chose suivante ?"
+    },
+    {
+      "value": "5",
+      "reply": "Pas encore. Trois allers et deux retours, c’est le plan le plus simple. Joue-le dans ta tête : personne ne se fait manger, vraiment ?"
+    },
+    {
+      "value": "6",
+      "reply": "Pas encore. La barque part de ta rive et doit finir sur l’autre. Après un nombre pair de traversées, où est-elle ?"
+    },
+    {
+      "value": "4",
+      "reply": "Pas encore. Chacune des trois choses doit faire un aller, avec un retour entre deux allers. Est-ce que cela tient en si peu ?"
+    }
+  ],
+  "keys": [
+    {
+      "phase": "S",
+      "text": "Première clé. Qui menace qui ? Laquelle des trois choses est à la fois menacée et menaçante ?"
+    },
+    {
+      "phase": "O",
+      "text": "Deuxième clé. Quand une chose est passée, comment la barque revient-elle chercher la suivante ? Ce retour compte-t-il ?"
+    },
+    {
+      "phase": "R",
+      "text": "Troisième clé. La barque peut aussi ramener quelque chose. Et si Inès rapportait une chose déjà passée ?"
+    }
+  ],
+  "example": null,
+  "replay": [
+    {
+      "phase": "S",
+      "think": "Je lis : trois choses, une barque pour Inès et une seule chose. Deux dangers : le renard sur la poule, la poule sur le grain. Le renard et le grain peuvent rester ensemble."
+    },
+    {
+      "phase": "B",
+      "think": "Première idée : trois choses, trois allers. Mais si le renard part en premier, la poule mange le grain. Et la barque doit revenir entre deux allers : un retour compte aussi.",
+      "math": ["3 allers ?"]
+    },
+    {
+      "phase": "O",
+      "think": "Je remarque : la poule est dans les deux dangers. Elle passe en premier, et Inès revient seule."
+    },
+    {
+      "phase": "R",
+      "think": "Le renard passe ensuite, mais il ne peut pas rester avec la poule : Inès ramène la poule. Puis le grain passe, Inès revient seule, et la poule fait le dernier voyage.",
+      "math": ["poule, retour, renard, retour avec la poule, grain, retour, poule"]
+    },
+    {
+      "phase": "T",
+      "think": "Je vérifie : trois allers chargés et deux retours font 5, mais au deuxième aller la poule ne peut rester avec personne : il faut la ramener et la repasser. 5 + 2 = 7, et pas moins.",
+      "math": ["3 + 2 + 2 = 7"]
+    }
+  ],
+  "keyMoves": [
+    "Cherche l’élément qui apparaît dans tous les dangers.",
+    "Revenir en arrière peut faire avancer : la barque peut ramener quelque chose.",
+    "Vérifie l’état des deux rives après chaque traversée."
+  ],
+  "move": {
+    "id": "step-back-to-advance",
+    "title": "Revenir en arrière peut faire avancer"
+  },
+  "twin": null,
+  "ceiling": null,
+  "voiced": {
+    "scene": {
+      "family": "ferry",
+      "props": {
+        "who": "Inès"
+      }
+    },
+    "lines": {
+      "p1": {
+        "who": "z",
+        "text": "Voici Inès. Elle doit passer la rivière avec un renard qu’elle porte au refuge, une poule, et un sac de grain."
+      },
+      "p2": {
+        "who": "z",
+        "text": "Sa barque est toute petite : Inès, plus une seule chose."
+      },
+      "p3": {
+        "who": "z",
+        "text": "Attention : si Inès s’éloigne, le renard mange la poule."
+      },
+      "p4": {
+        "who": "z",
+        "text": "Et la poule picore le grain. Le renard, lui, ne touche pas au grain."
+      },
+      "p5": {
+        "who": "z",
+        "text": "Une traversée, c’est un passage de la barque d’une rive à l’autre. Un aller compte, un retour aussi."
+      },
+      "p6": {
+        "who": "z",
+        "text": "Voici la question : en combien de traversées, au minimum, tout le monde arrive-t-il sain et sauf sur l’autre rive ?"
+      },
+      "p7": {
+        "who": "z",
+        "text": "Tu peux faire deux traversées toi-même, pour essayer la barque. Ensuite, c’est ta tête qui travaille."
+      },
+      "stop": {
+        "who": "z",
+        "text": "Tu as vu comment marche la barque. La suite, tu peux la trouver sans la jouer."
+      },
+      "eatfh": {
+        "who": "z",
+        "text": "Oh non ! Le renard est resté seul avec la poule. On annule cette traversée."
+      },
+      "eathg": {
+        "who": "z",
+        "text": "Oh non ! La poule est restée seule avec le grain. On annule cette traversée."
+      },
+      "no": {
+        "who": "z",
+        "text": "Pas encore. Joue ta réponse dans ta tête, traversée après traversée : tout le monde arrive-t-il sain et sauf ?"
+      },
+      "repeat": {
+        "who": "z",
+        "text": "Tu m’as déjà donné cette réponse. Qu’est-ce que tu peux changer dans ta façon de chercher ?"
+      },
+      "soon": {
+        "who": "z",
+        "text": "Prends encore un moment pour chercher. Un essai lancé trop vite ne t’apprend rien."
+      },
+      "draft": {
+        "who": "z",
+        "text": "Avant de valider, écris en une phrase ce que tu as changé cette fois."
+      },
+      "tomorrow": {
+        "who": "z",
+        "text": "Trois essais sincères : tu as vraiment cherché. Laisse reposer jusqu’à demain. Beaucoup d’énigmes se résolvent pendant la nuit."
+      }
+    },
+    "presentation": [
+      { "wait": 400 },
+      { "say": "p1", "with": [{ "wait": 900 }, { "scene": "hop" }] },
+      { "scene": "data", "args": { "n": 1 } },
+      { "say": "p2", "with": [{ "scene": "mark", "args": { "what": "boat", "on": true } }, { "scene": "load", "args": { "what": "grain" } }] },
+      { "scene": "mark", "args": { "what": "boat", "on": false } },
+      { "scene": "unload" },
+      { "scene": "data", "args": { "n": 2 } },
+      { "say": "p3", "with": [{ "scene": "warn", "args": { "eater": "renard", "eaten": "poule" } }] },
+      { "say": "p4", "with": [{ "scene": "warn", "args": { "eater": "poule", "eaten": "grain" } }] },
+      { "say": "p5", "with": [{ "scene": "mark", "args": { "what": "count", "on": true } }, { "scene": "cross", "args": { "demo": true } }, { "scene": "cross", "args": { "demo": true } }] },
+      { "scene": "mark", "args": { "what": "count", "on": false } },
+      { "wait": 500 },
+      { "scene": "reset" },
+      { "statement": true },
+      { "say": "p6" },
+      { "search": true },
+      { "say": "p7" }
+    ],
+    "search": {
+      "prompt": "Nombre de traversées :",
+      "sandbox": {
+        "crossings": 2,
+        "title": "Essaie la barque : deux traversées",
+        "done": "stop",
+        "say": {
+          "renardpoule": "eatfh",
+          "poulegrain": "eathg"
+        }
+      },
+      "replies": {
+        "generic": "no",
+        "repeat": "repeat",
+        "soon": "soon",
+        "draft": "draft",
+        "tomorrow": "tomorrow"
+      }
+    },
+    "after": {
+      "lines": {
+        "ok": {
+          "who": "z",
+          "text": "Oui ! Sept traversées. Viens voir maintenant comment une mathématicienne a réfléchi, et compare avec ta méthode."
+        },
+        "td0": {
+          "who": "z",
+          "text": "Voici Sophie. Elle est mathématicienne. Elle va réfléchir tout haut, et toi, tu vas l’aider."
+        },
+        "s1": {
+          "who": "s",
+          "text": "Je lis. Trois choses, et une barque pour une seule. Deux dangers : le renard sur la poule, la poule sur le grain."
+        },
+        "s2": {
+          "who": "s",
+          "text": "Le renard et le grain, eux, peuvent rester ensemble sans souci."
+        },
+        "s3": {
+          "who": "s",
+          "text": "Une idée me vient tout de suite. Trois choses, trois allers : le renard, puis la poule, puis le grain. Facile !"
+        },
+        "q1": {
+          "who": "z",
+          "text": "Joue l’idée de Sophie. Mets le renard dans la barque, puis appuie sur Traverser."
+        },
+        "q1ok": {
+          "who": "z",
+          "text": "Regarde la rive de départ : la poule est restée seule avec le grain. Elle le picore !"
+        },
+        "q1other": {
+          "who": "z",
+          "text": "Sophie commence par le renard. Mets le renard dans la barque, puis traverse."
+        },
+        "s4": {
+          "who": "s",
+          "text": "Le grain est perdu. Et autre chose me gêne : après un aller, la barque est sur l’autre rive."
+        },
+        "s5": {
+          "who": "s",
+          "text": "Pour chercher la chose suivante, Inès doit revenir. Et un retour, c’est aussi une traversée."
+        },
+        "q2": {
+          "who": "z",
+          "text": "Alors, que manque-t-il à l’idée de Sophie ?"
+        },
+        "q2ok": {
+          "who": "z",
+          "text": "Exactement. Il faut compter les retours, et ne jamais laisser un danger seul."
+        },
+        "q2a": {
+          "who": "z",
+          "text": "Si le grain part le premier, qui reste seuls sur la rive de départ ?"
+        },
+        "q2b": {
+          "who": "z",
+          "text": "Sans Inès, la barque ne bouge pas. Chaque retour compte."
+        },
+        "s6": {
+          "who": "s",
+          "text": "Alors je change de question. Pas : dans quel ordre ? Mais : qui ne peut rester seul avec personne ?"
+        },
+        "q3": {
+          "who": "z",
+          "text": "À toi. Quelle chose doit traverser la première ? Mets-la dans la barque, et traverse."
+        },
+        "q3none": {
+          "who": "z",
+          "text": "Inès est partie seule : derrière elle, tout le monde se mange."
+        },
+        "q3ok": {
+          "who": "z",
+          "text": "Oui ! La poule d’abord. Derrière elle, le renard et le grain ne risquent rien."
+        },
+        "s7": {
+          "who": "s",
+          "text": "La poule est dans les deux dangers : c’est elle qu’il faut surveiller. Je la passe, et je reviens seule."
+        },
+        "s8": {
+          "who": "s",
+          "text": "Je passe le renard. Mais là-bas, il retrouve la poule. Si je repars seule, il la mange. On dirait une impasse."
+        },
+        "s9": {
+          "who": "s",
+          "text": "Sauf si… j’ai le droit de ramener quelque chose ! La barque n’est pas faite que pour les allers."
+        },
+        "q4": {
+          "who": "z",
+          "text": "Inès doit repartir. Prépare la barque pour que personne ne soit mangé, puis traverse."
+        },
+        "q4fox": {
+          "who": "z",
+          "text": "Le renard revient au départ : c’est comme si son voyage n’avait servi à rien. Il y a mieux à ramener."
+        },
+        "q4ok": {
+          "who": "z",
+          "text": "Oui ! La poule revient avec Inès. On recule d’un pas… pour pouvoir avancer."
+        },
+        "q5": {
+          "who": "z",
+          "text": "Termine toi-même. Fais passer tout le monde, et garde un œil sur le compteur."
+        },
+        "q5long": {
+          "who": "z",
+          "text": "Tout le monde est passé, mais avec des traversées en trop. On reprend au moment où la poule est revenue."
+        },
+        "q5ok": {
+          "who": "z",
+          "text": "Bravo ! Tout le monde est passé, sain et sauf, en sept traversées."
+        },
+        "s10": {
+          "who": "s",
+          "text": "Je vérifie qu’on ne peut pas faire moins. Trois choses : trois allers chargés, et deux retours entre eux. Cela fait cinq."
+        },
+        "s11": {
+          "who": "s",
+          "text": "Mais au deuxième aller, la poule ne peut rester ni avec le renard, ni avec le grain. Il faut la ramener, puis la repasser : deux de plus."
+        },
+        "q6": {
+          "who": "z",
+          "text": "Alors, combien de traversées au minimum ?"
+        },
+        "q6five": {
+          "who": "z",
+          "text": "Cinq, c’est sans ramener la poule. Et alors, quelqu’un se fait manger."
+        },
+        "q6three": {
+          "who": "z",
+          "text": "Trois, c’est oublier les retours."
+        },
+        "q6no": {
+          "who": "z",
+          "text": "Compte encore : cinq, plus l’aller-retour de la poule."
+        },
+        "q6ok": {
+          "who": "z",
+          "text": "Oui : sept, et pas moins."
+        },
+        "s12": {
+          "who": "s",
+          "text": "Ce que je garde : quand on est bloqué, revenir en arrière peut faire avancer."
+        },
+        "end": {
+          "who": "z",
+          "text": "Tu as vu ? Sophie s’est trompée d’abord. C’est en jouant son idée qu’elle a compris pourquoi."
+        }
+      },
+      "solved": "ok",
+      "thoughts": [
+        "Je lis",
+        "Première idée",
+        "Je doute",
+        "Je change de question",
+        "Je recule pour avancer",
+        "Je termine",
+        "Je vérifie",
+        "Je retiens"
+      ],
+      "session": [
+        { "scene": "reset" },
+        { "scene": "data", "args": { "n": 2 } },
+        { "wait": 300 },
+        { "say": "td0" },
+        { "thought": 0 },
+        { "scene": "mark", "args": { "what": "rules", "on": true } },
+        { "say": "s1" },
+        { "say": "s2" },
+        { "scene": "mark", "args": { "what": "rules", "on": false } },
+        { "jot": "Dangers : renard → poule, poule → grain" },
+        { "next": true },
+
+        { "thought": 1 },
+        { "say": "s3" },
+        { "jot": "3 choses → 3 allers ?", "as": "first" },
+        { "say": "q1" },
+        { "act": "cross", "args": { "want": "renard", "right": "q1ok", "say": { "poule": "q1other", "grain": "q1other", "none": "q1other" } } },
+        { "next": true },
+
+        { "thought": 2 },
+        { "say": "s4" },
+        { "scene": "cross", "args": { "what": "poule" } },
+        { "say": "s5", "with": [{ "scene": "mark", "args": { "what": "boat", "on": true } }] },
+        { "scene": "mark", "args": { "what": "boat", "on": false } },
+        { "strike": "first" },
+        { "scene": "reset" },
+        { "say": "q2" },
+        {
+          "choose": [
+            { "text": "Elle oublie les retours, et elle laisse un danger seul.", "ok": true, "say": "q2ok" },
+            { "text": "Rien : il suffit de commencer par le grain.", "say": "q2a" },
+            { "text": "Rien : la barque peut revenir toute seule.", "say": "q2b" }
+          ]
+        },
+        { "jot": "Un retour compte aussi." },
+        { "next": true },
+
+        { "thought": 3 },
+        { "scene": "reset" },
+        { "say": "s6" },
+        { "say": "q3" },
+        { "act": "cross", "args": { "want": "poule", "right": "q3ok", "say": { "renard": "eathg", "grain": "eatfh", "none": "q3none" } } },
+        { "say": "s7", "with": [{ "wait": 2600 }, { "scene": "cross" }] },
+        { "jot": "Traversées 1 et 2 : la poule passe, retour à vide." },
+        { "next": true },
+
+        { "thought": 4 },
+        { "scene": "reset", "args": { "side": 0, "far": ["poule"], "count": 2 } },
+        { "say": "s8", "with": [{ "scene": "cross", "args": { "what": "renard" } }] },
+        { "say": "s9" },
+        { "say": "q4" },
+        { "act": "cross", "args": { "want": "poule", "right": "q4ok", "say": { "none": "eatfh", "renard": "q4fox" } } },
+        { "jot": "Traversée 4 : retour AVEC la poule.", "tone": "ok" },
+        { "next": true },
+
+        { "thought": 5 },
+        { "scene": "reset", "args": { "side": 0, "far": ["renard"], "count": 4 } },
+        { "say": "q5" },
+        { "act": "free", "args": { "answer": 7, "right": "q5ok", "high": "q5long", "say": { "renardpoule": "eatfh", "poulegrain": "eathg" } } },
+        { "jot": "Grain, retour à vide, poule : 7 traversées.", "tone": "ok" },
+        { "next": true },
+
+        { "thought": 6 },
+        { "say": "s10" },
+        { "say": "s11" },
+        { "say": "q6" },
+        {
+          "type": {
+            "label": "Au minimum, traversées :",
+            "answer": "7",
+            "wrong": "q6no",
+            "right": "q6ok",
+            "wrongs": [
+              { "is": "5", "say": "q6five" },
+              { "is": "3", "say": "q6three" }
+            ]
+          }
+        },
+        { "jot": "$3 + 2 + 2 = 7$ traversées, pas moins.", "tone": "ok" },
+        { "next": true },
+
+        { "thought": 7 },
+        { "say": "s12" },
+        { "say": "end" },
+        { "card": true }
+      ],
+      "card": {
+        "title": "Revenir en arrière peut faire avancer",
+        "text": "Quand on est bloqué, on a parfois le droit de défaire un pas : ramener ce qu’on a déjà avancé."
+      }
+    }
+  }
+}

@@ -396,7 +396,11 @@ jobs:
       # ONE file at runtime, content/thinking-lab/index.generated.json, through
       # config('thinking_lab.content_path') — same relative place as the practice
       # content, outside the web root. It holds the ANSWERS: only the server reads
-      # it, the web bundle never imports it. Only that file is shipped.
+      # it, the web bundle never imports it. Beside it the voiced challenges' and
+      # lessons' clips, content/thinking-lab/voice/<id>/<z|s>/<hash>.mp3
+      # (THINKING_LAB.md « The voice »): the API serves a clip only to a student
+      # allowed to hear its sentence, never as a public file. Nothing else of the
+      # folder is shipped (the challenge sources hold the answers in clear).
       - name: Deploy the thinking-lab content
         env:
           SSH_HOST: ${{ secrets.HOSTINGER_HOST }}
@@ -412,6 +416,12 @@ jobs:
             -e "ssh -i ~/.ssh/deploy_key -p $SSH_PORT" \
             content/thinking-lab/index.generated.json \
             "$SSH_USER@$SSH_HOST:$REMOTE_PATH/api/../../content/thinking-lab/"
+          if [ -d content/thinking-lab/voice ]; then
+            rsync -rlptz --human-readable --omit-dir-times \
+              -e "ssh -i ~/.ssh/deploy_key -p $SSH_PORT" \
+              content/thinking-lab/voice/ \
+              "$SSH_USER@$SSH_HOST:$REMOTE_PATH/api/../../content/thinking-lab/voice/"
+          fi
 
       # ───────────────────── Laravel post-deployment ─────────────────────────
       # The schema IS applied here, since 2026-09-23. Until then this workflow

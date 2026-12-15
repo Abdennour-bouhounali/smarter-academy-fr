@@ -12,12 +12,13 @@ import {
 } from '../../../services/thinkingLabService';
 import Workspace from '../../../features/thinkingLab/workspace/Workspace';
 import AfterSolve from '../../../features/thinkingLab/replay/AfterSolve';
+import VoicedChallenge from '../../../features/thinkingLab/player/VoicedChallenge';
 import { errorKey } from '../../../features/thinkingLab/thinkingModel';
 
 /**
  * « Le labo des énigmes » — un défi : l'espace de travail (écran 2), puis, porte franchie, la relecture
  * (écran 3). Le SERVEUR tient l'état ; recharger la page revient exactement où l'on était.
- * Un défi résolu ou appris ouvre directement sa relecture.
+ * Un défi résolu ou appris ouvre directement sa relecture. Un défi raconté (`voiced`) a son propre écran.
  */
 export default function ThinkingChallengePage() {
   const { t } = useTranslation('thinking');
@@ -87,8 +88,10 @@ export default function ThinkingChallengePage() {
       const data = await openKey(token, challengeId, k);
       setChallenge(data.challenge);
       playSfx('lock');
+      return data.challenge;
     } catch (e) {
       setError(say(e));
+      return null;
     } finally {
       setBusy(false);
     }
@@ -104,6 +107,15 @@ export default function ThinkingChallengePage() {
       setBusy(false);
     }
   };
+
+  // Un défi RACONTÉ (`voiced`) : une scène, la présentation de Zéro, la recherche, puis la séance guidée — un seul écran,
+  // sur toute la place que laisse la barre (THINKING_LAB.md « Voiced challenges »).
+  if (challenge?.voiced && !fatal) {
+    return (
+      <VoicedChallenge key={challenge.id} challenge={challenge} replay={replay} token={token} busy={busy} error={error}
+        onSubmit={submit} onOpenKey={key} onPostpone={postpone} onOpenReplay={openReplay} />
+    );
+  }
 
   return (
     <MotionConfig reducedMotion="user">

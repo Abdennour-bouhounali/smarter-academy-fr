@@ -1,0 +1,889 @@
+{
+  "$schema": "../_schema/challenge.schema.json",
+  "id": "missing-mark",
+  "number": 9004,
+  "title": "La note qui manque",
+  "status": "published",
+  "family": "numbers",
+  "band": "programme",
+  "summit": false,
+  "licence": "TYPE",
+  "source": "type brevet: weighted mean, the minimum mark to reach a target mean with a coefficient-2 test; our own story and numbers",
+  "examTag": "bem",
+  "rating": 1100,
+  "track": {
+    "kind": "programme",
+    "grade": "3e",
+    "unitCode": "statistiques-et-probabilites",
+    "unit": "Statistiques et probabilités",
+    "title": "La note qui manque",
+    "tagline": "Quelle note viser pour atteindre sa moyenne ?"
+  },
+  "statement": "Ce trimestre, Yanis a eu quatre notes sur 20 en mathématiques : 14, 5, 7 et 14.\nIl reste le contrôle commun, qui compte coefficient 2. Yanis veut finir le trimestre avec une moyenne d’au moins {t} sur 20.\n1) Calculer l’étendue et la moyenne de ses quatre notes.\n2) On note x sa note au contrôle commun. Exprimer sa moyenne du trimestre en fonction de x.\n3) Quelle note minimale Yanis doit-il obtenir au contrôle commun ?",
+  "figure": null,
+  "params": {
+    "vars": {
+      "t": [
+        11,
+        12,
+        13
+      ]
+    }
+  },
+  "answer": {
+    "check": "integer",
+    "value": "3*{t}-20"
+  },
+  "parts": null,
+  "mistakes": [
+    {
+      "value": "5*{t}-40",
+      "reply": "Pas encore. Avec cette note, Yanis atteint son but. Mais as-tu compté le contrôle commun deux fois ? Une note plus basse suffirait peut-être."
+    },
+    {
+      "value": "{t}",
+      "reply": "Pas encore. Calcule sa moyenne avec cette note-là. Ses quatre premières notes la tirent-elles vers le haut ou vers le bas ?"
+    },
+    {
+      "value": "2*{t}-10",
+      "reply": "Pas encore. Calcule sa moyenne avec cette note. L’écart avec son but est-il rattrapé pour les quatre notes, ou pour une seule ?"
+    },
+    {
+      "value": "2*{t}-20",
+      "reply": "Pas encore. Par combien partages-tu le total ? Compte toutes les notes, le contrôle commun compris, et deux fois."
+    }
+  ],
+  "keys": [
+    {
+      "phase": "S",
+      "text": "Première clé. Le contrôle commun compte deux fois. Combien de notes y aura-t-il en tout dans la moyenne ?"
+    },
+    {
+      "phase": "O",
+      "text": "Deuxième clé. Pour avoir {t} de moyenne sur toutes ces notes, combien de points faut-il en tout ?"
+    },
+    {
+      "phase": "R",
+      "text": "Troisième clé. Yanis a déjà 40 points. Combien le contrôle commun doit-il en apporter, sachant que sa note compte deux fois ?"
+    }
+  ],
+  "example": null,
+  "replay": [
+    {
+      "phase": "S",
+      "think": "Je lis tout : au moins {t} de moyenne, et le contrôle commun compte deux fois. Ces deux mots décident de tout."
+    },
+    {
+      "phase": "O",
+      "think": "J’égalise les quatre notes : elles font 40 points, soit un niveau de 10.",
+      "math": [
+        "14 + 5 + 7 + 14 = 40",
+        "40 ÷ 4 = 10"
+      ]
+    },
+    {
+      "phase": "B",
+      "think": "Première idée : {t} plus l’écart de {=t-10}, donc {=2*t-10}. Mais la moyenne reste alors sous {t} : l’écart manquait à chacune des quatre notes, pas à une seule.",
+      "math": [
+        "(40 + 2 × {=2*t-10}) ÷ 6 = {=4*t+20} ÷ 6 < {t}"
+      ]
+    },
+    {
+      "phase": "M",
+      "think": "Je pense en total : six notes à {t} demandent {=6*t} points ; il en a déjà 40.",
+      "math": [
+        "6 × {t} = {=6*t}",
+        "40 + 2x ≥ {=6*t}"
+      ]
+    },
+    {
+      "phase": "T",
+      "think": "2x ≥ {=6*t-40}, donc x ≥ {=3*t-20}. Je vérifie : avec {=3*t-20}, la moyenne vaut {t} pile ; avec un point de moins, elle reste dessous.",
+      "math": [
+        "(40 + 2 × {=3*t-20}) ÷ 6 = {=6*t} ÷ 6 = {t}"
+      ]
+    }
+  ],
+  "keyMoves": [
+    "Une moyenne cache un total : moyenne × nombre de notes.",
+    "Un coefficient 2, c’est la même note écrite deux fois.",
+    "Cherche le total qu’il faut, enlève ce qu’il a déjà, puis vérifie avec un point de moins."
+  ],
+  "move": {
+    "id": "think-in-totals",
+    "title": "Penser en total"
+  },
+  "twin": null,
+  "ceiling": null,
+  "voiced": {
+    "scene": {
+      "family": "marks",
+      "props": {
+        "who": "Yanis",
+        "marks": [
+          14,
+          5,
+          7,
+          14
+        ],
+        "coef": 2,
+        "goal": "{t}",
+        "max": 20
+      }
+    },
+    "lines": {
+      "p1": {
+        "who": "z",
+        "text": "Voici Yanis, en troisième. Ce trimestre, en maths, il a eu quatre notes sur 20 : 14, 5, 7 et 14."
+      },
+      "p2": {
+        "who": "z",
+        "text": "Il reste une épreuve : le contrôle commun. Il compte coefficient 2 : sa note comptera deux fois.",
+        "say": "Il reste une épreuve : le contrôle commun. Il compte coefficient deux : sa note comptera deux fois."
+      },
+      "p3": {
+        "who": "z",
+        "text": "Yanis s’est fixé un but : finir le trimestre avec au moins {t} de moyenne."
+      },
+      "p4": {
+        "who": "z",
+        "text": "Quelle note doit-il viser ? Trois questions t’attendent, comme au brevet. Tu peux d’abord égaliser ses quatre colonnes de blocs."
+      },
+      "flat": {
+        "who": "z",
+        "text": "Les quatre colonnes ont la même hauteur. Garde ce niveau en tête."
+      },
+      "q1": {
+        "who": "z",
+        "text": "Question 1. Calcule l’étendue de ses quatre notes, puis leur moyenne."
+      },
+      "q1r": {
+        "who": "z",
+        "text": "L’étendue, c’est la plus grande note moins la plus petite. Relis les quatre notes."
+      },
+      "q1rok": {
+        "who": "z",
+        "text": "Oui. Et la moyenne ?"
+      },
+      "q1sum": {
+        "who": "z",
+        "text": "Ça, c’est le total des points. Il reste à le partager."
+      },
+      "q1five": {
+        "who": "z",
+        "text": "Combien de notes Yanis a-t-il déjà ? Le contrôle commun n’est pas encore passé."
+      },
+      "q1no": {
+        "who": "z",
+        "text": "Pas encore. Additionne les quatre notes, puis partage entre les quatre."
+      },
+      "q1ok": {
+        "who": "z",
+        "text": "Oui. Pour l’instant, sa moyenne est de 10."
+      },
+      "q2": {
+        "who": "z",
+        "text": "Question 2. On note x sa note au contrôle commun. Choisis l’expression de sa moyenne du trimestre."
+      },
+      "q2ok": {
+        "who": "z",
+        "text": "Oui. Le contrôle compte deux fois : six notes en tout."
+      },
+      "q2one": {
+        "who": "z",
+        "text": "Le contrôle commun compte coefficient 2. Ta formule le compte-t-elle deux fois ?",
+        "say": "Le contrôle commun compte coefficient deux. Ta formule le compte-t-elle deux fois ?"
+      },
+      "q2div": {
+        "who": "z",
+        "text": "Tu as bien compté le contrôle deux fois. Mais combien de notes y a-t-il alors en tout ?"
+      },
+      "q2four": {
+        "who": "z",
+        "text": "Le contrôle commun ajoute des notes. Partage-t-on encore entre quatre ?"
+      },
+      "no": {
+        "who": "z",
+        "text": "Pas encore. Calcule sa moyenne avec ta note. Atteint-elle son but ? Et avec un point de moins ?"
+      },
+      "repeat": {
+        "who": "z",
+        "text": "Tu m’as déjà donné cette réponse. Qu’est-ce que tu peux changer dans ta façon de chercher ?"
+      },
+      "soon": {
+        "who": "z",
+        "text": "Prends encore un moment pour chercher. Un essai lancé trop vite ne t’apprend rien."
+      },
+      "draft": {
+        "who": "z",
+        "text": "Avant de valider, écris en une phrase ce que tu as changé cette fois."
+      },
+      "tomorrow": {
+        "who": "z",
+        "text": "Trois essais sincères : tu as vraiment cherché. Laisse reposer jusqu’à demain. Sophie t’attendra."
+      }
+    },
+    "presentation": [
+      {
+        "scene": "reset",
+        "args": {
+          "n": 0,
+          "twin": false
+        }
+      },
+      {
+        "wait": 400
+      },
+      {
+        "say": "p1",
+        "with": [
+          {
+            "wait": 2200
+          },
+          {
+            "scene": "put",
+            "args": {
+              "i": 0
+            }
+          },
+          {
+            "scene": "put",
+            "args": {
+              "i": 1
+            }
+          },
+          {
+            "scene": "put",
+            "args": {
+              "i": 2
+            }
+          },
+          {
+            "scene": "put",
+            "args": {
+              "i": 3
+            }
+          }
+        ]
+      },
+      {
+        "say": "p2",
+        "with": [
+          {
+            "wait": 1500
+          },
+          {
+            "scene": "twin",
+            "args": {
+              "on": true
+            }
+          },
+          {
+            "scene": "mark",
+            "args": {
+              "what": "twin",
+              "on": true
+            }
+          }
+        ]
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "twin",
+          "on": false
+        }
+      },
+      {
+        "say": "p3",
+        "with": [
+          {
+            "wait": 1200
+          },
+          {
+            "scene": "goal",
+            "args": {
+              "on": true
+            }
+          }
+        ]
+      },
+      {
+        "statement": true
+      },
+      {
+        "say": "p4"
+      },
+      {
+        "search": true
+      }
+    ],
+    "search": {
+      "prompt": "3) Note minimale",
+      "sandbox": {
+        "title": "Égalise ses quatre colonnes",
+        "done": "flat"
+      },
+      "copy": [
+        {
+          "title": "question 1",
+          "beats": [
+            {
+              "say": "q1"
+            },
+            {
+              "type": {
+                "label": "Étendue des quatre notes :",
+                "answer": "9",
+                "wrongs": [
+                  {
+                    "is": "14",
+                    "say": "q1r"
+                  },
+                  {
+                    "is": "7",
+                    "say": "q1r"
+                  }
+                ],
+                "wrong": "q1r",
+                "right": "q1rok"
+              }
+            },
+            {
+              "type": {
+                "label": "Moyenne des quatre notes :",
+                "answer": "10",
+                "wrongs": [
+                  {
+                    "is": "40",
+                    "say": "q1sum"
+                  },
+                  {
+                    "is": "8",
+                    "say": "q1five"
+                  }
+                ],
+                "wrong": "q1no",
+                "right": "q1ok"
+              }
+            }
+          ],
+          "keep": "1) étendue : 14 − 5 = 9 · moyenne : 40 ÷ 4 = 10"
+        },
+        {
+          "title": "question 2",
+          "beats": [
+            {
+              "say": "q2"
+            },
+            {
+              "choose": [
+                {
+                  "text": "$\\tfrac{40 + 2x}{6}$",
+                  "ok": true,
+                  "say": "q2ok"
+                },
+                {
+                  "text": "$\\tfrac{40 + x}{5}$",
+                  "say": "q2one"
+                },
+                {
+                  "text": "$\\tfrac{40 + 2x}{5}$",
+                  "say": "q2div"
+                },
+                {
+                  "text": "$\\tfrac{40 + 2x}{4}$",
+                  "say": "q2four"
+                }
+              ]
+            }
+          ],
+          "keep": "2) moyenne du trimestre : $\\tfrac{40 + 2x}{6}$"
+        }
+      ],
+      "last": "question 3",
+      "replies": {
+        "generic": "no",
+        "repeat": "repeat",
+        "soon": "soon",
+        "draft": "draft",
+        "tomorrow": "tomorrow"
+      }
+    },
+    "after": {
+      "lines": {
+        "ok": {
+          "who": "z",
+          "text": "Oui, {=3*t-20} au moins. Tu as trouvé. Regarde maintenant comment une mathématicienne s’y prend."
+        },
+        "td0": {
+          "who": "z",
+          "text": "Voici Sophie. Elle est mathématicienne. Elle va résoudre ce problème en pensant tout haut. Parfois, c’est toi qui travailles."
+        },
+        "s1": {
+          "who": "s",
+          "text": "Je lis tout, jusqu’à la question 3. Deux mots comptent : au moins {t} de moyenne, et coefficient 2.",
+          "say": "Je lis tout, jusqu’à la question 3. Deux mots comptent : au moins {t} de moyenne, et coefficient deux."
+        },
+        "t0": {
+          "who": "z",
+          "text": "Que veut dire : coefficient 2 ?",
+          "say": "Que veut dire : coefficient deux ?"
+        },
+        "s2": {
+          "who": "s",
+          "text": "Oui. Le contrôle commun pèse comme deux notes. Je le dessine en deux colonnes jumelles."
+        },
+        "t0x": {
+          "who": "z",
+          "text": "Non : sa note reste sur 20. C’est dans la moyenne qu’elle pèse plus.",
+          "say": "Non : sa note reste sur vingt. C’est dans la moyenne qu’elle pèse plus."
+        },
+        "t0h": {
+          "who": "z",
+          "text": "La durée ne change rien au calcul. Que devient la note dans la moyenne ?"
+        },
+        "s3": {
+          "who": "s",
+          "text": "Une moyenne, je la vois comme un niveau. Si j’égalise les colonnes sans perdre un bloc, toutes arrivent à la même hauteur."
+        },
+        "t1": {
+          "who": "z",
+          "text": "Égalise les quatre colonnes : touche une colonne haute, puis une colonne basse."
+        },
+        "t1up": {
+          "who": "z",
+          "text": "Ce bloc ne rapprocherait pas les deux colonnes. Prends sur une colonne plus haute."
+        },
+        "s4": {
+          "who": "s",
+          "text": "Toutes à 10. La moyenne actuelle, c’est ce niveau : la ligne jaune."
+        },
+        "t2": {
+          "who": "z",
+          "text": "Son but : au moins {t}. Touche cette hauteur sur la règle, à gauche."
+        },
+        "t2low": {
+          "who": "z",
+          "text": "Cette ligne est sous son but. Relis-le."
+        },
+        "t2high": {
+          "who": "z",
+          "text": "Cette ligne est au-dessus de son but. Relis-le."
+        },
+        "s5": {
+          "who": "s",
+          "text": "La ligne du but est posée. Yanis est à 10, il vise {t} : l’écart est de {=t-10}."
+        },
+        "s6": {
+          "who": "s",
+          "text": "Première idée : au contrôle, il prend {t}, plus l’écart qui manque. Cela fait {=2*t-10}. Ça me paraît raisonnable."
+        },
+        "t3": {
+          "who": "z",
+          "text": "Pose la note de Sophie dans les colonnes du contrôle commun, et regarde la ligne jaune."
+        },
+        "t3no": {
+          "who": "z",
+          "text": "Tape la note de Sophie : {=2*t-10}."
+        },
+        "t3ok": {
+          "who": "z",
+          "text": "Regarde où s’arrête la ligne jaune."
+        },
+        "s7": {
+          "who": "s",
+          "text": "Le niveau monte, mais il reste sous la ligne du but. Mon idée ne suffit pas. Où est l’erreur ?"
+        },
+        "t4": {
+          "who": "z",
+          "text": "Avec les colonnes à 10, combien de blocs manquent sous la ligne du but, dans les quatre premières colonnes ?"
+        },
+        "t4one": {
+          "who": "z",
+          "text": "Ça, c’est ce qui manque à une seule colonne. Et il y en a quatre."
+        },
+        "t4no": {
+          "who": "z",
+          "text": "Pas encore. Compte ce qui manque à chaque colonne, puis pour les quatre."
+        },
+        "s8": {
+          "who": "s",
+          "text": "Oui, {=4*t-40}. L’écart manque à chacune des quatre notes, pas à une seule. Je ne l’avais compté qu’une fois."
+        },
+        "s9": {
+          "who": "s",
+          "text": "Je change de question. Pas : quelle note ? Mais : combien de blocs en tout, sous la ligne du but, pour six colonnes ?"
+        },
+        "t5": {
+          "who": "z",
+          "text": "Six colonnes au niveau {t} : combien de blocs en tout ?"
+        },
+        "t5five": {
+          "who": "z",
+          "text": "Compte les colonnes : le contrôle commun en a deux."
+        },
+        "t5no": {
+          "who": "z",
+          "text": "Pas encore. Six colonnes, chacune de hauteur {t}."
+        },
+        "s10": {
+          "who": "s",
+          "text": "{=6*t} blocs. Yanis en a déjà 40. Les deux colonnes du contrôle doivent porter le reste."
+        },
+        "t6": {
+          "who": "z",
+          "text": "Combien de blocs pour les deux colonnes du contrôle, ensemble ?"
+        },
+        "t6no": {
+          "who": "z",
+          "text": "Pas encore. Du total, enlève les 40 blocs de ses quatre notes."
+        },
+        "t6half": {
+          "who": "z",
+          "text": "Ça, c’est une seule colonne. On demande les deux ensemble."
+        },
+        "s11": {
+          "who": "s",
+          "text": "{=6*t-40} blocs, sur deux colonnes de même hauteur : {=3*t-20} chacune. C’est l’équation $40 + 2x = {=6*t}$.",
+          "say": "{=6*t-40} blocs, sur deux colonnes de même hauteur : {=3*t-20} chacune. C’est l’équation : quarante plus deux x égale {=6*t}."
+        },
+        "t7": {
+          "who": "z",
+          "text": "Pose cette note dans les colonnes du contrôle commun."
+        },
+        "t7low": {
+          "who": "z",
+          "text": "La ligne jaune reste sous la ligne du but. Il faut plus."
+        },
+        "t7high": {
+          "who": "z",
+          "text": "La ligne jaune passe au-dessus. Ça marche, mais est-ce la plus petite note ?"
+        },
+        "s12": {
+          "who": "s",
+          "text": "Les deux lignes se touchent : {t} de moyenne pile. Avec un point de moins, il resterait dessous. C’est bien le minimum."
+        },
+        "t8": {
+          "who": "z",
+          "text": "Choisis la conclusion de la copie."
+        },
+        "t8x": {
+          "who": "z",
+          "text": "C’est un calcul. La copie attend une phrase qui répond à la question."
+        },
+        "t8t": {
+          "who": "z",
+          "text": "Avec {t}, calcule sa moyenne. Touche-t-elle la ligne du but ?"
+        },
+        "s13": {
+          "who": "s",
+          "text": "Voilà une copie complète : une phrase, la note, et la preuve."
+        },
+        "s14": {
+          "who": "s",
+          "text": "Ce que je garde : une moyenne cache un total. Je cherche le total qu’il faut, puis ce qui manque. Un coefficient, c’est une colonne de plus."
+        },
+        "end": {
+          "who": "z",
+          "text": "Tu gagnes la carte de Sophie : penser en total."
+        }
+      },
+      "solved": "ok",
+      "thoughts": [
+        "Je lis tout",
+        "Je regarde",
+        "Première idée",
+        "Je doute",
+        "Je change de question",
+        "Je calcule",
+        "Je vérifie",
+        "Je retiens"
+      ],
+      "session": [
+        {
+          "scene": "reset",
+          "args": {
+            "goal": false
+          }
+        },
+        {
+          "wait": 300
+        },
+        {
+          "say": "td0"
+        },
+        {
+          "thought": 0
+        },
+        {
+          "say": "s1"
+        },
+        {
+          "jot": "Q3 : moyenne ≥ {t} · contrôle commun ×2"
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "twin",
+            "on": true
+          }
+        },
+        {
+          "say": "t0"
+        },
+        {
+          "choose": [
+            {
+              "text": "Sa note compte deux fois dans la moyenne.",
+              "ok": true,
+              "say": "s2"
+            },
+            {
+              "text": "Sa note est multipliée par 2 sur la copie.",
+              "say": "t0x"
+            },
+            {
+              "text": "Le contrôle dure deux heures.",
+              "say": "t0h"
+            }
+          ]
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "twin",
+            "on": false
+          }
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 1
+        },
+        {
+          "say": "s3"
+        },
+        {
+          "say": "t1"
+        },
+        {
+          "act": "level",
+          "args": {
+            "right": "s4",
+            "say": {
+              "uphill": "t1up"
+            }
+          }
+        },
+        {
+          "scene": "mean",
+          "args": {
+            "on": true
+          }
+        },
+        {
+          "jot": "4 notes : 40 points → niveau 10"
+        },
+        {
+          "say": "t2"
+        },
+        {
+          "act": "target",
+          "args": {
+            "answer": "{t}",
+            "low": "t2low",
+            "high": "t2high",
+            "right": "s5"
+          }
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 2
+        },
+        {
+          "say": "s6"
+        },
+        {
+          "jot": "idée : {t} + {=t-10} = {=2*t-10} au contrôle ?",
+          "as": "idea"
+        },
+        {
+          "say": "t3"
+        },
+        {
+          "act": "mark",
+          "args": {
+            "answer": "{=2*t-10}",
+            "wrong": "t3no",
+            "right": "t3ok"
+          }
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 3
+        },
+        {
+          "say": "s7"
+        },
+        {
+          "strike": "idea"
+        },
+        {
+          "scene": "set",
+          "args": {
+            "x": null
+          }
+        },
+        {
+          "scene": "flat"
+        },
+        {
+          "say": "t4"
+        },
+        {
+          "type": {
+            "label": "Blocs qui manquent sous le but :",
+            "answer": "{=4*t-40}",
+            "wrongs": [
+              {
+                "is": "{=t-10}",
+                "say": "t4one"
+              }
+            ],
+            "wrong": "t4no",
+            "right": "s8"
+          }
+        },
+        {
+          "jot": "il manque {=t-10} × 4 = {=4*t-40} blocs, pas {=t-10}"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 4
+        },
+        {
+          "say": "s9"
+        },
+        {
+          "say": "t5"
+        },
+        {
+          "type": {
+            "label": "Blocs sous la ligne du but :",
+            "answer": "{=6*t}",
+            "wrongs": [
+              {
+                "is": "{=5*t}",
+                "say": "t5five"
+              },
+              {
+                "is": "{=4*t}",
+                "say": "t5five"
+              }
+            ],
+            "wrong": "t5no",
+            "right": "s10"
+          }
+        },
+        {
+          "jot": "total : 6 × {t} = {=6*t}"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 5
+        },
+        {
+          "say": "t6"
+        },
+        {
+          "type": {
+            "label": "Blocs des deux colonnes du contrôle :",
+            "answer": "{=6*t-40}",
+            "wrongs": [
+              {
+                "is": "{=3*t-20}",
+                "say": "t6half"
+              }
+            ],
+            "wrong": "t6no",
+            "right": "s11"
+          }
+        },
+        {
+          "jot": "$40 + 2x = {=6*t}$ → $x = {=3*t-20}$"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 6
+        },
+        {
+          "say": "t7"
+        },
+        {
+          "act": "mark",
+          "args": {
+            "answer": "{=3*t-20}",
+            "low": "t7low",
+            "high": "t7high",
+            "right": "s12"
+          }
+        },
+        {
+          "jot": "réponse : au moins {=3*t-20} au contrôle commun",
+          "tone": "ok"
+        },
+        {
+          "say": "t8"
+        },
+        {
+          "choose": [
+            {
+              "text": "Yanis doit obtenir au moins {=3*t-20} : $\\dfrac{40 + 2 \\times {=3*t-20}}{6} = {t}$.",
+              "ok": true,
+              "say": "s13"
+            },
+            {
+              "text": "$x = {=3*t-20}$",
+              "say": "t8x"
+            },
+            {
+              "text": "Yanis doit obtenir {t}.",
+              "say": "t8t"
+            }
+          ]
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 7
+        },
+        {
+          "say": "s14"
+        },
+        {
+          "say": "end"
+        },
+        {
+          "card": true
+        }
+      ],
+      "card": {
+        "title": "Penser en total",
+        "text": "Moyenne × nombre de notes = total. Cherche le total qu’il faut, puis ce qui manque."
+      }
+    }
+  }
+}

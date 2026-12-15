@@ -1,0 +1,692 @@
+{
+  "$schema": "../_schema/challenge.schema.json",
+  "id": "lily-pond",
+  "number": 126,
+  "title": "Les nénuphars de l’étang",
+  "status": "published",
+  "family": "patterns",
+  "band": "middle",
+  "summit": false,
+  "licence": "FOLK",
+  "source": "folklore: the lily pads (or algae) doubling on a pond; our own story, question and numbers",
+  "examTag": null,
+  "rating": 1050,
+  "statement": "Sur l’étang du parc, la surface couverte par les nénuphars double chaque jour. L’étang est entièrement couvert le jour {d}. Quel jour l’étang était-il couvert au quart ?",
+  "figure": null,
+  "params": {
+    "vars": {
+      "d": [
+        20,
+        24,
+        28
+      ]
+    }
+  },
+  "answer": {
+    "check": "integer",
+    "value": "{d}-2"
+  },
+  "parts": null,
+  "mistakes": [
+    {
+      "value": "{d}/4",
+      "reply": "Pas encore. Un quart de l’étang, est-ce forcément un quart du temps ? Regarde ce que fait la surface chaque jour : elle grandit toujours de la même quantité ?"
+    },
+    {
+      "value": "{d}/2",
+      "reply": "Pas encore. Au milieu du temps, l’étang serait-il déjà à moitié couvert ? Une surface qui double ne grandit pas pareil chaque jour."
+    },
+    {
+      "value": "{d}-1",
+      "reply": "Pas encore, mais tu remontes dans le bon sens. Ce jour-là, quelle part de l’étang est couverte ? Est-ce vraiment un quart ?"
+    },
+    {
+      "value": "{d}-4",
+      "reply": "Pas encore. Tu es remonté trop loin. Ce jour-là, quelle part de l’étang est couverte ? Fais le chemin un jour après l’autre."
+    }
+  ],
+  "keys": [
+    {
+      "phase": "S",
+      "text": "Première clé. Si la surface double chaque jour, que vaut la surface d’un jour, comparée à celle de la veille ?"
+    },
+    {
+      "phase": "O",
+      "text": "Deuxième clé. Le seul jour que tu connais vraiment, c’est le dernier. Et si tu partais de la fin pour remonter le temps ?"
+    },
+    {
+      "phase": "R",
+      "text": "Troisième clé. Le jour {d}, l’étang est entier. La veille, quelle part était couverte ? Et l’avant-veille ?"
+    }
+  ],
+  "example": null,
+  "replay": [
+    {
+      "phase": "S",
+      "think": "Je lis : la surface couverte double chaque jour, l’étang est plein le jour {d}. On demande le jour où il était couvert au quart."
+    },
+    {
+      "phase": "B",
+      "think": "Première idée : un quart de l’étang, donc un quart du temps, le jour {=d/4}. Mais ce jour-là l’étang est presque vide : la surface ne grandit pas de la même quantité chaque jour. J’abandonne cette idée.",
+      "math": [
+        "{d} ÷ 4 = {=d/4} ?"
+      ]
+    },
+    {
+      "phase": "O",
+      "think": "Je ne connais pas le début de l’histoire, mais je connais très bien la fin : le jour {d}, l’étang est plein. Je pars de la fin."
+    },
+    {
+      "phase": "R",
+      "think": "Doubler en avançant, c’est diviser par 2 en reculant. La veille de la fin, la moitié ; l’avant-veille, le quart.",
+      "math": [
+        "jour {d} : tout",
+        "jour {=d-1} : la moitié",
+        "jour {=d-2} : le quart"
+      ]
+    },
+    {
+      "phase": "T",
+      "think": "Je vérifie : un quart le jour {=d-2}, qui double en une moitié le jour {=d-1}, qui double en l’étang entier le jour {d}."
+    }
+  ],
+  "keyMoves": [
+    "Quand tu connais bien la fin, pars de la fin et remonte.",
+    "Doubler en avançant, c’est diviser par 2 en reculant.",
+    "Une quantité qui double ne grandit pas de la même façon chaque jour : ne partage pas le temps."
+  ],
+  "move": {
+    "id": "work-backwards",
+    "title": "Partir de la fin et remonter"
+  },
+  "twin": null,
+  "ceiling": null,
+  "voiced": {
+    "scene": {
+      "family": "pond",
+      "props": {
+        "d": "{d}"
+      }
+    },
+    "lines": {
+      "p1": {
+        "who": "z",
+        "text": "Au parc, il y a un petit étang tout calme. Un matin, un seul nénuphar vient s’y poser."
+      },
+      "p2": {
+        "who": "z",
+        "text": "Le lendemain, la surface couverte par les nénuphars a doublé."
+      },
+      "p3": {
+        "who": "z",
+        "text": "Le jour suivant, elle double encore. Chaque jour, elle double."
+      },
+      "p4": {
+        "who": "z",
+        "text": "Les jours passent… Et le jour {d}, l’étang est entièrement couvert."
+      },
+      "p5": {
+        "who": "z",
+        "text": "Voici la question : quel jour l’étang était-il couvert au quart ?"
+      },
+      "p6": {
+        "who": "z",
+        "text": "Tu peux d’abord regarder grandir un seul nénuphar, trois jours de suite. Ensuite, c’est ta tête qui travaille."
+      },
+      "stop": {
+        "who": "z",
+        "text": "Tu as vu comment la surface grandit. La suite, tu peux la trouver sans la jouer."
+      },
+      "no": {
+        "who": "z",
+        "text": "Pas encore. Teste ta réponse dans l’histoire : est-ce que tout se passe comme tu le dis ?"
+      },
+      "repeat": {
+        "who": "z",
+        "text": "Tu m’as déjà donné cette réponse. Qu’est-ce que tu peux changer dans ta façon de chercher ?"
+      },
+      "soon": {
+        "who": "z",
+        "text": "Prends encore un moment pour chercher. Un essai lancé trop vite ne t’apprend rien."
+      },
+      "draft": {
+        "who": "z",
+        "text": "Avant de valider, écris en une phrase ce que tu as changé cette fois."
+      },
+      "tomorrow": {
+        "who": "z",
+        "text": "Trois essais sincères : tu as vraiment cherché. Laisse reposer jusqu’à demain. Beaucoup d’énigmes se résolvent pendant la nuit."
+      }
+    },
+    "presentation": [
+      {
+        "wait": 400
+      },
+      {
+        "scene": "reset",
+        "args": {
+          "sandbox": true
+        }
+      },
+      {
+        "say": "p1"
+      },
+      {
+        "say": "p2",
+        "with": [
+          {
+            "wait": 1200
+          },
+          {
+            "scene": "grow"
+          }
+        ]
+      },
+      {
+        "scene": "data",
+        "args": {
+          "n": 1
+        }
+      },
+      {
+        "say": "p3",
+        "with": [
+          {
+            "wait": 900
+          },
+          {
+            "scene": "grow"
+          }
+        ]
+      },
+      {
+        "wait": 500
+      },
+      {
+        "scene": "reset",
+        "args": {
+          "day": "{d}"
+        }
+      },
+      {
+        "scene": "data",
+        "args": {
+          "n": 2
+        }
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "pond",
+          "on": true
+        }
+      },
+      {
+        "say": "p4"
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "pond",
+          "on": false
+        }
+      },
+      {
+        "wait": 500
+      },
+      {
+        "statement": true
+      },
+      {
+        "say": "p5"
+      },
+      {
+        "scene": "reset",
+        "args": {
+          "sandbox": true
+        }
+      },
+      {
+        "search": true
+      },
+      {
+        "say": "p6"
+      }
+    ],
+    "search": {
+      "prompt": "Couvert au quart le jour n°",
+      "sandbox": {
+        "days": 3,
+        "title": "Laisse passer trois jours",
+        "done": "stop"
+      },
+      "replies": {
+        "generic": "no",
+        "repeat": "repeat",
+        "soon": "soon",
+        "draft": "draft",
+        "tomorrow": "tomorrow"
+      }
+    },
+    "after": {
+      "lines": {
+        "ok": {
+          "who": "z",
+          "text": "Oui ! Le jour {=d-2}. Viens voir maintenant comment une mathématicienne a réfléchi, et compare avec ta méthode."
+        },
+        "td0": {
+          "who": "z",
+          "text": "Voici Sophie. Elle est mathématicienne. Elle va réfléchir tout haut, et toi, tu vas l’aider."
+        },
+        "s1": {
+          "who": "s",
+          "text": "Je lis. La surface couverte double chaque jour. L’étang est plein le jour {d}. On me demande le jour du quart."
+        },
+        "s2": {
+          "who": "s",
+          "text": "Le premier jour, je ne le connais pas. Mais le dernier, je le connais très bien."
+        },
+        "s3": {
+          "who": "s",
+          "text": "Une idée me vient tout de suite. Un quart de l’étang, donc un quart du temps."
+        },
+        "s4": {
+          "who": "s",
+          "text": "Le quart de {d} jours, c’est {=d/4} jours. Le jour {=d/4}, alors. Facile !"
+        },
+        "s5": {
+          "who": "s",
+          "text": "Mais une réponse qui vient si vite, je m’en méfie. Avant de l’écrire, je la regarde dans l’étang."
+        },
+        "test": {
+          "who": "z",
+          "text": "Aide Sophie. Sur le calendrier, touche le jour {=d/4}, et regarde bien l’étang."
+        },
+        "seen": {
+          "who": "z",
+          "text": "Regarde : l’étang est presque vide ! Même à la loupe, on voit à peine un point vert."
+        },
+        "notday": {
+          "who": "z",
+          "text": "Ce n’est pas le jour de Sophie. Cherche le jour {=d/4} sur le calendrier."
+        },
+        "s6": {
+          "who": "s",
+          "text": "Presque rien ! Pas du tout un quart. Mon idée était fausse. Tant mieux : je viens d’apprendre quelque chose."
+        },
+        "q1": {
+          "who": "z",
+          "text": "Pourquoi l’idée de Sophie ne marche-t-elle pas ?"
+        },
+        "q1ok": {
+          "who": "z",
+          "text": "Exactement. Au début, elle grandit très peu. À la fin, énormément."
+        },
+        "q1a": {
+          "who": "z",
+          "text": "L’énoncé ne parle pas du temps qu’il fait. Regarde plutôt comment la surface change d’un jour à l’autre."
+        },
+        "q1b": {
+          "who": "z",
+          "text": "Au milieu du temps, l’étang serait-il à moitié couvert ? Une surface qui double ne grandit pas pareil chaque jour."
+        },
+        "s7": {
+          "who": "s",
+          "text": "Le début de l’histoire, je ne le connais pas. La fin, si : le jour {d}, l’étang est plein."
+        },
+        "s8": {
+          "who": "s",
+          "text": "Alors je change de question. Au lieu de partir du début, je pars de la fin, et je remonte le temps."
+        },
+        "q2": {
+          "who": "z",
+          "text": "À toi. L’étang est plein le jour {d}. Recule d’un jour, puis d’un autre, avec la flèche « un jour plus tôt »."
+        },
+        "b1": {
+          "who": "z",
+          "text": "La veille, la moitié de l’étang : une moitié qui double, ça fait le tout."
+        },
+        "b2": {
+          "who": "z",
+          "text": "Et l’avant-veille, la moitié d’une moitié : un quart !"
+        },
+        "s9": {
+          "who": "s",
+          "text": "Chaque jour en arrière, je divise par deux. Du tout à la moitié, de la moitié au quart. Deux jours en arrière : le jour {=d-2}."
+        },
+        "q3": {
+          "who": "z",
+          "text": "Et le huitième de l’étang, quel jour ? Tape-le."
+        },
+        "q3no": {
+          "who": "z",
+          "text": "Pars du quart, le jour {=d-2}. Un jour plus tôt, que devient le quart ?"
+        },
+        "q3far": {
+          "who": "z",
+          "text": "Huit jours en arrière ? Chaque jour en arrière divise par deux. Compte les moitiés : la moitié, le quart, et ensuite ?"
+        },
+        "q3ok": {
+          "who": "z",
+          "text": "Oui. Le jour {=d-3} : la moitié d’un quart, un huitième."
+        },
+        "look": {
+          "who": "z",
+          "text": "Vérifie-le dans l’étang : touche ce jour sur le calendrier."
+        },
+        "eighth": {
+          "who": "z",
+          "text": "Huit cases sur soixante-quatre : un huitième. C’est bien ça."
+        },
+        "noteighth": {
+          "who": "z",
+          "text": "Ce n’est pas le jour que tu as tapé. Touche le jour {=d-3}."
+        },
+        "s10": {
+          "who": "s",
+          "text": "Je vérifie toujours, et cette fois dans l’autre sens. Le jour {=d-2}, un quart de l’étang."
+        },
+        "q4": {
+          "who": "z",
+          "text": "Fais avancer le temps avec la flèche « un jour plus tard », jusqu’au jour {d}."
+        },
+        "f1": {
+          "who": "z",
+          "text": "Un quart qui double : la moitié."
+        },
+        "f2": {
+          "who": "z",
+          "text": "La moitié qui double : l’étang entier, le jour {d}. Ça colle !"
+        },
+        "s11": {
+          "who": "s",
+          "text": "Le quart le jour {=d-2}, la moitié le jour {=d-1}, tout le jour {d}. C’est bien le jour {=d-2}."
+        },
+        "s12": {
+          "who": "s",
+          "text": "Ce que je retiens : quand je connais bien la fin d’une histoire, je pars de la fin, et je remonte."
+        },
+        "end": {
+          "who": "z",
+          "text": "Tu as vu ? Même une mathématicienne commence par une idée fausse. Ce qui compte, c’est de la tester."
+        }
+      },
+      "solved": "ok",
+      "thoughts": [
+        "Je lis",
+        "Première idée",
+        "Je doute, je teste",
+        "Je change de question",
+        "Je remonte le temps",
+        "Je vérifie",
+        "Je retiens"
+      ],
+      "session": [
+        {
+          "scene": "reset",
+          "args": {
+            "day": "{d}"
+          }
+        },
+        {
+          "scene": "data",
+          "args": {
+            "n": 2
+          }
+        },
+        {
+          "wait": 300
+        },
+        {
+          "say": "td0"
+        },
+        {
+          "thought": 0
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "data",
+            "on": true
+          }
+        },
+        {
+          "say": "s1"
+        },
+        {
+          "say": "s2"
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "data",
+            "on": false
+          }
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 1
+        },
+        {
+          "say": "s3"
+        },
+        {
+          "say": "s4"
+        },
+        {
+          "jot": "Un quart de {d} jours : le jour {=d/4} ?",
+          "as": "first"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 2
+        },
+        {
+          "say": "s5"
+        },
+        {
+          "say": "test"
+        },
+        {
+          "act": "goto",
+          "args": {
+            "day": "{=d/4}",
+            "right": "seen",
+            "wrong": "notday"
+          }
+        },
+        {
+          "say": "s6"
+        },
+        {
+          "strike": "first"
+        },
+        {
+          "jot": "Jour {=d/4} : l’étang presque vide."
+        },
+        {
+          "say": "q1"
+        },
+        {
+          "choose": [
+            {
+              "text": "La surface double : elle ne grandit pas de la même quantité chaque jour.",
+              "ok": true,
+              "say": "q1ok"
+            },
+            {
+              "text": "Le jour {=d/4}, il faisait trop froid pour les nénuphars.",
+              "say": "q1a"
+            },
+            {
+              "text": "Il fallait diviser {d} par 2, pas par 4.",
+              "say": "q1b"
+            }
+          ]
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 3
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "calendar",
+            "on": true
+          }
+        },
+        {
+          "say": "s7"
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "calendar",
+            "on": false
+          }
+        },
+        {
+          "say": "s8"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 4
+        },
+        {
+          "scene": "reset",
+          "args": {
+            "day": "{d}"
+          }
+        },
+        {
+          "say": "q2"
+        },
+        {
+          "act": "walk",
+          "args": {
+            "dir": "back",
+            "upto": "{=d-2}",
+            "say": {
+              "1": "b1",
+              "2": "b2"
+            }
+          }
+        },
+        {
+          "jot": "Jour {=d-1} : la moitié de l’étang"
+        },
+        {
+          "jot": "Jour {=d-2} : le quart de l’étang",
+          "tone": "ok"
+        },
+        {
+          "say": "s9"
+        },
+        {
+          "say": "q3"
+        },
+        {
+          "type": {
+            "label": "Couvert au huitième le jour n°",
+            "answer": "{=d-3}",
+            "wrong": "q3no",
+            "right": "q3ok",
+            "wrongs": [
+              {
+                "is": "{=d-8}",
+                "say": "q3far"
+              }
+            ]
+          }
+        },
+        {
+          "say": "look"
+        },
+        {
+          "act": "goto",
+          "args": {
+            "day": "{=d-3}",
+            "right": "eighth",
+            "wrong": "noteighth"
+          }
+        },
+        {
+          "jot": "Jour {=d-3} : le huitième de l’étang"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 5
+        },
+        {
+          "scene": "reset",
+          "args": {
+            "day": "{=d-2}"
+          }
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "fraction",
+            "on": true
+          }
+        },
+        {
+          "say": "s10"
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "fraction",
+            "on": false
+          }
+        },
+        {
+          "say": "q4"
+        },
+        {
+          "act": "walk",
+          "args": {
+            "dir": "on",
+            "upto": "{d}",
+            "say": {
+              "1": "f1",
+              "2": "f2"
+            }
+          }
+        },
+        {
+          "say": "s11"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 6
+        },
+        {
+          "say": "s12"
+        },
+        {
+          "say": "end"
+        },
+        {
+          "card": true
+        }
+      ],
+      "card": {
+        "title": "Partir de la fin et remonter",
+        "text": "Quand on connaît bien la fin d’une histoire, on remonte le temps pas à pas."
+      }
+    }
+  }
+}

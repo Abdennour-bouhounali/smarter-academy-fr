@@ -1,0 +1,807 @@
+{
+  "$schema": "../_schema/challenge.schema.json",
+  "id": "singapore-bars",
+  "number": 123,
+  "title": "Les billes de Lina et Tom",
+  "status": "published",
+  "family": "algebra",
+  "band": "middle",
+  "summit": false,
+  "licence": "FOLK",
+  "source": "type: the « bar model » problems of Singapore's primary schools (a gift that equalises two quantities in a given ratio); our own story and numbers",
+  "examTag": null,
+  "rating": 1150,
+  "world": {
+    "country": "sg",
+    "label": "Singapour"
+  },
+  "statement": "Lina a {k} fois plus de billes que Tom. Si Lina donne {=(k-1)*(k-1)} billes à Tom, ils en ont autant. Combien de billes Lina a-t-elle ?",
+  "figure": null,
+  "params": {
+    "vars": {
+      "k": [
+        4,
+        5,
+        6
+      ]
+    }
+  },
+  "answer": {
+    "check": "integer",
+    "value": "2*{k}*({k}-1)"
+  },
+  "parts": null,
+  "mistakes": [
+    {
+      "value": "{k}*({k}-1)",
+      "reply": "Pas encore. Tu as pris les {=(k-1)*(k-1)} billes pour tout l’écart entre Lina et Tom. Fais le cadeau sur tes barres : qui en a le plus, ensuite ?"
+    },
+    {
+      "value": "{k}*({k}-1)*({k}-1)",
+      "reply": "Pas encore. {=(k-1)*(k-1)}, ce sont les billes que Lina donne. Est-ce aussi ce que Tom a au départ ? Regarde sa barre."
+    },
+    {
+      "value": "2*({k}-1)*({k}-1)",
+      "reply": "Pas encore. Ton nombre, ce sont les billes de Lina, ou ce qu’elle a de plus que Tom ?"
+    },
+    {
+      "value": "2*({k}-1)",
+      "reply": "Pas encore, mais tu as fait le plus dur. Ton nombre, c’est une seule part : celle de Tom. Et Lina, combien de parts a-t-elle ?"
+    }
+  ],
+  "keys": [
+    {
+      "phase": "S",
+      "text": "Première clé. Dessine les deux barres avec des parts égales. Combien de parts Lina a-t-elle de plus que Tom ?"
+    },
+    {
+      "phase": "O",
+      "text": "Deuxième clé. Quand Lina donne une bille, elle en perd une et Tom en gagne une. De combien l’écart diminue-t-il ?"
+    },
+    {
+      "phase": "R",
+      "text": "Troisième clé. Les {=(k-1)*(k-1)} billes données, c’est quelle part de l’écart ? Et alors, combien vaut une part ?"
+    }
+  ],
+  "example": null,
+  "replay": [
+    {
+      "phase": "S",
+      "think": "Je lis : Lina a {k} fois plus de billes que Tom ; après un cadeau de {=(k-1)*(k-1)} billes, ils en ont autant. On demande les billes de Lina au départ."
+    },
+    {
+      "phase": "B",
+      "think": "Première idée : l’écart de {=k-1} parts vaut le cadeau, {=(k-1)*(k-1)} billes. Mais si Lina donne tout son écart, c’est Tom qui en a le plus."
+    },
+    {
+      "phase": "O",
+      "think": "Je remarque : ce que Lina donne, elle le perd et Tom le gagne. Le cadeau ferme l’écart deux fois : c’est la moitié de l’écart."
+    },
+    {
+      "phase": "R",
+      "think": "Je relie : la moitié de {=k-1} parts vaut {=(k-1)*(k-1)} billes, donc {=k-1} parts valent {=2*(k-1)*(k-1)} billes et une part vaut {=2*k-2}. Lina : {k} parts, {=2*k*(k-1)} billes.",
+      "math": [
+        "{=k-1} parts = {=2*(k-1)*(k-1)} billes",
+        "1 part = {=2*k-2}",
+        "{k} × {=2*k-2} = {=2*k*(k-1)}"
+      ]
+    },
+    {
+      "phase": "T",
+      "think": "Je vérifie : Tom a {=2*k-2}, Lina {=2*k*(k-1)}. Après le cadeau : {=2*k*(k-1)} − {=(k-1)*(k-1)} = {=(k-1)*(k+1)} et {=2*k-2} + {=(k-1)*(k-1)} = {=(k-1)*(k+1)}. Autant."
+    }
+  ],
+  "keyMoves": [
+    "Une quantité inconnue se dessine comme une part ; les autres se comptent en parts.",
+    "Un cadeau compte deux fois : celui qui donne perd, l’autre gagne.",
+    "Cherche d’abord ce que vaut UNE part."
+  ],
+  "move": {
+    "id": "bar-model",
+    "title": "Dessiner des barres"
+  },
+  "twin": null,
+  "ceiling": null,
+  "voiced": {
+    "scene": {
+      "family": "bars",
+      "props": {
+        "k": "{k}",
+        "g": "{=(k-1)*(k-1)}",
+        "tom": "Tom",
+        "lina": "Lina"
+      }
+    },
+    "lines": {
+      "p1": {
+        "who": "z",
+        "text": "À Singapour, à l’école primaire, on résout ce genre d’énigme sans algèbre : on dessine des barres."
+      },
+      "p2": {
+        "who": "z",
+        "text": "Voici Tom et ses billes. Combien en a-t-il ? On ne le sait pas. Alors on dessine une barre : une part."
+      },
+      "p3": {
+        "who": "z",
+        "text": "Lina a {k} fois plus de billes que Tom. Sa barre, c’est {k} parts comme celle de Tom."
+      },
+      "p4": {
+        "who": "z",
+        "text": "Un jour, Lina donne {=(k-1)*(k-1)} billes à Tom. Et là, surprise : ils en ont autant !"
+      },
+      "p5": {
+        "who": "z",
+        "text": "Voici la question : combien de billes Lina a-t-elle ?"
+      },
+      "p6": {
+        "who": "z",
+        "text": "Avant de chercher, dessine toi-même une phrase plus simple, en bas : Lina a deux fois plus de billes que Tom."
+      },
+      "stop": {
+        "who": "z",
+        "text": "Deux fois plus : deux parts contre une. Pour ton énigme, c’est à toi de dessiner, puis de compter."
+      },
+      "no": {
+        "who": "z",
+        "text": "Pas encore. Fais le cadeau sur tes barres : est-ce qu’ils en ont vraiment autant ?"
+      },
+      "repeat": {
+        "who": "z",
+        "text": "Tu m’as déjà donné cette réponse. Qu’est-ce que tu peux changer dans ta façon de chercher ?"
+      },
+      "soon": {
+        "who": "z",
+        "text": "Prends encore un moment pour chercher. Un essai lancé trop vite ne t’apprend rien."
+      },
+      "draft": {
+        "who": "z",
+        "text": "Avant de valider, écris en une phrase ce que tu as changé cette fois."
+      },
+      "tomorrow": {
+        "who": "z",
+        "text": "Trois essais sincères : tu as vraiment cherché. Laisse reposer jusqu’à demain. Beaucoup d’énigmes se résolvent pendant la nuit."
+      }
+    },
+    "presentation": [
+      {
+        "scene": "reset",
+        "args": {
+          "show": "none",
+          "data": 0,
+          "arrow": false
+        }
+      },
+      {
+        "wait": 400
+      },
+      {
+        "say": "p1"
+      },
+      {
+        "scene": "show",
+        "args": {
+          "what": "tom",
+          "on": true
+        }
+      },
+      {
+        "scene": "data",
+        "args": {
+          "n": 1
+        }
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "tom",
+          "on": true
+        }
+      },
+      {
+        "say": "p2"
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "tom",
+          "on": false
+        }
+      },
+      {
+        "say": "p3",
+        "with": [
+          {
+            "wait": 1600
+          },
+          {
+            "scene": "grow",
+            "args": {
+              "to": "{k}"
+            }
+          }
+        ]
+      },
+      {
+        "scene": "data",
+        "args": {
+          "n": 2
+        }
+      },
+      {
+        "say": "p4",
+        "with": [
+          {
+            "wait": 900
+          },
+          {
+            "scene": "arrow",
+            "args": {
+              "on": true
+            }
+          }
+        ]
+      },
+      {
+        "scene": "data",
+        "args": {
+          "n": 3
+        }
+      },
+      {
+        "wait": 500
+      },
+      {
+        "statement": true
+      },
+      {
+        "say": "p5"
+      },
+      {
+        "search": true
+      },
+      {
+        "say": "p6"
+      }
+    ],
+    "search": {
+      "prompt": "Lina a, au départ :",
+      "sandbox": {
+        "target": 2,
+        "title": "Dessine : Lina a deux fois plus de billes que Tom",
+        "done": "stop"
+      },
+      "replies": {
+        "generic": "no",
+        "repeat": "repeat",
+        "soon": "soon",
+        "draft": "draft",
+        "tomorrow": "tomorrow"
+      }
+    },
+    "after": {
+      "lines": {
+        "ok": {
+          "who": "z",
+          "text": "Oui ! Lina a {=2*k*(k-1)} billes. Viens voir comment une mathématicienne a réfléchi, et compare avec ta méthode."
+        },
+        "td0": {
+          "who": "z",
+          "text": "Voici Sophie. Elle est mathématicienne. Elle va réfléchir tout haut, et toi, tu vas dessiner avec elle."
+        },
+        "s1": {
+          "who": "s",
+          "text": "Je lis. Lina a {k} fois plus de billes que Tom. Après un cadeau de {=(k-1)*(k-1)} billes, ils en ont autant. On veut les billes de Lina."
+        },
+        "t0": {
+          "who": "z",
+          "text": "Au départ, qu’est-ce qu’on ne connaît pas ?"
+        },
+        "t0ok": {
+          "who": "z",
+          "text": "Oui. Le cadeau et le « {k} fois », on les connaît. Les billes de Tom, non."
+        },
+        "t0g": {
+          "who": "z",
+          "text": "Celui-là, l’énoncé le donne : {=(k-1)*(k-1)} billes."
+        },
+        "t0k": {
+          "who": "z",
+          "text": "Celui-là aussi est écrit : {k} fois plus."
+        },
+        "s2": {
+          "who": "s",
+          "text": "À Singapour, on dessinerait. Les billes de Tom, je ne les connais pas : je dessine une part. Une part, c’est mon inconnue."
+        },
+        "t1": {
+          "who": "z",
+          "text": "À toi. Construis la barre de Lina, avec des parts égales à celle de Tom."
+        },
+        "b1low": {
+          "who": "z",
+          "text": "Il manque des parts. Lina a {k} fois la barre de Tom."
+        },
+        "b1high": {
+          "who": "z",
+          "text": "Trop de parts. {k} fois plus, pas davantage."
+        },
+        "b1ok": {
+          "who": "z",
+          "text": "Oui : {k} parts, chacune égale à celle de Tom."
+        },
+        "s3": {
+          "who": "s",
+          "text": "Lina a {=k-1} parts de plus que Tom. Et le cadeau de {=(k-1)*(k-1)} billes les met à égalité."
+        },
+        "s4": {
+          "who": "s",
+          "text": "Donc l’écart, c’est le cadeau : les {=k-1} parts de plus valent {=(k-1)*(k-1)} billes. Facile !"
+        },
+        "s5": {
+          "who": "s",
+          "text": "Mais une idée qui vient si vite, je la teste d’abord. Si l’écart vaut le cadeau, Lina donne tout son écart à Tom."
+        },
+        "t2": {
+          "who": "z",
+          "text": "Teste l’idée de Sophie. Glisse tout l’écart de Lina sur la barre de Tom."
+        },
+        "t2see": {
+          "who": "z",
+          "text": "Regarde ! Maintenant, c’est Tom qui en a le plus."
+        },
+        "s6": {
+          "who": "s",
+          "text": "Raté, et c’est instructif. Ce que Lina donne, elle le perd, et Tom le gagne."
+        },
+        "t3": {
+          "who": "z",
+          "text": "Alors, pourquoi l’idée de Sophie ne marchait pas ?"
+        },
+        "t3ok": {
+          "who": "z",
+          "text": "Exactement. Donner tout l’écart, c’est deux fois trop."
+        },
+        "t3one": {
+          "who": "z",
+          "text": "Tu pourras l’essayer tout à l’heure. Mais ici, regarde plutôt qui en a le plus, à la fin."
+        },
+        "t3few": {
+          "who": "z",
+          "text": "Elle en avait assez : le morceau est bien parti. Regarde plutôt qui en a le plus, à la fin."
+        },
+        "s7": {
+          "who": "s",
+          "text": "Je change de question. Je ne cherche plus ce que vaut l’écart. Je cherche quel morceau rend les deux barres égales."
+        },
+        "t4": {
+          "who": "z",
+          "text": "Essaie les morceaux, jusqu’à ce que les deux barres finissent au même endroit."
+        },
+        "g1low": {
+          "who": "z",
+          "text": "Lina en a encore plus que Tom. Il faut un morceau plus grand."
+        },
+        "g1high": {
+          "who": "z",
+          "text": "Trop : c’est Tom qui en a le plus. Il faut un morceau plus petit."
+        },
+        "g1ok": {
+          "who": "z",
+          "text": "Oui ! Les deux barres sont égales. Le cadeau, c’est la moitié de l’écart."
+        },
+        "s8": {
+          "who": "s",
+          "text": "Ce morceau vaut {=(k-1)*(k-1)} billes, et c’est la moitié de l’écart. L’écart entier, ses {=k-1} parts, vaut donc le double."
+        },
+        "t5": {
+          "who": "z",
+          "text": "Alors, combien de billes vaut une part ?"
+        },
+        "t5gap": {
+          "who": "z",
+          "text": "Ça, ce serait si les {=(k-1)*(k-1)} billes faisaient tout l’écart. Elles n’en font que la moitié."
+        },
+        "t5g": {
+          "who": "z",
+          "text": "{=(k-1)*(k-1)} billes, c’est tout le morceau, pas une seule part."
+        },
+        "t5no": {
+          "who": "z",
+          "text": "L’écart vaut deux fois {=(k-1)*(k-1)} billes, et il fait {=k-1} parts. Combien dans chaque part ?"
+        },
+        "t5ok": {
+          "who": "z",
+          "text": "Oui : une part, c’est {=2*k-2} billes."
+        },
+        "s9": {
+          "who": "s",
+          "text": "Tout se remplit. Chaque part vaut {=2*k-2} billes, et Lina, au départ, a {k} parts."
+        },
+        "t6": {
+          "who": "z",
+          "text": "Combien de billes Lina a-t-elle ?"
+        },
+        "t6tom": {
+          "who": "z",
+          "text": "Ça, c’est une seule part : les billes de Tom."
+        },
+        "t6after": {
+          "who": "z",
+          "text": "Ça, c’est ce qui lui reste après le cadeau. Et avant ?"
+        },
+        "t6no": {
+          "who": "z",
+          "text": "Lina a {k} parts, et chaque part vaut {=2*k-2} billes."
+        },
+        "t6ok": {
+          "who": "z",
+          "text": "Oui : {k} fois {=2*k-2}, {=2*k*(k-1)} billes."
+        },
+        "s10": {
+          "who": "s",
+          "text": "Je vérifie toujours. Et avec de vraies billes, c’est encore mieux."
+        },
+        "t7": {
+          "who": "z",
+          "text": "Touche chaque barre : ses billes vont tomber dedans."
+        },
+        "s11": {
+          "who": "s",
+          "text": "Lina donne {=(k-1)*(k-1)} billes. Il lui en reste {=(k-1)*(k+1)}. Tom en avait {=2*k-2}, il en a {=(k-1)*(k+1)}. Autant !"
+        },
+        "s12": {
+          "who": "s",
+          "text": "Ce que je garde : un nombre que je ne connais pas, je le dessine comme une part. Ensuite, je compte des parts."
+        },
+        "end": {
+          "who": "z",
+          "text": "Tu as dessiné comme un élève de Singapour. Et retiens-le : un cadeau compte deux fois, celui qui donne perd, l’autre gagne."
+        }
+      },
+      "solved": "ok",
+      "thoughts": [
+        "Je lis",
+        "Je dessine",
+        "Première idée",
+        "Je doute, je teste",
+        "Je change de question",
+        "Je calcule",
+        "Je vérifie",
+        "Je retiens"
+      ],
+      "session": [
+        {
+          "scene": "reset"
+        },
+        {
+          "wait": 300
+        },
+        {
+          "say": "td0"
+        },
+        {
+          "thought": 0
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "data",
+            "on": true
+          }
+        },
+        {
+          "say": "s1"
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "data",
+            "on": false
+          }
+        },
+        {
+          "say": "t0"
+        },
+        {
+          "choose": [
+            {
+              "text": "Les billes de Tom, et donc celles de Lina.",
+              "ok": true,
+              "say": "t0ok"
+            },
+            {
+              "text": "Le nombre de billes que Lina donne.",
+              "say": "t0g"
+            },
+            {
+              "text": "Combien de fois plus Lina en a.",
+              "say": "t0k"
+            }
+          ]
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 1
+        },
+        {
+          "scene": "reset",
+          "args": {
+            "lina": 1,
+            "data": 0,
+            "arrow": false
+          }
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "tom",
+            "on": true
+          }
+        },
+        {
+          "say": "s2"
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "tom",
+            "on": false
+          }
+        },
+        {
+          "jot": "Tom : 1 part (l’inconnue)"
+        },
+        {
+          "say": "t1"
+        },
+        {
+          "act": "build",
+          "args": {
+            "answer": "{k}",
+            "low": "b1low",
+            "high": "b1high",
+            "right": "b1ok"
+          }
+        },
+        {
+          "jot": "Lina : {k} parts"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 2
+        },
+        {
+          "scene": "gap",
+          "args": {
+            "on": true
+          }
+        },
+        {
+          "say": "s3"
+        },
+        {
+          "say": "s4"
+        },
+        {
+          "jot": "écart : {=k-1} parts = {=(k-1)*(k-1)} billes ?",
+          "as": "first"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 3
+        },
+        {
+          "say": "s5"
+        },
+        {
+          "say": "t2"
+        },
+        {
+          "act": "give",
+          "args": {
+            "pieces": [
+              "whole"
+            ],
+            "answer": "whole",
+            "right": "t2see"
+          }
+        },
+        {
+          "say": "s6"
+        },
+        {
+          "strike": "first"
+        },
+        {
+          "say": "t3"
+        },
+        {
+          "choose": [
+            {
+              "text": "Le cadeau compte deux fois : Lina perd, et Tom gagne.",
+              "ok": true,
+              "say": "t3ok"
+            },
+            {
+              "text": "Il fallait donner une seule part.",
+              "say": "t3one"
+            },
+            {
+              "text": "Lina n’avait pas assez de billes.",
+              "say": "t3few"
+            }
+          ]
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 4
+        },
+        {
+          "scene": "back"
+        },
+        {
+          "say": "s7"
+        },
+        {
+          "say": "t4"
+        },
+        {
+          "act": "give",
+          "args": {
+            "pieces": [
+              "half",
+              "one",
+              "right",
+              "whole"
+            ],
+            "answer": "right",
+            "low": "g1low",
+            "high": "g1high",
+            "right": "g1ok"
+          }
+        },
+        {
+          "jot": "cadeau = la moitié de l’écart",
+          "tone": "ok"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 5
+        },
+        {
+          "say": "s8"
+        },
+        {
+          "say": "t5"
+        },
+        {
+          "type": {
+            "label": "Une part vaut (billes) :",
+            "answer": "{=2*k-2}",
+            "wrongs": [
+              {
+                "is": "{=k-1}",
+                "say": "t5gap"
+              },
+              {
+                "is": "{=(k-1)*(k-1)}",
+                "say": "t5g"
+              }
+            ],
+            "wrong": "t5no",
+            "right": "t5ok"
+          }
+        },
+        {
+          "scene": "back"
+        },
+        {
+          "scene": "fill",
+          "args": {
+            "value": "{=2*k-2}"
+          }
+        },
+        {
+          "say": "s9"
+        },
+        {
+          "say": "t6"
+        },
+        {
+          "type": {
+            "label": "Lina a, au départ (billes) :",
+            "answer": "{=2*k*(k-1)}",
+            "wrongs": [
+              {
+                "is": "{=2*k-2}",
+                "say": "t6tom"
+              },
+              {
+                "is": "{=(k-1)*(k+1)}",
+                "say": "t6after"
+              }
+            ],
+            "wrong": "t6no",
+            "right": "t6ok"
+          }
+        },
+        {
+          "scene": "fill",
+          "args": {
+            "value": "{=2*k-2}",
+            "totals": true
+          }
+        },
+        {
+          "jot": "1 part = {=2*k-2} billes · Lina : {=2*k*(k-1)} billes",
+          "tone": "ok"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 6
+        },
+        {
+          "scene": "reset",
+          "args": {
+            "data": 0,
+            "arrow": false
+          }
+        },
+        {
+          "say": "s10"
+        },
+        {
+          "say": "t7"
+        },
+        {
+          "act": "pour"
+        },
+        {
+          "say": "s11",
+          "with": [
+            {
+              "wait": 1200
+            },
+            {
+              "scene": "move"
+            }
+          ]
+        },
+        {
+          "jot": "{=2*k*(k-1)} − {=(k-1)*(k-1)} = {=(k-1)*(k+1)} = {=2*k-2} + {=(k-1)*(k-1)}",
+          "tone": "ok"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 7
+        },
+        {
+          "say": "s12"
+        },
+        {
+          "say": "end"
+        },
+        {
+          "card": true
+        }
+      ],
+      "card": {
+        "title": "Dessiner des barres",
+        "text": "Une part, c’est l’inconnue : on la dessine, puis on compte les parts."
+      }
+    }
+  }
+}

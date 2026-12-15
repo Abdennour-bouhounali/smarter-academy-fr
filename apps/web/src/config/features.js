@@ -9,8 +9,9 @@
 export const features = Object.freeze({
   // The printed-books store — on when the French books exist (owner, 2026-11-22).
   books: false,
-  // The thinking lab — on when the thinking-lab challenge bank holds French challenges.
-  thinkingLab: false,
+  // « Le labo des énigmes » — ON since 2026-12-15 (owner: « why … a separate thing from the platform »): its French
+  // content exists (6 lessons, 12 island challenges, 6 programme problems, all voiced; THINKING_LAB.md).
+  thinkingLab: true,
   // The daily challenge — on when the French question bank it draws from exists.
   dailyChallenge: false,
   // « Ma boussole » — ON since 2026-12-13 (owner: « build it now »): the diagnostic as a journey, « Ton plan », the board

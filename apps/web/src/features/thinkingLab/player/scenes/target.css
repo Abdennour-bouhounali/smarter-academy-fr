@@ -1,0 +1,93 @@
+/* The scene family « target » (target.jsx): the question's card and Zéro's target, for the lesson of method
+   « A · Aim », in the box x 24–688, y 122–716 of the 1366 × 732 stage. Every class starts with tlp-tg-. */
+.tlp-tg{--ink:#16203d;--line:#3b6cf6;--line-d:#2a50c8;--sun:#ffd25e;--sun-d:#f2b84b;--coral:#e86fa3;--turq:#19a3a8;--leaf:#2fbf71;--plum:#7a6ff0;--soft:#5c6689;
+  position:absolute;left:24px;top:122px;width:664px;height:594px;z-index:2;color:var(--ink);font-weight:500;user-select:none;overflow:hidden}
+.tlp-tg *{box-sizing:border-box}
+.tlp-tg-still *{animation:none!important;transition:none!important}
+
+/* the field: sky, lawn, the target on its stand */
+.tlp-tg-field{position:absolute;left:0;top:0;overflow:hidden}
+.tlp-tg-field .sky{fill:#f4f7ff;stroke:var(--ink);stroke-width:4}
+.tlp-tg-field .lawn{fill:#dff3e4}
+.tlp-tg-field .stand path{stroke:#b98a55;stroke-width:9;stroke-linecap:round}
+.tlp-tg-field .tufts path{fill:none;stroke:#7cc795;stroke-width:2.5;stroke-linejoin:round}
+.tlp-tg-target circle{stroke:var(--line-d);stroke-width:3}
+.tlp-tg-target .r0{fill:#fff}
+.tlp-tg-target .r1{fill:#dfe7ff}
+.tlp-tg-target .r2{fill:#a9bdff}
+.tlp-tg-target .r3{fill:var(--line)}
+.tlp-tg-target.hit .r3{animation:tlp-tg-bull .5s .8s ease-out 3 alternate}
+@keyframes tlp-tg-bull{to{fill:var(--sun)}}
+.tlp-tg-field .trail{fill:none;stroke:#b7c6f7;stroke-width:5;stroke-dasharray:2 12;stroke-linecap:round;stroke-linejoin:round;animation:tlp-tg-in .6s backwards}
+.tlp-tg-arrow{animation:tlp-tg-fly .8s cubic-bezier(.3,.1,.6,1) backwards}
+@keyframes tlp-tg-fly{from{transform:translate(270px,-90px)}}
+.tlp-tg-arrow .shaft{stroke:#8a5a2b;stroke-width:4;stroke-linecap:round}
+.tlp-tg-arrow .tip{fill:var(--ink)}
+.tlp-tg-arrow .feath{fill:var(--coral);stroke:var(--ink);stroke-width:1}
+
+/* the question's card */
+.tlp-tg-card{position:absolute;left:0;top:0;width:268px;height:594px;background:#fffdf6;border:4px solid var(--ink);border-radius:10px 26px 26px 10px;box-shadow:0 8px 0 var(--ink);padding:14px 14px 10px 16px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.tlp-tg-card h2{margin:0;font-size:14px;text-transform:uppercase;letter-spacing:.7px;color:var(--line)}
+.tlp-tg-card p{margin:0}
+.tlp-tg-card .fact{font-size:16px;line-height:1.4}
+.tlp-tg-card .q{font-size:17.5px;line-height:1.4;font-weight:700;background:#f3f6ff;border-radius:12px;padding:6px 10px}
+.tlp-tg-w{border-radius:7px;padding:0 3px;transition:background .15s}
+.tlp-tg-w.can{background:#fff3c4;box-shadow:inset 0 -3px 0 var(--sun-d);cursor:pointer}
+.tlp-tg-w.can:hover{background:var(--sun)}
+.tlp-tg-w.hit{background:#c9f2da;box-shadow:inset 0 -3px 0 var(--leaf);font-weight:700}
+.tlp-tg-w.miss{background:#ffe3ee;box-shadow:inset 0 -3px 0 var(--coral)}
+.tlp-tg-tray{display:grid;gap:7px;margin-top:2px}
+.tlp-tg-step{display:flex;align-items:center;min-height:46px;width:100%;padding:5px 10px;border-radius:12px;background:#fff;border:3px solid #b9c5f5;box-shadow:0 4px 0 #b9c5f5;font:inherit;font-size:14.5px;line-height:1.25;color:var(--ink);text-align:left;cursor:default;touch-action:none;animation:tlp-tg-in .4s backwards}
+.tlp-tg-step.can{cursor:grab;border-color:var(--line);box-shadow:0 4px 0 var(--line)}
+.tlp-tg-step.can:hover{transform:translateX(4px)}
+.tlp-tg-step.sel{background:#fff3c4;border-color:var(--sun-d);box-shadow:0 0 0 5px var(--sun)}
+.tlp-tg-step.back{animation:tlp-tg-back .55s ease-out;border-color:var(--coral);box-shadow:0 4px 0 var(--coral)}
+@keyframes tlp-tg-back{0%{transform:translateX(150px);opacity:.4}60%{transform:translateX(-8px)}80%{transform:translateX(5px)}}
+.tlp-tg-notes{margin-top:auto;display:grid;gap:3px;font-family:"Comic Sans MS","Segoe Print","Bradley Hand",cursive;font-size:16px;color:var(--plum)}
+.tlp-tg-notes>div{animation:tlp-tg-in .35s ease-out backwards;white-space:nowrap;width:fit-content;position:relative}
+.tlp-tg-notes .ok{color:#1c9457;font-weight:700}
+.tlp-tg-notes .x{color:#9aa2c0}
+.tlp-tg-notes .x::after{content:"";position:absolute;left:-3px;right:-3px;top:52%;border-top:3px solid var(--coral);transform:rotate(-3deg);transform-origin:left center;animation:tlp-tg-strike .45s ease-out backwards}
+@keyframes tlp-tg-strike{from{transform:rotate(-3deg) scaleX(0)}}
+@keyframes tlp-tg-in{from{opacity:0;transform:translateY(6px)}}
+
+/* the goal plates under the target, and the flag's holder */
+.tlp-tg-goals{position:absolute;left:296px;top:296px;width:354px;display:grid;gap:6px}
+.tlp-tg-goal{display:flex;align-items:center;gap:8px;min-height:46px;padding:4px 12px 4px 6px;border-radius:14px;background:#fff;border:3px solid #b9c5f5;box-shadow:0 4px 0 #b9c5f5;font:inherit;font-size:15.5px;line-height:1.2;color:var(--ink);text-align:left;cursor:default;transition:transform .12s,border-color .12s}
+.tlp-tg-goal i{flex:none;width:28px;height:30px;display:grid;place-items:center;border-radius:8px;background:#eef2ff}
+.tlp-tg.is-flag .tlp-tg-goal.can{border-color:var(--line);box-shadow:0 4px 0 var(--line)}
+.tlp-tg.is-flag.has-sel .tlp-tg-goal.can,.tlp-tg.is-flag.is-dragging .tlp-tg-goal.can{cursor:pointer;animation:tlp-tg-glow .8s ease-in-out infinite alternate}
+.tlp-tg.is-flag .tlp-tg-goal.can:hover{transform:translateX(-4px);background:#fffbe9}
+.tlp-tg-goal.miss{border-color:var(--coral);background:#fff4f8;box-shadow:none;opacity:.7}
+.tlp-tg-goal.flagged{border-color:var(--leaf);background:#f1fcf5;box-shadow:0 4px 0 var(--leaf)}
+.tlp-tg-goal.flagged i{animation:tlp-tg-plant .45s cubic-bezier(.2,1.6,.4,1) backwards;background:none}
+@keyframes tlp-tg-plant{from{transform:translateY(-26px) scale(1.3);opacity:0}}
+@keyframes tlp-tg-glow{to{box-shadow:0 0 0 5px var(--sun)}}
+.tlp-tg-holder{position:absolute;left:296px;top:522px;width:354px;height:58px;display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:0 8px;border-radius:16px;background:rgba(255,255,255,.6);border:2.5px dashed #9fc9ad}
+.tlp-tg-holder .lbl{font-size:15px;font-weight:700;color:var(--soft)}
+.tlp-tg-flag{display:inline-flex;align-items:center;gap:6px;height:46px;padding:0 14px 0 8px;border-radius:999px;background:#fff;border:3px solid #b9c5f5;font:inherit;font-size:18px;color:var(--ink);cursor:default;touch-action:none;animation:tlp-tg-in .4s backwards}
+.tlp-tg-flag.can{cursor:grab;border-color:var(--ink);box-shadow:0 4px 0 var(--ink);animation:tlp-tg-wave 1s ease-in-out infinite alternate}
+.tlp-tg-flag.sel{background:#fff3c4;box-shadow:0 0 0 5px var(--sun);animation:none}
+.tlp-tg-flag.lifted{opacity:.3;animation:none}
+@keyframes tlp-tg-wave{to{transform:translateY(-4px) rotate(-3deg)}}
+
+/* the path of stones up to the planted goal */
+.tlp-tg-path{position:absolute;inset:0;pointer-events:none}
+.tlp-tg-path>*{pointer-events:auto}
+.tlp-tg-banner{position:absolute;left:296px;top:292px;width:354px;height:40px;display:flex;align-items:center;gap:6px;padding:0 10px 0 6px;border-radius:12px;background:#f1fcf5;border:3px solid var(--leaf);font-size:15px;font-weight:700;line-height:1.15;animation:tlp-tg-in .5s backwards;white-space:nowrap;overflow:hidden}
+.tlp-tg-stone{position:absolute;display:flex;align-items:center;gap:8px;padding:0 10px 0 6px;border-radius:24px 18px 26px 16px;background:#e9edf5;border:3px dashed #a3aec9;font-size:15px;line-height:1.2;animation:tlp-tg-in .5s backwards}
+.tlp-tg-stone:nth-child(3){animation-delay:.1s}.tlp-tg-stone:nth-child(4){animation-delay:.2s}.tlp-tg-stone:nth-child(5){animation-delay:.3s}
+.tlp-tg-stone>b{flex:none;width:30px;height:30px;border-radius:50%;background:#fff;border:2.5px solid var(--line);color:var(--line);display:grid;place-items:center;font-size:15px}
+.tlp-tg-stone .empty{font-size:13px;color:var(--soft);font-style:italic}
+.tlp-tg-stone.can{cursor:pointer}
+.tlp-tg.has-sel .tlp-tg-stone.can,.tlp-tg.is-dragging .tlp-tg-stone.can{border-color:var(--sun-d);background:#fff8dc;animation:tlp-tg-glow .8s ease-in-out infinite alternate}
+.tlp-tg-stone.full{background:#fff;border:3px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.tlp-tg-stone.full .txt{animation:tlp-tg-snap .35s cubic-bezier(.2,1.6,.4,1) backwards}
+@keyframes tlp-tg-snap{from{transform:scale(.8);opacity:0}}
+.tlp-tg-stone.done{border-color:var(--leaf);box-shadow:0 4px 0 var(--leaf)}
+.tlp-tg-stone em{margin-left:auto;font-style:normal;font-weight:700;color:#1c9457;font-size:20px;animation:tlp-tg-snap .4s backwards}
+
+/* what he drags */
+.tlp-tg-ghost{position:absolute;z-index:6;pointer-events:none;transform:translate(-50%,-50%) rotate(-3deg);box-shadow:0 10px 18px rgba(22,32,61,.25)}
+.tlp-tg-ghost.flag{display:inline-flex;align-items:center;gap:6px;height:46px;padding:0 14px 0 8px;border-radius:999px;background:#fff;border:3px solid var(--ink);font-size:18px}
+.tlp-tg-ghost.card{width:230px;padding:6px 10px;border-radius:12px;background:#fff;border:3px solid var(--line);font-size:14.5px;line-height:1.25}

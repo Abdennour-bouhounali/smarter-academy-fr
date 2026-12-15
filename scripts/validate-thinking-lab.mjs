@@ -12,29 +12,47 @@
  *   — la tranche cachée suit le numéro, les sommets sont les multiples de 25 ;
  *   — une relecture de ≥ 6 pas a une pause « Explique-toi » ;
  *   — numéros et ids uniques, nom de fichier = NNNN-id.json ;
+ *   — un défi RACONTÉ (`voiced`) : ses battements ont un verbe connu, ses phrases existent, rien d'avant la porte
+ *     ne dit la réponse, sa scène existe ; en --strict, chaque phrase de chaque tuple a son clip à jour ;
  *   — mots interdits (règles de contenu de la France, FRENCH_LANGUAGE_CONTRACT.md §9) ;
  *   — en --strict : aucun défi `draft`, index généré à jour, ≥ 1 défi sur 5 montre une impasse.
  *
  *   node scripts/validate-thinking-lab.mjs [--strict] [--json]
  */
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateAgainstSchema } from './lib/jsonSchemaSubset.mjs';
-import { readChallenges, indexIsFresh, CONTENT_ROOT, repoRoot } from './build-thinking-lab-index.mjs';
+import { readChallenges, readLessons, indexIsFresh, CONTENT_ROOT, repoRoot } from './build-thinking-lab-index.mjs';
 import { checkAnswer, mistakeExpression, expressionOptions, exactValue } from '../packages/core/thinkingLab/checkAnswer.js';
 import { parseExpression, equivalentExpressions, evaluateExpression, closeEnough } from '../packages/core/thinkingLab/expression.js';
 import { allTuples, fillChallenge } from '../packages/core/thinkingLab/params.js';
+import { voiceProblems, lessonVoiceProblems } from './thinking-lab-voice.mjs';
+
+/** A chapter of the curriculum, by grade and code (a programme problem names its chapter). */
+const UNIT_FILES = new Map();
+function curriculumUnit(grade, code) {
+  if (!UNIT_FILES.has(grade)) {
+    const dir = join(repoRoot, 'packages/core/curriculum/fr');
+    const file = readdirSync(dir).find((f) => f.startsWith(`units_${grade}_`) && f.endsWith('.json'));
+    UNIT_FILES.set(grade, file ? JSON.parse(readFileSync(join(dir, file), 'utf8')).units : []);
+  }
+  return UNIT_FILES.get(grade).find((u) => u.code === code) ?? null;
+}
 
 const FIGURES_DIR = join(repoRoot, 'apps/web/src/features/thinkingLab/figures');
+const SCENES_DIR = join(repoRoot, 'apps/web/src/features/thinkingLab/player/scenes');
 const SCHEMA = JSON.parse(readFileSync(join(CONTENT_ROOT, '_schema/challenge.schema.json'), 'utf-8'));
+const LESSON_SCHEMA = JSON.parse(readFileSync(join(CONTENT_ROOT, '_schema/lesson.schema.json'), 'utf-8'));
 
 /** Tranches cachées (THINKING_LAB.md §5 ; banque §1). */
 export const BANDS = [
   { band: 'primary', from: 1, to: 120 },
   { band: 'middle', from: 121, to: 260 },
   { band: 'secondary', from: 261, to: 420 },
-  { band: 'university', from: 421, to: 9999 },
+  { band: 'university', from: 421, to: 9000 },
+  // « Les défis du programme »: off the ladder (`track`), the same gate as the middle band.
+  { band: 'programme', from: 9001, to: 9999 },
 ];
 export const bandOf = (number) => BANDS.find((b) => number >= b.from && number <= b.to)?.band;
 
@@ -149,7 +167,94 @@ function beforeGateTexts(c) {
     texts.push(['example.statement', c.example.statement]);
     c.example.steps.forEach((s, i) => texts.push([`example.steps[${i}]`, s]));
   }
+  if (c.voiced) {
+    // A voiced challenge: everything outside `after` is seen and HEARD before the gate.
+    const { after: _after, ...before } = c.voiced;
+    for (const [path, text] of strings(before, 'voiced')) texts.push([path, text]);
+  }
   return texts;
+}
+
+
+/** The verbs of a beat (THINKING_LAB.md « Voiced challenges »): one per beat. `with` rides beside `say`. */
+const BEAT_VERBS = ['say', 'scene', 'wait', 'thought', 'jot', 'strike', 'next', 'press', 'choose', 'type', 'act', 'card', 'statement', 'search', 'rule', 'reveal'];
+/** Which verbs a script may use, by the place it is played in. */
+const ALLOWED = {
+  presentation: new Set(['say', 'scene', 'wait', 'next', 'press', 'statement', 'search']),
+  copy: new Set(['say', 'scene', 'wait', 'choose', 'type', 'act']),
+  session: new Set(['say', 'scene', 'wait', 'thought', 'jot', 'strike', 'next', 'press', 'choose', 'type', 'act', 'card', 'rule', 'reveal']),
+  lesson: new Set(['say', 'scene', 'wait', 'jot', 'strike', 'next', 'press', 'choose', 'type', 'act', 'card', 'rule', 'reveal']),
+};
+const PLACE_NAME = { presentation: 'la présentation', copy: 'une question de la copie', session: 'la séance guidée', lesson: 'une leçon' };
+/** What the schema cannot say about a voiced challenge. `known` = the line ids a script may say. */
+function checkBeats(beats, where, { known, place, thoughts = 0 }, err) {
+  const session = place !== 'presentation' && place !== 'copy';
+  const jots = new Set();
+  const walk = (list, path) =>
+    list.forEach((b, i) => {
+      const at = `${path}[${i}]`;
+      const verbs = BEAT_VERBS.filter((v) => v in b);
+      if (verbs.length !== 1) return err(at, `un battement a UN verbe parmi ${BEAT_VERBS.join(', ')} (trouvé : ${verbs.join(', ') || 'aucun'})`);
+      const verb = verbs[0];
+      const extra = Object.keys(b).filter((k) => ![verb, 'with', 'mood', 'args', 'as', 'tone'].includes(k));
+      if (extra.length) err(at, `champ inconnu « ${extra[0]} »`);
+      if (!ALLOWED[place].has(verb)) err(at, `« ${verb} » n'existe pas dans ${PLACE_NAME[place]}`);
+      const line = (id, w) => {
+        if (typeof id !== 'string' || !known.has(id)) err(w, `la phrase « ${id} » n'existe pas${session ? '' : ' dans les phrases d\'avant la porte'}`);
+      };
+      if (verb === 'say') line(b.say, at);
+      if (b.with && verb !== 'say') err(at, '« with » accompagne une phrase (say)');
+      if (b.with) walk(b.with, `${at}.with`);
+      if (verb === 'wait' && !(Number.isFinite(b.wait) && b.wait >= 0 && b.wait <= 8000)) err(at, 'wait : des millisecondes, 8000 au plus');
+      if (verb === 'thought' && !(Number.isInteger(b.thought) && b.thought >= 0 && b.thought < thoughts)) err(at, 'thought : hors des pensées déclarées');
+      if (verb === 'jot' && b.as) jots.add(b.as);
+      if (verb === 'strike' && !jots.has(b.strike)) err(at, `strike : aucune ligne du carnet nommée « ${b.strike} » avant`);
+      if (verb === 'choose') {
+        if (!Array.isArray(b.choose) || b.choose.length < 2) return err(at, 'choose : au moins deux choix');
+        if (b.choose.filter((o) => o.ok).length !== 1) err(at, 'choose : exactement un choix juste');
+        b.choose.forEach((o, k) => line(o.say, `${at}.choose[${k}].say`));
+      }
+      if (verb === 'type') {
+        if (!/^-?\d+$/.test(String(b.type?.answer ?? ''))) err(at, `type : la réponse est un entier (lu : « ${b.type?.answer} »)`);
+        line(b.type?.wrong, `${at}.type.wrong`);
+        line(b.type?.right, `${at}.type.right`);
+        (b.type?.wrongs ?? []).forEach((w, k) => {
+          if (!/^-?\d+$/.test(String(w.is))) err(`${at}.type.wrongs[${k}].is`, `« ${w.is} » n'est pas un entier`);
+          if (String(w.is) === String(b.type?.answer)) err(`${at}.type.wrongs[${k}]`, 'la bonne réponse ne peut pas avoir une phrase d\'erreur');
+          line(w.say, `${at}.type.wrongs[${k}].say`);
+        });
+      }
+      if (verb === 'rule' && b.rule !== null && !(typeof b.rule?.title === 'string' && Array.isArray(b.rule?.items) && b.rule.items.length >= 1 && b.rule.items.length <= 4)) err(at, 'rule : { title, items } avec 1 à 4 lignes, ou null pour fermer');
+      if (verb === 'reveal' && !Number.isInteger(b.reveal)) err(at, 'reveal : le rang d\'une ligne de la règle');
+      if (verb === 'act') for (const [k, v] of Object.entries(b.args ?? {})) if (['low', 'high', 'right', 'wrong', 'equal'].includes(k)) line(v, `${at}.args.${k}`);
+      // A scene's act may name one line per thing he can touch: args.say = { <thing>: <line id> }.
+      if (verb === 'act' && b.args?.say && typeof b.args.say === 'object') for (const [k, v] of Object.entries(b.args.say)) line(v, `${at}.args.say.${k}`);
+    });
+  walk(beats, where);
+}
+
+/** A voiced challenge, filled for one tuple. */
+function checkVoiced(f, tag, err, { strict }) {
+  const v = f.voiced;
+  if (!existsSync(join(SCENES_DIR, `${v.scene.family}.jsx`))) err('voiced.scene.family', `aucune scène ${v.scene.family}.jsx dans apps/web/src/features/thinkingLab/player/scenes/`);
+  for (const [path, text] of strings(v, 'voiced')) {
+    // Outside a formula ($…$ may hold LaTeX braces), no brace survives the filling.
+    if (/\{=/.test(text) || /\{[a-zA-Z][a-zA-Z0-9_]*\}/.test(text.replace(/\$[^$]*\$/g, ''))) err(`${path}${tag}`, 'un {nom} ou un {=calcul} non rempli (variable absente, ou résultat non entier)');
+  }
+  const before = new Set(Object.keys(v.lines));
+  const all = new Set([...before, ...Object.keys(v.after.lines)]);
+  for (const id of before) if (id in v.after.lines) err(`voiced.after.lines.${id}`, 'ce nom de phrase existe déjà avant la porte');
+  for (const id of all) if (!/^[a-z0-9]+$/.test(id) ) err(`voiced.lines.${id}`, 'un nom de phrase : lettres minuscules et chiffres');
+  checkBeats(v.presentation, 'voiced.presentation', { known: before, place: 'presentation' }, err);
+  (v.search.copy ?? []).forEach((q, i) => checkBeats(q.beats, `voiced.search.copy[${i}].beats`, { known: before, place: 'copy' }, err));
+  if (!v.presentation.some((b) => 'search' in b)) err('voiced.presentation', 'la présentation ouvre la recherche (un battement « search »)');
+  checkBeats(v.after.session, 'voiced.after.session', { known: all, place: 'session', thoughts: v.after.thoughts.length }, err);
+  if (!('card' in (v.after.session.at(-1) ?? {}))) err('voiced.after.session', 'la séance finit sur la carte gagnée (un battement « card »)');
+  for (const [k, id] of Object.entries(v.search.replies)) if (!before.has(id)) err(`voiced.search.replies.${k}`, `la phrase « ${id} » n'existe pas avant la porte`);
+  if (v.search.sandbox?.done && !before.has(v.search.sandbox.done)) err('voiced.search.sandbox.done', `la phrase « ${v.search.sandbox.done} » n'existe pas avant la porte`);
+  if (!Object.hasOwn(v.after.lines, v.after.solved)) err('voiced.after.solved', `la phrase « ${v.after.solved} » n'existe pas`);
+  // The session's own typed answers and choices are re-read by a person; the validator only proves they are well formed.
+  if (strict) for (const problem of voiceProblems(f, tag)) err('voiced › voix', problem);
 }
 
 function checkAnswerSpec(spec, where, err) {
@@ -205,7 +310,16 @@ export function validateThinkingLab(entries, { strict = false } = {}) {
     numbers.set(c.number, file);
 
     if (bandOf(c.number) !== c.band) err('band', `le numéro ${c.number} est dans la tranche « ${bandOf(c.number)} », pas « ${c.band} »`);
-    if (c.summit !== (c.number % 25 === 0)) err('summit', `summit doit valoir ${c.number % 25 === 0} pour le numéro ${c.number}`);
+    const isSummit = c.number % 25 === 0 && c.band !== 'programme';
+    if (c.summit !== isSummit) err('summit', `summit doit valoir ${isSummit} pour le numéro ${c.number}`);
+    if ((c.band === 'programme') !== (c.track?.kind === 'programme')) err('track', 'un problème du programme a `track` ET un numéro à partir de 9001 (tranche `programme`) ; une pierre de l\'échelle n\'a ni l\'un ni l\'autre');
+    if (c.track && !c.voiced) err('track', 'un problème du programme est raconté (`voiced`)');
+    if (c.track?.unitCode) {
+      const unit = curriculumUnit(c.track.grade, c.track.unitCode);
+      if (!unit) err('track.unitCode', `aucun chapitre ${c.track.unitCode} dans le programme de ${c.track.grade}`);
+      else if (unit.title !== c.track.unit) err('track.unit', `le chapitre ${c.track.unitCode} s'appelle « ${unit.title} »`);
+    }
+    if (c.id.startsWith('lesson-')) err('id', '« lesson- » est réservé aux leçons de méthode (le dossier de leurs voix)');
     if (c.band === 'primary' && !c.example) err('example', 'la tranche primaire montre un exemple résolu AVANT l\'essai');
     if (c.band !== 'primary' && c.example) err('example', 'seule la tranche primaire a un exemple avant l\'essai');
     if (c.status === 'published' && c.keys.length !== 3) err('keys', `un défi publié a 3 clés (S → 👁 → R), il en a ${c.keys.length}`);
@@ -248,6 +362,7 @@ export function validateThinkingLab(entries, { strict = false } = {}) {
         const leak = leaksAnswer(text, f.answer);
         if (leak) err(`${where}${tag}`, `divulgue la réponse avant la porte (« ${leak} »)`);
       }
+      if (f.voiced) checkVoiced(f, tag, err, { strict });
       (f.parts ?? []).forEach((p, i) => checkAnswerSpec(p.answer, `parts[${i}].answer${tag}`, err));
       if (f.ceiling) checkAnswerSpec(f.ceiling.answer, `ceiling.answer${tag}`, err);
     }
@@ -260,15 +375,60 @@ export function validateThinkingLab(entries, { strict = false } = {}) {
   return { errors, warnings };
 }
 
+/**
+ * The lessons of method (THINKING_LAB.md « Lessons of method »): no answer, no gate — a well-formed script, a scene
+ * that exists, the content rules, and in --strict a clip for every sentence.
+ * @param {{file: string, data?: object, error?: string}[]} entries
+ */
+export function validateLessons(entries, { strict = false } = {}) {
+  const errors = [];
+  const ids = new Set();
+  for (const { file, data: l, error } of entries) {
+    const err = (where, msg) => errors.push(`lessons/${file}${where ? ` › ${where}` : ''} : ${msg}`);
+    if (error) {
+      err('', error);
+      continue;
+    }
+    const schemaErrors = validateAgainstSchema(l, LESSON_SCHEMA);
+    if (schemaErrors.length) {
+      for (const e of schemaErrors) err('schéma', e);
+      continue;
+    }
+    if (file !== `${l.order}-${l.id}.json`) err('', `le fichier doit s'appeler ${l.order}-${l.id}.json`);
+    if (ids.has(l.id)) err('id', `« ${l.id} » existe déjà`);
+    ids.add(l.id);
+    if (strict && l.status !== 'published') err('status', 'rien de généré ne reste `draft` (règle du propriétaire)');
+    if (!existsSync(join(SCENES_DIR, `${l.scene.family}.jsx`))) err('scene.family', `aucune scène ${l.scene.family}.jsx dans apps/web/src/features/thinkingLab/player/scenes/`);
+    for (const [path, text] of strings(l)) {
+      const bad = forbiddenIn(text);
+      if (bad) err(path, `mot interdit « ${bad} » (règles de contenu, FRENCH_LANGUAGE_CONTRACT.md §9)`);
+    }
+    const known = new Set(Object.keys(l.lines));
+    for (const id of known) if (!/^[a-z0-9]+$/.test(id)) err(`lines.${id}`, 'un nom de phrase : lettres minuscules et chiffres');
+    const said = new Set();
+    l.stages.forEach((st, i) => {
+      checkBeats(st.beats, `stages[${i}].beats`, { known, place: 'lesson' }, err);
+      for (const m of JSON.stringify(st.beats).matchAll(/"([a-z0-9]+)"/g)) if (known.has(m[1])) said.add(m[1]);
+      const cards = st.beats.filter((b) => 'card' in b).length;
+      if (i < l.stages.length - 1 ? cards : cards !== 1 || !('card' in st.beats.at(-1))) err(`stages[${i}]`, 'la carte se gagne une fois, au dernier battement de la dernière étape');
+    });
+    for (const id of known) if (!said.has(id)) err(`lines.${id}`, 'cette phrase n\'est dite nulle part');
+    if (strict) for (const problem of lessonVoiceProblems(l)) err('voix', problem);
+  }
+  return { errors };
+}
+
 function main() {
   const argv = process.argv.slice(2);
   const strict = argv.includes('--strict');
   const entries = readChallenges();
   const { errors, warnings } = validateThinkingLab(entries, { strict });
+  const lessons = readLessons();
+  errors.push(...validateLessons(lessons, { strict }).errors);
   if (argv.includes('--json')) {
     console.log(JSON.stringify({ files: entries.length, errors, warnings }, null, 2));
   } else {
-    console.log(`validate-thinking-lab: ${entries.length} défi(s) lu(s)${strict ? ' [strict]' : ''}`);
+    console.log(`validate-thinking-lab: ${entries.length} défi(s) lu(s), ${lessons.length} leçon(s)${strict ? ' [strict]' : ''}`);
     if (warnings.length) {
       console.warn(`\n${warnings.length} avertissement(s) :`);
       for (const w of warnings) console.warn(`  - ${w}`);

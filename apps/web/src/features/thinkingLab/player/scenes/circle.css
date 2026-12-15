@@ -1,0 +1,48 @@
+/* THE SCENE FAMILY « circle » (scenes/circle.jsx): the club's members in a circle and their handshakes as strings.
+   Every class starts with `tlp-ci-`; the shared pieces (.tlp-card, .tlp-btn, .tlp-play) come from player.css. Margins
+   and paddings are written here explicitly (the player's reset is a :where rule, it never wins). */
+.tlp-ci-sky{position:absolute;inset:0;margin:0;padding:0;background:linear-gradient(#e4e0ff,#ffeadb 62%,#f7ecdf)}
+.tlp-ci-room{position:absolute;left:18px;top:76px;width:396px;height:640px;margin:0;padding:0;border-radius:26px;border:4px solid var(--ink);box-shadow:0 8px 0 var(--ink);background:#f6f1ff;overflow:hidden;z-index:2;touch-action:none}
+.tlp-ci-room>svg{display:block;width:100%;height:100%;margin:0;padding:0}
+.tlp-ci-room text{font-family:inherit}
+
+/* the members */
+.tlp-ci-mem{cursor:pointer;transition:transform .5s cubic-bezier(.3,1.3,.5,1)}
+.tlp-ci-mem .ring{stroke:transparent;stroke-width:4}
+.tlp-ci-mem:hover .ring{stroke:#c9d6ff}
+.tlp-ci-mem.is-armed .ring{stroke:#ffd25e;stroke-width:6}
+.tlp-ci-mem.is-lit .ring{stroke:#7a6ff0;stroke-width:6}
+.tlp-ci-mem.is-new{animation:tlp-ci-in .55s cubic-bezier(.3,1.6,.5,1) backwards}
+.tlp-ci-mem.is-new .ring{stroke:#e86fa3;stroke-dasharray:5 5}
+.tlp-ci-mem.is-marked .ring{stroke:#ffd25e;stroke-width:6;animation:tlp-pulse .7s ease-in-out infinite alternate}
+@keyframes tlp-ci-in{from{opacity:0}}
+
+/* the strings */
+.tlp-ci-strings .str{fill:none;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;transition:d .5s,opacity .3s}
+.tlp-ci-strings .str.is-fresh{animation:tlp-ci-tend .45s ease-out backwards}
+.tlp-ci-strings.is-drawing .str{animation:tlp-ci-tend 1s ease-out backwards}
+.tlp-ci-strings.is-halving .str{animation:tlp-ci-merge .9s ease-out backwards}
+@keyframes tlp-ci-tend{from{stroke-dashoffset:1}}
+@keyframes tlp-ci-merge{from{stroke-width:9;opacity:.4}}
+.tlp-ci-strings.is-dim .tlp-ci-pair .str{opacity:.22}
+.tlp-ci-strings.is-dim .tlp-ci-pair.is-lit .str{opacity:1;stroke-width:5}
+.tlp-ci-pair.is-refused .str{animation:tlp-ci-shake .5s ease-in-out;stroke:#e86fa3}
+@keyframes tlp-ci-shake{30%{stroke-width:8}60%{stroke-width:2}}
+.tlp-ci-hit{fill:none;stroke:transparent;stroke-width:16;pointer-events:stroke;cursor:pointer}
+.tlp-ci-hit:hover{stroke:rgba(255,210,94,.45)}
+.tlp-ci-rubber{fill:none;stroke:#3b6cf6;stroke-width:3;stroke-dasharray:7 6;pointer-events:none}
+
+/* the counter, the note, the table */
+.tlp-ci-counter.is-marked rect.out,.tlp-ci-table.is-marked rect.out{animation:tlp-pulse .7s ease-in-out infinite alternate}
+.tlp-ci-note{animation:tlp-pop .45s backwards}
+.tlp-ci-table{animation:tlp-pop .45s backwards}
+.tlp-ci-th{font-size:14px;font-weight:700;fill:#5c6689}
+.tlp-ci-tn{font-size:12px;fill:#5c6689}
+.tlp-ci-tm{font-size:16px;font-weight:700;fill:#16203d}
+.tlp-ci-tv{font-size:17px;font-weight:700;fill:#16203d}
+.tlp-ci-ta{font-size:14px;font-weight:700;fill:#c9447f}
+
+/* his controls */
+.tlp-ci-ctl{position:absolute;left:12px;right:12px;top:430px;margin:0;padding:0;display:flex;justify-content:center;z-index:2}
+.tlp-ci-ctl .tlp-btn{height:46px;font-size:17px;padding:0 18px;margin:0}
+.tlp-ci-sbc{margin:0 0 0 6px;padding:0;font-size:18px;font-weight:700}

@@ -1,0 +1,837 @@
+{
+  "$schema": "../_schema/challenge.schema.json",
+  "id": "grid-paths",
+  "number": 132,
+  "title": "Les chemins du quartier",
+  "status": "published",
+  "family": "counting",
+  "band": "middle",
+  "summit": false,
+  "licence": "FOLK",
+  "source": "folklore: lattice paths on a city grid (Pascal's triangle); our own story and numbers",
+  "examTag": null,
+  "rating": 1150,
+  "statement": "Zéro livre un colis dans un quartier dont les rues forment un quadrillage. Il part de la boulangerie, au coin en bas à gauche. L’école est 3 pâtés de maisons plus à l’est et {r} pâtés de maisons plus au nord. Il roule seulement vers l’est ou vers le nord, de carrefour en carrefour.\nCombien de chemins différents peut-il prendre ?",
+  "figure": null,
+  "params": {
+    "vars": {
+      "r": [
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  "answer": {
+    "check": "integer",
+    "value": "({r}+1)*({r}+2)*({r}+3)/6"
+  },
+  "parts": null,
+  "mistakes": [
+    {
+      "value": "3+{r}",
+      "reply": "Pas encore. {=3+r}, c’est le nombre de rues d’UN chemin. Combien de chemins différents ces rues peuvent-elles former ?"
+    },
+    {
+      "value": "3*{r}",
+      "reply": "Pas encore. Tu as compté les pâtés de maisons. Un pâté de maisons, est-ce un chemin ?"
+    },
+    {
+      "value": "4*({r}+1)",
+      "reply": "Pas encore. Tu as compté les carrefours. Un carrefour, est-ce un chemin entier ?"
+    },
+    {
+      "value": "2^(3+{r})",
+      "reply": "Pas encore. Tu as compté toutes les suites d’est et de nord. Est-ce que chacune arrive à l’école ?"
+    }
+  ],
+  "keys": [
+    {
+      "phase": "S",
+      "text": "Première clé. Combien de rues vers l’est et vers le nord compte chaque chemin ? Qu’est-ce qui change d’un chemin à l’autre ?"
+    },
+    {
+      "phase": "O",
+      "text": "Deuxième clé. Prends un carrefour tout près de la boulangerie. Par combien de chemins peut-on y arriver ?"
+    },
+    {
+      "phase": "R",
+      "text": "Troisième clé. Pour arriver à un carrefour, d’où vient-on juste avant ? Que peux-tu en dire de son nombre de chemins ?"
+    }
+  ],
+  "example": null,
+  "replay": [
+    {
+      "phase": "S",
+      "think": "Je lis : chaque chemin prend 3 rues vers l’est et {r} vers le nord, dans un ordre ou un autre. On demande combien d’ordres différents mènent à l’école."
+    },
+    {
+      "phase": "B",
+      "think": "Première idée : je les écris tous au hasard. Après huit chemins, j’en ai écrit deux deux fois, et je ne sais pas ce que j’ai oublié. Au hasard, le compte n’est jamais sûr.",
+      "math": [
+        "8 écrits, 6 différents"
+      ]
+    },
+    {
+      "phase": "O",
+      "think": "Je change de question : combien de chemins mènent à CHAQUE carrefour ? Sur les rues du bord, un seul : tout droit."
+    },
+    {
+      "phase": "R",
+      "think": "Un carrefour du milieu se rejoint par l’ouest ou par le sud : son nombre est la somme des nombres de ces deux voisins. Je remplis de proche en proche jusqu’à l’école : {=(r+1)*(r+2)*(r+3)/6}.",
+      "math": [
+        "carrefour = ouest + sud",
+        "école : {=(r+1)*(r+2)*(r+3)/6}"
+      ]
+    },
+    {
+      "phase": "T",
+      "think": "Je vérifie sur un seul pâté de maisons : 1 + 1 = 2 chemins, ceux que l’on trace à la main."
+    }
+  ],
+  "keyMoves": [
+    "Quand il y a trop de cas, ne les liste pas au hasard.",
+    "Compte de proche en proche : chaque carrefour reçoit les chemins de ses deux voisins d’avant."
+  ],
+  "move": {
+    "id": "count-step-by-step",
+    "title": "Compter de proche en proche"
+  },
+  "twin": null,
+  "ceiling": null,
+  "voiced": {
+    "scene": {
+      "family": "streets",
+      "props": {
+        "c": 3,
+        "r": "{r}",
+        "from": "boulangerie",
+        "to": "école"
+      }
+    },
+    "lines": {
+      "p1": {
+        "who": "z",
+        "text": "Aujourd’hui, je livre un colis dans un quartier en quadrillage."
+      },
+      "p2": {
+        "who": "z",
+        "text": "Je pars de la boulangerie, ici, en bas à gauche."
+      },
+      "p3": {
+        "who": "z",
+        "text": "L’école est à 3 pâtés vers l’est, et {r} vers le nord."
+      },
+      "p4": {
+        "who": "z",
+        "text": "Ma règle : seulement vers l’est ou vers le nord. Jamais en arrière."
+      },
+      "p5": {
+        "who": "z",
+        "text": "Par ici… ou par là. Deux chemins différents."
+      },
+      "p6": {
+        "who": "z",
+        "text": "La question : combien de chemins différents ?"
+      },
+      "p7": {
+        "who": "z",
+        "text": "Essaie d’abord sur un seul pâté de maisons."
+      },
+      "stop": {
+        "who": "z",
+        "text": "Deux chemins, pas un de plus. À toi le grand quartier."
+      },
+      "sbdup": {
+        "who": "z",
+        "text": "Ce chemin, tu l’as déjà. Cherche-en un autre."
+      },
+      "sbback": {
+        "who": "z",
+        "text": "Jamais vers l’ouest ni vers le sud."
+      },
+      "sbfar": {
+        "who": "z",
+        "text": "Une rue à la fois : le carrefour voisin."
+      },
+      "no": {
+        "who": "z",
+        "text": "Pas encore. Sur un petit quartier, ta méthode trouve-t-elle tous les chemins ?"
+      },
+      "repeat": {
+        "who": "z",
+        "text": "Tu m’as déjà donné cette réponse. Que peux-tu changer dans ta recherche ?"
+      },
+      "soon": {
+        "who": "z",
+        "text": "Cherche encore un moment. Un essai trop rapide ne t’apprend rien."
+      },
+      "draft": {
+        "who": "z",
+        "text": "Avant de valider, écris ce que tu as changé."
+      },
+      "tomorrow": {
+        "who": "z",
+        "text": "Trois essais sincères. Laisse reposer jusqu’à demain : Sophie t’attendra."
+      }
+    },
+    "presentation": [
+      {
+        "scene": "reset"
+      },
+      {
+        "wait": 400
+      },
+      {
+        "say": "p1"
+      },
+      {
+        "scene": "data",
+        "args": {
+          "n": 1
+        }
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "from",
+          "on": true
+        }
+      },
+      {
+        "say": "p2"
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "from",
+          "on": false
+        }
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "to",
+          "on": true
+        }
+      },
+      {
+        "scene": "data",
+        "args": {
+          "n": 2
+        }
+      },
+      {
+        "say": "p3",
+        "with": [
+          {
+            "wait": 2600
+          },
+          {
+            "scene": "data",
+            "args": {
+              "n": 3
+            }
+          }
+        ]
+      },
+      {
+        "scene": "mark",
+        "args": {
+          "what": "to",
+          "on": false
+        }
+      },
+      {
+        "say": "p4",
+        "with": [
+          {
+            "wait": 800
+          },
+          {
+            "scene": "show",
+            "args": {
+              "path": "east-first",
+              "keep": true
+            }
+          }
+        ]
+      },
+      {
+        "say": "p5",
+        "with": [
+          {
+            "scene": "show",
+            "args": {
+              "path": "north-first",
+              "keep": true
+            }
+          }
+        ]
+      },
+      {
+        "wait": 700
+      },
+      {
+        "scene": "reset"
+      },
+      {
+        "statement": true
+      },
+      {
+        "say": "p6"
+      },
+      {
+        "search": true
+      },
+      {
+        "say": "p7"
+      }
+    ],
+    "search": {
+      "prompt": "Nombre de chemins :",
+      "sandbox": {
+        "title": "Un seul pâté de maisons",
+        "done": "stop",
+        "dup": "sbdup",
+        "back": "sbback",
+        "far": "sbfar"
+      },
+      "replies": {
+        "generic": "no",
+        "repeat": "repeat",
+        "soon": "soon",
+        "draft": "draft",
+        "tomorrow": "tomorrow"
+      }
+    },
+    "after": {
+      "lines": {
+        "ok": {
+          "who": "z",
+          "text": "Oui ! {=(r+1)*(r+2)*(r+3)/6} chemins. Viens voir comment Sophie a compté, et compare."
+        },
+        "td0": {
+          "who": "z",
+          "text": "Voici Sophie, mathématicienne. Elle réfléchit tout haut, et tu vas l’aider."
+        },
+        "s1": {
+          "who": "s",
+          "text": "Je lis. 3 pâtés vers l’est, {r} vers le nord, et deux directions permises."
+        },
+        "t1": {
+          "who": "z",
+          "text": "Aide Sophie : trace trois chemins différents."
+        },
+        "t1ok": {
+          "who": "z",
+          "text": "Trois chemins. Compte leurs rues : chacun en a {=3+r}."
+        },
+        "s2": {
+          "who": "s",
+          "text": "Toujours 3 rues vers l’est et {r} vers le nord. Seul l’ordre change."
+        },
+        "s3": {
+          "who": "s",
+          "text": "Première idée : je les écris tous, comme ils viennent."
+        },
+        "s4": {
+          "who": "s",
+          "text": "Un, deux, trois… huit. Il en reste ? Où en suis-je ?"
+        },
+        "t2": {
+          "who": "z",
+          "text": "Touche un chemin que Sophie a écrit deux fois."
+        },
+        "t2once": {
+          "who": "z",
+          "text": "Celui-ci n’y est qu’une fois. Cherche un chemin jumeau."
+        },
+        "t2ok": {
+          "who": "z",
+          "text": "Trouvé ! Le même chemin, deux fois."
+        },
+        "s5": {
+          "who": "s",
+          "text": "Des doublons ! Au hasard, je ne saurai jamais si j’ai tout."
+        },
+        "s6": {
+          "who": "s",
+          "text": "Je change de question : combien de chemins mènent à chaque carrefour ?"
+        },
+        "s7": {
+          "who": "s",
+          "text": "À la boulangerie, j’écris 1. Puis les rues du bord."
+        },
+        "t3": {
+          "who": "z",
+          "text": "Remplis les badges du bord."
+        },
+        "tside": {
+          "who": "z",
+          "text": "Au bord, on arrive d’un seul côté. Compte encore."
+        },
+        "tfirst": {
+          "who": "z",
+          "text": "Remplis d’abord les carrefours d’où l’on arrive."
+        },
+        "t3ok": {
+          "who": "z",
+          "text": "Oui. Tout le bord est rempli."
+        },
+        "t4": {
+          "who": "z",
+          "text": "Pourquoi un seul chemin vers chaque carrefour du bord ?"
+        },
+        "t4ok": {
+          "who": "z",
+          "text": "Exactement. Une seule façon d’y aller : tout droit."
+        },
+        "t4a": {
+          "who": "z",
+          "text": "Même le plus loin du bord n’en a qu’un. Pourquoi ?"
+        },
+        "t4b": {
+          "who": "z",
+          "text": "C’est vrai partout. Qu’a de particulier le bord ?"
+        },
+        "s8": {
+          "who": "s",
+          "text": "Un carrefour du milieu : j’y arrive par l’ouest, ou par le sud."
+        },
+        "s9": {
+          "who": "s",
+          "text": "Ses chemins, ce sont ceux de l’ouest plus ceux du sud."
+        },
+        "t5": {
+          "who": "z",
+          "text": "À toi. Remplis les badges du milieu, sauf l’école."
+        },
+        "twest": {
+          "who": "z",
+          "text": "Tu as compté ceux qui arrivent par le sud. Et par l’ouest ?"
+        },
+        "tsouth": {
+          "who": "z",
+          "text": "Tu as compté ceux qui arrivent par l’ouest. Et par le sud ?"
+        },
+        "tone": {
+          "who": "z",
+          "text": "Tu as compté une seule rue d’arrivée, sur deux."
+        },
+        "tboth": {
+          "who": "z",
+          "text": "Regarde ses deux voisins : l’ouest et le sud."
+        },
+        "t5ok": {
+          "who": "z",
+          "text": "Bravo. Il ne reste que l’école."
+        },
+        "t6": {
+          "who": "z",
+          "text": "Remplis le badge de l’école."
+        },
+        "t6ok": {
+          "who": "z",
+          "text": "Oui ! {=(r+1)*(r+2)*(r+3)/6} chemins jusqu’à l’école."
+        },
+        "s10": {
+          "who": "s",
+          "text": "{=(r+1)*(r+2)*(r+3)/6}. Ma liste du début n’en avait que six. Loin du compte !"
+        },
+        "s11": {
+          "who": "s",
+          "text": "Je vérifie sur un pâté : 1 plus 1, 2 chemins. Ceux que tu as tracés."
+        },
+        "t7": {
+          "who": "z",
+          "text": "Et si l’école était un pâté plus au nord, que ferait Sophie ?"
+        },
+        "t7ok": {
+          "who": "z",
+          "text": "Oui. Une rangée de plus, et la même règle."
+        },
+        "t7a": {
+          "who": "z",
+          "text": "Tout retracer ? Gare aux doublons. Que gardes-tu des badges remplis ?"
+        },
+        "t7b": {
+          "who": "z",
+          "text": "Ajouter 1 ? Les nouveaux carrefours reçoivent des chemins de deux côtés."
+        },
+        "s12": {
+          "who": "s",
+          "text": "Ce que je garde : quand les cas sont trop nombreux, je compte de proche en proche."
+        },
+        "end": {
+          "who": "z",
+          "text": "Tu gagnes la carte : compter de proche en proche."
+        }
+      },
+      "solved": "ok",
+      "thoughts": [
+        "Je lis",
+        "Première idée",
+        "Je doute",
+        "Je change de question",
+        "Je calcule",
+        "Je vérifie",
+        "Je retiens"
+      ],
+      "session": [
+        {
+          "scene": "reset"
+        },
+        {
+          "scene": "data",
+          "args": {
+            "n": 3
+          }
+        },
+        {
+          "wait": 300
+        },
+        {
+          "say": "td0"
+        },
+        {
+          "thought": 0
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "from",
+            "on": true
+          }
+        },
+        {
+          "say": "s1",
+          "with": [
+            {
+              "wait": 2600
+            },
+            {
+              "scene": "mark",
+              "args": {
+                "what": "from",
+                "on": false
+              }
+            },
+            {
+              "scene": "mark",
+              "args": {
+                "what": "to",
+                "on": true
+              }
+            }
+          ]
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "to",
+            "on": false
+          }
+        },
+        {
+          "say": "t1"
+        },
+        {
+          "act": "trace",
+          "args": {
+            "count": 3,
+            "right": "t1ok",
+            "say": {
+              "dup": "sbdup",
+              "back": "sbback",
+              "far": "sbfar"
+            }
+          }
+        },
+        {
+          "say": "s2"
+        },
+        {
+          "jot": "Chaque chemin : 3 vers l’est, {r} vers le nord"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 1
+        },
+        {
+          "say": "s3",
+          "with": [
+            {
+              "wait": 1200
+            },
+            {
+              "scene": "jumble"
+            }
+          ]
+        },
+        {
+          "say": "s4"
+        },
+        {
+          "jot": "8 chemins… et d’autres ?",
+          "as": "first"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 2
+        },
+        {
+          "say": "t2"
+        },
+        {
+          "act": "spot",
+          "args": {
+            "right": "t2ok",
+            "say": {
+              "once": "t2once"
+            }
+          }
+        },
+        {
+          "scene": "dups",
+          "args": {
+            "on": true
+          }
+        },
+        {
+          "say": "s5"
+        },
+        {
+          "strike": "first"
+        },
+        {
+          "jot": "Au hasard : doublons et oublis",
+          "tone": "bad"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 3
+        },
+        {
+          "scene": "reset"
+        },
+        {
+          "say": "s6"
+        },
+        {
+          "scene": "badges",
+          "args": {
+            "on": true,
+            "fill": "start"
+          }
+        },
+        {
+          "say": "s7"
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "border",
+            "on": true
+          }
+        },
+        {
+          "say": "t3"
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "border",
+            "on": false
+          }
+        },
+        {
+          "act": "fill",
+          "args": {
+            "which": "border",
+            "right": "t3ok",
+            "say": {
+              "side": "tside",
+              "first": "tfirst"
+            }
+          }
+        },
+        {
+          "say": "t4"
+        },
+        {
+          "choose": [
+            {
+              "text": "On ne peut y aller que tout droit, sans jamais tourner.",
+              "ok": true,
+              "say": "t4ok"
+            },
+            {
+              "text": "Parce qu’ils sont tout près de la boulangerie.",
+              "say": "t4a"
+            },
+            {
+              "text": "Parce qu’on ne passe jamais deux fois au même endroit.",
+              "say": "t4b"
+            }
+          ]
+        },
+        {
+          "jot": "Bord : 1 seul chemin"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 4
+        },
+        {
+          "scene": "sum",
+          "args": {
+            "at": "1,1"
+          }
+        },
+        {
+          "say": "s8"
+        },
+        {
+          "say": "s9"
+        },
+        {
+          "jot": "carrefour = ouest + sud",
+          "tone": "ok"
+        },
+        {
+          "scene": "sum",
+          "args": {
+            "at": null
+          }
+        },
+        {
+          "say": "t5"
+        },
+        {
+          "act": "fill",
+          "args": {
+            "which": "inner",
+            "right": "t5ok",
+            "say": {
+              "west": "twest",
+              "south": "tsouth",
+              "one": "tone",
+              "both": "tboth",
+              "first": "tfirst"
+            }
+          }
+        },
+        {
+          "scene": "sum",
+          "args": {
+            "at": "goal"
+          }
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "goal",
+            "on": true
+          }
+        },
+        {
+          "say": "t6"
+        },
+        {
+          "act": "fill",
+          "args": {
+            "which": "goal",
+            "right": "t6ok",
+            "say": {
+              "west": "twest",
+              "south": "tsouth",
+              "one": "tone",
+              "both": "tboth",
+              "first": "tfirst"
+            }
+          }
+        },
+        {
+          "scene": "sum",
+          "args": {
+            "at": null
+          }
+        },
+        {
+          "jot": "École : {=(r+1)*(r+2)*(r+3)/6} chemins",
+          "tone": "ok"
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 5
+        },
+        {
+          "say": "s10"
+        },
+        {
+          "say": "s11"
+        },
+        {
+          "jot": "1 pâté : 1 + 1 = 2 chemins"
+        },
+        {
+          "say": "t7"
+        },
+        {
+          "choose": [
+            {
+              "text": "Elle ajouterait une rangée de badges, avec la même règle.",
+              "ok": true,
+              "say": "t7ok"
+            },
+            {
+              "text": "Elle retracerait tous les chemins, un par un.",
+              "say": "t7a"
+            },
+            {
+              "text": "Elle ajouterait 1 au badge de l’école.",
+              "say": "t7b"
+            }
+          ]
+        },
+        {
+          "scene": "mark",
+          "args": {
+            "what": "goal",
+            "on": false
+          }
+        },
+        {
+          "next": true
+        },
+        {
+          "thought": 6
+        },
+        {
+          "say": "s12"
+        },
+        {
+          "say": "end"
+        },
+        {
+          "card": true
+        }
+      ],
+      "card": {
+        "title": "Compter de proche en proche",
+        "text": "Pour compter beaucoup de chemins, j’écris à chaque carrefour combien y mènent : la somme de ceux d’avant."
+      }
+    }
+  }
+}

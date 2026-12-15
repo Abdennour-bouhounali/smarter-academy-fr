@@ -343,11 +343,15 @@ Route::prefix('v1')->group(function () {
                 Route::get('/thinking-lab', [ThinkingLabController::class, 'home']);
                 Route::get('/thinking-lab/n/{number}', [ThinkingLabController::class, 'byNumber'])->whereNumber('number');
                 Route::get('/thinking-lab/challenges/{id}', [ThinkingLabController::class, 'show'])->where('id', '[a-z0-9-]+');
-                Route::post('/thinking-lab/challenges/{id}/attempts', [ThinkingLabController::class, 'attempt'])->where('id', '[a-z0-9-]+')->middleware('throttle:30,1');
+                Route::post('/thinking-lab/challenges/{id}/attempts', [ThinkingLabController::class, 'attempt'])->where('id', '[a-z0-9-]+')->middleware('throttle:30,1,tl-attempt');
                 Route::post('/thinking-lab/challenges/{id}/keys/{k}', [ThinkingLabController::class, 'openKey'])->where('id', '[a-z0-9-]+')->whereNumber('k');
                 Route::post('/thinking-lab/challenges/{id}/postpone', [ThinkingLabController::class, 'postpone'])->where('id', '[a-z0-9-]+');
                 Route::get('/thinking-lab/challenges/{id}/replay', [ThinkingLabController::class, 'replay'])->where('id', '[a-z0-9-]+');
-                Route::post('/thinking-lab/challenges/{id}/extra', [ThinkingLabController::class, 'extra'])->where('id', '[a-z0-9-]+')->middleware('throttle:60,1');
+                Route::get('/thinking-lab/challenges/{id}/voice/{line}', [ThinkingLabController::class, 'voice'])->where('id', '[a-z0-9-]+')->where('line', '[a-z0-9-]+')->middleware('throttle:240,1,tl-voice');
+                Route::get('/thinking-lab/lessons/{id}', [ThinkingLabController::class, 'lesson'])->where('id', '[a-z]+');
+                Route::post('/thinking-lab/lessons/{id}/progress', [ThinkingLabController::class, 'lessonProgressed'])->where('id', '[a-z]+')->middleware('throttle:60,1,tl-lesson-progress');
+                Route::get('/thinking-lab/lessons/{id}/voice/{line}', [ThinkingLabController::class, 'lessonVoice'])->where('id', '[a-z]+')->where('line', '[a-z0-9]+')->middleware('throttle:240,1,tl-lesson-voice');
+                Route::post('/thinking-lab/challenges/{id}/extra', [ThinkingLabController::class, 'extra'])->where('id', '[a-z0-9-]+')->middleware('throttle:60,1,tl-extra');
 
                 // « مدار » — le jeu (MADAR_GAME.md). Élève seulement : les
                 // réponses de la « محطة التزوّد » sont des preuves d'apprentissage.
@@ -621,7 +625,10 @@ Route::prefix('v1')->group(function () {
             // et la relecture se lisent, une réponse se TESTE — rien n'est écrit (ni progression, ni tentative).
             Route::get('/thinking-lab/challenges', [TeacherThinkingLabController::class, 'index']);
             Route::get('/thinking-lab/challenges/{id}', [TeacherThinkingLabController::class, 'show'])->where('id', '[a-z0-9-]+');
-            Route::post('/thinking-lab/challenges/{id}/check', [TeacherThinkingLabController::class, 'check'])->where('id', '[a-z0-9-]+')->middleware('throttle:60,1');
+            Route::post('/thinking-lab/challenges/{id}/check', [TeacherThinkingLabController::class, 'check'])->where('id', '[a-z0-9-]+')->middleware('throttle:60,1,tl-teacher-check');
+            // Les leçons de méthode, lues comme un script (phase 5) : aucune étape d'élève n'est lue ni écrite.
+            Route::get('/thinking-lab/lessons', [TeacherThinkingLabController::class, 'lessons']);
+            Route::get('/thinking-lab/lessons/{id}', [TeacherThinkingLabController::class, 'lesson'])->where('id', '[a-z]+');
 
             // « Mon offre », vue de l'enseignant : mêmes points d'entrée que /me.
             Route::get('/plans', [MeSubscriptionController::class, 'plans']);
