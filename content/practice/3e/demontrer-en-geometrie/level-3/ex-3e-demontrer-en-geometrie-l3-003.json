@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-demontrer-en-geometrie-l3-003",
+  "lessonCode": "demontrer-en-geometrie",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Deux cales sous une rampe",
+    "estimatedMinutes": 5,
+    "tags": [
+      "droites parallèles",
+      "théorème de Thalès",
+      "rédaction"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_demontrer-en-geometrie_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Une rampe droite monte du point $R$ du sol jusqu’au bord $T$ d’une estrade : $(TF) \\perp (RF)$, $TF = 72$ cm, $RF = 160$ cm, et les points $R, D, F$ sont alignés. Des cales verticales, perpendiculaires au sol, soutiennent la rampe."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Une cale $[CD]$ est posée à $RD = 40$ cm du pied de la rampe. Calcule sa hauteur $CD$, en cm.",
+      "learningPoints": [
+        {
+          "code": "3e_demontrer-en-geometrie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "18",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Étape 1 : $(CD)$ et $(TF)$ sont perpendiculaires au sol, donc parallèles."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Thalès : $CD = 72 \\times 40 \\div 160$."
+        }
+      ],
+      "feedback": {
+        "correct": "$(CD) \\parallel (TF)$, donc d’après le théorème de Thalès $CD = 72 \\times 40 \\div 160 = 18$ cm.",
+        "incorrect": "Écris $\\dfrac{RD}{RF} = \\dfrac{CD}{TF}$ : le petit triangle en haut des deux quotients."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{40}{160} = \\dfrac{CD}{72}$",
+          "$CD = 18$ cm"
+        ],
+        "result": "$CD = 18$ cm"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Une seconde cale est posée à $120$ cm du pied. Calcule sa hauteur, en cm.",
+      "learningPoints": [
+        {
+          "code": "3e_demontrer-en-geometrie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "54",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La même étape 1 vaut pour cette cale : elle aussi est perpendiculaire au sol."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $72$ par $\\dfrac{120}{160}$."
+        }
+      ],
+      "feedback": {
+        "correct": "De même, la hauteur est $72 \\times 120 \\div 160 = 54$ cm.",
+        "incorrect": "Plus loin du pied, la cale est plus haute, mais jamais plus haute que $TF$."
+      },
+      "solution": {
+        "lines": [
+          "$72 \\times 120 \\div 160 = 54$ cm"
+        ],
+        "result": "$54$ cm"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

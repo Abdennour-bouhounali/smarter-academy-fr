@@ -126,7 +126,8 @@ describe('« la page de révision » (REVISION_PAGE.md)', () => {
     expect(lessonsWithPack('revision')).toContain('trouver-le-pgcd');
     expect(hasRevision('trouver-le-pgcd')).toBe(true);
     expect(toolHasContent('trouver-le-pgcd', 'revision')).toBe(true);
-    expect(hasRevision('demontrer-en-geometrie')).toBe(false);
+    expect(hasRevision('demontrer-en-geometrie')).toBe(true);
+    expect(hasRevision('produit-de-relatifs')).toBe(false); // a 4e lesson not built yet
     expect(revisionPath('trouver-le-pgcd')).toBe('/espace/revision/trouver-le-pgcd');
     expect(revisionPath('trouver-le-pgcd', 'enseignant')).toBe('/enseignant/revision/trouver-le-pgcd');
   });

@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-demontrer-en-geometrie-l1-005",
+  "lessonCode": "demontrer-en-geometrie",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une longueur gardée par une rotation",
+    "estimatedMinutes": 3,
+    "tags": [
+      "rotation",
+      "données utiles",
+      "longueurs conservées"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_demontrer-en-geometrie_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Le bout $A$ d’une aiguille d’horloge tourne autour du point $O$ : $A'$ est l’image de $A$ par la rotation de centre $O$ et d’angle $120^\\circ$, et $B'$ celle d’un point $B$. On sait que $OA = 4{,}8$ cm et $AB = 3{,}9$ cm."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $OA'$, en cm.",
+      "learningPoints": [
+        {
+          "code": "3e_demontrer-en-geometrie_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4.8",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche la propriété de la rotation qui parle des longueurs."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Une rotation conserve les longueurs : l’angle ne sert pas ici."
+        }
+      ],
+      "feedback": {
+        "correct": "On sait que $A'$ est l’image de $A$ par une rotation de centre $O$ ; or une rotation conserve les longueurs ; donc $OA' = OA = 4{,}8$ cm.",
+        "incorrect": "Une rotation ne change aucune longueur : l’angle ne se mélange pas aux longueurs."
+      },
+      "solution": {
+        "lines": [
+          "$OA' = OA = 4{,}8$ cm"
+        ],
+        "result": "$OA' = 4{,}8$ cm"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $A'B'$, en cm.",
+      "learningPoints": [
+        {
+          "code": "3e_demontrer-en-geometrie_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3.9",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le segment $[A’B’]$ est l’image du segment $[AB]$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "L’image d’un segment par une rotation a la même longueur."
+        }
+      ],
+      "feedback": {
+        "correct": "Une rotation conserve les longueurs : $A'B' = AB = 3{,}9$ cm.",
+        "incorrect": "L’image d’un segment par une rotation a la même longueur que lui."
+      },
+      "solution": {
+        "lines": [
+          "$A'B' = AB = 3{,}9$ cm"
+        ],
+        "result": "$A'B' = 3{,}9$ cm"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

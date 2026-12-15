@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-demontrer-en-geometrie-l1-010",
+  "lessonCode": "demontrer-en-geometrie",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Deux perpendiculaires, puis Thalès",
+    "estimatedMinutes": 4,
+    "tags": [
+      "droites parallèles",
+      "théorème de Thalès",
+      "étapes"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_demontrer-en-geometrie_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Les points $R, D, F$ sont alignés, ainsi que $R, C, T$. On sait que $(CD) \\perp (RF)$ et $(TF) \\perp (RF)$, avec $RD = 33$ cm, $RF = 110$ cm et $TF = 90$ cm."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Les droites $(CD)$ et $(TF)$ sont parallèles. Calcule le quotient $\\dfrac{RD}{RF}$.",
+      "learningPoints": [
+        {
+          "code": "3e_demontrer-en-geometrie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0.3",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Deux droites perpendiculaires à une même droite sont parallèles : c’est l’étape 1."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $33$ par $110$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{33}{110} = 0{,}3$.",
+        "incorrect": "Le quotient met la longueur du petit triangle sur celle du grand."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{RD}{RF} = \\dfrac{33}{110} = 0{,}3$"
+        ],
+        "result": "$0{,}3$"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $CD$, en cm.",
+      "learningPoints": [
+        {
+          "code": "3e_demontrer-en-geometrie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "27",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Avec $(CD) \\parallel (TF)$, le théorème de Thalès donne $\\dfrac{RD}{RF} = \\dfrac{CD}{TF}$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $90$ par le quotient $0{,}3$."
+        }
+      ],
+      "feedback": {
+        "correct": "D’après le théorème de Thalès, $\\dfrac{RD}{RF} = \\dfrac{CD}{TF}$, donc $CD = 90 \\times 0{,}3 = 27$ cm.",
+        "incorrect": "Thalès : $\\dfrac{CD}{TF}$ est égal à $\\dfrac{RD}{RF}$ ; multiplie $TF$ par ce quotient."
+      },
+      "solution": {
+        "lines": [
+          "$CD = 90 \\times \\dfrac{33}{110} = 27$ cm"
+        ],
+        "result": "$CD = 27$ cm"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

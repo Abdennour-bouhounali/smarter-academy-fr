@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-demontrer-en-geometrie-l2-006",
+  "lessonCode": "demontrer-en-geometrie",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Pythagore, puis une rotation",
+    "estimatedMinutes": 4,
+    "tags": [
+      "théorème de Pythagore",
+      "rotation",
+      "enchaîner"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_demontrer-en-geometrie_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Un panneau de décor, couché sur le côté, est le rectangle $PTCQ$ : $P$ et $T$ sont au sol, $PT = 160$ cm et $TC = 36$ cm. On le redresse en le faisant tourner autour de $P$, sous un plafond à $158$ cm du sol."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $PC$, en cm.",
+      "learningPoints": [
+        {
+          "code": "3e_demontrer-en-geometrie_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "164",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le triangle $PTC$ est rectangle en $T$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $160^2 + 36^2$, puis sa racine carrée."
+        }
+      ],
+      "feedback": {
+        "correct": "D’après le théorème de Pythagore, $PC^2 = 160^2 + 36^2 = 26\\,896$, donc $PC = 164$ cm.",
+        "incorrect": "Pythagore ajoute les CARRÉS des deux côtés de l’angle droit."
+      },
+      "solution": {
+        "lines": [
+          "$PC^2 = 160^2 + 36^2 = 26\\,896$",
+          "$PC = 164$ cm"
+        ],
+        "result": "$PC = 164$ cm"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Une rotation conserve les longueurs : au plus haut, le coin $C$ est à $PC$ du sol. De combien de centimètres dépasserait-il le plafond ?",
+      "learningPoints": [
+        {
+          "code": "3e_demontrer-en-geometrie_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "6",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Quand $[PC]$ passe à la verticale, $C$ est à la hauteur $PC$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $164 - 158$."
+        }
+      ],
+      "feedback": {
+        "correct": "$164 - 158 = 6$ cm : il touchera le plafond.",
+        "incorrect": "Compare la diagonale $PC$, et non le côté $PT$, à la hauteur du plafond."
+      },
+      "solution": {
+        "lines": [
+          "$164 - 158 = 6$ cm"
+        ],
+        "result": "$6$ cm"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

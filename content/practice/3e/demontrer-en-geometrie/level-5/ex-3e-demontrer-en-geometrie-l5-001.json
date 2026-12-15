@@ -1,0 +1,150 @@
+{
+  "id": "ex-3e-demontrer-en-geometrie-l5-001",
+  "lessonCode": "demontrer-en-geometrie",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "La rampe de la camionnette",
+    "estimatedMinutes": 8,
+    "tags": [
+      "droites parallèles",
+      "théorème de Thalès",
+      "théorème de Pythagore",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_demontrer-en-geometrie_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "06"
+    }
+  },
+  "statement": {
+    "content": "Pour charger une camionnette, on pose une planche droite $[RT]$ du point $R$ du sol jusqu’au plancher : $(TF) \\perp (RF)$, $TF = 70$ cm, $RF = 240$ cm. Une cale $[CD]$ perpendiculaire au sol est glissée sous la planche, avec $RD = 96$ cm ; $R, D, F$ et $R, C, T$ sont alignés."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Démontre que $(CD) \\parallel (TF)$, puis calcule $CD$, en cm.",
+      "learningPoints": [
+        {
+          "code": "3e_demontrer-en-geometrie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "28",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Étape 1 : deux droites perpendiculaires à une même droite. Étape 2 : Thalès."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$CD = 70 \\times 96 \\div 240$."
+        }
+      ],
+      "feedback": {
+        "correct": "On sait que $(CD) \\perp (RF)$ et $(TF) \\perp (RF)$ ; or deux droites perpendiculaires à une même droite sont parallèles ; donc $(CD) \\parallel (TF)$. D’après le théorème de Thalès, $CD = 28$ cm.",
+        "incorrect": "Sans l’étape 1, Thalès n’a pas ses deux parallèles ; écris-la d’abord."
+      },
+      "solution": {
+        "lines": [
+          "$(CD) \\parallel (TF)$",
+          "$CD = 70 \\times 96 \\div 240 = 28$ cm"
+        ],
+        "result": "$CD = 28$ cm"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule la longueur $RT$ de la planche, en cm.",
+      "learningPoints": [
+        {
+          "code": "3e_demontrer-en-geometrie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "250",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le triangle $RFT$ est rectangle en $F$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$RT^2 = 240^2 + 70^2$."
+        }
+      ],
+      "feedback": {
+        "correct": "D’après le théorème de Pythagore, $RT^2 = 240^2 + 70^2 = 62\\,500$, donc $RT = 250$ cm.",
+        "incorrect": "Pythagore ajoute les carrés des deux côtés de l’angle droit."
+      },
+      "solution": {
+        "lines": [
+          "$RT^2 = 62\\,500$",
+          "$RT = 250$ cm"
+        ],
+        "result": "$RT = 250$ cm"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Calcule $RC$, la longueur de planche entre le sol et la cale, en cm.",
+      "learningPoints": [
+        {
+          "code": "3e_demontrer-en-geometrie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "100",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le théorème de Thalès donne aussi $\\dfrac{RC}{RT} = \\dfrac{RD}{RF}$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $250$ par $\\dfrac{96}{240}$."
+        }
+      ],
+      "feedback": {
+        "correct": "$RC = 250 \\times 96 \\div 240 = 100$ cm.",
+        "incorrect": "Utilise les trois quotients égaux de Thalès, avec $RT$ cette fois."
+      },
+      "solution": {
+        "lines": [
+          "$RC = 250 \\times 96 \\div 240 = 100$ cm"
+        ],
+        "result": "$RC = 100$ cm"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

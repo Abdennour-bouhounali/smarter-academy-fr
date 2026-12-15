@@ -1,0 +1,150 @@
+{
+  "id": "ex-3e-demontrer-en-geometrie-l5-003",
+  "lessonCode": "demontrer-en-geometrie",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "La rampe de la camionnette",
+    "estimatedMinutes": 8,
+    "tags": [
+      "droites parallèles",
+      "théorème de Thalès",
+      "théorème de Pythagore",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_demontrer-en-geometrie_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "06"
+    }
+  },
+  "statement": {
+    "content": "Pour charger une camionnette, on pose une planche droite $[RT]$ du point $R$ du sol jusqu’au plancher : $(TF) \\perp (RF)$, $TF = 80$ cm, $RF = 150$ cm. Une cale $[CD]$ perpendiculaire au sol est glissée sous la planche, avec $RD = 60$ cm ; $R, D, F$ et $R, C, T$ sont alignés."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Démontre que $(CD) \\parallel (TF)$, puis calcule $CD$, en cm.",
+      "learningPoints": [
+        {
+          "code": "3e_demontrer-en-geometrie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "32",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Étape 1 : deux droites perpendiculaires à une même droite. Étape 2 : Thalès."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$CD = 80 \\times 60 \\div 150$."
+        }
+      ],
+      "feedback": {
+        "correct": "On sait que $(CD) \\perp (RF)$ et $(TF) \\perp (RF)$ ; or deux droites perpendiculaires à une même droite sont parallèles ; donc $(CD) \\parallel (TF)$. D’après le théorème de Thalès, $CD = 32$ cm.",
+        "incorrect": "Sans l’étape 1, Thalès n’a pas ses deux parallèles ; écris-la d’abord."
+      },
+      "solution": {
+        "lines": [
+          "$(CD) \\parallel (TF)$",
+          "$CD = 80 \\times 60 \\div 150 = 32$ cm"
+        ],
+        "result": "$CD = 32$ cm"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule la longueur $RT$ de la planche, en cm.",
+      "learningPoints": [
+        {
+          "code": "3e_demontrer-en-geometrie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "170",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le triangle $RFT$ est rectangle en $F$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$RT^2 = 150^2 + 80^2$."
+        }
+      ],
+      "feedback": {
+        "correct": "D’après le théorème de Pythagore, $RT^2 = 150^2 + 80^2 = 28\\,900$, donc $RT = 170$ cm.",
+        "incorrect": "Pythagore ajoute les carrés des deux côtés de l’angle droit."
+      },
+      "solution": {
+        "lines": [
+          "$RT^2 = 28\\,900$",
+          "$RT = 170$ cm"
+        ],
+        "result": "$RT = 170$ cm"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Calcule $RC$, la longueur de planche entre le sol et la cale, en cm.",
+      "learningPoints": [
+        {
+          "code": "3e_demontrer-en-geometrie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "68",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le théorème de Thalès donne aussi $\\dfrac{RC}{RT} = \\dfrac{RD}{RF}$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $170$ par $\\dfrac{60}{150}$."
+        }
+      ],
+      "feedback": {
+        "correct": "$RC = 170 \\times 60 \\div 150 = 68$ cm.",
+        "incorrect": "Utilise les trois quotients égaux de Thalès, avec $RT$ cette fois."
+      },
+      "solution": {
+        "lines": [
+          "$RC = 170 \\times 60 \\div 150 = 68$ cm"
+        ],
+        "result": "$RC = 68$ cm"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

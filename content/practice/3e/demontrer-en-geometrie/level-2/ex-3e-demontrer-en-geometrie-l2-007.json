@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-demontrer-en-geometrie-l2-007",
+  "lessonCode": "demontrer-en-geometrie",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un point image par une homothétie",
+    "estimatedMinutes": 4,
+    "tags": [
+      "homothétie",
+      "rapport",
+      "théorème de Thalès"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_demontrer-en-geometrie_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Sous un escalier, la marche la plus haute est à $ME = 128$ cm au-dessus du point $M$ du sol, avec $(ME) \\perp (AM)$ et $AM = 140$ cm. Le point $H$ du sol est sur $[AM]$, à $AH = 35$ cm de $A$ ; $K$ est le point de $[AE]$ à la verticale de $H$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "$K$ est l’image de $E$ par l’homothétie de centre $A$ et de rapport $\\dfrac{AH}{AM}$. Calcule ce rapport.",
+      "learningPoints": [
+        {
+          "code": "3e_demontrer-en-geometrie_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0.25",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le rapport est un quotient de deux longueurs depuis le centre $A$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $35$ par $140$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{AH}{AM} = \\dfrac{35}{140} = 0{,}25$.",
+        "incorrect": "Le rapport d’une réduction est plus petit que $1$ : $AH$ sur $AM$."
+      },
+      "solution": {
+        "lines": [
+          "$k = \\dfrac{35}{140} = 0{,}25$"
+        ],
+        "result": "$0{,}25$"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $HK$, en cm.",
+      "learningPoints": [
+        {
+          "code": "3e_demontrer-en-geometrie_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "32",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une homothétie de rapport $k$ multiplie les longueurs par $k$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $128$ par $0{,}25$."
+        }
+      ],
+      "feedback": {
+        "correct": "L’homothétie envoie $[ME]$ sur $[HK]$ : $HK = 0{,}25 \\times 128 = 32$ cm.",
+        "incorrect": "Multiplie la longueur $ME$ par le rapport."
+      },
+      "solution": {
+        "lines": [
+          "$HK = 0{,}25 \\times 128 = 32$ cm"
+        ],
+        "result": "$HK = 32$ cm"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

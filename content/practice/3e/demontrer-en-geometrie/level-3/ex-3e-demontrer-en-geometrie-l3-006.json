@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-demontrer-en-geometrie-l3-006",
+  "lessonCode": "demontrer-en-geometrie",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Le rapport d’abord",
+    "estimatedMinutes": 5,
+    "tags": [
+      "homothétie",
+      "rapport",
+      "remonter la question"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_demontrer-en-geometrie_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Un logiciel agrandit un logo : c’est une homothétie de centre $O$ et de rapport positif. Le point $A$ a pour image $A'$, avec $OA = 8$ cm et $OA' = 30$ cm. Sur la figure, $AB = 5{,}2$ cm."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule le rapport de l’homothétie.",
+      "learningPoints": [
+        {
+          "code": "3e_demontrer-en-geometrie_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3.75",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le rapport se lit sur un point et son image : $OA’$ et $OA$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $30$ par $8$."
+        }
+      ],
+      "feedback": {
+        "correct": "$k = \\dfrac{OA'}{OA} = \\dfrac{30}{8} = 3{,}75$.",
+        "incorrect": "Le rapport est la distance de l’image au centre divisée par celle du point."
+      },
+      "solution": {
+        "lines": [
+          "$k = \\dfrac{30}{8} = 3{,}75$"
+        ],
+        "result": "$k = 3{,}75$"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $A'B'$, en cm.",
+      "learningPoints": [
+        {
+          "code": "3e_demontrer-en-geometrie_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "19.5",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Il fallait d’abord le rapport : c’est lui qui donne toutes les longueurs."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $5{,}2$ par $3{,}75$."
+        }
+      ],
+      "feedback": {
+        "correct": "$A'B' = 3{,}75 \\times 5{,}2 = 19{,}5$ cm.",
+        "incorrect": "Une homothétie multiplie toutes les longueurs par son rapport."
+      },
+      "solution": {
+        "lines": [
+          "$A'B' = 3{,}75 \\times 5{,}2 = 19{,}5$ cm"
+        ],
+        "result": "$A'B' = 19{,}5$ cm"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

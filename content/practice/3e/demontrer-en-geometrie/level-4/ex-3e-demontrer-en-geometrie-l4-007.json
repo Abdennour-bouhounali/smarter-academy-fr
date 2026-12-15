@@ -1,0 +1,112 @@
+{
+  "id": "ex-3e-demontrer-en-geometrie-l4-007",
+  "lessonCode": "demontrer-en-geometrie",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "La trappe sous la pente",
+    "estimatedMinutes": 6,
+    "tags": [
+      "théorème de Thalès",
+      "rotation",
+      "remonter la question",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_demontrer-en-geometrie_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Dans un grenier, la pente $[AE]$ est droite : $(ME) \\perp (AM)$, $ME = 240$ cm, $AM = 300$ cm. Une trappe de $72$ cm tourne autour de sa charnière $H$, posée sur $[AM]$ à $AH = 85$ cm de $A$ ; ouverte, elle est perpendiculaire au sol. $K$ est le point de la pente à la verticale de $H$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $HK$, en cm.",
+      "learningPoints": [
+        {
+          "code": "3e_demontrer-en-geometrie_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "68",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$(HK)$ et $(ME)$ sont perpendiculaires à $(AM)$ : elles sont parallèles."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Thalès : $HK = 240 \\times 85 \\div 300$."
+        }
+      ],
+      "feedback": {
+        "correct": "$(HK) \\parallel (ME)$ ; d’après le théorème de Thalès, $HK = 240 \\times 85 \\div 300 = 68$ cm.",
+        "incorrect": "Chaque quotient met le petit triangle sur le grand : $\\dfrac{HK}{ME} = \\dfrac{AH}{AM}$."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{HK}{240} = \\dfrac{85}{300}$",
+          "$HK = 68$ cm"
+        ],
+        "result": "$HK = 68$ cm"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "À quelle distance de $A$, au moins, faut-il poser la charnière pour que la trappe de $72$ cm s’ouvre droite sans toucher ?",
+      "learningPoints": [
+        {
+          "code": "3e_demontrer-en-geometrie_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "90",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remonte la question : il faut un point de la pente à $72$ cm au-dessus du sol."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Thalès à l’envers : $AH = 72 \\times 300 \\div 240$."
+        }
+      ],
+      "feedback": {
+        "correct": "La trappe mesure toujours $72$ cm (une rotation conserve les longueurs) ; il faut $\\dfrac{72}{240} = \\dfrac{AH}{300}$, soit $AH = 90$ cm.",
+        "incorrect": "Cherche la position où la place sous la pente vaut exactement la longueur de la trappe."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{72}{240} = \\dfrac{AH}{300}$",
+          "$AH = 90$ cm"
+        ],
+        "result": "$90$ cm"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

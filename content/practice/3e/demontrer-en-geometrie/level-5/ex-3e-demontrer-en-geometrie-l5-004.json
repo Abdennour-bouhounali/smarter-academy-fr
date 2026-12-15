@@ -1,0 +1,148 @@
+{
+  "id": "ex-3e-demontrer-en-geometrie-l5-004",
+  "lessonCode": "demontrer-en-geometrie",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "La trappe du grenier",
+    "estimatedMinutes": 8,
+    "tags": [
+      "théorème de Thalès",
+      "rotation",
+      "remonter la question",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_demontrer-en-geometrie_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "06"
+    }
+  },
+  "statement": {
+    "content": "Sous le toit d’un grenier, la pente $[AE]$ est droite : $(ME) \\perp (AM)$, $ME = 162$ cm, $AM = 270$ cm. Une trappe de $87$ cm tourne autour de sa charnière $H \\in [AM]$, avec $AH = 150$ cm ; ouverte, elle est perpendiculaire au sol. $K$ est le point de la pente à la verticale de $H$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Justifie que $(HK) \\parallel (ME)$, puis calcule $HK$, en cm.",
+      "learningPoints": [
+        {
+          "code": "3e_demontrer-en-geometrie_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "90",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$(HK)$ et $(ME)$ sont toutes deux perpendiculaires à $(AM)$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Thalès : $HK = 162 \\times 150 \\div 270$."
+        }
+      ],
+      "feedback": {
+        "correct": "$(HK) \\parallel (ME)$ (deux perpendiculaires à $(AM)$) ; d’après le théorème de Thalès, $HK = 90$ cm.",
+        "incorrect": "Écris $\\dfrac{HK}{ME} = \\dfrac{AH}{AM}$, puis isole $HK$."
+      },
+      "solution": {
+        "lines": [
+          "$HK = 162 \\times 150 \\div 270 = 90$ cm"
+        ],
+        "result": "$HK = 90$ cm"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Ouverte, la trappe touche-t-elle la pente ? Donne la place qui reste au-dessus d’elle, en cm.",
+      "learningPoints": [
+        {
+          "code": "3e_demontrer-en-geometrie_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une rotation conserve les longueurs : ouverte, la trappe mesure toujours sa longueur."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $90 - 87$."
+        }
+      ],
+      "feedback": {
+        "correct": "$90 - 87 = 3$ cm : elle ne touche pas.",
+        "incorrect": "Compare la longueur de la trappe à $HK$, la place au-dessus de la charnière."
+      },
+      "solution": {
+        "lines": [
+          "$90 - 87 = 3$ cm"
+        ],
+        "result": "$3$ cm"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "À quelle distance minimale de $A$ la charnière d’une trappe de cette longueur peut-elle être posée ?",
+      "learningPoints": [
+        {
+          "code": "3e_demontrer-en-geometrie_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "145",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Là, la place au-dessus de la charnière vaut exactement la longueur de la trappe."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$AH = 87 \\times 270 \\div 162$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{87}{162} = \\dfrac{AH}{270}$, donc $AH = 145$ cm.",
+        "incorrect": "Pose $HK$ égal à la longueur de la trappe et remonte jusqu’à $AH$."
+      },
+      "solution": {
+        "lines": [
+          "$AH = 87 \\times 270 \\div 162 = 145$ cm"
+        ],
+        "result": "$145$ cm"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

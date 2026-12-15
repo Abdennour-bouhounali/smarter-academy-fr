@@ -1,0 +1,411 @@
+/* « Le jour du déménagement » — the world's own look over kit2d.css (classes `mv-…` of its drawings, `k2-…` of the
+   kit). Figures, cards' frames, strips, the plateau, the hatch and every grip are the brand blue; HIS tries orange;
+   RED only for what is wrong with his choice. The rooms stay pale: a cream store, a pale street, a cream attic. */
+.k2-root[data-world='moving-day'] {
+  --k2-handle: #3b6cf6;
+}
+.k2-root[data-world='moving-day'] .k2-hook__pic {
+  width: 440px;
+  height: 220px;
+}
+
+/* ── numbers, names, points ── */
+.mv-num,
+.mv-small,
+.mv-pt {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+}
+.mv-pt {
+  font-size: 18px;
+  font-style: italic;
+}
+.mv-name {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+}
+
+/* ── the figures ── */
+.mv-fig,
+.mv-ghostline {
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.mv-ghostline {
+  stroke: #9fb2e8;
+  stroke-dasharray: 7 6;
+}
+.mv-dim {
+  stroke: #6b7594;
+  stroke-width: 2;
+}
+.mv-arc {
+  fill: none;
+  stroke: #9fb2e8;
+  stroke-width: 2.5;
+  stroke-dasharray: 8 6;
+}
+.mv-plateau {
+  stroke: #3b6cf6;
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+.mv-strap {
+  stroke: #9a7b52;
+  stroke-width: 4;
+}
+.mv-hinge {
+  fill: #fff;
+  stroke: #16203d;
+  stroke-width: 3;
+}
+.mv-square {
+  fill: none;
+  stroke: #f08a24;
+  stroke-width: 3;
+}
+.mv-ruler__bar {
+  stroke: #16203d;
+  stroke-width: 2.5;
+}
+.mv-level rect {
+  fill: #e6f3d8;
+  stroke: #5b8a3a;
+  stroke-width: 2;
+}
+.mv-bubble {
+  fill: #fff;
+  stroke: #5b8a3a;
+  stroke-width: 2;
+}
+
+/* ── the labels he lights, the corners and marks he taps ── */
+.mv-chip rect {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+  cursor: pointer;
+}
+.mv-chip.is-lit rect {
+  fill: #3b6cf6;
+}
+.mv-chip.is-faded {
+  opacity: 0.45;
+}
+.k2-root[data-world='moving-day'] .mv-chiptext {
+  font-size: 17px;
+  font-weight: 800;
+  color: #16203d;
+}
+.k2-root[data-world='moving-day'] .mv-chiptext.is-lit {
+  color: #fff;
+}
+.mv-corner circle,
+.mv-qmark circle {
+  fill: rgba(59, 108, 246, 0.12);
+  stroke: #3b6cf6;
+  stroke-width: 3;
+  stroke-dasharray: 6 4;
+  cursor: pointer;
+}
+.mv-corner.is-lit circle {
+  fill: rgba(240, 138, 36, 0.18);
+  stroke: #f08a24;
+}
+.mv-qmark circle {
+  fill: #fff;
+  stroke-dasharray: none;
+}
+.k2-root[data-world='moving-day'] .mv-qtext {
+  font-size: 28px;
+  font-weight: 900;
+  color: #3b6cf6;
+}
+
+/* ── the binder's cards, the question card, the slot ── */
+.mv-card rect {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+  cursor: grab;
+}
+.mv-card.is-used rect {
+  stroke: #b8c0d4;
+  fill: #f4f6fb;
+}
+.mv-card.is-slot rect {
+  fill: #eef3ff;
+  cursor: default;
+}
+.mv-card.is-proved rect {
+  stroke: #2e9e57;
+  fill: #e8f7ea;
+}
+.mv-card__ghost,
+.mv-strip__ghost {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.mv-ask__card {
+  fill: #fffaf0;
+  stroke: #c9a877;
+  stroke-width: 2.5;
+}
+.mv-arrow {
+  stroke: #16203d;
+  stroke-width: 3;
+}
+.mv-slot {
+  fill: rgba(59, 108, 246, 0.06);
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+  stroke-dasharray: 8 6;
+}
+.mv-slot.is-filled {
+  stroke: transparent;
+}
+.mv-stamp rect {
+  fill: rgba(46, 158, 87, 0.12);
+  stroke: #2e9e57;
+  stroke-width: 3;
+}
+.k2-root[data-world='moving-day'] .mv-cardplate,
+.k2-root[data-world='moving-day'] .mv-asktext,
+.k2-root[data-world='moving-day'] .mv-askcard {
+  width: 290px;
+  white-space: normal;
+  text-align: left;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.22;
+}
+.k2-root[data-world='moving-day'] .mv-cardplate small {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: #3b6cf6;
+}
+.k2-root[data-world='moving-day'] .mv-cardplate.is-used {
+  color: #8a93ab;
+}
+.k2-root[data-world='moving-day'] .mv-asktext,
+.k2-root[data-world='moving-day'] .mv-askcard {
+  font-size: 15px;
+  text-align: center;
+}
+.k2-root[data-world='moving-day'] .mv-askcard {
+  width: 330px;
+}
+.k2-root[data-world='moving-day'] .mv-stamptext {
+  font-size: 18px;
+  font-weight: 900;
+  color: #2e9e57;
+  rotate: -8deg;
+}
+
+/* ── Lucien's clipboard and its strips ── */
+.mv-clip {
+  fill: #fbf8f1;
+  stroke: #c9a877;
+  stroke-width: 3;
+}
+.mv-clip__title {
+  font-size: 16px;
+  font-weight: 900;
+  fill: #16203d;
+  text-anchor: middle;
+}
+.mv-clip__word {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #4a5578;
+}
+.mv-stripslot {
+  fill: #fff;
+  stroke: #9fb2e8;
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+}
+.mv-stripslot.is-blink {
+  stroke: #f08a24;
+  stroke-width: 3;
+  animation: mv-blink 0.8s ease-in-out 3;
+}
+.mv-chain {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+  stroke-dasharray: 5 4;
+}
+.mv-strip rect {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+  cursor: grab;
+}
+.mv-strip.is-in rect {
+  fill: #eef3ff;
+  cursor: default;
+}
+.k2-root[data-world='moving-day'] .mv-striptext {
+  width: 310px;
+  white-space: normal;
+  text-align: center;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.k2-root[data-world='moving-day'] .mv-striptext.is-half {
+  width: 205px;
+}
+.k2-root[data-world='moving-day'] .mv-fichetitle {
+  font-size: 16px;
+  font-weight: 900;
+}
+.k2-root[data-world='moving-day'] .mv-fichetext {
+  width: 540px;
+  white-space: normal;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+.k2-root[data-world='moving-day'] .mv-fichetext.is-hot {
+  background: rgba(240, 138, 36, 0.16);
+  outline: 2px solid #f08a24;
+}
+.mv-pararrow {
+  fill: none;
+  stroke: #f08a24;
+  stroke-width: 4;
+}
+
+/* ── the ramp and its block ── */
+.mv-ramp {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+.mv-block {
+  fill: #e9d3b0;
+  stroke: #9a7b52;
+  stroke-width: 2.5;
+}
+.mv-piece .mv-block {
+  cursor: grab;
+}
+.mv-block.is-his {
+  fill: rgba(240, 138, 36, 0.12);
+  stroke: #f08a24;
+  stroke-dasharray: 7 5;
+}
+
+/* ── the attic: the roof, the hatch, the pole, the lengths he taps ── */
+.mv-roof {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 6;
+}
+.mv-plank {
+  stroke: #c9a877;
+  stroke-width: 5;
+}
+.mv-hatch {
+  stroke: #3b6cf6;
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+.mv-hatch.is-other {
+  stroke: #9fb2e8;
+}
+.mv-pole rect {
+  fill: #cfd6e6;
+  stroke: #4a5578;
+  stroke-width: 2;
+}
+.mv-pole[data-mv-piece] rect {
+  cursor: grab;
+  stroke: #3b6cf6;
+}
+.mv-pole.is-his rect {
+  fill: rgba(240, 138, 36, 0.15);
+  stroke: #f08a24;
+  stroke-dasharray: 6 4;
+}
+.mv-pick__hit {
+  stroke: transparent;
+  stroke-width: 44;
+  cursor: pointer;
+}
+.mv-pick__line {
+  stroke: #3b6cf6;
+  stroke-width: 4;
+  stroke-dasharray: 9 6;
+  pointer-events: none;
+}
+.mv-pick.is-lit .mv-pick__line {
+  stroke: #f08a24;
+  stroke-width: 6;
+}
+.k2-root[data-world='moving-day'] .mv-measure {
+  font-size: 15px;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 6px;
+  padding: 1px 6px;
+}
+.k2-root[data-world='moving-day'] .mv-measure.is-pole {
+  color: #3b6cf6;
+}
+
+/* ── the grips he drags ── */
+.mv-grip__ring {
+  fill: rgba(59, 108, 246, 0.15);
+  stroke: #3b6cf6;
+  stroke-width: 3;
+  cursor: grab;
+}
+.mv-grip__dot {
+  fill: #3b6cf6;
+  pointer-events: none;
+}
+
+/* ── the benches of the fiche ── */
+.kb-t.mv-lab-white {
+  fill: #fff;
+}
+
+/* ── the plate over the scene: the formula line ── */
+.k2-root[data-world='moving-day'] .mv-formula {
+  font-size: 20px;
+  font-weight: 800;
+  color: #16203d;
+  background: #fff;
+  border: 2px solid #c9d4f2;
+  border-radius: 10px;
+  padding: 3px 14px;
+  white-space: nowrap;
+}
+
+@keyframes mv-blink {
+  50% {
+    stroke-opacity: 0.2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mv-stripslot.is-blink {
+    animation: none;
+  }
+}

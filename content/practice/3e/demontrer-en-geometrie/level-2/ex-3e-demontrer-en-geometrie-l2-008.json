@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-demontrer-en-geometrie-l2-008",
+  "lessonCode": "demontrer-en-geometrie",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Pythagore, puis une rotation",
+    "estimatedMinutes": 4,
+    "tags": [
+      "théorème de Pythagore",
+      "rotation",
+      "enchaîner"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_demontrer-en-geometrie_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Un buffet, couché sur le côté, est le rectangle $PTCQ$ : $P$ et $T$ sont au sol, $PT = 105$ cm et $TC = 100$ cm. On le redresse en le faisant tourner autour de $P$, sous un plafond à $142$ cm du sol."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $PC$, en cm.",
+      "learningPoints": [
+        {
+          "code": "3e_demontrer-en-geometrie_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "145",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le triangle $PTC$ est rectangle en $T$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $105^2 + 100^2$, puis sa racine carrée."
+        }
+      ],
+      "feedback": {
+        "correct": "D’après le théorème de Pythagore, $PC^2 = 105^2 + 100^2 = 21\\,025$, donc $PC = 145$ cm.",
+        "incorrect": "Pythagore ajoute les CARRÉS des deux côtés de l’angle droit."
+      },
+      "solution": {
+        "lines": [
+          "$PC^2 = 105^2 + 100^2 = 21\\,025$",
+          "$PC = 145$ cm"
+        ],
+        "result": "$PC = 145$ cm"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Une rotation conserve les longueurs : au plus haut, le coin $C$ est à $PC$ du sol. De combien de centimètres dépasserait-il le plafond ?",
+      "learningPoints": [
+        {
+          "code": "3e_demontrer-en-geometrie_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Quand $[PC]$ passe à la verticale, $C$ est à la hauteur $PC$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $145 - 142$."
+        }
+      ],
+      "feedback": {
+        "correct": "$145 - 142 = 3$ cm : il touchera le plafond.",
+        "incorrect": "Compare la diagonale $PC$, et non le côté $PT$, à la hauteur du plafond."
+      },
+      "solution": {
+        "lines": [
+          "$145 - 142 = 3$ cm"
+        ],
+        "result": "$3$ cm"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

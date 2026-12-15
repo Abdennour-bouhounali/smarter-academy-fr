@@ -1,0 +1,112 @@
+{
+  "id": "ex-3e-demontrer-en-geometrie-l4-001",
+  "lessonCode": "demontrer-en-geometrie",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "La trappe sous la pente",
+    "estimatedMinutes": 6,
+    "tags": [
+      "théorème de Thalès",
+      "rotation",
+      "remonter la question",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_demontrer-en-geometrie_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Dans un grenier, la pente $[AE]$ est droite : $(ME) \\perp (AM)$, $ME = 180$ cm, $AM = 240$ cm. Une trappe de $66$ cm tourne autour de sa charnière $H$, posée sur $[AM]$ à $AH = 100$ cm de $A$ ; ouverte, elle est perpendiculaire au sol. $K$ est le point de la pente à la verticale de $H$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $HK$, en cm.",
+      "learningPoints": [
+        {
+          "code": "3e_demontrer-en-geometrie_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "75",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$(HK)$ et $(ME)$ sont perpendiculaires à $(AM)$ : elles sont parallèles."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Thalès : $HK = 180 \\times 100 \\div 240$."
+        }
+      ],
+      "feedback": {
+        "correct": "$(HK) \\parallel (ME)$ ; d’après le théorème de Thalès, $HK = 180 \\times 100 \\div 240 = 75$ cm.",
+        "incorrect": "Chaque quotient met le petit triangle sur le grand : $\\dfrac{HK}{ME} = \\dfrac{AH}{AM}$."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{HK}{180} = \\dfrac{100}{240}$",
+          "$HK = 75$ cm"
+        ],
+        "result": "$HK = 75$ cm"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "À quelle distance de $A$, au moins, faut-il poser la charnière pour que la trappe de $66$ cm s’ouvre droite sans toucher ?",
+      "learningPoints": [
+        {
+          "code": "3e_demontrer-en-geometrie_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "88",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remonte la question : il faut un point de la pente à $66$ cm au-dessus du sol."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Thalès à l’envers : $AH = 66 \\times 240 \\div 180$."
+        }
+      ],
+      "feedback": {
+        "correct": "La trappe mesure toujours $66$ cm (une rotation conserve les longueurs) ; il faut $\\dfrac{66}{180} = \\dfrac{AH}{240}$, soit $AH = 88$ cm.",
+        "incorrect": "Cherche la position où la place sous la pente vaut exactement la longueur de la trappe."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{66}{180} = \\dfrac{AH}{240}$",
+          "$AH = 88$ cm"
+        ],
+        "result": "$88$ cm"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

@@ -54,4 +54,5 @@ export const WORLDS = {
   'tile-workshop': () => import('./tileWorkshop/TileWorkshop'),
   'soap-workshop': () => import('./soapWorkshop/SoapWorkshop'),
   'tennis-club': () => import('./tennisClub/TennisClub'),
+  'moving-day': () => import('./movingDay/MovingDay'),
 };

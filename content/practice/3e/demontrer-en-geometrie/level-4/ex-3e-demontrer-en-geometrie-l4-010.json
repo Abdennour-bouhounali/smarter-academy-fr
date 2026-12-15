@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-demontrer-en-geometrie-l4-010",
+  "lessonCode": "demontrer-en-geometrie",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Le bureau contre le muret",
+    "estimatedMinutes": 6,
+    "tags": [
+      "théorème de Thalès",
+      "rotation",
+      "comparer",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_demontrer-en-geometrie_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Sous une pente droite, $(ME) \\perp (AM)$, $ME = 210$ cm et $AM = 350$ cm. Un muret vertical est bâti en $P \\in [AM]$, à $AP = 190$ cm de $A$ ; son haut touche la pente. Un bureau rabattable y est fixé : sa charnière est à $78$ cm du sol, son plateau mesure $32$ cm et, fermé, il se dresse à la verticale au-dessus de la charnière."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule la hauteur du muret, en cm.",
+      "learningPoints": [
+        {
+          "code": "3e_demontrer-en-geometrie_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "114",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le muret et $(ME)$ sont perpendiculaires au sol : ils sont parallèles."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Thalès : $210 \\times 190 \\div 350$."
+        }
+      ],
+      "feedback": {
+        "correct": "D’après le théorème de Thalès, la hauteur du muret est $210 \\times 190 \\div 350 = 114$ cm.",
+        "incorrect": "Le muret est plus bas que $ME$ : multiplie $ME$ par $\\dfrac{AP}{AM}$."
+      },
+      "solution": {
+        "lines": [
+          "$210 \\times \\dfrac{190}{350} = 114$ cm"
+        ],
+        "result": "$114$ cm"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Fermé, de combien de centimètres le plateau reste-t-il sous le haut du muret ?",
+      "learningPoints": [
+        {
+          "code": "3e_demontrer-en-geometrie_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une rotation conserve les longueurs : fermé, le plateau monte de sa longueur au-dessus de la charnière."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le haut du plateau est à $78 + 32 = 110$ cm ; compare avec le haut du muret."
+        }
+      ],
+      "feedback": {
+        "correct": "$114 - 110 = 4$ cm de marge.",
+        "incorrect": "Ajoute la hauteur de la charnière et la longueur du plateau, puis compare."
+      },
+      "solution": {
+        "lines": [
+          "$78 + 32 = 110$ cm",
+          "$114 - 110 = 4$ cm"
+        ],
+        "result": "$4$ cm"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}
