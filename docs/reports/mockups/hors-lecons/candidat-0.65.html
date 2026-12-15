@@ -1,0 +1,98 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hors leçons — candidat 0,65 « Cahier »</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;overflow:hidden}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}a{color:inherit;text-decoration:none}[data-go],.btn,.link{cursor:pointer}
+h1,h2,h3,.st b,.ch b{text-wrap:balance}p,td{text-wrap:pretty}.app{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid #16203d;outline-offset:3px;border-radius:6px}.mk :focus-visible{outline-color:#ffd25e}
+.btn{transition:transform .15s ease-out,filter .15s ease-out}.btn:hover{filter:brightness(1.06)}.btn:active{transform:scale(.96)}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}.btn:active{transform:none}}
+body{display:grid;grid-template-rows:auto 1fr;background:#0d1530}
+.mk{display:flex;align-items:center;gap:18px;padding:8px 16px;font:500 13px/1.3 system-ui,sans-serif;color:#c5cde6;position:relative}
+.mk b{color:#fff;font-size:14px}.mk nav{display:flex;gap:4px;margin-left:auto}
+.mk button{font:inherit;color:#c5cde6;background:none;border:1px solid #2b3766;border-radius:6px;padding:5px 11px;cursor:pointer}
+.mk button[aria-pressed=true]{background:#fff;color:#0d1530;border-color:#fff;font-weight:600}
+.mk .scale{position:relative;width:170px;height:2px;background:#3a477c}.mk .scale i{position:absolute;top:-5px;width:12px;height:12px;border-radius:50%;background:#ffd25e;margin-left:-6px}
+.mk .scale::before,.mk .scale::after{position:absolute;top:6px;font-size:10.5px;color:#8f9ac0}.mk .scale::before{content:'0 jeu';left:0}.mk .scale::after{content:'1 outil';right:0}
+.mk .others a{text-decoration:underline;margin-left:8px}
+#notes{position:absolute;z-index:9;right:16px;top:44px;width:430px;background:#fff;color:#16203d;border-radius:10px;padding:16px 20px;box-shadow:0 12px 40px rgba(0,0,0,.35);font-size:13.5px;line-height:1.5}
+#notes[hidden]{display:none}#notes li{margin:0 0 8px 16px}
+.app{min-height:0;overflow:hidden;border-radius:10px 10px 0 0}.app[hidden]{display:none}
+.mark{height:auto;flex:none}svg.i{flex:none}
+
+  .app{--ink:#0f1a33;--mut:#5b667d;--blue:#1f47c8;--line:#e3e6ed;--fig-a:#dfe5f7;--fig-b:#c7d2f3;
+    font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:#fff;display:grid;grid-template-columns:210px 1fr;font-size:15px;line-height:1.5}
+  h1,h2,h3,.brand{font-family:'Space Grotesk','Inter',sans-serif}
+  .side{background:#f7f8fa;border-right:1px solid var(--line);padding:24px 0;display:flex;flex-direction:column}
+  .side .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;white-space:nowrap;padding:0 20px 26px}.side .mark{width:26px}
+  .side a{padding:9px 22px;color:var(--mut);font-weight:500;border-left:3px solid transparent}.side a.on{color:var(--ink);font-weight:600;border-left-color:var(--blue);background:#eef0f5}
+  .side .who{margin-top:auto;padding:16px 22px 0;border-top:1px solid var(--line);color:var(--mut);font-size:14px}.side .who b{display:block;color:var(--ink)}
+  main{padding:44px 56px;overflow:auto}main>.in{max-width:980px}
+  .date,.crumb{color:var(--mut);font-size:14px;display:block;margin-bottom:6px}
+  h1{font-size:34px;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+  .sub{color:var(--mut);margin-top:6px}
+  .head{display:flex;align-items:flex-end;gap:16px;margin-bottom:30px;padding-bottom:22px;border-bottom:1px solid var(--line)}.head .sp{margin-left:auto}
+  h2{font-size:17px;font-weight:600;margin:34px 0 10px}
+  .btn{display:inline-block;padding:10px 16px;border-radius:6px;white-space:nowrap;background:var(--blue);color:#fff;font-weight:600;font-size:14.5px}
+  .btn.s{background:#fff;color:var(--ink);border:1px solid #c9cfdb}
+  .link{color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;display:inline-block;padding:10px 0;margin:-10px 0}
+  .note{border-left:3px solid var(--blue);padding:4px 0 4px 20px}.note h2{margin:0 0 4px;font-size:21px}.note p{color:var(--mut)}.note .acts{display:flex;gap:10px;align-items:center;margin-top:16px}
+  table{width:100%;border-collapse:collapse}th{text-align:left;font-weight:500;color:var(--mut);font-size:13px;padding:8px 12px 8px 0;border-bottom:1px solid var(--ink)}
+  td{padding:13px 12px 13px 0;border-bottom:1px solid var(--line);vertical-align:top}td.n{width:44px;color:var(--mut);font-variant-numeric:tabular-nums}td.r,th.r{text-align:right;padding-right:0}
+  td b{font-weight:600}td small{display:block;color:var(--mut);font-size:14px}
+  .mini{display:inline-block;width:72px;height:3px;background:var(--line);vertical-align:middle;margin-left:10px}.mini i{display:block;height:100%;background:var(--ink)}
+  tr.soon td{color:#6b7588}tr:not(.soon):hover td{background:#fafbfd}.late{color:#8a4b00;font-weight:600}
+  .two{display:grid;grid-template-columns:1fr 280px;gap:56px}
+  aside h2:first-child{margin-top:0}aside p{color:var(--mut);margin-bottom:8px}aside section{padding-bottom:22px;margin-bottom:22px;border-bottom:1px solid var(--line)}
+  .tools{display:flex;gap:10px}.search{width:250px;padding:8px 12px;border:1px solid #c9cfdb;border-radius:6px;color:var(--mut)}
+  .ex{font-size:14px;color:var(--mut);margin-top:4px}
+  .open{grid-column:1/-1;display:grid;place-items:center}.open .box{width:560px}
+  .open .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;margin-bottom:40px}.open .mark{width:30px}
+  .open h1{font-size:54px}.open p{color:var(--mut);font-size:18px;margin-top:16px}
+  .open .load{height:2px;background:var(--line);margin-top:44px}.open .load i{display:block;width:40%;height:100%;background:var(--blue)}
+</style></head><body>
+<header class="mk"><b>Candidat 0,65 — « Cahier »</b><span class="scale"><i style="left:65%"></i></span>
+<span class="others">Voir aussi<a href="candidat-0.20.html">0,20</a><a href="candidat-0.20-b.html">0,20-b</a><a href="candidat-0.20-c.html">0,20-c</a><a href="candidat-0.20-d.html">0,20-d</a><a href="candidat-0.30.html">0,30</a><a href="candidat-0.40.html">0,40</a><a href="candidat-0.50.html">0,50</a></span>
+<nav><button data-tab="ouverture">Ouverture</button><button data-tab="jour">Aujourd’hui</button><button data-tab="carte">Mes leçons</button><button data-tab="chapitre">Chapitre</button><button data-tab="lecon">Leçon</button><button id="nb">Notes</button></nav>
+<div id="notes" hidden><ul><li>Stays: the brand blue, the plain friendly sentences, the three doors of a lesson (as three lines).</li><li>Goes: Zéro on these pages (he waits inside the lesson), every picture, cards, hearts, level, stars. Tables and lists instead.</li><li>The maths name leads (« Décomposer un nombre en facteurs premiers »), the story name follows. Same typefaces as the teacher’s and the parent’s spaces.</li></ul></div></header>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="hb-g-dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd9ff"/><stop offset=".62" stop-color="#ffe3d3"/><stop offset="1" stop-color="#fff1e0"/></linearGradient><linearGradient id="hb-g-eveRoad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9cfe0"/><stop offset="1" stop-color="#b3bad0"/></linearGradient><linearGradient id="hb-g-cone" x1="0" x2="1"><stop offset="0" stop-color="#fff3c4" stop-opacity=".8"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></linearGradient></defs></svg>
+<div class="app" data-s="ouverture" role="region" aria-label="Ouverture" hidden><div class="open"><div class="box"><div class="brand"><svg class="mark" viewBox="0 0 200 200" aria-hidden="true"><path d="M159.96,101.91 A60,60 0 1 1 102.09,44.04" fill="none" stroke="#1d3fae" stroke-width="22" stroke-linecap="round"/><polygon points="116.98,72.57 146.43,89.57 146.43,55.57 116.98,38.57" fill="#0b2a6f"/><polygon points="175.87,72.57 146.43,89.57 146.43,55.57 175.87,38.57" fill="#4f46e5"/><polygon points="146.43,21.57 175.87,38.57 146.43,55.57 116.98,38.57" fill="#38bdf8"/></svg>Smarter Academy</div><h1>Les maths, ça se vit.</h1><p>L’élève découpe, déplace, construit, et trouve la règle avant qu’on la lui donne.</p><div class="load"><i></i></div></div></div></div>
+<div class="app" data-s="jour" role="region" aria-label="Aujourd’hui" hidden><nav class="side"><div class="brand"><svg class="mark" viewBox="0 0 200 200" aria-hidden="true"><path d="M159.96,101.91 A60,60 0 1 1 102.09,44.04" fill="none" stroke="#1d3fae" stroke-width="22" stroke-linecap="round"/><polygon points="116.98,72.57 146.43,89.57 146.43,55.57 116.98,38.57" fill="#0b2a6f"/><polygon points="175.87,72.57 146.43,89.57 146.43,55.57 175.87,38.57" fill="#4f46e5"/><polygon points="146.43,21.57 175.87,38.57 146.43,55.57 116.98,38.57" fill="#38bdf8"/></svg>Smarter Academy</div><a data-go="jour" class="on">Aujourd’hui</a><a data-go="carte" class="">Mes leçons</a><a  class="">Entraînement</a><a  class="">Mon compte</a><div class="who"><b>Lucas</b>3e A · Julien Moreau</div></nav><main><div class="in"><span class="date">Mardi 15 décembre</span><div class="head"><h1>Aujourd’hui</h1></div>
+    <div class="two"><div><div class="note"><h2>La séance de lundi n’a pas été faite.</h2><p>Multiples et diviseurs, 15 minutes. Tu peux la faire maintenant ou la reporter : le plan s’ajuste.</p>
+      <div class="acts"><a class="btn">Faire la séance, 15 min</a><a class="btn s">La reporter à jeudi</a></div></div>
+      <h2>Cette semaine — 0 séance faite sur 3</h2><table><tr><th>Jour</th><th>Chapitre</th><th class="r">État</th></tr><tr><td><b>Lundi</b></td><td>Multiples et diviseurs</td><td class="r late">À rattraper</td></tr><tr><td><b>Mercredi</b></td><td>Résoudre des équations</td><td class="r ">Demain</td></tr><tr><td><b>Samedi</b></td><td>Développer et factoriser</td><td class="r ">Dans 4 jours</td></tr></table>
+      <p style="margin-top:14px"><a class="link">Voir tout le plan</a></p></div>
+    <aside><section><h2>Leçon en cours</h2><p>Factoriser avec un facteur commun<br><small>Le cadre extensible · étape 3 sur 7</small></p><a class="link">Reprendre</a></section>
+      <section><h2>Contrôle demain ?</h2><p>Une révision de 15 minutes sur le chapitre choisi.</p><a class="link">Préparer le contrôle</a></section></aside></div></div></main></div>
+<div class="app" data-s="carte" role="region" aria-label="Mes leçons" hidden><nav class="side"><div class="brand"><svg class="mark" viewBox="0 0 200 200" aria-hidden="true"><path d="M159.96,101.91 A60,60 0 1 1 102.09,44.04" fill="none" stroke="#1d3fae" stroke-width="22" stroke-linecap="round"/><polygon points="116.98,72.57 146.43,89.57 146.43,55.57 116.98,38.57" fill="#0b2a6f"/><polygon points="175.87,72.57 146.43,89.57 146.43,55.57 175.87,38.57" fill="#4f46e5"/><polygon points="146.43,21.57 175.87,38.57 146.43,55.57 116.98,38.57" fill="#38bdf8"/></svg>Smarter Academy</div><a data-go="jour" class="">Aujourd’hui</a><a data-go="carte" class="on">Mes leçons</a><a  class="">Entraînement</a><a  class="">Mon compte</a><div class="who"><b>Lucas</b>3e A · Julien Moreau</div></nav><main><div class="in"><div class="head"><div><h1>Programme de 3e</h1><p class="sub">13 chapitres, dans l’ordre de l’année</p></div><div class="tools sp"><span class="search">Chercher une leçon</span><a class="btn s">Autres classes</a></div></div>
+    <table><tr><th></th><th>Chapitre</th><th>Leçons finies</th><th class="r"></th></tr><tr class=""><td class="n">1</td><td><b data-go="chapitre" style="cursor:pointer">Multiples et diviseurs</b></td>
+      <td>2 sur 4<span class="mini"><i style="width:50%"></i></span></td><td class="r"><a class="link" data-go="chapitre">Continuer</a></td></tr><tr class=""><td class="n">2</td><td><b >Développer et factoriser</b></td>
+      <td>0 sur 4<span class="mini"><i style="width:0%"></i></span></td><td class="r"><a class="link" >Reprendre</a></td></tr><tr class=""><td class="n">3</td><td><b >Thalès et triangles semblables</b></td>
+      <td>0 sur 3<span class="mini"><i style="width:0%"></i></span></td><td class="r"><a class="link" >Ouvrir</a></td></tr><tr class=""><td class="n">4</td><td><b >Résoudre des équations</b></td>
+      <td>2 sur 4<span class="mini"><i style="width:50%"></i></span></td><td class="r"><a class="link" >Reprendre</a></td></tr><tr class=""><td class="n">5</td><td><b >La notion de fonction</b></td>
+      <td>1 sur 3<span class="mini"><i style="width:33%"></i></span></td><td class="r"><a class="link" >Reprendre</a></td></tr><tr class=""><td class="n">6</td><td><b >Puissances et racine carrée</b></td>
+      <td>0 sur 3<span class="mini"><i style="width:0%"></i></span></td><td class="r"><a class="link" >Reprendre</a></td></tr><tr class=""><td class="n">7</td><td><b >Trigonométrie</b></td>
+      <td>0 sur 3<span class="mini"><i style="width:0%"></i></span></td><td class="r"><a class="link" >Ouvrir</a></td></tr><tr class=""><td class="n">8</td><td><b >Fonctions linéaires et affines</b></td>
+      <td>1 sur 4<span class="mini"><i style="width:25%"></i></span></td><td class="r"><a class="link" >Reprendre</a></td></tr><tr class=""><td class="n">9</td><td><b >Statistiques et probabilités</b></td>
+      <td>0 sur 5<span class="mini"><i style="width:0%"></i></span></td><td class="r"><a class="link" >Ouvrir</a></td></tr><tr class="soon"><td class="n">10</td><td><b >Programmer : blocs, boucles et scripts</b></td>
+      <td>Bientôt</td><td class="r"></td></tr><tr class="soon"><td class="n">11</td><td><b >Rotations et homothéties</b></td>
+      <td>Bientôt</td><td class="r"></td></tr><tr class=""><td class="n">12</td><td><b >Vitesses, débits et volumes</b></td>
+      <td>0 sur 3<span class="mini"><i style="width:0%"></i></span></td><td class="r"><a class="link" >Ouvrir</a></td></tr><tr class="soon"><td class="n">13</td><td><b >Représenter l’espace</b></td>
+      <td>Bientôt</td><td class="r"></td></tr></table></div></main></div>
+<div class="app" data-s="chapitre" role="region" aria-label="Chapitre" hidden><nav class="side"><div class="brand"><svg class="mark" viewBox="0 0 200 200" aria-hidden="true"><path d="M159.96,101.91 A60,60 0 1 1 102.09,44.04" fill="none" stroke="#1d3fae" stroke-width="22" stroke-linecap="round"/><polygon points="116.98,72.57 146.43,89.57 146.43,55.57 116.98,38.57" fill="#0b2a6f"/><polygon points="175.87,72.57 146.43,89.57 146.43,55.57 175.87,38.57" fill="#4f46e5"/><polygon points="146.43,21.57 175.87,38.57 146.43,55.57 116.98,38.57" fill="#38bdf8"/></svg>Smarter Academy</div><a data-go="jour" class="">Aujourd’hui</a><a data-go="carte" class="on">Mes leçons</a><a  class="">Entraînement</a><a  class="">Mon compte</a><div class="who"><b>Lucas</b>3e A · Julien Moreau</div></nav><main><div class="in"><a class="crumb" data-go="carte">Programme de 3e › Chapitre 1</a><div class="head"><div><h1>Multiples et diviseurs</h1><p class="sub">2 leçons finies sur 4 · la suivante : Rendre une fraction irréductible</p></div><a class="btn s sp">Résumé du chapitre</a></div>
+    <table><tr><th></th><th>Leçon</th><th>État</th><th class="r"></th></tr><tr><td class="n">1</td><td><b>Décomposer un nombre en facteurs premiers</b><small>La récolte du rucher</small></td><td>Finie</td><td class="r"><a class="link" data-go="lecon">Revoir</a></td></tr><tr><td class="n">2</td><td><b>Trouver le PGCD de deux nombres</b><small>L’atelier des nichoirs</small></td><td>Finie</td><td class="r"><a class="link" >Revoir</a></td></tr><tr><td class="n">3</td><td><b>Rendre une fraction irréductible</b><small>La fresque du préau</small></td><td>La suivante</td><td class="r"><a class="btn">Ouvrir la leçon</a></td></tr><tr><td class="n">4</td><td><b>Engrenages et rendez-vous : quand deux rythmes se retrouvent</b><small>Le musée des automates</small></td><td>À faire</td><td class="r"><a class="link" >Ouvrir</a></td></tr></table></div></main></div>
+<div class="app" data-s="lecon" role="region" aria-label="Leçon" hidden><nav class="side"><div class="brand"><svg class="mark" viewBox="0 0 200 200" aria-hidden="true"><path d="M159.96,101.91 A60,60 0 1 1 102.09,44.04" fill="none" stroke="#1d3fae" stroke-width="22" stroke-linecap="round"/><polygon points="116.98,72.57 146.43,89.57 146.43,55.57 116.98,38.57" fill="#0b2a6f"/><polygon points="175.87,72.57 146.43,89.57 146.43,55.57 175.87,38.57" fill="#4f46e5"/><polygon points="146.43,21.57 175.87,38.57 146.43,55.57 116.98,38.57" fill="#38bdf8"/></svg>Smarter Academy</div><a data-go="jour" class="">Aujourd’hui</a><a data-go="carte" class="on">Mes leçons</a><a  class="">Entraînement</a><a  class="">Mon compte</a><div class="who"><b>Lucas</b>3e A · Julien Moreau</div></nav><main><div class="in"><a class="crumb" data-go="chapitre">Programme de 3e › Multiples et diviseurs › Leçon 1</a><div class="head"><div><h1>Décomposer un nombre en facteurs premiers</h1><p class="sub">La récolte du rucher · leçon finie, 7 étapes sur 7</p></div><a class="btn sp">Reprendre la leçon</a></div>
+    <table><tr><th>Autour de la leçon</th><th></th><th class="r"></th></tr>
+      <tr><td style="width:190px"><b>Ce que tu sauras faire</b></td><td>Les objectifs de la leçon, en trois lignes.</td><td class="r"><a class="link">Lire</a></td></tr>
+      <tr><td><b>Révision</b></td><td>16 cartes en 4 arrêts, à retourner et à trier.<div class="ex">La règle : savoir quand un nombre est premier — 11 × 11 = 121 &gt; 109</div></td><td class="r"><a class="link">Réviser</a></td></tr>
+      <tr><td><b>Atelier</b></td><td>L’atelier des premiers. Rien n’est noté.</td><td class="r"><a class="link">Ouvrir</a></td></tr>
+      <tr><td><b>Sujets de brevet</b></td><td>Niveau 1 sur 5.<div class="ex">3) Le professeur peut-il faire ses paquets ?</div></td><td class="r"><a class="link">S’entraîner</a></td></tr></table></div></main></div>
+<script>
+const show=(k)=>{document.querySelectorAll('.app').forEach(a=>a.hidden=a.dataset.s!==k);document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===k));location.hash=k};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t)return show(t.dataset.tab);const g=e.target.closest('[data-go]');if(g){e.preventDefault();show(g.dataset.go)}});
+document.querySelectorAll('.app a').forEach(a=>{a.tabIndex=0;a.setAttribute('role',a.classList.contains('btn')?'button':'link')});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.app a[data-go]')){e.preventDefault();e.target.click()}});
+document.getElementById('nb').onclick=()=>{const n=document.getElementById('notes');n.hidden=!n.hidden};
+show(["ouverture","jour","carte","chapitre","lecon"].includes(location.hash.slice(1))?location.hash.slice(1):'jour');
+</script></body></html>

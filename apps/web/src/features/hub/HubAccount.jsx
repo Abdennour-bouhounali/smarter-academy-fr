@@ -17,6 +17,7 @@ import { normalizeName, personNameErrors } from '../../utils/personName';
 import { useParentLink } from '../family/useParentLink';
 import QrCode from '../family/QrCode';
 import { useStudentSettings } from '../settings/useStudentSettings';
+import ThemePicker from './ThemePicker';
 import { LOCALE } from '../../locale.js';
 import './hubPages.css';
 
@@ -239,6 +240,8 @@ function SettingsCard() {
       </p>
       <span className="hb-lbl">{t('settings.sound.title')}</span>
       <Switch on={soundOn} onChange={toggleSound} name="sound" label={t('settings.sound.label')} help={t('settings.sound.help')} />
+      <span className="hb-lbl">{t('settings.look.title')}</span>
+      <ThemePicker />
       <span className="hb-lbl">{t('settings.practice.title')}</span>
       <Switch
         on={open}

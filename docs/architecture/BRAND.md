@@ -63,3 +63,6 @@ stays 256-colour and under 300 KB. It carries no Arabic text (looked at on 2026-
 - The e-mail palette follows the logo (`brand.blade.php` header comment):
   navy `#0B2A6F`, indigo `#4F46E5`, cyan `#22D3EE`.
 - Lesson content (`apps/web/src/lessons/`) never shows the logo.
+- The page's first screen is the OPENING SCREEN, « Les maths, ça se vit. » (owner, validated 2026-12-15), generated
+  into `apps/web/index.html` by `node scripts/brand/build-boot-splash.mjs`; never a spinner or « Chargement… ».
+  `docs/architecture/STUDENT_HUB.md` §2quater.

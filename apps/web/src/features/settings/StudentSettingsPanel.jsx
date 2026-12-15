@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
-import { Layers, Users, Volume2 } from 'lucide-react';
+import { Layers, Palette, Users, Volume2 } from 'lucide-react';
 import { useStudentSettings } from './useStudentSettings';
+import ThemePicker from '../hub/ThemePicker';
 
 /**
  * « Réglages » — les réglages de l'élève, en FENÊTRE (propriétaire, 2026-10-06 :
@@ -61,6 +62,13 @@ export default function StudentSettingsPanel() {
         )}
         {saved && <p className="text-sm font-semibold text-emerald-700" role="status">{t('settings.saved')}</p>}
         {error && <p className="text-sm font-semibold text-rose-700" role="alert">{error}</p>}
+      </section>
+      <section className="space-y-3 rounded-2xl bg-white p-5 ring-1 ring-slate-200" aria-labelledby="settings-look" data-settings-look>
+        <h2 id="settings-look" className="flex items-center gap-2 text-lg font-bold text-slate-900">
+          <Palette className="h-5 w-5 text-nav-accent" aria-hidden="true" /> {t('settings.look.title')}
+        </h2>
+        <p className="text-sm text-slate-600">{t('settings.look.help')}</p>
+        <ThemePicker />
       </section>
       <section className="space-y-3 rounded-2xl bg-white p-5 ring-1 ring-slate-200" aria-labelledby="settings-sound" data-settings-sound>
         <h2 id="settings-sound" className="flex items-center gap-2 text-lg font-bold text-slate-900">

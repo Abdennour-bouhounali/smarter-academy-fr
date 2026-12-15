@@ -1,6 +1,6 @@
 /**
  * Remembers, on this device, that the last space opened here was a STUDENT's — so the screens shown BEFORE the account
- * is known (the page's boot splash in index.html, the router's and the guard's waiting screens) are already in his
+ * is known (the router's and the guard's waiting screens; the page's opening screen in index.html is in these colours for everyone since 2026-12-15) are already in his
  * game's colours, never white (owner, 2026-12-10: « the student must never see the white style in loading »). Not a
  * right, not a role: a colour. Written by the student's shell, forgotten when another space opens or he signs out.
  */
@@ -15,6 +15,7 @@ export const rememberSkin = () => {
 export const forgetSkin = () => {
   try {
     localStorage.removeItem(KEY);
+    localStorage.removeItem('sa_hub_theme'); // his look goes with his colours (hubThemes.js)
   } catch {
     /* noop */
   }

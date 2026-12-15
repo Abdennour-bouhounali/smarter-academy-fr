@@ -1,3 +1,4 @@
+import { cloneElement } from 'react';
 import { zHead } from './zeroBike';
 import { skinRemembered } from './skinMemory';
 import './studentWaiting.css';
@@ -12,7 +13,7 @@ const ZERO = zHead(0, 0, 0);
  */
 export default function StudentWaiting({ fill = 'window' }) {
   return (
-    <div className="sw-wait" data-fill={fill} data-student-waiting aria-busy="true">
+    <div className="sw-wait" data-fill={fill} data-student-waiting data-boot-wait="" aria-busy="true">
       <div>
         <svg
           className="sw-zero"
@@ -28,8 +29,9 @@ export default function StudentWaiting({ fill = 'window' }) {
 
 /**
  * The waiting screen of a boundary that does not know yet WHO waits (the router's, the route guard's): the student's
- * if this device last opened a student's space, the plain one given otherwise.
+ * if this device last opened a student's space, the plain one given otherwise. Both carry `data-boot-wait`: at the
+ * page's start the opening screen stays over them (index.html, scripts/brand/build-boot-splash.mjs).
  */
 export function WaitingFor({ plain }) {
-  return skinRemembered() ? <StudentWaiting /> : plain;
+  return skinRemembered() ? <StudentWaiting /> : cloneElement(plain, { 'data-boot-wait': '' });
 }

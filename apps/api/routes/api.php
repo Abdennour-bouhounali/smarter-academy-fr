@@ -426,6 +426,9 @@ Route::prefix('v1')->group(function () {
             // les change que s'il n'est dans aucune classe (sinon : l'enseignant).
             Route::get('/me/settings', [StudentSettingsController::class, 'show']);
             Route::patch('/me/settings', [StudentSettingsController::class, 'update']);
+            // The look of his space: drawn at random the first time, then his to change (HubThemeService).
+            Route::get('/me/hub-theme', [\App\Http\Controllers\HubThemeController::class, 'show']);
+            Route::put('/me/hub-theme', [\App\Http\Controllers\HubThemeController::class, 'update']);
             // « جولة تعريفية » : les visites guidées closes par CE compte (élève
             // ou enseignant), et la clôture d'une visite — terminée ou passée.
             Route::get('/me/tours', [PageTourController::class, 'index']);
@@ -857,6 +860,8 @@ Route::prefix('v1')->group(function () {
             Route::get('/analytics/learning', [AdminDashboardController::class, 'learning']);
             Route::get('/analytics/content', [AdminDashboardController::class, 'content']);
             Route::get('/analytics/learning-points', [AdminDashboardController::class, 'learningPoints']);
+            // Which look of the student's space works best (owner, 2026-12-15).
+            Route::get('/analytics/hub-themes', [\App\Http\Controllers\HubThemeController::class, 'report']);
 
             // Rejeux de maîtrise (Mastery V2) : reconstruire l'état depuis la
             // preuve immuable, dans une version donnée — dry-run par défaut.

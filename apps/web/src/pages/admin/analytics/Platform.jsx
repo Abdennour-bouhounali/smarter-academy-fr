@@ -9,6 +9,7 @@ import { LoadingState, ErrorState, MetricUnavailable } from '../../../components
 import { useAdminResource } from '../../../hooks/useAdminResource';
 import { fetchPlatformAnalytics, fetchLearningAnalytics } from '../../../services/admin/dashboardService';
 import { useDocumentMeta } from '../../../hooks/useDocumentMeta';
+import HubThemeReport from './HubThemeReport';
 
 /** Les quatre fenêtres d'observation. Le libellé vient du catalogue. */
 const RANGES = [0, 7, 30, 90];
@@ -41,11 +42,12 @@ export function LearningAnalytics() {
       title={t('analytics.learningTitle')}
       subtitle={t('analytics.learningSubtitle')}
       loaderFor={fetchLearningAnalytics}
+      after={(days) => <HubThemeReport days={days} />}
     />
   );
 }
 
-function AnalyticsScreen({ title, subtitle, loaderFor, withSeries = false }) {
+function AnalyticsScreen({ title, subtitle, loaderFor, withSeries = false, after = null }) {
   const { t } = useTranslation('admin');
   const [days, setDays] = useState(30);
   const loader = useCallback(
@@ -132,6 +134,7 @@ function AnalyticsScreen({ title, subtitle, loaderFor, withSeries = false }) {
               </div>
             </AdminSection>
           )}
+          {after && after(days)}
         </div>
       )}
     </AdminPage>
