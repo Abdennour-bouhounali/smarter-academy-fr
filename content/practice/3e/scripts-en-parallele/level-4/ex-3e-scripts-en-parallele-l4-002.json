@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-scripts-en-parallele-l4-002",
+  "lessonCode": "scripts-en-parallele",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Arrêt ou but",
+    "estimatedMinutes": 6,
+    "tags": [
+      "scripts en parallèle",
+      "interaction",
+      "touche"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_scripts-en-parallele_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Au drapeau vert, un gardien glisse de $x = -60$ à $x = 60$ en $2$ s, puis revient, sans fin. En même temps, un palet attend $2{,}2$ s puis glisse en $1$ s jusqu’à $x = 25$, à sa hauteur. Leurs costumes mesurent $40$ et $20$ pas de large : ils se touchent quand l’écart des centres est inférieur à $30$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est l’abscisse $x$ d’un gardien quand un palet arrive ?",
+      "learningPoints": [
+        {
+          "code": "3e_scripts-en-parallele_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-12",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un palet arrive à $3{,}2$ s."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Repère où en est l’aller-retour à cet instant."
+        }
+      ],
+      "feedback": {
+        "correct": "À $3{,}2$ s, $x = -12$.",
+        "incorrect": "L’instant à prendre est celui de l’arrivée, après l’attente et le glissement."
+      },
+      "solution": {
+        "lines": [
+          "$2{,}2 + 1 = 3{,}2$ s ; $x = -12$"
+        ],
+        "result": "$-12$"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est alors l’écart de leurs centres ? Se touchent-ils ?",
+      "learningPoints": [
+        {
+          "code": "3e_scripts-en-parallele_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "37",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La distance entre les deux abscisses."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compare-la à $30$."
+        }
+      ],
+      "feedback": {
+        "correct": "$|25 - (-12)| = 37$ : ils ne se touchent pas.",
+        "incorrect": "Attention aux signes : l’écart est la valeur de la différence, sans signe."
+      },
+      "solution": {
+        "lines": [
+          "$|25 - (-12)| = 37$"
+        ],
+        "result": "$37$"
+      },
+      "timeSeconds": 50
+    }
+  ]
+}

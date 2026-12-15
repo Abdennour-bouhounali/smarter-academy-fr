@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-scripts-en-parallele-l4-010",
+  "lessonCode": "scripts-en-parallele",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Arrêt ou but",
+    "estimatedMinutes": 6,
+    "tags": [
+      "scripts en parallèle",
+      "interaction",
+      "touche"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_scripts-en-parallele_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Au drapeau vert, une raquette glisse de $x = -40$ à $x = 40$ en $1$ s, puis revient, sans fin. En même temps, une balle attend $2{,}7$ s puis glisse en $1$ s jusqu’à $x = -15$, à sa hauteur. Leurs costumes mesurent $44$ et $12$ pas de large : ils se touchent quand l’écart des centres est inférieur à $28$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est l’abscisse $x$ d’une raquette quand une balle arrive ?",
+      "learningPoints": [
+        {
+          "code": "3e_scripts-en-parallele_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-16",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une balle arrive à $3{,}7$ s."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Repère où en est l’aller-retour à cet instant."
+        }
+      ],
+      "feedback": {
+        "correct": "À $3{,}7$ s, $x = -16$.",
+        "incorrect": "L’instant à prendre est celui de l’arrivée, après l’attente et le glissement."
+      },
+      "solution": {
+        "lines": [
+          "$2{,}7 + 1 = 3{,}7$ s ; $x = -16$"
+        ],
+        "result": "$-16$"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est alors l’écart de leurs centres ? Se touchent-ils ?",
+      "learningPoints": [
+        {
+          "code": "3e_scripts-en-parallele_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La distance entre les deux abscisses."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compare-la à $28$."
+        }
+      ],
+      "feedback": {
+        "correct": "$|-15 - (-16)| = 1$ : ils se touchent.",
+        "incorrect": "Attention aux signes : l’écart est la valeur de la différence, sans signe."
+      },
+      "solution": {
+        "lines": [
+          "$|-15 - (-16)| = 1$"
+        ],
+        "result": "$1$"
+      },
+      "timeSeconds": 50
+    }
+  ]
+}

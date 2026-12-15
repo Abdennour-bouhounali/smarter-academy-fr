@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-scripts-en-parallele-l1-009",
+  "lessonCode": "scripts-en-parallele",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Attendre, puis glisser",
+    "estimatedMinutes": 3,
+    "tags": [
+      "scripts en parallèle",
+      "attendre",
+      "glisser"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_scripts-en-parallele_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Dans un jeu, une voiture qui entre au garage : au drapeau vert, le lutin est en $x = -220$ ; son script attend $2$ s, puis le fait glisser en $5$ s jusqu’à $x = 130$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "À quel instant, en secondes après le drapeau vert, le lutin arrive-t-il ?",
+      "learningPoints": [
+        {
+          "code": "3e_scripts-en-parallele_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "7",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le script fait d’abord son attente, puis son glissement."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Ajoute la durée de l’attente et celle du glissement."
+        }
+      ],
+      "feedback": {
+        "correct": "$2 + 5 = 7$ s.",
+        "incorrect": "L’instant du départ n’est pas celui de l’arrivée : le glissement dure encore."
+      },
+      "solution": {
+        "lines": [
+          "$2 + 5 = 7$"
+        ],
+        "result": "$7$"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "De combien de pas par seconde le lutin avance-t-il pendant le glissement ?",
+      "learningPoints": [
+        {
+          "code": "3e_scripts-en-parallele_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "70",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un glissement va à vitesse constante."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La distance parcourue divisée par la durée du glissement."
+        }
+      ],
+      "feedback": {
+        "correct": "$(130 - (-220)) \\div 5 = 70$ pas par seconde.",
+        "incorrect": "La distance va de la position de départ à celle d’arrivée ; on la divise par la durée du glissement seul."
+      },
+      "solution": {
+        "lines": [
+          "$350 \\div 5 = 70$"
+        ],
+        "result": "$70$"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

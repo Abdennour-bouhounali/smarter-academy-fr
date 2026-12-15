@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-scripts-en-parallele-l4-009",
+  "lessonCode": "scripts-en-parallele",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Les touches du joueur",
+    "estimatedMinutes": 4,
+    "tags": [
+      "petit jeu",
+      "événement",
+      "touche"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_scripts-en-parallele_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Dans un jeu, une raquette de casse-briques part de $x = 0$. Deux scripts : quand la touche flèche droite est pressée, ajouter $20$ à x ; quand la touche flèche gauche est pressée, ajouter $-20$ à x."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Le joueur appuie $4$ fois sur la flèche droite, puis $2$ fois sur la flèche gauche. Quelle est l’abscisse $x$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_scripts-en-parallele_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "40",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Chaque pression lance une fois le script de sa touche."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Les pas vers la droite moins les pas vers la gauche."
+        }
+      ],
+      "feedback": {
+        "correct": "$20 \\times (4 - 2) = 40$.",
+        "incorrect": "Chaque pression sur la flèche gauche enlève un pas : on ne les ajoute pas."
+      },
+      "solution": {
+        "lines": [
+          "$20 \\times 4 - 20 \\times 2 = 40$"
+        ],
+        "result": "$40$"
+      },
+      "timeSeconds": 50
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Depuis $x = 0$, combien de pressions sur la flèche droite pour atteindre $x = 180$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_scripts-en-parallele_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Chaque pression avance de $20$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise la distance par le pas."
+        }
+      ],
+      "feedback": {
+        "correct": "$180 \\div 20 = 9$ pressions.",
+        "incorrect": "Une pression avance d’un pas entier : compte combien de pas font la distance."
+      },
+      "solution": {
+        "lines": [
+          "$180 \\div 20 = 9$"
+        ],
+        "result": "$9$"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

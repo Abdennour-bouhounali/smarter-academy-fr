@@ -1,0 +1,104 @@
+/* « La game jam » — the world's own look over kit2d.css (classes `k2-…`), scoped to its root: the captions, the stage's
+   bubbles and board, the time bar's lanes and playhead, the key caps and the console's keys, the two picks of a
+   prediction, the drop marks. */
+.k2-root[data-world='game-jam'] {
+  --k2-handle: #3b6cf6;
+}
+.k2-root[data-world='game-jam'] .gj-caption {
+  font:
+    700 16px/1 system-ui,
+    sans-serif;
+  fill: #16203d;
+}
+.k2-root[data-world='game-jam'] .gj-caption--small {
+  font-size: 14px;
+  fill: #4b5677;
+}
+.k2-root[data-world='game-jam'] .gj-name {
+  font:
+    700 14px/1 system-ui,
+    sans-serif;
+  fill: #16203d;
+}
+.k2-root[data-world='game-jam'] .gj-readtxt {
+  font:
+    800 16px/1 system-ui,
+    sans-serif;
+  fill: #16203d;
+}
+.k2-root[data-world='game-jam'] .gj-lane {
+  font:
+    800 14px/1 system-ui,
+    sans-serif;
+  fill: #16203d;
+}
+.k2-root[data-world='game-jam'] .gj-playtxt {
+  font:
+    700 12px/1 system-ui,
+    sans-serif;
+  fill: #16203d;
+}
+.k2-root[data-world='game-jam'] .gj-bubbletxt {
+  font:
+    800 14px/1 system-ui,
+    sans-serif;
+  fill: #16203d;
+}
+.k2-root[data-world='game-jam'] .gj-boardtxt {
+  font:
+    800 14px/1 system-ui,
+    sans-serif;
+  fill: #3b6cf6;
+}
+.k2-root[data-world='game-jam'] .gj-cap {
+  font:
+    800 20px/1 system-ui,
+    sans-serif;
+  fill: #16203d;
+  pointer-events: none;
+}
+.k2-root[data-world='game-jam'] .gj-target {
+  fill: #e7eefe;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+  opacity: 0.85;
+  cursor: pointer;
+}
+.k2-root[data-world='game-jam'] [data-gj-piece] {
+  cursor: grab;
+}
+.k2-root[data-world='game-jam'] [data-gj-piece].is-sel {
+  filter: drop-shadow(0 0 6px #ffab19);
+}
+.k2-root[data-world='game-jam'] [data-gj-menu] {
+  filter: drop-shadow(0 0 5px #3b6cf6);
+}
+.k2-root[data-world='game-jam'] .gj-keeper.is-lit {
+  filter: drop-shadow(0 0 6px #ffab19);
+}
+.k2-root[data-world='game-jam'] .gj-ball.is-grey {
+  opacity: 0.6;
+}
+.k2-root[data-world='game-jam'] .gj-formula {
+  font-size: 20px;
+}
+.k2-root[data-world='game-jam'] .gj-two,
+.k2-root[data-world='game-jam'] .gj-keys {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+.k2-root[data-world='game-jam'] .gj-keybtn {
+  flex: 1;
+  min-width: 0;
+  padding-inline: 8px;
+  white-space: nowrap;
+  font:
+    800 18px/1 system-ui,
+    sans-serif;
+}
+.k2-root[data-world='game-jam'] .k2-hook__pic {
+  width: 440px;
+  height: 280px;
+}

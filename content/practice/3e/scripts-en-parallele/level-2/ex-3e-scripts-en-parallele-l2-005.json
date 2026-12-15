@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-scripts-en-parallele-l2-005",
+  "lessonCode": "scripts-en-parallele",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un lutin qui fait des allers-retours",
+    "estimatedMinutes": 4,
+    "tags": [
+      "scripts en parallèle",
+      "répéter indéfiniment",
+      "glisser"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_scripts-en-parallele_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Au drapeau vert, un robot aspirateur glisse de $x = -50$ à $x = 50$ en $2{,}5$ s, puis revient, sans fin."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "De combien de pas par seconde avance-t-il ?",
+      "learningPoints": [
+        {
+          "code": "3e_scripts-en-parallele_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "40",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un aller fait $100$ pas."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La longueur d’un aller divisée par sa durée."
+        }
+      ],
+      "feedback": {
+        "correct": "$100 \\div 2{,}5 = 40$ pas par seconde.",
+        "incorrect": "L’aller va de $-50$ à $50$ : il fait $100$ pas, pas $50$."
+      },
+      "solution": {
+        "lines": [
+          "$100 \\div 2{,}5 = 40$"
+        ],
+        "result": "$40$"
+      },
+      "timeSeconds": 50
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est son abscisse $x$ à $3{,}5$ s ?",
+      "learningPoints": [
+        {
+          "code": "3e_scripts-en-parallele_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "10",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un aller-retour dure $5$ s ; après l’aller, il revient."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Repère où il en est de son aller-retour, puis compte ses pas depuis le dernier bord."
+        }
+      ],
+      "feedback": {
+        "correct": "À $3{,}5$ s, il est en $x = 10$.",
+        "incorrect": "Après l’aller, le lutin repart dans l’autre sens : son abscisse diminue."
+      },
+      "solution": {
+        "lines": [
+          "$x = 10$"
+        ],
+        "result": "$10$"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

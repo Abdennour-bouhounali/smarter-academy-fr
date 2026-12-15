@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-scripts-en-parallele-l1-002",
+  "lessonCode": "scripts-en-parallele",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Quand deux costumes se touchent",
+    "estimatedMinutes": 3,
+    "tags": [
+      "interaction",
+      "touche",
+      "costume"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_scripts-en-parallele_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Dans un jeu, le costume d’un chien mesure $54$ pas de large, celui de sa balle $16$ pas. Leurs centres sont à la même hauteur : un chien en $x = -20$, sa balle en $x = 12$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "En dessous de quel écart de leurs centres les deux costumes se touchent-ils ?",
+      "learningPoints": [
+        {
+          "code": "3e_scripts-en-parallele_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "35",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "De chaque centre à son bord, il y a la moitié de la largeur."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La moitié de la somme des deux largeurs."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{54 + 16}{2} = 35$ pas.",
+        "incorrect": "On ajoute les deux demi-largeurs, pas les largeurs entières."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{54 + 16}{2} = 35$"
+        ],
+        "result": "$35$"
+      },
+      "timeSeconds": 50
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est l’écart de leurs centres ? Se touchent-ils ?",
+      "learningPoints": [
+        {
+          "code": "3e_scripts-en-parallele_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "32",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un écart est une distance sur l’axe des x : toujours positif."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La différence des deux abscisses, sans son signe."
+        }
+      ],
+      "feedback": {
+        "correct": "$|12 - (-20)| = 32$ : moins que $35$, ils se touchent.",
+        "incorrect": "Attention aux signes : l’écart entre deux abscisses est la valeur de leur différence, sans signe."
+      },
+      "solution": {
+        "lines": [
+          "$|12 - (-20)| = 32$"
+        ],
+        "result": "$32$"
+      },
+      "timeSeconds": 50
+    }
+  ]
+}

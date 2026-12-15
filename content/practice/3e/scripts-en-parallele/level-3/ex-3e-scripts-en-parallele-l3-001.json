@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-scripts-en-parallele-l3-001",
+  "lessonCode": "scripts-en-parallele",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Arriver au bon moment",
+    "estimatedMinutes": 5,
+    "tags": [
+      "scripts en parallèle",
+      "attendre",
+      "synchroniser"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_scripts-en-parallele_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Au drapeau vert, un gardien de hockey glisse de $x = -70$ à $x = 70$ en $2$ s, puis revient, sans fin. En même temps, un palet attend, puis glisse en $1$ s jusqu’à $x = -70$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "À quel instant un gardien de hockey revient-il pour la première fois en $x = -70$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_scripts-en-parallele_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Il part de la gauche : il y revient après un aller et un retour."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Deux fois la durée d’un aller."
+        }
+      ],
+      "feedback": {
+        "correct": "$2 \\times 2 = 4$ s.",
+        "incorrect": "Au bout d’un aller, il est tout à droite : il lui faut encore le retour."
+      },
+      "solution": {
+        "lines": [
+          "$2 \\times 2 = 4$"
+        ],
+        "result": "$4$"
+      },
+      "timeSeconds": 50
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien de secondes le palet doit-il attendre pour arriver à cet instant ?",
+      "learningPoints": [
+        {
+          "code": "3e_scripts-en-parallele_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le palet arrive à la fin de son glissement, pas à son départ."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "L’instant voulu moins la durée du glissement."
+        }
+      ],
+      "feedback": {
+        "correct": "$4 - 1 = 3$ s.",
+        "incorrect": "Si le palet attend jusqu’à cet instant, il part à ce moment-là et arrive trop tard."
+      },
+      "solution": {
+        "lines": [
+          "$4 - 1 = 3$"
+        ],
+        "result": "$3$"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

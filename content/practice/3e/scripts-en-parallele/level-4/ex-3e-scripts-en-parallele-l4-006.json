@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-scripts-en-parallele-l4-006",
+  "lessonCode": "scripts-en-parallele",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Arrêt ou but",
+    "estimatedMinutes": 6,
+    "tags": [
+      "scripts en parallèle",
+      "interaction",
+      "touche"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_scripts-en-parallele_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Au drapeau vert, un goal glisse de $x = -72$ à $x = 72$ en $3$ s, puis revient, sans fin. En même temps, un ballon attend $1$ s puis glisse en $1$ s jusqu’à $x = 30$, à sa hauteur. Leurs costumes mesurent $50$ et $22$ pas de large : ils se touchent quand l’écart des centres est inférieur à $36$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est l’abscisse $x$ d’un goal quand un ballon arrive ?",
+      "learningPoints": [
+        {
+          "code": "3e_scripts-en-parallele_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "24",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un ballon arrive à $2$ s."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Repère où en est l’aller-retour à cet instant."
+        }
+      ],
+      "feedback": {
+        "correct": "À $2$ s, $x = 24$.",
+        "incorrect": "L’instant à prendre est celui de l’arrivée, après l’attente et le glissement."
+      },
+      "solution": {
+        "lines": [
+          "$1 + 1 = 2$ s ; $x = 24$"
+        ],
+        "result": "$24$"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est alors l’écart de leurs centres ? Se touchent-ils ?",
+      "learningPoints": [
+        {
+          "code": "3e_scripts-en-parallele_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "6",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La distance entre les deux abscisses."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compare-la à $36$."
+        }
+      ],
+      "feedback": {
+        "correct": "$|30 - (24)| = 6$ : ils se touchent.",
+        "incorrect": "Attention aux signes : l’écart est la valeur de la différence, sans signe."
+      },
+      "solution": {
+        "lines": [
+          "$|30 - (24)| = 6$"
+        ],
+        "result": "$6$"
+      },
+      "timeSeconds": 50
+    }
+  ]
+}

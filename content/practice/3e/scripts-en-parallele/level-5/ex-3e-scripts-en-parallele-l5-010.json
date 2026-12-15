@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-scripts-en-parallele-l5-010",
+  "lessonCode": "scripts-en-parallele",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Deux lutins en même temps",
+    "estimatedMinutes": 6,
+    "tags": [
+      "scripts en parallèle",
+      "petit jeu",
+      "glisser"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_scripts-en-parallele_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Deux papillons démarrent au même drapeau vert. Le premier glisse de $x = -70$ à $x = 70$ en $3{,}5$ s, puis revient, sans fin ; le second glisse de $x = -35$ à $x = 35$ en $1$ s, puis revient, sans fin."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est l’abscisse du premier à $5$ s ?",
+      "learningPoints": [
+        {
+          "code": "3e_scripts-en-parallele_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "10",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Il avance de $40$ pas par seconde."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Repère où en est son aller-retour, puis compte ses pas depuis le dernier bord."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 10$.",
+        "incorrect": "Après chaque aller, il repart dans l’autre sens."
+      },
+      "solution": {
+        "lines": [
+          "$x = 10$"
+        ],
+        "result": "$10$"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est l’abscisse du second à $5$ s ?",
+      "learningPoints": [
+        {
+          "code": "3e_scripts-en-parallele_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "35",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Son script tourne en même temps, à $70$ pas par seconde."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Il a démarré au même instant que le premier : le même temps s’est écoulé."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 35$.",
+        "incorrect": "Les deux scripts démarrent ensemble : le second n’attend pas la fin du premier."
+      },
+      "solution": {
+        "lines": [
+          "$x = 35$"
+        ],
+        "result": "$35$"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

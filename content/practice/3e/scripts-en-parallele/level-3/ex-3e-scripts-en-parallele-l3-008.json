@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-scripts-en-parallele-l3-008",
+  "lessonCode": "scripts-en-parallele",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Le moment du test",
+    "estimatedMinutes": 4,
+    "tags": [
+      "interaction",
+      "touche",
+      "instant"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_scripts-en-parallele_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Le script d’un palet : quand le drapeau vert est cliqué ; attendre $3$ s ; glisser en $0{,}5$ s vers la cage ; si touche la cage ? alors envoyer à tous « touché ». La cage est au bout du glissement."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "À quel instant le test « touche ? » est-il exécuté ?",
+      "learningPoints": [
+        {
+          "code": "3e_scripts-en-parallele_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3.5",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les blocs d’un script s’exécutent l’un après l’autre : le test vient après le glissement."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "L’attente plus le glissement."
+        }
+      ],
+      "feedback": {
+        "correct": "$3 + 0{,}5 = 3{,}5$ s : à l’arrivée, le contact est vu.",
+        "incorrect": "Le test est placé sous le glissement : il attend que le glissement soit fini."
+      },
+      "solution": {
+        "lines": [
+          "$3 + 0{,}5 = 3{,}5$"
+        ],
+        "result": "$3{,}5$"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "On place le « si » juste avant le glissement. À quel instant le test est-il alors exécuté ?",
+      "learningPoints": [
+        {
+          "code": "3e_scripts-en-parallele_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le test vient alors juste après l’attente."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Il se fait avant que le lutin ne bouge : il répondra non."
+        }
+      ],
+      "feedback": {
+        "correct": "À $3$ s, un palet n’a pas encore bougé : le test répond non.",
+        "incorrect": "Avant le glissement, rien n’a bougé : seul le temps d’attente est passé."
+      },
+      "solution": {
+        "lines": [
+          "$3$ s"
+        ],
+        "result": "$3$"
+      },
+      "timeSeconds": 40
+    }
+  ]
+}

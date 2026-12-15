@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-scripts-en-parallele-l2-008",
+  "lessonCode": "scripts-en-parallele",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un message et son récepteur",
+    "estimatedMinutes": 4,
+    "tags": [
+      "interaction",
+      "message",
+      "score"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_scripts-en-parallele_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Dans un jeu de tir à l’arc, le script du projectile contient : si touche la cible ? alors envoyer à tous « réussi ». Le tableau a un script : quand je reçois « réussi », ajouter $4$ à score. La partie compte $20$ tirs ; $13$ ne touchent pas la cible."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien de fois le message « réussi » est-il envoyé ?",
+      "learningPoints": [
+        {
+          "code": "3e_scripts-en-parallele_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "7",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le message part seulement quand le test de contact est vrai."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Les tirs moins ceux qui ne touchent pas."
+        }
+      ],
+      "feedback": {
+        "correct": "$20 - 13 = 7$ messages.",
+        "incorrect": "Un tir qui ne touche pas n’envoie rien."
+      },
+      "solution": {
+        "lines": [
+          "$20 - 13 = 7$"
+        ],
+        "result": "$7$"
+      },
+      "timeSeconds": 40
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est le score à la fin, s’il partait de 0 ?",
+      "learningPoints": [
+        {
+          "code": "3e_scripts-en-parallele_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "28",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Chaque message reçu lance une fois le script du tableau."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le nombre de messages fois l’ajout."
+        }
+      ],
+      "feedback": {
+        "correct": "$7 \\times 4 = 28$.",
+        "incorrect": "Le tableau ajoute à chaque message reçu, pas à chaque tir."
+      },
+      "solution": {
+        "lines": [
+          "$7 \\times 4 = 28$"
+        ],
+        "result": "$28$"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

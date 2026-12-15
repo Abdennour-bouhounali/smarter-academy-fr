@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-scripts-en-parallele-l4-008",
+  "lessonCode": "scripts-en-parallele",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Arrêt ou but",
+    "estimatedMinutes": 6,
+    "tags": [
+      "scripts en parallèle",
+      "interaction",
+      "touche"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_scripts-en-parallele_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Au drapeau vert, un filet glisse de $x = -90$ à $x = 90$ en $3$ s, puis revient, sans fin. En même temps, un papillon attend $4$ s puis glisse en $1$ s jusqu’à $x = -40$, à sa hauteur. Leurs costumes mesurent $70$ et $10$ pas de large : ils se touchent quand l’écart des centres est inférieur à $40$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est l’abscisse $x$ d’un filet quand un papillon arrive ?",
+      "learningPoints": [
+        {
+          "code": "3e_scripts-en-parallele_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-30",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un papillon arrive à $5$ s."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Repère où en est l’aller-retour à cet instant."
+        }
+      ],
+      "feedback": {
+        "correct": "À $5$ s, $x = -30$.",
+        "incorrect": "L’instant à prendre est celui de l’arrivée, après l’attente et le glissement."
+      },
+      "solution": {
+        "lines": [
+          "$4 + 1 = 5$ s ; $x = -30$"
+        ],
+        "result": "$-30$"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est alors l’écart de leurs centres ? Se touchent-ils ?",
+      "learningPoints": [
+        {
+          "code": "3e_scripts-en-parallele_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "10",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La distance entre les deux abscisses."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compare-la à $40$."
+        }
+      ],
+      "feedback": {
+        "correct": "$|-40 - (-30)| = 10$ : ils se touchent.",
+        "incorrect": "Attention aux signes : l’écart est la valeur de la différence, sans signe."
+      },
+      "solution": {
+        "lines": [
+          "$|-40 - (-30)| = 10$"
+        ],
+        "result": "$10$"
+      },
+      "timeSeconds": 50
+    }
+  ]
+}

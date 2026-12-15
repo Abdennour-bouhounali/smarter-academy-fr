@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-scripts-en-parallele-l5-001",
+  "lessonCode": "scripts-en-parallele",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "La fin de la partie",
+    "estimatedMinutes": 5,
+    "tags": [
+      "petit jeu",
+      "stop",
+      "score"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_scripts-en-parallele_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Dans un jeu de tirs, le tableau a un script : quand je reçois « réussi », ajouter $3$ à score ; si score $> 20$ alors stop tout. Le score part de $0$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien de messages « réussi » faut-il pour que le jeu s’arrête ?",
+      "learningPoints": [
+        {
+          "code": "3e_scripts-en-parallele_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "7",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le score augmente de $3$ à chaque message ; il doit dépasser $20$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche le premier multiple qui dépasse la limite."
+        }
+      ],
+      "feedback": {
+        "correct": "$6 \\times 3 = 18$ ne dépasse pas $20$ ; $7 \\times 3 = 21$ le dépasse : $7$ messages.",
+        "incorrect": "« $> 20$ » demande de dépasser $20$, pas seulement de l’approcher."
+      },
+      "solution": {
+        "lines": [
+          "$7 \\times 3 = 21 > 20$"
+        ],
+        "result": "$7$"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel score le tableau affiche-t-il quand tout s’arrête ?",
+      "learningPoints": [
+        {
+          "code": "3e_scripts-en-parallele_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "21",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "« stop tout » arrête aussi le tableau : le score ne bouge plus."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le nombre de messages fois l’ajout."
+        }
+      ],
+      "feedback": {
+        "correct": "$7 \\times 3 = 21$.",
+        "incorrect": "Le score affiché est celui qui a dépassé $20$, pas $20$ lui-même."
+      },
+      "solution": {
+        "lines": [
+          "$7 \\times 3 = 21$"
+        ],
+        "result": "$21$"
+      },
+      "timeSeconds": 40
+    }
+  ]
+}

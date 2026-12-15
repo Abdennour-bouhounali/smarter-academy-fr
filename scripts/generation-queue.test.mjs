@@ -17,7 +17,8 @@ describe('the generation queue', () => {
     const anchor = GRADES.at(-1).id;
     const unitRank = new Map(UNITS.filter((u) => u.grade === anchor).map((u) => [u.code, u.order]));
     const ranks = queue.filter((q) => q.grade === anchor).map((q) => unitRank.get(q.unit));
-    expect(ranks.length).toBeGreaterThan(0);
+    // every planned lesson of the anchor grade is in the queue — none since 2026-12-15, when 3e's last four were built
+    expect(ranks.length).toBe(planned.filter((l) => l.grade === anchor).length);
     expect(ranks).toEqual([...ranks].sort((a, b) => a - b));
   });
 

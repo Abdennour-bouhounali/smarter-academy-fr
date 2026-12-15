@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-scripts-en-parallele-l1-008",
+  "lessonCode": "scripts-en-parallele",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Quand deux costumes se touchent",
+    "estimatedMinutes": 3,
+    "tags": [
+      "interaction",
+      "touche",
+      "costume"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_scripts-en-parallele_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Dans un jeu, le costume d’un panier mesure $80$ pas de large, celui d’une pomme $24$ pas. Leurs centres sont à la même hauteur : un panier en $x = 100$, une pomme en $x = 148$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "En dessous de quel écart de leurs centres les deux costumes se touchent-ils ?",
+      "learningPoints": [
+        {
+          "code": "3e_scripts-en-parallele_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "52",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "De chaque centre à son bord, il y a la moitié de la largeur."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La moitié de la somme des deux largeurs."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{80 + 24}{2} = 52$ pas.",
+        "incorrect": "On ajoute les deux demi-largeurs, pas les largeurs entières."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{80 + 24}{2} = 52$"
+        ],
+        "result": "$52$"
+      },
+      "timeSeconds": 50
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est l’écart de leurs centres ? Se touchent-ils ?",
+      "learningPoints": [
+        {
+          "code": "3e_scripts-en-parallele_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "48",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un écart est une distance sur l’axe des x : toujours positif."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La différence des deux abscisses, sans son signe."
+        }
+      ],
+      "feedback": {
+        "correct": "$|148 - (100)| = 48$ : moins que $52$, ils se touchent.",
+        "incorrect": "Attention aux signes : l’écart entre deux abscisses est la valeur de leur différence, sans signe."
+      },
+      "solution": {
+        "lines": [
+          "$|148 - (100)| = 48$"
+        ],
+        "result": "$48$"
+      },
+      "timeSeconds": 50
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-scripts-en-parallele-l5-009",
+  "lessonCode": "scripts-en-parallele",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "La fin de la partie",
+    "estimatedMinutes": 5,
+    "tags": [
+      "petit jeu",
+      "stop",
+      "score"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_scripts-en-parallele_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Dans un jeu de ballons à éclater, le tableau a un script : quand je reçois « réussi », ajouter $7$ à score ; si score $> 33$ alors stop tout. Le score part de $0$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien de messages « réussi » faut-il pour que le jeu s’arrête ?",
+      "learningPoints": [
+        {
+          "code": "3e_scripts-en-parallele_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "5",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le score augmente de $7$ à chaque message ; il doit dépasser $33$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche le premier multiple qui dépasse la limite."
+        }
+      ],
+      "feedback": {
+        "correct": "$4 \\times 7 = 28$ ne dépasse pas $33$ ; $5 \\times 7 = 35$ le dépasse : $5$ messages.",
+        "incorrect": "« $> 33$ » demande de dépasser $33$, pas seulement de l’approcher."
+      },
+      "solution": {
+        "lines": [
+          "$5 \\times 7 = 35 > 33$"
+        ],
+        "result": "$5$"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel score le tableau affiche-t-il quand tout s’arrête ?",
+      "learningPoints": [
+        {
+          "code": "3e_scripts-en-parallele_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "35",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "« stop tout » arrête aussi le tableau : le score ne bouge plus."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le nombre de messages fois l’ajout."
+        }
+      ],
+      "feedback": {
+        "correct": "$5 \\times 7 = 35$.",
+        "incorrect": "Le score affiché est celui qui a dépassé $33$, pas $33$ lui-même."
+      },
+      "solution": {
+        "lines": [
+          "$5 \\times 7 = 35$"
+        ],
+        "result": "$35$"
+      },
+      "timeSeconds": 40
+    }
+  ]
+}
