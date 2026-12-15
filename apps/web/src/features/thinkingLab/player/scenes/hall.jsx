@@ -35,7 +35,7 @@ import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 're
 import './hall.css';
 
 export const W = 388;
-export const H = 632;
+const H = 632;
 const SEAT_Y0 = 94;
 const SEATS_H = 212;
 const SEATS_W = 344;

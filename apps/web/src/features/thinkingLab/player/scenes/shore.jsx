@@ -32,7 +32,7 @@ const SHORE_TOP = 214;
 const SHORE_BOTTOM = 528;
 const realSleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-export const LEGS = { c: 2, t: 4 };
+const LEGS = { c: 2, t: 4 };
 /** The legs of a list of kinds ('c' | 't' | null for hidden, which counts nothing). */
 export const legsOf = (kinds) => kinds.reduce((s, k) => s + (LEGS[k] ?? 0), 0);
 
@@ -316,7 +316,7 @@ export function createShore({ props, onChange = () => {}, fx = () => {}, sleep =
 }
 
 /** One animal, its feet at (0, 0): a crane, a turtle, or the reeds that hide one (only a head shows). */
-export function Animal({ kind }) {
+function Animal({ kind }) {
   if (kind === 'c') {
     return (
       <g className="tlp-so-crane">

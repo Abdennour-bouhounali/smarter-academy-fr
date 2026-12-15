@@ -33,10 +33,10 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import './bars.css';
 
-export const X0 = 74;
+const X0 = 74;
 export const BAR_W = 304;
 export const BAR_H = 64;
-export const ROW = { tom: 150, lina: 300 };
+const ROW = { tom: 150, lina: 300 };
 const PIECES = ['half', 'one', 'right', 'whole'];
 
 const realSleep = (ms) => new Promise((r) => setTimeout(r, ms));

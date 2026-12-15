@@ -55,7 +55,7 @@ export function stairsNumbers(props = {}) {
 }
 
 const tri = (k) => (k * (k + 1)) / 2;
-export const frDecimal = (x) => String(x).replace('.', ',');
+const frDecimal = (x) => String(x).replace('.', ',');
 
 /**
  * The scene's truth, with no React: what is drawn (`view()`), the actions and the acts. `onChange(view)` is told each

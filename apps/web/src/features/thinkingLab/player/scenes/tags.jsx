@@ -36,7 +36,7 @@ import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 're
 import './tags.css';
 
 export const W = 396;
-export const H = 640;
+const H = 640;
 const PITCH = 17;
 const CELL = 15;
 export const GY = 284;

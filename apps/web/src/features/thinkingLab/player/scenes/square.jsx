@@ -528,7 +528,7 @@ export function createSquare({ props, onChange = () => {}, fx = () => {}, sleep 
 }
 
 /** The board, the tiles, the sums: drawn from a view. `on`: { down(event, v), cell(i), tray() }. */
-export function SquareView({ k, view, drag = null, on = {}, rootRef }) {
+function SquareView({ k, view, drag = null, on = {}, rootRef }) {
   const S = k.magic;
   const tiles = k.tiles;
   const dragging = drag?.v ?? null;

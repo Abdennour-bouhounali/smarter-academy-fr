@@ -15,8 +15,8 @@ import { createDirector, typedInteger } from './director';
 import { createClips, readingTime } from './clips';
 import { zeroStanding } from './art';
 
-export const W = 1366;
-export const H = 732;
+const W = 1366;
+const H = 732;
 /** The effects a script or a scene may ask for → the recordings of the one sound system. */
 const FX = { tap: 'stepTick', up: 'tooth', down: 'slide', win: 'win', jot: 'tick' };
 export const fx = (name) => playSfx(FX[name] ?? name);

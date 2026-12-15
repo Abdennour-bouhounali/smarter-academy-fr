@@ -43,7 +43,7 @@ const realSleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const SIDES = ['T', 'L', 'R'];
 
 /** Ball size by the number on the table. */
-export function ballSize(n) {
+function ballSize(n) {
   if (n <= 9) return 34;
   if (n <= 27) return 28;
   return 18;

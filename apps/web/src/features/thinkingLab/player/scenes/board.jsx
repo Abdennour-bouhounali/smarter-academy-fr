@@ -60,7 +60,7 @@ const CARD_H = 82;
 const SLOTS = [
   [12, 104], [466, 104], [12, 208], [466, 208], [12, 312], [466, 312], [239, 104], [239, 312],
 ];
-export const GOAL = { x: 218, y: 198, w: 220, h: 98 };
+const GOAL = { x: 218, y: 198, w: 220, h: 98 };
 const GOAL_C = { x: GOAL.x + GOAL.w / 2, y: GOAL.y + GOAL.h / 2 };
 
 const EMPTY = { board: null, cards: {}, tools: [], trays: {}, flag: null, tangle: false, sel: null, miss: null, mode: null, sortable: null, still: true };
@@ -69,7 +69,7 @@ const defaultSleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const line = (map, id) => map?.[id] ?? map?.['*'] ?? null;
 
 /** The pin of a slot (where its string starts). */
-export const pinOf = (slot) => ({ x: SLOTS[slot][0] + CARD_W / 2, y: SLOTS[slot][1] + 7 });
+const pinOf = (slot) => ({ x: SLOTS[slot][0] + CARD_W / 2, y: SLOTS[slot][1] + 7 });
 
 /** What is pinned on the board: the cards shown and not in the drawer, then the tools taken, each in its slot. */
 export function boardItems(def, state) {

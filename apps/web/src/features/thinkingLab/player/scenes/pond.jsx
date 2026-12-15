@@ -24,7 +24,7 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import './pond.css';
 
-export const SIDE = 8;
+const SIDE = 8;
 export const CELLS = SIDE * SIDE;
 /** How many days before the end the pond holds exactly one cell (64 = 2⁶). */
 export const ONE_CELL = 6;

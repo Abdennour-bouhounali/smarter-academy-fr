@@ -85,7 +85,7 @@ export function evalNode(node, x) {
 }
 
 /** Two computed values agree (the sides may hold decimals: 0,96 × p). */
-export const same = (a, b) => Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(a), Math.abs(b));
+const same = (a, b) => Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(a), Math.abs(b));
 
 const round2 = (v) => Math.round(v * 100) / 100;
 /** A number as French text: « −2 », « 6,72 ». */
@@ -119,7 +119,7 @@ export function settledValues(card, args = {}) {
 /** Is the card's value outside its band of possible values? */
 const outside = (sc) => sc.value < sc.band[0] || sc.value > sc.band[1];
 /** The card cracks when one test failed. */
-export function cracked(state, card) {
+function cracked(state, card) {
   if (!card) return false;
   if (state.tests.some((t) => !t.ok)) return true;
   if (state.placed && card.scale && outside(card.scale)) return true;
