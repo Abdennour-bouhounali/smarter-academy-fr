@@ -39,6 +39,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   const login = (userData, jwtToken) => {
+    window.saOpening?.(); // the animated logo plays over the arrival in the space (scripts/brand/boot-screen.js)
     applyUser(userData, jwtToken);
     setToken(jwtToken);
     storage.setItem('token', jwtToken);

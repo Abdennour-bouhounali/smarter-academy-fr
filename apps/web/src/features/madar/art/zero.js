@@ -120,9 +120,10 @@ export function shipPicture(id, { locked = false, pilot = false } = {}) {
  * `a` swings the legs and the arms (−1 … 1), `lift` bends the knees (a jump), `mood` as `zFace`.
  * `compact`: the platformer's Zéro — the same head on a short body and short legs (about 90 wide, 136 tall without
  * the antenna), so the drawing is the size of what collides: a tall, thin runner would put his head through a ceiling.
- * `arms`: `swing` (they follow the legs), `up` (a jump), `out` (a fall: spread, for balance).
+ * `arms`: `swing` (they follow the legs), `up` (a jump), `out` (a fall: spread, for balance),
+ * `grip` (both hands on a bar at the height `bar`).
  */
-export function zeroWalker({ a = 0, lift = 0, mood = 'happy', arms = 'swing', compact = false } = {}) {
+export function zeroWalker({ a = 0, lift = 0, mood = 'happy', arms = 'swing', compact = false, bar = 0 } = {}) {
   const hip = [0, (compact ? -30 : -50) + lift * 6];
   const thigh = compact ? 15 : 26;
   const stride = compact ? 19 : 22;
@@ -137,6 +138,11 @@ export function zeroWalker({ a = 0, lift = 0, mood = 'happy', arms = 'swing', co
   const arm = (s, front) => {
     if (arms === 'up') return `${limb(`M${front ? 14 : -8} ${ty - 16}L${front ? 34 : -30} ${ty - 52}`)}${hand(front ? 36 : -32, ty - 56)}`;
     if (arms === 'out') return `${limb(`M${front ? 16 : -10} ${ty - 12}L${front ? 44 : -40} ${ty - 22}`)}${hand(front ? 47 : -43, ty - 23)}`;
+    if (arms === 'grip') {
+      const side = front ? 1 : -1;
+      const x = 2 + side * 44;
+      return `${limb(`M${2 + side * 16} ${ty - 10}L${x + side * 4} ${(ty - 10 + bar) / 2 + 8}L${x} ${bar}`)}${hand(x, bar)}`;
+    }
     const hx = 8 + s * 24;
     const hy = ty + 22 - Math.abs(s) * 8;
     return `${limb(`M6 ${ty - 14}Q${(6 + s * 16).toFixed(1)} ${ty + 6} ${hx.toFixed(1)} ${hy.toFixed(1)}`)}${hand(hx.toFixed(1), hy.toFixed(1))}`;

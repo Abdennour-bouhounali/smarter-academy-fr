@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, it, expect, beforeAll } from 'vitest';
 import { renderToString } from 'react-dom/server';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
@@ -7,6 +8,7 @@ import HubGames from './HubGames';
 import GameSpaceFrame from '../../components/student/GameSpaceFrame';
 import { levelOf } from './hubData';
 import * as art from './hubArtPages';
+import { gymBar, gymBrain, gymMachine, gymScene, gymZero } from './gymArt';
 
 import i18n from '../../i18n/index.js';
 import { formatScore } from '../madar/madarModel';
@@ -24,9 +26,9 @@ beforeAll(() => i18n.loadNamespaces('madar'));
 describe('the drawings of the game pages', () => {
   it('every builder returns a whole drawing: no hole, no broken number', () => {
     const drawings = [
-      art.heart(), art.heart(false), art.rocket(0, 0), art.shipArt('#e86fa3'), art.meadowScene(), art.spaceScene(), art.roomScene(), art.roomScene(980),
+      art.heart(), art.heart(false), art.rocket(0, 0), art.shipArt('#e86fa3'), art.spaceScene(), art.roomScene(), art.roomScene(980),
       art.workshopScene(), art.whiteboardArt(), art.pennantArt('3e A'),
-      ...['games', 'atelier', 'challenge', 'riddles'].map(art.standArt),
+      gymScene(), gymBar(), gymBrain(['games', 'atelier', 'riddles']), ...['games', 'atelier', 'riddles'].map(gymMachine), ...Object.values(gymZero()).flat(),
       ...['orbit', 'defense', 'explorer', 'sniper', 'odd', 'mental', 'a-game-not-drawn-yet'].map(art.gameArt),
       ...['num', 'graph', 'trig', 'compass', 'die', 'board', 'tool'].map(art.pageIco),
       ...['chart', 'book', 'school', 'idc'].map(art.pageSign),
@@ -65,7 +67,7 @@ describe('« Je m’entraîne » as a place', () => {
     ],
   };
 
-  it('a stand per page: the two big ones are links, with what the app knows of each', () => {
+  it('a machine per page: links, with what the app knows of each', () => {
     const html = draw(<HubTrain {...props} />);
     expect(isLinkTo(html, 'data-hub-stand="games"', '/espace/jeux')).toBe(true);
     expect(isLinkTo(html, 'data-hub-stand="atelier"', '/espace/atelier')).toBe(true);
@@ -76,7 +78,7 @@ describe('« Je m’entraîne » as a place', () => {
     expect(html).toContain('Tableau blanc');
   });
 
-  it('a page that is not open yet is a stand under its fog, never a link; an open one is a link without « Bientôt »', () => {
+  it('a page that is not open yet is « Bientôt », never a link; an open one is a link without it', () => {
     const html = draw(<HubTrain {...props} />);
     expect(tagWith(html, 'data-hub-stand="challenge"')).toMatch(/^<div [^>]*data-soon/);
     expect(isLinkTo(html, 'data-hub-stand="riddles"', '/espace/enigmes')).toBe(true);
@@ -87,6 +89,24 @@ describe('« Je m’entraîne » as a place', () => {
     const html = draw(<HubTrain games={{ to: '/espace/jeux' }} atelier={{ to: '/espace/atelier', tools: 0 }} />);
     expect(html).not.toMatch(/\d vies?\b|\d jeux?\b|record|\d outils?\b/);
     expect(html).toContain('data-hub-stand="games"');
+  });
+
+  it('the games, the atelier and the riddles have the same weight: one machine, one part of the brain each (owner, 2026-12-15)', () => {
+    const html = draw(<HubTrain {...props} summary={{ to: '/espace/revision/unite/u', title: 'Le chapitre' }} />);
+    const card = (id) => tagWith(html, `data-hub-stand="${id}"`).match(/class="([^"]*)"/)[1];
+    expect(card('riddles')).toBe(card('games'));
+    expect(card('atelier')).toBe(card('games'));
+    for (const id of ['games', 'atelier', 'riddles']) expect(html).toContain(`data-lobe="${id}"`);
+    expect(isLinkTo(html, 'data-hub-stand="summary"', '/espace/revision/unite/u')).toBe(true);
+  });
+
+  it('each calm look takes away more than the one before (owner, 2026-12-15: simpler progressively)', () => {
+    const css = readFileSync(new URL('./hubThemes.css', import.meta.url), 'utf8');
+    const away = (look) => css.split('\n').find((l) => l.includes(`"${look}"`) && l.includes('.hb-s-entraine .hb-s1') && l.includes('display:none')) ?? '';
+    const steps = ['adouci', 'doux', 'encre', 'verre'].map((look) => [1, 2, 3, 4].filter((n) => away(look).includes(`.hb-s${n}`)).length);
+    expect(steps).toEqual([1, 2, 3, 4]);
+    const html = draw(<HubTrain {...props} />);
+    for (const n of [1, 2, 3, 4]) expect(html).toContain(`hb-s${n}`);
   });
 
   it('a door without the games has no games stand', () => {

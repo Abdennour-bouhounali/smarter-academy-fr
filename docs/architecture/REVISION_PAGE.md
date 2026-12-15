@@ -130,7 +130,7 @@ tested by `street.test.js`) — his choice C of the three propositions (`docs/re
 - its print key prints the TABLES (the teacher's `Sheet`, kept in the page as `rv--paper`, hidden on screen).
 
 **Its doors** (owner, 2026-12-10): the chapter's screen (`HubChapter › [data-unit-summary-link]`, and the plain unit
-page) and « Je m'entraîne » (a sign under the small stands, `HubTrain › [data-hub-stand="summary"]`, to the
+page) and « Je m'entraîne » (the yellow board of the gym, `HubTrain › [data-hub-stand="summary"]`, to the
 chapter of the lesson he visited last, else the first of the year with a summary — `chapterToRevise`).
 
 Walk: `apps/web/e2e/chapter-summary.mjs` (its doors, an idea, the method, the game, the full screen, the paper; `--unit=…

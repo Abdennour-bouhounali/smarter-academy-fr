@@ -129,11 +129,12 @@ export const MAP_TREES = [
 /* ---------- a chapter: its lessons hang from a garland ---------- */
 /**
  * Where the `n` levels of a chapter hang. Up to seven on one garland; more hang on two (the second lower, smaller).
- * `now` (an index or null) is drawn bigger.
+ * `now` (an index or null) is drawn bigger. `calm` (the four calm looks, owner's mockups 0,20 B C D): every level of a
+ * row the same size at the same height, on wider plates.
  * @returns {{ levels: {x:number,y:number,r:number,row:number,small:boolean}[], rows: number[][][], plate: number }}
  *   `rows`: for each garland, the hooks `[x, y]` of its cords.
  */
-export function chapterLayout(n, now = null) {
+export function chapterLayout(n, now = null, calm = false) {
   const count = Math.max(1, Math.min(n, 14));
   const two = count > 7;
   const first = two ? Math.ceil(count / 2) : count;
@@ -145,17 +146,17 @@ export function chapterLayout(n, now = null) {
     for (let k = 0; k < size; k++) {
       const i = levels.length;
       const small = two || size > 5;
-      const r = i === now ? (small ? 56 : 84) : small ? 44 : 62;
+      const r = i === now && !calm ? (small ? 56 : 84) : small ? 44 : 62;
       const x = Math.round(gap * (k + 0.5));
       const top = two ? (row === 0 ? 96 : 398) : 204;
-      const y = top + (k % 2 ? 14 : 0) + r + 28;
+      const y = top + (k % 2 && !calm ? 14 : 0) + r + 28;
       levels.push({ x, y, r, row, small });
       hooks.push([x, y - r - 28]);
     }
     return hooks;
   });
   const widest = Math.max(...sizes);
-  return { levels, rows, plate: Math.min(224, Math.floor(1366 / widest) - 22) };
+  return { levels, rows, plate: Math.min(calm ? 270 : 224, Math.floor(1366 / widest) - 22) };
 }
 
 /* ---------- the islands of the classes ---------- */

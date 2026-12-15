@@ -76,6 +76,19 @@ describe('a chapter', () => {
     }
   });
 
+  it('in a calm look, the levels of a row are one size at one height, plates never overlapping (mockups 0,20 B C D)', () => {
+    for (let n = 1; n <= 12; n++) {
+      const { levels, rows, plate } = chapterLayout(n, 1, true);
+      for (const row of [0, 1]) {
+        const of = levels.filter((l) => l.row === row);
+        expect(new Set(of.map((l) => l.y)).size).toBeLessThanOrEqual(1);
+        expect(new Set(of.map((l) => l.r)).size).toBeLessThanOrEqual(1);
+      }
+      const perRow = rows.map((hooks) => hooks.length);
+      expect(1366 / Math.max(...perRow)).toBeGreaterThan(plate);
+    }
+  });
+
   it('summarises its lessons: dots, what is done, what is next', () => {
     const lessons = [{ kind: 'lesson' }, { kind: 'lesson' }, { kind: 'lesson' }, { kind: 'lesson' }];
     const states = [

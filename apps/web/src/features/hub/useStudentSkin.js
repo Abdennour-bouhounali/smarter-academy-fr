@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { rememberSkin } from './skinMemory';
-import { cachedHubTheme } from './hubThemeId';
+import { cachedHubTheme, wearLook } from './hubThemeId';
 import './studentWaiting.css';
 
 /**
@@ -15,12 +15,12 @@ export function holdSkin(body) {
   body.dataset.studentSkin = 'game';
   // his look (hubThemes.js): the device's copy at once, the server's answer replaces it if it differs
   const theme = cachedHubTheme();
-  if (theme) body.dataset.hubTheme = theme;
+  if (theme) wearLook(body, theme);
   return () => {
     holders -= 1;
     if (holders === 0) {
       delete body.dataset.studentSkin;
-      delete body.dataset.hubTheme;
+      wearLook(body, null);
     }
   };
 }

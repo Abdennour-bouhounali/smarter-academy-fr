@@ -8,21 +8,22 @@
  * being answered — and where he is on it. Every handle of the walks is kept (`data-lesson-home*`).
  * STUDENT_HUB.md §1quater.
  */
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import MathLabel from '../../lessons/common/components/MathLabel';
 import MathText from '../../lessons/common/components/MathText';
 import { benchToolsFor } from '../../lessons/common/lessonlab/workbench/tools';
 import { deckProgress, readDeck } from '../revision/deck';
 import { useDeck } from '../revision/useDeck';
-import HubStage, { Art, LaunchCard, Scene, Zero, prefersLessMotion } from './HubStage';
+import HubStage, { Art, LaunchCard, Scene, prefersLessMotion } from './HubStage';
+import QuartierRider from './QuartierRider';
+import { calmLook } from './hubThemeId';
 import {
   QUARTIER_ROOF,
   gear,
   quartierBuildings,
   quartierGround,
   quartierLamps,
-  quartierLoop,
   quartierRope,
   skyScene,
   zFace,
@@ -154,7 +155,8 @@ export default function HubLesson({ config, chapterTo, enterTo, started, steps, 
   // the billboards' pictures change together, every few seconds
   useEffect(() => {
     if (prefersLessMotion()) return undefined;
-    const timer = window.setInterval(() => setTick((n) => n + 1), SLIDE_MS);
+    // the calm looks keep the first picture (hubThemeId.js)
+    const timer = window.setInterval(() => calmLook() || setTick((n) => n + 1), SLIDE_MS);
     return () => window.clearInterval(timer);
   }, []);
 
@@ -164,28 +166,12 @@ export default function HubLesson({ config, chapterTo, enterTo, started, steps, 
   const lamps = useMemo(
     () =>
       quartierLamps(steps, doneSteps, started) +
-      shown.map((door) => quartierRope(...DOOR[door.id].rope, QUARTIER_ROOF[door.id])).join('') +
-      `<path d="M683 188V${QUARTIER_ROOF.depot[1].toFixed(0)}" stroke="#3b6cf6" stroke-width="3.5" stroke-dasharray="1 8" stroke-linecap="round"/>`,
+      // the dotted ropes from each card to its building: a group the calm looks hide (hubThemes.css)
+      `<g class="hb-ropes">${shown.map((door) => quartierRope(...DOOR[door.id].rope, QUARTIER_ROOF[door.id])).join('')}` +
+      `<path d="M683 188V${QUARTIER_ROOF.depot[1].toFixed(0)}" stroke="#3b6cf6" stroke-width="3.5" stroke-dasharray="1 8" stroke-linecap="round"/></g>`,
     [steps, doneSteps, started, ids.join()], // eslint-disable-line react-hooks/exhaustive-deps
   );
   const face = useMemo(() => zFace(), []);
-
-  // Zéro rides the loop: in front of the buildings on the two near sides, behind them on the two far ones
-  const rider = useRef(null);
-  useEffect(() => {
-    const el = rider.current;
-    const sides = quartierLoop();
-    if (!el) return undefined;
-    el.style.transform = sides[0].from;
-    if (typeof el.animate !== 'function' || prefersLessMotion()) return undefined;
-    const frames = [];
-    sides.forEach((side, k) => {
-      frames.push({ transform: side.from, offset: k / 4 + (k ? 0.001 : 0) });
-      frames.push({ transform: side.to, offset: (k + 1) / 4 });
-    });
-    const run = el.animate(frames, { duration: 36000, iterations: Infinity });
-    return () => run.cancel();
-  }, []);
 
   const facts = {
     revision: cards
@@ -235,9 +221,7 @@ export default function HubLesson({ config, chapterTo, enterTo, started, steps, 
     >
       <Scene html={scene} />
       <svg className="hb-q-lay" style={{ zIndex: 1 }} viewBox="0 0 1366 732" aria-hidden="true" dangerouslySetInnerHTML={{ __html: ground }} />
-      <div className="hb-q-z" ref={rider}>
-        <Zero riding />
-      </div>
+      <QuartierRider />
       <svg
         className="hb-q-lay"
         style={{ zIndex: 3 }}

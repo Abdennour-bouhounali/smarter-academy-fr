@@ -83,6 +83,10 @@ export default function GameRail({ doors, lit, identity, chips = {}, children })
                 {door.id === 'me' && identity.initials ? identity.initials.slice(0, 1) : <door.icon size={30} />}
               </span>
             )}
+            {/* the door's plain line icon: hidden in today's look, the picture's place in the four others (hubThemes.css) */}
+            <span className="gr-ico" aria-hidden="true">
+              <door.icon size={26} strokeWidth={2.2} />
+            </span>
             <Chip chip={chips[door.id]} />
             <b>{t(door.labelKey)}</b>
           </Link>

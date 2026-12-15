@@ -4,7 +4,7 @@
  * atelier's tools, the signs of the four doors of « Moi ». PURE like `hubArt.js`: SVG strings drawn in code, the
  * colours of the lesson's title screen, classes prefixed `hb-`.
  */
-import { cloud, ico, rng, skyline } from './hubArt';
+import { ico, rng, skyline } from './hubArt';
 
 const INK = '#3b6cf6';
 const CREAM = '#ffffff';
@@ -15,7 +15,6 @@ const W = 2766;
 
 export const heart = (on = true) =>
   `<svg viewBox="0 0 24 24"><path d="M12 21C4 15 2 11 2 7.6C2 4.6 4.3 2.6 7 2.6c2 0 3.6 1 5 3 1.4-2 3-3 5-3 2.7 0 5 2 5 5C22 11 20 15 12 21Z" fill="${on ? '#e86fa3' : '#fff'}" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/></svg>`;
-const heartPath = heart().replace('<svg viewBox="0 0 24 24">', '').replace('</svg>', '');
 
 export const rocket = (x, y, rot = 0, s = 1, c = '#e86fa3') =>
   `<g transform="translate(${x},${y}) rotate(${rot}) scale(${s})"><path d="M-48-8L-80 0L-48 8Z" fill="#ffd25e" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/><path d="M-40-16L-62-32L-50-4ZM-40 16L-62 32L-50 4Z" fill="${c}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><path d="M-46 0C-46-22 10-30 52 0C10 30-46 22-46 0Z" fill="#fff" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><circle cx="8" cy="0" r="11" fill="#cdeeee" stroke="${INK}" stroke-width="4"/></g>`;
@@ -49,17 +48,6 @@ export const pageSign = (k) => SIGN[k];
 const sky = (g) => `<rect x="${X0}" y="-600" width="${W}" height="1932" fill="url(#${g})"/>`;
 const defs = `<defs><linearGradient id="hb-g-psky" x1="0" y1="0" x2="0" y2="1"><stop offset=".31" stop-color="#cfd9ff"/><stop offset=".5" stop-color="#ffe3d3"/><stop offset=".58" stop-color="#fff1e0"/></linearGradient><linearGradient id="hb-g-pspace" x1="0" y1="0" x2="0" y2="1"><stop offset=".31" stop-color="#cfd9ff"/><stop offset=".52" stop-color="#e6e3fd"/><stop offset=".69" stop-color="#ffe3d3"/></linearGradient><linearGradient id="hb-g-pdusk" x1="0" y1="0" x2="0" y2="1"><stop offset=".31" stop-color="#cfd9ff"/><stop offset=".545" stop-color="#ffe3d3"/><stop offset=".69" stop-color="#fff1e0"/></linearGradient></defs>`;
 
-/** A meadow under the lesson's sky: « Je m'entraîne ». */
-export function meadowScene(sunX = 1150, sunY = 150) {
-  const tree = (x, y, s) =>
-    `<g transform="translate(${x},${y}) scale(${s})"><rect x="-4" y="-6" width="8" height="26" fill="#c9a58a"/><circle cy="-22" r="24" fill="#6fcf97"/><circle cx="-8" cy="-28" r="9" fill="#8fdcb0"/></g>`;
-  return `${defs}${sky('hb-g-psky')}<circle cx="${sunX}" cy="${sunY}" r="96" fill="#fff3c4" opacity=".55"/><circle cx="${sunX}" cy="${sunY}" r="62" fill="#fff3c4" stroke="#fff" stroke-width="7"/>
-  <g class="hb-drift">${cloud(330, 110, 1.1)}${cloud(900, 170, 0.8, 0.9)}</g><g class="hb-drift hb-b">${cloud(640, 70, 0.7, 0.9)}</g>
-  <path d="M${X0} 470H-120Q120 380 360 440T760 420T1100 434T1400 400H${X0 + W}V1332H${X0}Z" fill="#d8f0e1"/>
-  <path d="M${X0} 540H-120Q200 450 480 506T940 486T1400 476H${X0 + W}V1332H${X0}Z" fill="#c4e9d2"/>${tree(-40, 530, 1.1)}${tree(934, 484, 0.7)}${tree(1336, 470, 1)}
-  <path d="M${X0} 640H-120Q300 580 660 620T1400 596H${X0 + W}V1332H${X0}Z" fill="#addfc0"/>`;
-}
-
 /** Pale space, two planets: « Espace jeux ». */
 export function spaceScene() {
   const r = rng(41);
@@ -88,34 +76,6 @@ export function workshopScene() {
   let dots = '';
   for (let y = 70; y < 620; y += 38) for (let x = -330; x < 1700; x += 38) dots += `<circle cx="${x}" cy="${y}" r="3" fill="#d5dcf5"/>`;
   return `${defs}${sky('hb-g-pdusk')}${dots}<rect x="${X0}" y="640" width="${W}" height="692" fill="#e9d2b4"/><rect x="${X0}" y="628" width="${W}" height="14" fill="#c9a58a"/>`;
-}
-
-/* ---------- « Je m'entraîne »: the stands ---------- */
-export function standArt(kind) {
-  if (kind === 'games') {
-    const r = rng(9);
-    let st = '';
-    for (let k = 0; k < 26; k += 1) st += `<circle cx="${(r() * 430) | 0}" cy="${(r() * 250) | 0}" r="${(1.5 + r() * 2.5).toFixed(1)}" fill="#fff" opacity=".85"/>`;
-    return `<rect width="430" height="250" fill="#dfe0fd"/>${st}
-   <circle cx="96" cy="176" r="58" fill="#ffd25e" stroke="${INK}" stroke-width="5"/><ellipse cx="96" cy="176" rx="96" ry="20" fill="none" stroke="${INK}" stroke-width="5" transform="rotate(-16 96 176)"/><path d="M52 150q30-22 62-12" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
-   <circle cx="352" cy="66" r="30" fill="#ff8fb1" stroke="${INK}" stroke-width="5"/><circle cx="342" cy="58" r="8" fill="#fde4ee"/>
-   <path d="M150 206Q230 190 262 138" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="4 13" stroke-linecap="round"/>${rocket(282, 116, -40, 1.15)}
-   <g transform="translate(356,170)">${[0, 1, 2].map((k) => `<g transform="translate(${k * 26 - 26},${(k % 2) * -8}) scale(1.1)">${heartPath}</g>`).join('')}</g>`;
-  }
-  if (kind === 'atelier') {
-    let dots = '';
-    for (let y = 24; y < 150; y += 26) for (let x = 24; x < 420; x += 26) dots += `<circle cx="${x}" cy="${y}" r="2.6" fill="#c3cdf0"/>`;
-    return `<rect width="430" height="250" fill="#eef2ff"/>${dots}
-   <path d="M60 40V150H170Z" fill="#fff3c4" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M82 96V128H114Z" fill="#eef2ff" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
-   <path d="M230 36L206 150M230 36L254 150" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><circle cx="230" cy="38" r="9" fill="#e86fa3" stroke="${INK}" stroke-width="4"/>
-   <path d="M300 130A56 56 0 0 1 412 130Z" fill="#cdeeee" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M356 130V112M322 130l8-10M390 130l-8-10" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>
-   <rect y="186" width="430" height="64" fill="#e9c9a4"/><rect y="180" width="430" height="12" fill="#c9a58a"/>
-   <rect x="36" y="156" width="250" height="24" rx="5" fill="#ffd25e" stroke="${INK}" stroke-width="4"/><path d="M60 156v10M84 156v14M108 156v10M132 156v14M156 156v10M180 156v14M204 156v10M228 156v14M252 156v10" stroke="${INK}" stroke-width="3.5"/>
-   <path d="M330 146l28-14 28 14v32l-28 14-28-14z" fill="#fff" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M330 146l28 14 28-14M358 160v32" fill="none" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`;
-  }
-  if (kind === 'challenge')
-    return `<rect width="182" height="118" fill="#fbeed2"/><circle cx="91" cy="62" r="34" fill="#fff" stroke="${INK}" stroke-width="4"/><path d="M91 40V62L106 72" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`;
-  return `<rect width="182" height="118" fill="#e6e3fd"/><text x="91" y="86" text-anchor="middle" font-size="76" font-weight="700" fill="#fff" stroke="${INK}" stroke-width="4">?</text>`;
 }
 
 /* ---------- « Espace jeux »: one picture per game (viewBox 276 x 106), by the game's id ---------- */

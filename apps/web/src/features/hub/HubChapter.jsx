@@ -11,6 +11,7 @@ import { lessonPackFlags } from '../../lessons/registry';
 import HubStage, { Art, Scene, Zero } from './HubStage';
 import { garland, ico, streetBands, streetScene } from './hubArt';
 import { chapterLayout, lessonIcon, lessonsOfUnit, nextLessonIndex, stepLine } from './hubData';
+import { useCalmLook } from './useCalmLook';
 import { useLessonState } from './useLessonState';
 import { useStoryNames } from './useStoryName';
 
@@ -32,7 +33,8 @@ export default function HubChapter({ unit, backTo, backLabel, summaryTo = null }
   const lessons = useMemo(() => lessonsOfUnit(unit), [unit]);
   const states = lessons.map(stateOf);
   const now = nextLessonIndex(states);
-  const layout = useMemo(() => chapterLayout(lessons.length, now), [lessons.length, now]);
+  const calm = useCalmLook();
+  const layout = useMemo(() => chapterLayout(lessons.length, now, calm), [lessons.length, now, calm]);
   const ids = useMemo(() => lessons.map((lesson) => lesson.id), [lessons]);
   const stories = useStoryNames(ids);
   // a story's name is a level's name only when each level has its own (three lessons of one story keep their titles)

@@ -80,7 +80,10 @@ function AccountMenu({ account, identity, links, access, onLogout, placement, ex
   useEffect(() => {
     if (!open) return undefined;
     const close = (event) => {
-      if (event.key === 'Escape' || (event.type === 'pointerdown' && !box.current?.contains(event.target)))
+      // a window opened from the menu (« Réglages ») is drawn on <body>, outside the menu's box: a click in it is not a
+      // click away, or the menu would close and take the window with it (owner, 2026-12-15: the window must stay open)
+      const inWindow = event.target instanceof Element && event.target.closest('[role="dialog"]');
+      if (event.key === 'Escape' || (event.type === 'pointerdown' && !inWindow && !box.current?.contains(event.target)))
         setOpen(false);
     };
     document.addEventListener('pointerdown', close);

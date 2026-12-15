@@ -47,7 +47,7 @@ export function Board({ title, done = 0, total = 3, fresh = false, count = true,
     <div className="pl-board hb-pop" style={style} {...rest}>
       <div className="pl-top">
         <Rose />
-        {title}
+        <span className="pl-ttl">{title}</span>
         <span className="pl-sp" />
         {count && (
           <span className="pl-wk" data-plan-count={`${done}/${total}`}>

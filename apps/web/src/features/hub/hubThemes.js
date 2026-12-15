@@ -1,5 +1,5 @@
 import { fetchHubTheme, saveHubTheme } from '../../services/hubThemeService';
-import { HUB_THEMES, HUB_THEME_KEY as KEY, cachedHubTheme } from './hubThemeId';
+import { HUB_THEMES, HUB_THEME_KEY as KEY, cachedHubTheme, wearLook } from './hubThemeId';
 
 /**
  * THE LOOK OF THE STUDENT'S SPACE (owner, 2026-12-15): the pages outside the lessons in one of several DRESSES over the
@@ -22,7 +22,7 @@ function applyHubTheme(id) {
   } catch {
     /* a closed storage: the dress still shows on this page */
   }
-  if (typeof document !== 'undefined' && document.body.dataset.studentSkin) document.body.dataset.hubTheme = id;
+  if (typeof document !== 'undefined' && document.body.dataset.studentSkin) wearLook(document.body, id);
   listeners.forEach((fn) => fn(id));
 }
 export function onHubTheme(fn) {
