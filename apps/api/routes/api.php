@@ -115,11 +115,11 @@ Route::prefix('v1')->group(function () {
     Route::post('/contact', [ContactController::class, 'store']);
 
     // Les inscriptions sont-elles ouvertes ? Et, fermées, la liste d'attente (config/registration.php).
-    Route::get('/registration', [WaitlistController::class, 'status'])->middleware('throttle:60,1');
-    Route::post('/waitlist', [WaitlistController::class, 'store'])->middleware('throttle:6,1');
+    Route::get('/registration', [WaitlistController::class, 'status'])->middleware('throttle:60,1,get-registration');
+    Route::post('/waitlist', [WaitlistController::class, 'store'])->middleware('throttle:6,1,post-waitlist');
 
     // Le paiement en ligne est-il ouvert ? (PaymentGate, config/billing.php › payments.open). Rien d'autre : ni offre, ni prix.
-    Route::get('/billing/status', [BillingStatusController::class, 'show'])->middleware('throttle:60,1');
+    Route::get('/billing/status', [BillingStatusController::class, 'show'])->middleware('throttle:60,1,get-billing-status');
 
     // ── La LIBRAIRIE : vitrine publique (livres papier, commande sans paiement
     // en ligne). Voir docs/architecture/BOOKS_STORE.md. Fermée par défaut
@@ -151,7 +151,7 @@ Route::prefix('v1')->group(function () {
             StartSession::class,
             ValidateCsrfToken::class,
         ])
-        ->middleware('throttle:120,1')
+        ->middleware('throttle:120,1,post-webhooks')
         ->where('provider', '[a-z_]+');
 
     // Les versions des documents légaux. Publiques : la page d'inscription
@@ -164,7 +164,7 @@ Route::prefix('v1')->group(function () {
     // sans aucun secret ni identifiant en retour. Le jeton fait 32 symboles ;
     // tout autre format répond `invalid` sans toucher la base.
     Route::get('/join-links/{token}', [ClassJoinLinkController::class, 'show'])
-        ->middleware('throttle:30,1')
+        ->middleware('throttle:30,1,get-join-links')
         ->where('token', '[A-Za-z0-9]{1,64}');
 
     // ── L'inventaire d'accès d'un VISITEUR ───────────────────────────────
@@ -188,12 +188,13 @@ Route::prefix('v1')->group(function () {
     });
 
     Route::get('/content/availability/public', [ContentAvailabilityController::class, 'guest'])
-        ->middleware('throttle:60,1');
+        ->middleware('throttle:60,1,get-availability-public');
 
-    Route::middleware('throttle:6,1')->group(function () {
-        Route::post('/auth/register', [AuthController::class, 'register']);
-        Route::post('/auth/login', [AuthController::class, 'login']);
-    });
+    // Sans troisième paramètre, la clé d'un `throttle:n,m` anonyme est « domaine|IP », SANS la route : toutes les
+    // routes publiques partageraient un seul compteur, et quelques pages lues suffiraient à refuser une connexion.
+    // Chaque route publique porte donc son propre nom de compteur (GuestRateLimitTest le vérifie).
+    Route::post('/auth/register', [AuthController::class, 'register'])->middleware('throttle:6,1,post-auth-register');
+    Route::post('/auth/login', [AuthController::class, 'login'])->middleware('throttle:6,1,post-auth-login');
 
     // ── Le parent et son enfant (PARENT_SPACE.md §2quater) ───────────────
     // Le parent entre par un lien envoyé à son adresse, sans mot de passe ;
@@ -215,9 +216,9 @@ Route::prefix('v1')->group(function () {
     // PasswordResetController) et est limité fortement : il provoque l'envoi
     // d'un courriel à une adresse nommée dans la requête.
     Route::post('/auth/password/forgot', [PasswordResetController::class, 'forgot'])
-        ->middleware('throttle:5,10');
+        ->middleware('throttle:5,10,post-password-forgot');
     Route::post('/auth/password/reset', [PasswordResetController::class, 'reset'])
-        ->middleware('throttle:10,10');
+        ->middleware('throttle:10,10,post-password-reset');
 
     // ── Vérification d'adresse ───────────────────────────────────────────
     // PAS de jeton ici, volontairement : on clique ce lien depuis sa boîte
@@ -229,7 +230,7 @@ Route::prefix('v1')->group(function () {
     // lien refusé renvoie vers le frontend au lieu d'afficher un 403 JSON.
     // La limite de débit couvre le tâtonnement.
     Route::get('/auth/email/verify/{id}/{hash}', [EmailVerificationController::class, 'verify'])
-        ->middleware('throttle:12,1')
+        ->middleware('throttle:12,1,get-email-verify')
         ->whereNumber('id')
         ->name('verification.verify');
 
@@ -237,7 +238,7 @@ Route::prefix('v1')->group(function () {
     // Publiques par nature : personne n'est encore authentifié quand la
     // connexion commence. Le secret client reste sur le serveur — aucune de
     // ces routes ne l'expose, ni ne l'accepte.
-    Route::middleware('throttle:20,1')->group(function () {
+    Route::middleware('throttle:20,1,auth-google')->group(function () {
         Route::get('/auth/google/redirect', [GoogleAuthController::class, 'redirect']);
         Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback']);
         // Création du compte APRÈS consentement (§22). Le seul point d'entrée

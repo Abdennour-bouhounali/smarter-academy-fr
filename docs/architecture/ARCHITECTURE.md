@@ -81,6 +81,10 @@ PATCH /auth/grade       (auth:sanctum)        → sets the student's grade
 PATCH /auth/profile     (auth:sanctum + email.verified) → first and last name
 ```
 
+A throttle without a name is keyed « domain|IP », without the route: every public route then shares ONE counter, and
+browsing alone can refuse a sign-in. So each public route names its own counter (`throttle:6,1,post-auth-login`);
+`GuestRateLimitTest` refuses a public route that does not.
+
 - **Session**: Sanctum bearer tokens in `localStorage`, `Authorization: Bearer`; they expire (`SANCTUM_TOKEN_EXPIRATION`,
   30 days by default). Not the cookie SPA mode.
 - **Authorization**: Gates `admin` and `teacher` (`AppServiceProvider`), `ClassroomPolicy`, entitlements through
