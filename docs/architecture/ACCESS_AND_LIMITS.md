@@ -77,6 +77,9 @@ through the same checks. Reading a **student's** notebook
 | `notebook` | `notebook` | `notebook_copy` | creating, editing and reviewing notes |
 | `math_lab.documents` | `documents` | `document_generation` | creating a saved Math Lab work (first save or copy) |
 | `thinking_lab.ladder` (2026-11-01) | `thinking_lab` | none | every `/thinking-lab/*` route of « مختبر التفكير » (`THINKING_LAB.md` §6.6). No row = open to both tiers (plan §17 n° 4, proposed); the admin's « مختبر التفكير » section closes it. The teacher's read-only preview (`/teacher/thinking-lab/*`) is behind `can:teacher` only and is not affected. |
+| `thinking_lab.challenge.<id>`, `thinking_lab.lesson.<id>` (2026-12-16) | `thinking_lab_item` | none | ONE puzzle, ONE method lesson, on each of its routes. Derived from the content index; the key of the whole space is asked first. An item closed by the administrator leaves the pupil's lists; a paid one stays, marked « accès complet » |
+| `game.<id>` (2026-12-16) | `game` | none | starting a run of that game (`MADAR_GAME.md`): 422 `game_closed` or `premium_required`. Derived from `MadarRun::GAMES`. It comes before the teacher's own choice and holds for the teacher's play too. Not the `free` field of a game, which means « costs no heart » |
+| `compass`, `test_eve`, `brevet_blanc` (2026-12-16) | `space` | none | starting « Ma boussole »; opening « Contrôle demain »; the page « Brevet blanc » (**page only**: the paper is put together in the browser, the server has no act to refuse) |
 
 The tool keys **derive** from `MathLabTools::ids()`: a new instrument has a
 key the moment it is in the server registry. A key with **no row** in
@@ -88,6 +91,25 @@ closing is a decision.
 What stays allowed when a feature is closed — **a closed feature never
 confiscates work**: listing, renaming, starring and deleting Math Lab works;
 reading, archiving and deleting notes.
+
+**The three modes** (founder, 2026-12-16: « control their access: free / paid »). The administrator's screen speaks of a
+content as `free`, `paid` or `closed`; the row says it: `closed` = `is_enabled` false (closed for EVERYBODY, subscribers
+and teachers included), `paid` = premium only, `free` = both tiers. Changing the mode keeps the quotas. A lesson has two
+modes, `lessons.tier`; its exercises follow it unless `practice_exercises.tier` says otherwise. While payments are closed
+(`PaymentGate`), `paid` locks nobody: the choices are kept and take effect when payments open. `closed` applies at once.
+
+### The price of the full access (2026-12-16)
+
+`Domain/Plans/AccessPriceService` — one amount and one period (month or year), the first active public pupil plan
+(`student-premium`, created with the first price). `GET /billing/status` carries it as `price` **while payments are
+open**; the visitors' home page and `/parents` write it, and « 0 € » while payments are closed.
+
+- **Who has paid keeps what he bought until his end date.** A new price publishes a new plan VERSION; a subscription
+  keeps its version and its `ends_at`, and the access is read from its entitlement, never from a price. A lesson or a
+  game that becomes paid, a price that changes, a plan archived, payments closed and opened again: none touches him
+  (`AccessPriceTest`). Only `closed` does, and its confirmation says so.
+- **Nobody pays another price than the one he read.** The amount debited is the PROVIDER's (`config/billing.php`, the
+  Stripe price). While it is not the displayed price, `CheckoutService` refuses to sell and the screen says it.
 
 ## 4. What counts as one unit
 
@@ -167,6 +189,10 @@ into 404/422.
 | GET | `/me/feature-access` | any verified user | `{tier, tierReason, features: {key: {group, toolId, enabled, allowed, reason, quota}}}` |
 | GET | `/admin/access-policies` | `can:admin` | `{tiers, features: [{key, group, toolId, usageType, hasQuota, enabled, free{allowed, unlimited, limit}, premium{…}, period, configured, updatedAt}]}` |
 | PUT | `/admin/access-policies/{key}` | `can:admin` | validated replacement of one row (below); logs `access_policy.updated` with before/after in `admin_activity_logs` |
+| POST | `/admin/access-policies/mode` | `can:admin` | `{keys[], mode: free\|paid\|closed}` — all or nothing, at most 100 keys; logs only the rows that change; `{features}` |
+| GET | `/admin/access-lessons?grade=` | `can:admin` | the published lessons of a grade by chapter, with their tier and the count of their exercises per tier |
+| PATCH | `/admin/content/lesson/{id}/exercises-tier` | `can:admin` | `{tier: free\|premium\|null}` for the whole bank; `null` = like the lesson |
+| GET / PATCH | `/admin/access-price` | `can:admin` | `{price, paymentsOpen, subscribers, matchesProvider}`; `PATCH {amountCents, interval: month\|year}`, 1 to 1 000 euros |
 | GET | `/admin/access-usage` | `can:admin` | this month, per tier: `document_generation` / `notebook_copy` totals and distinct users; works created per tool per tier |
 | GET | `/admin/users/{id}/feature-usage` | `can:admin` | one student/teacher: tier + reason, used / limit / remaining per quota, locked tools, works per tool (all time); 404 for an admin account |
 
@@ -217,7 +243,8 @@ follows the « beyond the programme stays one click away » split of
 | « أعمالي » duplicate | a refused copy shows the panel, not a generic error |
 | Notebook window | new-note counter while the limit is finite; a refused save shows the panel; the text stays in the window and in the local draft |
 | « Mon cahier » | counter of new notes in the header |
-| Admin `/admin/offres/acces` (« الوصول والحدود », under العروض) | tiers explained; a table of every instrument (enabled / free / premium); notebook and works editors (access per tier, unlimited switch or a number, period); **confirmation** for any restrictive change (switch off, close a tier, lower a limit, unlimited → number, month → lifetime — `isRestrictive`, `accessPolicies.test.js`); this month's usage per tier and per tool |
+| A page closed to him (`components/access/FeatureGate.jsx`, a parent route of `App.jsx`) | games, puzzles, « Ma boussole », « Contrôle demain », « Brevet blanc »: `FeatureLockedPanel … page` says why, with a way back; the page is not mounted |
+| Admin `/admin/offres/acces` (« Accès et prix », under Offres; `?onglet=`) | Leçons (by chapter; the lesson, its exercises), Jeux, Atelier (the collège's tools only), Énigmes, Autres espaces: Gratuit / Payant / Fermé per line, per list; Limites (the notebook and works editors, this month's usage); Prix. **Confirmation** before « Fermé », always, and before « Payant » when it takes something away now (`confirmFor`); for a limit, `isRestrictive`. A banner says when payments are closed |
 | Student / teacher detail pages | `FeatureUsagePanel`: tier + reason, used / limit / remaining, locked tools, works per tool |
 
 Strings: student-facing in `access.json` (`feature.*`, eager — the panel is
@@ -247,7 +274,7 @@ to `USAGE_TYPES` and define precisely what one unit is, in §4 of this file).
 creation for a quota. (3) Optionally a migration inserting its initial row.
 (4) In the client, read it with `featureState(summary, key)`. (5) Tests in
 `FeatureAccessTest`. The admin screen lists it without change for quota
-features and tools; a new *group* needs a section in `AccessLimits.jsx`.
+features and tools; a new *group* needs its tab or its line in `pages/admin/access/AccessFeatures.jsx`.
 
 **Give one account an exception.** Not here: rows are per tier. Grant the
 account premium (admin override / activation code) — `ADMIN_PANEL_ARCHITECTURE.md` A6.
@@ -264,6 +291,8 @@ account premium (admin override / activation code) — `ADMIN_PANEL_ARCHITECTURE
   admin-only endpoints; admin changes (tool free → premium, a limit)
   applied at the next request and logged; invalid values refused; the
   admin list covers the registry; usage reports.
+- `apps/api/tests/Feature/PlatformAccessTest.php` — games, puzzles, compass, test eve: paid and closed refused by the
+  server; the modes; the lessons by chapter. `AccessPriceTest.php` — the price, and who has paid keeps his access.
 - `apps/api/tests/Feature/FeatureQuotaConcurrencyTest.php` — the real race (§6).
 - `apps/web/src/features/access/featureAccess.test.js`,
   `apps/web/src/features/admin/access/accessPolicies.test.js`.

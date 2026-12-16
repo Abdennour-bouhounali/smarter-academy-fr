@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { query } from './adminClient';
 import { REPORT_CATEGORIES } from '../reportService';
-import { adminNavSections, adminNavLinks, adminNavSectionsFor } from '../../data/adminNavigation';
+import { adminSpaces, adminNavLinks, adminSpacesFor, locateAdmin } from '../../data/adminNavigation';
 import adminCatalogue from '../../i18n/locales/fr/admin.json';
 
 // The whole panel, every feature on — what an off feature hides is tested in config/features.test.jsx.
@@ -66,21 +66,30 @@ describe('signalement côté élève', () => {
 });
 
 describe('navigation d’administration', () => {
-  it('couvre toutes les sections de la spécification', () => {
-    // La navigation ne porte plus de TEXTE : depuis que le panneau parle la langue du produit,
-    // chaque entrée porte une CLÉ du catalogue `admin` (admin.json). Le test
-    // vérifie donc les clés — il ne casse plus quand on reformule un libellé,
-    // et il interdit qu'une entrée reparte avec du français en dur.
-    const keys = adminNavSections.map((s) => s.labelKey);
-    // « Enseignants » et « Offres » : le modèle commercial configuré depuis
-    // le panneau — activation MANUELLE, jamais un paiement en ligne.
-    // « Accès » reste : les codes d'activation, liés ou non à une offre
-    // (master spec §17/§18). « Livres » : la librairie (BOOKS_STORE.md).
-    expect(keys).toEqual([
-      null, 'nav.analytics', 'nav.content', 'nav.reports',
-      'nav.students', 'nav.teachers', 'nav.plans', 'nav.access',
-      'nav.books', 'nav.account', 'nav.system',
-    ]);
+  it('un espace par sujet, huit au plus (la barre tient à 1366×768 sans défiler)', () => {
+    // Des CLÉS, jamais un texte. Propriétaire, 2026-12-16 : passer d'un sujet à un autre d'un geste.
+    expect(adminSpaces.map((s) => s.id)).toEqual(['home', 'usage', 'content', 'people', 'commerce', 'books', 'technical', 'settings']);
+    for (const space of adminSpaces) {
+      const [section, key] = space.labelKey.split('.');
+      expect(typeof adminCatalogue[section][key], space.labelKey).toBe('string');
+      expect(space.links.length).toBeLessThanOrEqual(7); // les onglets tiennent sur une ligne
+    }
+    expect(new Set(adminNavLinks.map((l) => l.path)).size).toBe(adminNavLinks.length);
+  });
+
+  it('sait dans quel espace est une adresse, fiches comprises', () => {
+    const at = (path) => {
+      const here = locateAdmin(adminSpacesFor('admin'), path);
+      return here && [here.space.id, here.link.path];
+    };
+    expect(at('/admin')).toEqual(['home', '/admin']);
+    expect(at('/admin/eleves/12')).toEqual(['people', '/admin/eleves']);
+    expect(at('/admin/offres/7')).toEqual(['commerce', '/admin/offres']);
+    expect(at('/admin/offres/demandes')).toEqual(['commerce', '/admin/offres/demandes']);
+    expect(at('/admin/codes-activation/4')).toEqual(['commerce', '/admin/codes-activation']);
+    expect(at('/admin/usage/lecons/fonction-lineaire')).toEqual(['usage', '/admin/usage/lecons']);
+    expect(at('/admin/livres/commandes/3')).toEqual(['books', '/admin/livres/commandes']);
+    expect(at('/admin/inconnu')).toBeNull();
   });
 
   it('chaque entrée de navigation a une clé, et cette clé existe dans le catalogue', () => {
@@ -100,18 +109,10 @@ describe('navigation d’administration', () => {
     }
   });
 
-  it('marque `end` ou `matchQuery` sur les liens dont le chemin en préfixe un autre', () => {
-    // Sans ça, « Tous » resterait allumé en même temps que « Nouveaux ».
+  it('marque `end` sur les liens dont le chemin en préfixe un autre', () => {
     for (const link of adminNavLinks) {
-      const paths = adminNavLinks.map((l) => l.path);
-      const isPrefix = paths.some((p) => p !== link.path && p.startsWith(`${link.path}/`));
-      const hasQuery = link.path.includes('?');
-      if (isPrefix && !hasQuery) {
-        expect(link.end, `${link.path} doit être marqué end`).toBe(true);
-      }
-      if (hasQuery) {
-        expect(link.matchQuery, `${link.path} doit porter matchQuery`).toBeTruthy();
-      }
+      const isPrefix = adminNavLinks.some((l) => l.path !== link.path && l.path.startsWith(`${link.path}/`));
+      if (isPrefix) expect(link.end, `${link.path} doit être marqué end`).toBe(true);
     }
   });
 });
@@ -158,13 +159,13 @@ describe('la porte du panneau d’administration', () => {
   });
 
   it('le gestionnaire de la librairie ne voit que « Livres » et son compte', () => {
-    const sections = adminNavSectionsFor('book_manager');
-    expect(sections.map((s) => s.labelKey)).toEqual(['nav.books', 'nav.account']);
+    const sections = adminSpacesFor('book_manager');
+    expect(sections.map((s) => s.id)).toEqual(['books', 'settings']);
     const paths = sections.flatMap((s) => s.links.map((l) => l.path));
     expect(paths).toEqual(['/admin/livres/commandes', '/admin/livres', '/admin/livres/messages', '/admin/compte', '/admin/compte/securite']);
     // L'administrateur, lui, voit tout — y compris « gestionnaires de la librairie ».
-    expect(adminNavSectionsFor('admin').flatMap((s) => s.links)).toHaveLength(adminNavLinks.length);
-    expect(adminNavSectionsFor('student')).toEqual([]);
+    expect(adminSpacesFor('admin').flatMap((s) => s.links)).toHaveLength(adminNavLinks.length);
+    expect(adminSpacesFor('student')).toEqual([]);
   });
 
   it('n’expose aucune route /admin en dehors de cette porte', () => {

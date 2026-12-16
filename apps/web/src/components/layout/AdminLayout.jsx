@@ -1,47 +1,68 @@
-import { useState } from 'react';
-import { Outlet } from 'react-router-dom';
-import AdminSidebar, { AdminMobileBar } from '../admin/AdminSidebar';
+import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { Outlet, useLocation } from 'react-router-dom';
+import AdminSidebar, { AdminMobileBar, AdminTopBar } from '../admin/AdminSidebar';
+import AdminPalette from '../admin/AdminPalette';
 import ScrollToTop from '../common/ScrollToTop';
+import { AuthContext } from '../../context/AuthContext';
+import { adminSpacesFor, locateAdmin } from '../../data/adminNavigation';
+import { fetchSignals } from '../../services/admin/usageService';
 
 /**
- * Le cadre du panneau d'administration.
+ * Le cadre du panneau d'administration : la barre des espaces, les onglets de l'espace ouvert, la page
+ * (ADMIN_PANEL_ARCHITECTURE.md §4). Le fond est celui du produit (`#FAFAFA`), sans les halos animés de l'espace élève :
+ * ce qu'on pose dessus est dense.
  *
- * C'EST LA COQUILLE DE L'ESPACE ÉLÈVE, au fond près. Elle en diffère sur un
- * seul point, et ce point est un choix de LISIBILITÉ, pas d'identité : pas de
- * `BackgroundLayer` (les halos animés de l'espace élève), parce que ce qu'on
- * pose dessus est dense — tableaux, filtres, graphiques — et qu'un dégradé
- * animé derrière un tableau est exactement le défaut que `.sa-surface-plain`
- * avait déjà corrigé pour le moteur d'exercices.
- *
- * Le fond reste EXACTEMENT celui du produit : `#FAFAFA`, le même que
- * StudentLayout et TeacherLayout (et que `body` dans index.css). Il était
- * `bg-slate-50` — une nuance voisine, mais une nuance AUTRE, et c'est
- * précisément ce genre d'écart qui faisait du panneau une seconde
- * application.
- *
- * `.sa-workspace-main` : la même réservation animée que la barre élève, pour
- * que la compression de la barre latérale glisse au lieu de sauter. La
- * gouttière, elle, reste celle du produit (`.sa-page` : 20/40/60 px), mesurée
- * DANS ce <main>, qui réserve déjà la largeur de la barre.
+ * `.sa-workspace-main` réserve la largeur de la barre (`--sa-sidebar-w`) du côté de début.
  */
 export default function AdminLayout() {
-  const [collapsed, setCollapsed] = useState(false);
+  const { user, token } = useContext(AuthContext);
+  const { pathname, search } = useLocation();
+  const role = user?.role;
+  const spaces = useMemo(() => adminSpacesFor(role), [role]);
+  const here = locateAdmin(spaces, pathname);
+  const [searching, setSearching] = useState(false);
+  const [signals, setSignals] = useState(null);
+
+  // La page laissée dans chaque espace : y revenir la rouvre, filtres compris. L'espace ouvert, lui, ramène à son début.
+  const left = useRef({});
+  const hereId = here?.space.id;
+  useEffect(() => {
+    if (hereId) left.current[hereId] = pathname + search;
+  }, [hereId, pathname, search]);
+  const hrefOf = (space) => (space.id !== hereId && left.current[space.id]) || space.links[0].path;
+
+  // Les pastilles : relues à chaque changement d'espace ; une panne n'en montre aucune, jamais une erreur.
+  useEffect(() => {
+    if (!token || role !== 'admin') return undefined;
+    let live = true;
+    fetchSignals(token).then((counts) => live && setSignals(counts)).catch(() => {});
+    return () => { live = false; };
+  }, [token, role, hereId]);
+
+  useEffect(() => {
+    const onKeyDown = (event) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setSearching((open) => !open);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+  const openSearch = () => setSearching(true);
+  const closeSearch = useCallback(() => setSearching(false), []);
 
   return (
     <div className="relative min-h-screen bg-[#FAFAFA]">
       <ScrollToTop />
-      <AdminSidebar collapsed={collapsed} onToggle={() => setCollapsed((value) => !value)} />
-      <AdminMobileBar />
+      <AdminSidebar spaces={spaces} here={here} hrefOf={hrefOf} signals={signals} />
+      <AdminMobileBar spaces={spaces} here={here} onSearch={openSearch} />
 
-      <main
-        // La barre s'ancre sur le bord de DÉBUT (à gauche, src/locale.js), et
-        // `--sa-sidebar-w` est appliqué par `.sa-workspace-main` de ce côté.
-        // Aucune bascule gauche/droite à écrire ici.
-        className="sa-workspace-main relative z-10 min-h-screen pt-14 lg:pt-0"
-        style={{ '--sa-sidebar-w': collapsed ? '80px' : '256px' }}
-      >
+      <main className="sa-workspace-main relative z-10 min-h-screen pt-14 lg:pt-0" style={{ '--sa-sidebar-w': '96px' }}>
+        <AdminTopBar here={here} signals={signals} onSearch={openSearch} />
         <Outlet />
       </main>
+      {searching && <AdminPalette spaces={spaces} canSearchStudents={role === 'admin'} onClose={closeSearch} />}
     </div>
   );
 }

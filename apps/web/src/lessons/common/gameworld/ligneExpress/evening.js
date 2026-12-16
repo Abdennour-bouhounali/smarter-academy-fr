@@ -45,16 +45,6 @@ import * as R from './rules';
 import { BADGES, SCRIPTS } from './tracks';
 import './ligneExpress.css';
 
-/** The evening's stops, in order (`rules.js › SEGMENTS`): their names on the map, the rides' signs and the top bar. */
-const ROUTE = [
-  { id: 'check', icon: '🩺', name: 'Check-up' },
-  { id: 'borne', icon: '🔌', name: 'La borne' },
-  { id: 'gps', icon: '🛰️', name: 'Le GPS' },
-  { id: 'convoi', icon: '🤝', name: 'Le convoi' },
-  { id: 'crepe', icon: '🥞', name: 'La crêperie' },
-  { id: 'depot', icon: '🏭', name: 'Le dépôt' },
-  { id: 'rush', icon: '🏁', name: 'La dernière tournée' },
-];
 /** The content's part of each place (its `module`). */
 const PART_OF = { borne: 'borne', gps: 'gps', convoi: 'rivals', crepe: 'crepe' };
 /** The four mission places (the order slips count them); the depot delivers nothing. */
@@ -108,7 +98,7 @@ function eveningOf(K) {
   const parcelRun = (o) => K.parcelRun(o);
   /** Where he is on the evening: the map's button names it, with its icon (« 🗺️ Le plan · 🔌 La borne »). */
   const route = (id) => {
-    const r = ROUTE.find((x) => x.id === id);
+    const r = R.ROUTE.find((x) => x.id === id);
     K.here(id, r ? `${r.icon} ${r.name}` : '');
   };
   /** A place's window, just lived: « 📘 » pulses as it joins the fiche (kit2d's `windowOf` does the rest). */
@@ -610,7 +600,7 @@ function eveningOf(K) {
         `<p data-lx-end-mended>🔧 Réparé ce soir : ${mended.map((f) => `<b>${X.families[f.id].icon} ${X.families[f.id].name}</b>`).join(' · ')}</p>`,
       );
     const adv = L.adviceOf(S.learn, KEYS);
-    const place = adv.kind === 'redo' && ROUTE.find((r) => X[PART_OF[r.id]]?.key === adv.key);
+    const place = adv.kind === 'redo' && R.ROUTE.find((r) => X[PART_OF[r.id]]?.key === adv.key);
     lines.push(
       `<p data-lx-end-advice="${adv.kind}">💡 Ton conseil : ${
         place
@@ -706,8 +696,8 @@ function eveningOf(K) {
    */
   function delivered(segment, isNew) {
     const order = X.orders?.[segment] ?? {};
-    const here = ROUTE.find((x) => x.id === segment);
-    const nextR = ROUTE.find((x) => x.id === R.SEGMENTS[R.SEGMENTS.indexOf(segment) + 1]);
+    const here = R.ROUTE.find((x) => x.id === segment);
+    const nextR = R.ROUTE.find((x) => x.id === R.SEGMENTS[R.SEGMENTS.indexOf(segment) + 1]);
     const tip = isNew ? 5 : 0;
     ask('');
     say('');
@@ -716,7 +706,7 @@ function eveningOf(K) {
       <h2>${tex(order.title ?? here.name)}</h2>
       ${order.note ? `<p>${tex(order.note)}</p>` : ''}
       <div class="lx-carnet" data-lx-carnet>${PLACES.map((id) => {
-        const p = ROUTE.find((x) => x.id === id);
+        const p = R.ROUTE.find((x) => x.id === id);
         const done = S.orders.includes(id);
         return `<span class="${done ? 'is-done' : ''}${id === segment ? ' is-new' : ''}" data-lx-order="${id}"><i>${p.icon}</i><small>${p.name}</small>${done ? '<b>LIVRÉ</b>' : ''}</span>`;
       }).join('')}</div>
@@ -941,7 +931,7 @@ function eveningOf(K) {
         : S.finished
           ? 'Rejouer la soirée ▶'
           : resume
-            ? `Reprendre : ${ROUTE.find((r) => r.id === startId).name} ▶`
+            ? `Reprendre : ${R.ROUTE.find((r) => r.id === startId).name} ▶`
             : 'C’est parti ▶';
       const start = button(label, 'start', 'lx-btn--go lx-btn--big');
       row.appendChild(start);
@@ -1096,7 +1086,7 @@ const SPEC = {
   }),
   art: { face: () => zeroBody('', { legs: false }) },
   scripts: SCRIPTS,
-  route: (X) => ROUTE.map((r) => ({ ...r, key: X[PART_OF[r.id]]?.key })),
+  route: (X) => R.ROUTE.map((r) => ({ ...r, key: X[PART_OF[r.id]]?.key })),
   hourOf: (i) => i,
   map: {
     spots: SPOTS,

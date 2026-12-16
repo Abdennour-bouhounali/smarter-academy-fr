@@ -6,7 +6,7 @@
  *
  *   mountWorld2d(host, lesson, opts, spec) → { dispose }
  *   opts: the slab yard's shell (`SlabYard`): { save, preview, demo, sound, onSave, onModule, onEvidence, onExit,
- *         onNext, onLab }
+ *         onNext, onLab, onScene(id) (each change of scene: the study clock's stage, USAGE_TRACKING.md) }
  *   spec: { id, prefix: 'k2', storyKey: 'story', sounds: '<folder>' (public/sounds/<folder>/),
  *           recorded: { name: { g, spread } }, music: 'music' | null,
  *           art: { face → svg or () → svg (Zéro's card), faceBox? (its viewBox), hook?(story) → svg (the opening
@@ -794,6 +794,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
     M.close();
     scene = next;
     hereId = next.id;
+    opts.onScene?.(next.id);
     const r = ROUTE.find((x) => x.id === next.place || x.id === next.id);
     $(`[data-${P}-map-here]`).textContent = r ? r.name : '';
     fresh();

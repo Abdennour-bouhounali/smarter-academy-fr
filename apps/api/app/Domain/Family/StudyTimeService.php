@@ -2,6 +2,7 @@
 
 namespace App\Domain\Family;
 
+use App\Domain\Usage\UsageRecorder;
 use App\Models\StudyTimeDay;
 use App\Models\User;
 use Illuminate\Support\Facades\Cache;
@@ -22,11 +23,14 @@ class StudyTimeService
 {
     private const SLACK_SECONDS = 15;
 
+    public function __construct(private UsageRecorder $usage) {}
+
     /**
      * @param  array<int, array{surface: string, active: int, idle: int, away: int, leaves: int}>  $segments
+     * @param  array<int, mixed>  $places  le détail du temps ACTIF par lieu (USAGE_TRACKING.md), même battement, même borne
      * @return array{recorded: int}
      */
-    public function record(User $student, array $segments): array
+    public function record(User $student, array $segments, array $places = [], ?string $device = null): array
     {
         $budget = $this->budget($student);
         $claimed = array_sum(array_map(fn ($s) => $s['active'] + $s['idle'] + $s['away'], $segments));
@@ -36,7 +40,8 @@ class StudyTimeService
         $cap = (int) config('family.day_max_seconds', 16 * 3600);
         $recorded = 0;
 
-        DB::transaction(function () use ($student, $segments, $ratio, $day, $cap, &$recorded) {
+        DB::transaction(function () use ($student, $segments, $places, $device, $ratio, $day, $cap, &$recorded) {
+            $active = 0;
             foreach ($this->merge($segments) as $surface => $s) {
                 $row = StudyTimeDay::query()
                     ->where('user_id', $student->id)->where('day', $day)->where('surface', $surface)
@@ -49,10 +54,12 @@ class StudyTimeService
                     $before = (int) $row->{$col};
                     $row->{$col} = min($cap, $before + $add);
                     $recorded += $row->{$col} - $before;
+                    $active += $k === 'active' ? $row->{$col} - $before : 0;
                 }
                 $row->leave_count = min(1000, (int) $row->leave_count + min(30, $s['leaves']));
                 $row->save();
             }
+            $this->usage->record($student, $places, $ratio, $active, $device);
         });
 
         return ['recorded' => $recorded];

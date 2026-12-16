@@ -497,6 +497,65 @@ class ContentService
     }
 
     /**
+     * Le palier de toute la banque d'une leçon, d'un seul geste (jumeau de changeLessonExercisesStatus).
+     * `null` = chaque exercice suit de nouveau le palier de sa leçon.
+     *
+     * @return array{applied: int[], unchanged: int[], failed: array<int, array{id: int, message: string}>}
+     */
+    public function changeLessonExercisesTier(User $admin, int $lessonId, ?string $tier): array
+    {
+        $lesson = Lesson::find($lessonId) ?? throw new DomainException('Leçon introuvable.');
+
+        return $this->bulkChangeTier($admin, 'exercise', $lesson->practiceExercises()->whereNull('retired_at')->pluck('id')->all(), $tier);
+    }
+
+    /**
+     * Les leçons PUBLIÉES d'un niveau, rangées par chapitre, avec leur palier — ce que règle l'écran « Accès ».
+     * `exercises` compte la banque en registre : combien suivent la leçon, combien ont un palier à elles.
+     *
+     * @return array{grade: ?string, grades: list<array{code: string, name: string, lessons: int}>, units: list<array<string, mixed>>}
+     */
+    public function accessByUnit(?string $grade = null): array
+    {
+        $bank = fn (string $tier) => fn ($q) => $tier === 'inherit'
+            ? $q->whereNull('retired_at')->whereNull('tier')
+            : $q->whereNull('retired_at')->where('tier', $tier);
+        $lessons = Lesson::query()
+            ->where('publication_status', Lesson::PUB_PUBLISHED)
+            ->with(['chapter.grade', 'unit'])
+            ->withCount([
+                'practiceExercises as bank_inherit' => $bank('inherit'),
+                'practiceExercises as bank_free' => $bank(AccessTier::FREE),
+                'practiceExercises as bank_premium' => $bank(AccessTier::PREMIUM),
+            ])
+            ->orderBy('order')
+            ->get()
+            ->filter(fn (Lesson $l) => $l->chapter?->grade !== null);
+
+        $grades = $lessons->groupBy(fn (Lesson $l) => $l->chapter->grade->code)
+            ->map(fn ($own) => ['code' => $own->first()->chapter->grade->code, 'name' => $own->first()->chapter->grade->name, 'lessons' => $own->count()])
+            ->sortKeysDesc()->values()->all();
+        $grade = in_array($grade, array_column($grades, 'code'), true) ? $grade : ($grades[0]['code'] ?? null);
+
+        $units = $lessons->filter(fn (Lesson $l) => $l->chapter->grade->code === $grade)
+            ->groupBy(fn (Lesson $l) => $l->unit?->code ?? $l->chapter->code)
+            ->sortBy(fn ($own) => [$own->first()->unit?->order ?? PHP_INT_MAX, $own->first()->chapter->order ?? 0])
+            ->map(fn ($own, $code) => [
+                'code' => (string) $code,
+                'title' => $own->first()->unit?->title ?? $own->first()->chapter->title,
+                'lessons' => $own->map(fn (Lesson $l) => [
+                    'id' => $l->id,
+                    'code' => $l->code,
+                    'title' => $l->title,
+                    'tier' => AccessTier::normalize($l->tier),
+                    'exercises' => ['inherit' => (int) $l->bank_inherit, 'free' => (int) $l->bank_free, 'premium' => (int) $l->bank_premium],
+                ])->values()->all(),
+            ])->values()->all();
+
+        return ['grade' => $grade, 'grades' => $grades, 'units' => $units];
+    }
+
+    /**
      * Le palier, sur plusieurs contenus. Jumeau de bulkChangeStatus(), et
      * passant par le même changeTier() que le geste unitaire — donc soumis à
      * la même règle « une leçon doit porter un palier explicite ».

@@ -11,7 +11,7 @@ import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Maximize2, Minimize2 } from 'lucide-react';
-import { adjustmentKind, formatScore, gamesByCategory } from '../madar/madarModel';
+import { adjustmentKind, closedLabelKey, formatScore, gamesByCategory } from '../madar/madarModel';
 import { shipById } from '../madar/engine/ships';
 import HubStage, { Art, Scene } from './HubStage';
 import { gameArt, heart, shipArt, spaceScene } from './hubArtPages';
@@ -126,7 +126,7 @@ export default function HubGames({ state, error = null, backTo, gameTo, onRefuel
                 <svg viewBox="0 0 276 106" preserveAspectRatio="xMidYMid slice" aria-hidden="true" dangerouslySetInnerHTML={{ __html: gameArt(game.id) }} />
                 <span className="hb-gb">
                   <b>{t(`games.${game.id}.name`)}</b>
-                  <span className="hb-t">{open ? t(`games.${game.id}.skill`) : game.closedBy === 'student' ? t('games.closedForYou') : t('games.closed')}</span>
+                  <span className="hb-t">{open ? t(`games.${game.id}.skill`) : t(closedLabelKey(game.closedBy))}</span>
                   <span className="hb-row">
                     <span className={`hb-tg ${shelf.id === 'math' ? 'hb-g' : 'hb-s'}`}>{statOf(game.id, state)}</span>
                     {open && (
@@ -144,8 +144,9 @@ export default function HubGames({ state, error = null, backTo, gameTo, onRefuel
               style: { left: 40 + k * 292, top: CARD_TOP[row], '--d': 150 + (row * 3 + k) * 80 },
               'data-hub-game': game.id,
             };
-            return open ? (
-              <Link key={game.id} to={gameTo(game.id)} {...props}>
+            // Un jeu de l'accès complet reste une porte : sa page explique comment l'ouvrir (FeatureGate).
+            return open || (!closed && game.closedBy === 'premium') ? (
+              <Link key={game.id} to={gameTo(game.id)} {...props} data-closed-by={open ? undefined : game.closedBy}>
                 {body}
               </Link>
             ) : (

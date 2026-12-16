@@ -50,6 +50,28 @@ describe('« are payments open? » — one answer for the web', () => {
     expect(html).toContain('data-loaded="true"');
   });
 
+  it('carries the price while open, follows a change, and drops it once closed', async () => {
+    let answer = { success: true, open: true, price: { amountCents: 3500, currency: 'EUR', interval: 'year', intervalCount: 1 } };
+    serve(() => json(answer));
+    const m = await fresh();
+    const Probe = () => <i data-price={String(m.usePayments().price?.amountCents ?? 'none')} />;
+    const read = () =>
+      renderToStaticMarkup(
+        <m.PaymentsProvider>
+          <Probe />
+        </m.PaymentsProvider>,
+      );
+    expect(read()).toContain('data-price="none"');
+    await m.loadPaymentsStatus();
+    expect(read()).toContain('data-price="3500"');
+    answer = { ...answer, price: { ...answer.price, amountCents: 4900 } };
+    await m.loadPaymentsStatus();
+    expect(read()).toContain('data-price="4900"');
+    answer = { success: true, open: false };
+    await m.loadPaymentsStatus();
+    expect(read()).toContain('data-price="none"');
+  });
+
   it.each([
     ['the network fails', () => Promise.reject(new TypeError('offline'))],
     ['the server errs', () => json({ message: 'boom' }, 500)],

@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Domain\Access\Features\FeatureAccessService;
+use App\Domain\Access\Features\FeatureRegistry;
 use App\Domain\Compass\CompassError;
 use App\Domain\StudyPlan\StudyPlanService;
 use App\Models\StudyPlan;
@@ -23,7 +25,7 @@ use Illuminate\Http\Request;
  */
 class StudyPlanController extends Controller
 {
-    public function __construct(private StudyPlanService $plans) {}
+    public function __construct(private StudyPlanService $plans, private FeatureAccessService $access) {}
 
     public function show(Request $request): JsonResponse
     {
@@ -65,6 +67,7 @@ class StudyPlanController extends Controller
 
     public function controle(Request $request): JsonResponse
     {
+        $this->access->ensure($request->user(), FeatureRegistry::TEST_EVE);
         $data = $request->validate([
             'unit' => 'required|string|max:80',
             'when' => 'required|string|in:'.implode(',', array_keys(StudyPlanService::WHEN)),

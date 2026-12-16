@@ -4,6 +4,8 @@ namespace App\Domain\Access\Features;
 
 use App\Domain\Access\AccessTier;
 use App\Domain\Admin\ActivityLogger;
+use App\Domain\ThinkingLab\ChallengePresenter;
+use App\Domain\ThinkingLab\ChallengeRepository;
 use App\Models\FeatureAccessPolicy;
 use App\Models\UsageEvent;
 use App\Models\User;
@@ -23,6 +25,7 @@ class FeatureAccessAdminService
     public function __construct(
         private FeatureAccessService $access,
         private ActivityLogger $log,
+        private ChallengeRepository $riddles,
     ) {}
 
     /** @return array<int, array<string, mixed>> */
@@ -113,6 +116,90 @@ class FeatureAccessAdminService
         $this->log->log($admin, ActivityLogger::ACCESS_POLICY_UPDATED, 'feature_access_policy', $key, $before, $this->snapshot($policy));
 
         return $this->present($key, $meta, $policy);
+    }
+
+    /** « Gratuit », « Payant », « Fermé » : les trois états de l'écran Accès (une limite de quota n'y change rien). */
+    public const MODES = ['free', 'paid', 'closed'];
+
+    /**
+     * Donne le MÊME état à plusieurs fonctionnalités, tout ou rien. Les quotas et la période de chacune restent
+     * ce qu'ils étaient ; une fonctionnalité déjà dans cet état n'est ni réécrite ni journalisée.
+     *
+     * @param  list<string>  $keys
+     * @return list<array<string, mixed>> les fonctionnalités demandées, dans leur nouvel état
+     *
+     * @throws DomainException clé ou état inconnu, rendu en 422
+     */
+    public function setMode(User $admin, array $keys, string $mode): array
+    {
+        if (! in_array($mode, self::MODES, true)) {
+            throw new DomainException('État d\'accès inconnu.');
+        }
+        $registry = FeatureRegistry::all();
+        $keys = array_values(array_unique($keys));
+        foreach ($keys as $key) {
+            if (! isset($registry[$key])) {
+                throw new DomainException("Fonctionnalité inconnue : {$key}.");
+            }
+        }
+
+        DB::transaction(function () use ($admin, $keys, $mode) {
+            foreach ($keys as $key) {
+                $policy = $this->access->policy($key);
+                if (self::modeOf($policy) === $mode) {
+                    continue;
+                }
+                $values = $mode === 'closed'
+                    ? ['is_enabled' => false]
+                    : ['is_enabled' => true, 'free_allowed' => $mode === 'free', 'premium_allowed' => true];
+                $next = $values + array_intersect_key($policy, FeatureRegistry::defaults());
+                FeatureAccessPolicy::query()->updateOrCreate(['feature_key' => $key], $next + ['updated_by' => $admin->id]);
+                $this->log->log($admin, ActivityLogger::ACCESS_POLICY_UPDATED, 'feature_access_policy', $key, $this->snapshot($policy), $this->snapshot($next));
+            }
+        });
+        $this->access->forget();
+
+        return array_map(fn ($key) => $this->present($key, $registry[$key], $this->access->policy($key)), $keys);
+    }
+
+    /** @param  array<string, mixed>  $policy */
+    private static function modeOf(array $policy): string
+    {
+        return match (true) {
+            ! $policy['is_enabled'], ! $policy['free_allowed'] && ! $policy['premium_allowed'] => 'closed',
+            ! $policy['free_allowed'] => 'paid',
+            default => 'free',
+        };
+    }
+
+    /**
+     * Le nom d'une énigme ou d'une leçon de méthode, pour l'administration seulement (l'élève ne lit pas le titre
+     * d'un défi avant sa porte).
+     *
+     * @return array{kind: string, number: ?int, level: ?int, title: string}|null
+     */
+    private function puzzle(string $key): ?array
+    {
+        if (str_starts_with($key, FeatureRegistry::METHOD_PREFIX)) {
+            $lesson = $this->riddles->lesson(substr($key, strlen(FeatureRegistry::METHOD_PREFIX)));
+
+            return $lesson === null ? null : ['kind' => 'lesson', 'number' => null, 'level' => null, 'title' => $lesson['title']];
+        }
+        if (! str_starts_with($key, FeatureRegistry::CHALLENGE_PREFIX)) {
+            return null;
+        }
+        $challenge = $this->riddles->find(substr($key, strlen(FeatureRegistry::CHALLENGE_PREFIX)));
+        if ($challenge === null) {
+            return null;
+        }
+        $programme = ChallengeRepository::isProgramme($challenge);
+
+        return [
+            'kind' => $programme ? 'programme' : 'ladder',
+            'number' => $programme ? null : (int) $challenge['number'],
+            'level' => $programme ? null : ChallengePresenter::levelOf($challenge['rating'] ?? null),
+            'title' => $challenge['title'],
+        ];
     }
 
     /**
@@ -217,6 +304,8 @@ class FeatureAccessAdminService
             'toolId' => $meta['toolId'],
             'usageType' => $meta['usageType'],
             'hasQuota' => $meta['usageType'] !== null,
+            'mode' => self::modeOf($policy),
+            'puzzle' => $this->puzzle($key),
             'enabled' => $policy['is_enabled'],
             'free' => $tier(AccessTier::FREE),
             'premium' => $tier(AccessTier::PREMIUM),

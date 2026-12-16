@@ -2,6 +2,9 @@
 
 namespace App\Domain\ThinkingLab;
 
+use App\Domain\Access\Features\FeatureAccessService;
+use App\Domain\Access\Features\FeatureDecision;
+use App\Domain\Access\Features\FeatureRegistry;
 use App\Domain\Practice\Support\Rational;
 use App\Models\ThinkingLabAttempt;
 use App\Models\ThinkingLabLesson;
@@ -21,7 +24,18 @@ use Carbon\CarbonImmutable;
  */
 class ChallengePresenter
 {
-    public function __construct(private GateService $gate, private LadderService $ladder, private ChallengeRepository $challenges) {}
+    public function __construct(private GateService $gate, private LadderService $ladder, private ChallengeRepository $challenges, private FeatureAccessService $access) {}
+
+    /**
+     * Ce qui ferme une énigme ou une leçon à cet élève, ou null. `premium_required` reste à l'écran avec son cadenas ;
+     * tout autre motif (fermée par l'administration) la retire des listes, comme un outil coupé quitte l'atelier.
+     */
+    private function closed(User $user, string $key): ?string
+    {
+        $decision = FeatureRegistry::exists($key) ? $this->access->decide($user, $key) : null;
+
+        return $decision === null || $decision->allowed ? null : $decision->reason;
+    }
 
     private static function iso(?CarbonImmutable $t): ?string
     {
@@ -245,16 +259,23 @@ class ChallengePresenter
         $rank = self::ranks($this->challenges->all());
         foreach ($this->challenges->all() as $c) {
             $status = $statuses[$c['id']];
+            $closed = $this->closed($user, FeatureRegistry::challengeKey($c['id']));
             $card = ($c['voiced'] ?? null)['after']['card'] ?? null;
             if ($card !== null && in_array($status, ['solved', 'learned'], true)) {
                 $cards[] = ['from' => $c['id'], 'title' => $card['title'], 'text' => $card['text']];
             }
+            if ($closed !== null && $closed !== FeatureDecision::PREMIUM_REQUIRED) {
+                continue;
+            }
             if (ChallengeRepository::isProgramme($c)) {
-                $programme[] = ['id' => $c['id'], 'grade' => $c['track']['grade'], 'unitCode' => $c['track']['unitCode'] ?? null, 'unit' => $c['track']['unit'], 'title' => $c['track']['title'], 'tagline' => $c['track']['tagline'], 'status' => $status];
+                $programme[] = ['id' => $c['id'], 'grade' => $c['track']['grade'], 'unitCode' => $c['track']['unitCode'] ?? null, 'unit' => $c['track']['unit'], 'title' => $c['track']['title'], 'tagline' => $c['track']['tagline'], 'status' => $status, 'closed' => $closed];
 
                 continue;
             }
-            $trail[] = ['id' => $c['id'], 'number' => $c['number'], 'level' => self::levelOf($c['rating'] ?? null), 'rank' => $rank[$c['id']], 'summit' => (bool) ($c['summit'] ?? false), 'status' => $status, 'voiced' => isset($c['voiced']), 'world' => $c['world'] ?? null];
+            $trail[] = ['id' => $c['id'], 'number' => $c['number'], 'level' => self::levelOf($c['rating'] ?? null), 'rank' => $rank[$c['id']], 'summit' => (bool) ($c['summit'] ?? false), 'status' => $status, 'voiced' => isset($c['voiced']), 'world' => $c['world'] ?? null, 'closed' => $closed];
+            if ($closed !== null) {
+                continue; // fermée : ni « à reprendre », ni « la suivante »
+            }
             $p = $progress->get($c['id']);
             if ($p !== null && in_array($status, ['trying', 'postponed'], true)) {
                 $open[] = ['id' => $c['id'], 'number' => $c['number'], 'summit' => (bool) ($c['summit'] ?? false), 'state' => $this->state($user, $c, $p)];
@@ -268,10 +289,14 @@ class ChallengePresenter
         $lessons = [];
         foreach ($this->challenges->lessons() as $l) {
             $mine = $seen->get($l['id']);
-            $lessons[] = [
-                'id' => $l['id'], 'order' => $l['order'], 'letter' => $l['letter'], 'title' => $l['title'], 'tagline' => $l['tagline'],
-                'stages' => count($l['stages']), 'stage' => (int) ($mine?->stage ?? 0), 'done' => $mine?->done_at !== null,
-            ];
+            $closed = $this->closed($user, FeatureRegistry::methodKey($l['id']));
+            if ($closed === null || $closed === FeatureDecision::PREMIUM_REQUIRED) {
+                $lessons[] = [
+                    'id' => $l['id'], 'order' => $l['order'], 'letter' => $l['letter'], 'title' => $l['title'], 'tagline' => $l['tagline'],
+                    'stages' => count($l['stages']), 'stage' => (int) ($mine?->stage ?? 0), 'done' => $mine?->done_at !== null,
+                    'closed' => $closed,
+                ];
+            }
             if ($mine?->done_at !== null) {
                 $cards[] = ['from' => 'lesson-'.$l['id'], 'title' => $l['card']['title'], 'text' => $l['card']['text']];
             }

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import site from 'virtual:site-chapters';
 import places from '../features/site/places.json';
+import Price from '../features/site/Price';
 import Puzzle from '../features/site/Puzzle';
 import SundayMail from '../features/site/SundayMail';
 import { FIRST_WEEK } from '../features/site/year';
@@ -17,7 +18,8 @@ const count = site.lessonCount;
  */
 export default function Home() {
   const { t } = useTranslation('marketing');
-  const { paymentsOpen } = usePayments();
+  const { paymentsOpen, price } = usePayments();
+  const offer = !paymentsOpen ? 'home.free' : price ? 'price' : 'freePremium';
   const [won, setWon] = useState(false);
 
   return (
@@ -71,23 +73,15 @@ export default function Home() {
       </section>
 
       <section className="sec paper">
-        {paymentsOpen ? (
-          <div className="wrap">
-            <h2>{t('freePremium.title')}</h2>
-            <p className="lead gap">{t('freePremium.body')}</p>
+        <Price paymentsOpen={paymentsOpen} price={price}>
+          <h2 className="h-mid">{t(`${offer}.title`)}</h2>
+          <p className="lead gap">{t(`${offer}.${paymentsOpen ? 'body' : 'lead'}`)}</p>
+          {paymentsOpen && (
             <Link className="btn" to="/register">
               {t('freePremium.cta')}
             </Link>
-          </div>
-        ) : (
-          <div className="wrap zeroeuro">
-            <p className="n">0&nbsp;€</p>
-            <div>
-              <h2 className="h-mid">{t('home.free.title')}</h2>
-              <p className="lead gap">{t('home.free.lead')}</p>
-            </div>
-          </div>
-        )}
+          )}
+        </Price>
       </section>
     </div>
   );

@@ -57,6 +57,7 @@ the interface is French and reads left to right (since 2026-11-22), and no real 
 | The student's hub (home, map, islands, chapter, lesson door, and the pages behind « Je m'entraîne » and « Moi », as game screens; the game bar; the games' frame) | [`architecture/STUDENT_HUB.md`](./architecture/STUDENT_HUB.md) | written here, 2026-12-09 |
 | Teachers, classes, plans, seats, activation | [`architecture/TEACHER_CLASSROOM_ARCHITECTURE.md`](./architecture/TEACHER_CLASSROOM_ARCHITECTURE.md) (history: [`reports/TEACHER_PEDAGOGICAL_MONITORING_PLAN_2026-09-24.md`](./reports/TEACHER_PEDAGOGICAL_MONITORING_PLAN_2026-09-24.md)) | imported, corrected — not yet French (the commercial model is Algerian, plan 1F) |
 | Parents (the private link, study time) | [`architecture/PARENT_SPACE.md`](./architecture/PARENT_SPACE.md) | imported, corrected — French |
+| Where the students' time goes (admin « Usage ») | [`architecture/USAGE_TRACKING.md`](./architecture/USAGE_TRACKING.md) | current (2026-12-16) |
 | The school space | [`architecture/SCHOOL_ADMIN_SPACE.md`](./architecture/SCHOOL_ADMIN_SPACE.md) | imported, corrected — French interface; the school data model is still Algerian (not yet French) |
 | The visitor site: the public pages, their HTML, the sitemap, the 404 | [`architecture/VISITOR_SITE.md`](./architecture/VISITOR_SITE.md) | current (2026-12-16) |
 | The free content: brevet blanc, Thalès, exercises, formulas, planning | [`architecture/FREE_CONTENT.md`](./architecture/FREE_CONTENT.md) | current (2026-12-16) |

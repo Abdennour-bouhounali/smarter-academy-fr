@@ -13,7 +13,7 @@ const WEB = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const GLOBS = ['src/**', 'public/**', 'e2e/**', 'scripts/**', 'index.html', '*.js'];
 
 // THE ONE EXEMPTION — the books store. It is off (`config/features.js › books`) until the French books exist; its
-// folder, the admin's books pages and the five `nav.books*` labels of `admin.json` keep their Arabic until then. When
+// folder, the admin's books pages and the four `nav.books*` labels of `admin.json` keep their Arabic until then. When
 // the books are written in French, this exemption leaves.
 const EXEMPT_FILES = [/^src\/features\/books\//, /^src\/pages\/admin\/books\//];
 const EXEMPT_KEYS = { 'src/i18n/locales/fr/admin.json': /^nav\.books\w*$/ };
@@ -82,7 +82,7 @@ describe('no Arabic in the web', () => {
     expect(files.some((file) => file.startsWith('src/pages/admin/books/'))).toBe(false);
     const admin = flatten(JSON.parse(readFileSync(path.join(WEB, 'src/i18n/locales/fr/admin.json'), 'utf8')));
     const exempted = admin.filter(([key]) => EXEMPT_KEYS['src/i18n/locales/fr/admin.json'].test(key)).map(([k]) => k);
-    expect(exempted.sort()).toEqual(['nav.books', 'nav.booksCatalog', 'nav.booksManagers', 'nav.booksMessages', 'nav.booksOrders']);
+    expect(exempted.sort()).toEqual(['nav.booksCatalog', 'nav.booksManagers', 'nav.booksMessages', 'nav.booksOrders']);
   });
 
   it('catches an Arabic character, and lets French through', () => {

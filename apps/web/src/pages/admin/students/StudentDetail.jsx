@@ -9,6 +9,7 @@ import StatusBadge from '../../../components/admin/ui/StatusBadge';
 import DataTable from '../../../components/admin/ui/DataTable';
 import { LoadingState, ErrorState, EmptyState, MetricUnavailable } from '../../../components/admin/ui/states';
 import { ConfirmDialog } from '../../../components/admin/ui/Modal';
+import StudentUsage from '../usage/StudentUsage';
 import CommercialPanel from '../../../components/admin/commercial/CommercialPanel';
 import FeatureUsagePanel from '../../../components/admin/commercial/FeatureUsagePanel';
 import DeleteUserSection from '../../../components/admin/DeleteUserSection';
@@ -140,6 +141,8 @@ export default function AdminStudentDetail() {
               )}
             </div>
           </section>
+
+          <StudentUsage id={id} />
 
           <section className="grid gap-5 lg:grid-cols-2">
             <div className="rounded-xl border border-slate-200 bg-white p-4">

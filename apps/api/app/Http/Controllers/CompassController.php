@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Domain\Access\Features\FeatureAccessService;
+use App\Domain\Access\Features\FeatureRegistry;
 use App\Domain\Compass\CompassError;
 use App\Domain\Compass\CompassService;
 use App\Models\CompassProfile;
@@ -26,7 +28,7 @@ use Illuminate\Http\Request;
  */
 class CompassController extends Controller
 {
-    public function __construct(private CompassService $compass) {}
+    public function __construct(private CompassService $compass, private FeatureAccessService $access) {}
 
     public function show(Request $request): JsonResponse
     {
@@ -67,8 +69,10 @@ class CompassController extends Controller
         return response()->json(['success' => true, ...$this->compass->detail($request->user())]);
     }
 
+    /** Une jauge COMMENCÉE se finit toujours : seul le départ demande l'accès (Administration › Accès). */
     public function start(Request $request): JsonResponse
     {
+        $this->access->ensure($request->user(), FeatureRegistry::COMPASS);
         $data = $request->validate([
             'targets' => 'required|array|min:1|max:'.(int) config('compass.max_targets'),
             'targets.*' => 'string|max:32',

@@ -111,100 +111,40 @@ If environment/bootstrap configuration is used, document it clearly and avoid co
 
 # 4. Admin navigation
 
-The Admin Panel should use a dedicated sidebar:
+> **Rebuilt 2026-12-16** (owner: the single sidebar of some thirty links was « a mess »; he wants to switch from one
+> subject to another easily). Not seen by him yet.
 
-```text
-ADMIN
+One list, `apps/web/src/data/adminNavigation.js › adminSpaces`, makes three ways to move:
 
-Dashboard
+1. **The rail** (`AdminSidebar.jsx`): one icon per SPACE, with a badge when something waits (`GET /admin/signals`).
+   A space reopens on the last page visited in it.
+2. **The tabs** (`AdminTopBar`): the pages of the open space.
+3. **« Aller à… »** (`AdminPalette.jsx`, Ctrl + K): any page in a few letters, or a student by name.
 
-Analytics
-  Platform
-  Learning
-  Content
-  Students
+| Space | Pages |
+|---|---|
+| Accueil | the dashboard (§5) |
+| Usage | overview, lessons, games and activities, rhythm, looks (`USAGE_TRACKING.md`), learning, accounts |
+| Contenu | lessons, exercises, success per lesson, learning points, reports; the daily challenge when it is on |
+| Personnes | students, teachers, classes, schools, messages received |
+| Offres | plans, requests, subscriptions, access and price (free / paid / closed per lesson, game, tool, puzzle, space; `ACCESS_AND_LIMITS.md`), activation codes, batches, association codes |
+| Livres | orders, catalogue, messages, managers — shown only while the feature `books` is on |
+| Technique | registry coherence, activity log |
+| Réglages | the platform's switches and notifications (`/admin/reglages`), his account, security |
 
-Content
-  Programmes
-  Lessons
-  Modules
-  Exercises
-  Learning Points
-  Diagnostics
-
-Reports
-  All
-  New
-  In Review
-  Resolved
-  Dismissed
-
-Students
-  All
-  Active
-  Suspended
-  Disabled
-
-Subscriptions
-  Active
-  Expired
-  Payments
-
-Account
-  Profile
-  Security
-
-System
-  Activity Log
-```
-
-The exact visual style should reuse the platform's existing design system without making the admin UI look like a student lesson.
+A new page is one line of that list. A detail page belongs to the space of its list (`locateAdmin`). A `book_manager`
+sees only « Livres » and his account; the real door is the server's.
 
 ---
 
 # 5. Dashboard
 
-The Dashboard answers:
+« What is happening right now, and what waits for me? », in this order (`pages/admin/Dashboard.jsx`):
 
-> What is happening on the platform right now?
-
-## KPI cards
-
-Display:
-
-- Total students
-- Active students
-- Students active today
-- New registrations
-- Published lessons
-- Hidden lessons
-- Total modules
-- Total exercises
-- Exercise attempts
-- Pending reports
-- Active subscriptions
-- Expired subscriptions
-
-## Alerts
-
-Surface important anomalies:
-
-- High-priority reports
-- Modules with unusually many reports
-- Exercises with unusually low success rate
-- Large completion drop-offs
-- Technical error spikes
-- Students/usage anomalies when meaningful
-
-## Recent activity
-
-Show:
-
-- Recent reports
-- Recent registrations
-- Recent content changes
-- Recent subscription changes
-- Recent admin actions
+1. **À traiter** — what waits for a decision (reports, subscription requests, alerts), or « Rien n'attend de décision ».
+2. **Les 7 derniers jours** — active students, time, time per student and day, sessions, against the 7 days before.
+3. **État de la plateforme** — registrations, payments, managed accounts: open or closed; changed in « Réglages ».
+4. **En chiffres**, then the latest reports and registrations (five each).
 
 ---
 
@@ -968,6 +908,8 @@ Full versioning UI can be introduced progressively, but the data model must not 
 
 # 28. Event/analytics architecture
 
+> What is recorded of the students' time, and how: `USAGE_TRACKING.md` (counters per day and place, no log of events).
+
 Where the existing backend already records progress/attempts, reuse it.
 
 For missing events, establish a consistent event model.
@@ -1160,9 +1102,8 @@ space rather than rebuilding it:
 | Teacher | `#0F766E → #3B82F6` (teal → blue) |
 | Admin | `#8B5CF6 → #3B82F6` (violet → blue) — `ADMIN_GRADIENT` |
 
-The sidebar used to be `bg-slate-900`. It is now the student sidebar: white,
-`border-e border-slate-200`, gradient active pill, identity block in the
-footer. A dark admin theme is a regression the contract test rejects.
+The sidebar used to be `bg-slate-900`. It is now a white rail of spaces (§4),
+`border-e border-slate-200`, gradient active pill, the account in the footer. A dark admin theme is a regression the contract test rejects.
 
 **3 · Direction by construction.** The page is `<html lang="fr">`, left to right (`FRENCH_LANGUAGE_CONTRACT.md`).
 Admin code still uses **logical** properties only — `ms-`/`me-`, `ps-`/`pe-`, `start-`/`end-`,
@@ -1465,12 +1406,13 @@ encore référencés.
 **gestes d'apprentissage déjà enregistrés** : connexion, écriture de
 progression, soumission de preuve, réponse à une question d'exercice.
 
-Ce n'est **pas** « il a ouvert une page » : rien n'enregistre les vues, et
-construire un pipeline d'événements pour une seule colonne serait
-disproportionné. DAU/WAU/MAU mesurent donc l'**engagement réel**, pas la
+Ce n'est **pas** « il a ouvert une page » : rien n'enregistre les vues. DAU/WAU/MAU mesurent donc l'**engagement réel**, pas la
 fréquentation — une mesure plus stricte, et volontairement.
 
 Écriture amortie à une par tranche de 5 minutes.
+
+L'espace « Usage » a SA définition (`USAGE_TRACKING.md`) : un élève actif y a au moins une seconde active ce jour-là.
+Les deux comptes peuvent donc différer pour une même période.
 
 ## A5. Honnêteté des statistiques
 
@@ -1483,7 +1425,8 @@ Trois formes de réponse, jamais confondues :
   répond à « combien de modules ont été terminés par les élèves actifs sur
   cette période » et NON à « combien ont été terminés pendant cette période ».
 - `{available: false, reason: 'no_tracking'}` — rien ne le mesure. Vues,
-  sessions, temps passé, abandon, questions passées.
+  abandon, questions passées. Les séances et le temps passé sont mesurés depuis le 2026-12-16 ; avant leur premier
+  battement, ils répondent de même.
 
 Un zéro se lit « ça ne marche pas » ; ces trois formes disent la vérité.
 
@@ -1572,7 +1515,7 @@ créerait un risque d'élève enfermé dehors parce qu'une migration a oublié d
 lui fabriquer son droit.
 
 > **Les fonctionnalités (outils de l'atelier, Mon cahier, travaux) ont leur
-> propre réglage par palier** — écran « Accès et limites »
+> propre réglage par palier** — écran « Accès et prix »
 > (`/admin/offres/acces`), table `feature_access_policies`, journal
 > `access_policy.updated`. Le palier de l'UTILISATEUR y est celui
 > d'`EntitlementService` décrit ici. Contrat : [`ACCESS_AND_LIMITS.md`](./ACCESS_AND_LIMITS.md).
@@ -1926,7 +1869,7 @@ commerciales enseignant/élève ne vivent qu'en base. Le web lit `/billing/statu
 | Offres › Demandes | `/admin/offres/demandes` | la file `subscription_requests` avec sièges demandés et total calculé par le serveur ; « Activer » ouvre la fiche du compte, « Refuser » exige un motif |
 | Offres › Abonnements | `/admin/offres/abonnements` | offre, version, source (`acquisition_source`), accordé par ; Suspendre / Reprendre / Annuler / Prolonger / Changer d'offre |
 | Offres › Défi du jour | `/admin/offres/defi-quotidien` | (link hidden while `features.dailyChallenge` is off) the daily challenge's scale and defaults (closed key list, validated server-side, journaled `daily_challenge.config_updated`; every challenge freezes its configuration). Contract: `DAILY_CHALLENGE.md` §12 |
-| Offres › Accès et limites | `/admin/offres/acces` | par niveau d'accès (« Gratuit » / « Accès complet ») : chaque outil de l'atelier (activé, gratuit, premium), le cahier et les travaux (accès, limite ou « Illimité », période mois / à vie), confirmation de tout geste restrictif, consommation du mois par palier et par instrument ; la fiche élève / enseignant montre utilisé / limite / restant (`FeatureUsagePanel`). Contrat : `ACCESS_AND_LIMITS.md` |
+| Offres › Accès et prix | `/admin/offres/acces?onglet=` | Leçons (par chapitre, et leurs exercices), Jeux, Atelier, Énigmes, Autres espaces : « Gratuit » / « Payant » / « Fermé » par ligne ou par liste ; Limites (le cahier et les travaux, consommation du mois) ; Prix de l'accès complet. La fiche élève / enseignant montre utilisé / limite / restant (`FeatureUsagePanel`). Contrat : `ACCESS_AND_LIMITS.md` |
 | Accès › Codes | `/admin/codes-activation` | le formulaire de lot gagne « Offre » (obligatoire pour une offre enseignant, facultatif pour un lot élève) et « Élèves par code » pour une offre par sièges ; les listes montrent l'offre et la capacité |
 
 Le tableau de bord compte enseignants, classes et demandes en attente ; une
@@ -2104,8 +2047,8 @@ the possibility to create the account for a student as an admin ».
 
 ### L'interrupteur « Inscriptions »
 
-- **Où** : la carte « Inscriptions » en tête du tableau de bord (`components/admin/RegistrationCard.jsx`, montée par
-  `pages/admin/Dashboard.jsx` hors des données du tableau, pour rester utilisable quand elles ne chargent pas). Deux
+- **Où** : la carte « Inscriptions » de « Réglages › Plateforme » (`components/admin/RegistrationCard.jsx`, montée par
+  `pages/admin/settings/PlatformSettings.jsx` ; le tableau de bord n'en montre que l'état). Deux
   interrupteurs : l'inscription publique (formulaire + Google) ; et, visible seulement quand elle est fermée,
   « Inscription par le lien de la classe » (l'élève invité par le lien de la classe de son enseignant). OUVRIR demande une confirmation.
 - **Où c'est gardé** : table `platform_settings`, ligne `registration` (`values.open`, `values.class_links`,
@@ -2147,7 +2090,7 @@ Décision du propriétaire : les comptes qu'un établissement (import d'une list
 nouveau mot de passe) crée POUR un élève restent fermés tant que les pages légales ne les couvrent pas ; il les ouvre
 et les ferme depuis le panneau.
 
-- **Où** : la carte « Comptes créés par un établissement ou un professeur » du tableau de bord
+- **Où** : la carte « Comptes créés par un établissement ou un professeur » de « Réglages › Plateforme »
   (`components/admin/ManagedAccountsCard.jsx`, sous « Inscriptions » et « Paiement en ligne »), le même geste que le
   paiement : l'interrupteur, puis UNE phrase qui dit ce que le changement fait, à confirmer ou annuler ; rien ne part
   avant. Elle dit aussi qui a changé l'interrupteur en dernier.

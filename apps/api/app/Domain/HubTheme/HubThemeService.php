@@ -99,6 +99,12 @@ class HubThemeService
             ];
         }
 
-        return ['days' => $days, 'themes' => $rows, 'students' => DB::table('hub_themes')->count()];
+        return [
+            'days' => $days,
+            'themes' => $rows,
+            'students' => DB::table('hub_themes')->count(),
+            // Sous ce nombre d'élèves par allure, l'écran ne désigne pas de préférée (USAGE_TRACKING.md §4).
+            'minStudents' => (int) config('usage.min_students_to_compare', 20),
+        ];
     }
 }

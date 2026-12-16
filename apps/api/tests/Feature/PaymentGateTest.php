@@ -122,7 +122,7 @@ class PaymentGateTest extends TestCase
     public function test_billing_status_follows_the_switch(): void
     {
         $this->payments(true);
-        $this->getJson('/api/v1/billing/status')->assertOk()->assertExactJson(['success' => true, 'open' => true]);
+        $this->getJson('/api/v1/billing/status')->assertOk()->assertExactJson(['success' => true, 'open' => true, 'price' => null]);
     }
 
     // ── Commencer un paiement : refusé ─────────────────────────────────

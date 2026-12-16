@@ -15,8 +15,8 @@
  *   - l'API directe refuse (403 premium_required) — l'interface n'est pas la porte ;
  *   - « Mon cahier » : compteur des nouvelles notes ;
  *   - mobile 390 px : pas de défilement horizontal ;
- *   - admin : la page liste chaque instrument, une bascule s'enregistre, se
- *     voit côté élève, puis est remise en place.
+ *   - admin : « Accès et prix » (leçons, jeux, atelier, limites), un changement
+ *     s'enregistre, se voit côté élève, puis est remis en place. Paiements OUVERTS.
  */
 import { chromium } from 'playwright';
 import { mkdirSync } from 'node:fs';
@@ -109,26 +109,30 @@ await mobile.screenshot({ path: `${OUT}/05-locked-mobile.png`, fullPage: true })
 
 // ── Administration ─────────────────────────────────────────────────────────
 if (ADMIN_TOKEN) {
-  const admin = await pageAs(ADMIN_TOKEN, { viewport: { width: 1360, height: 900 } });
-  await admin.goto(`${BASE}/admin/offres/acces`, { waitUntil: 'networkidle' });
-  await admin.waitForSelector('[data-access-tools] [data-access-row]', { timeout: 20000 }).catch(() => null);
-  const rows = await admin.locator('[data-access-tools] [data-access-row]').count();
-  record('admin : une ligne par instrument', rows === 14, `${rows} lignes`);
+  const admin = await pageAs(ADMIN_TOKEN, { viewport: { width: 1366, height: 768 } });
+  const open = async (slug, selector) => {
+    await admin.goto(`${BASE}/admin/offres/acces?onglet=${slug}`, { waitUntil: 'networkidle' });
+    await admin.waitForSelector(selector, { timeout: 20000 }).catch(() => null);
+  };
+  await open('lecons', '[data-access-lesson]');
+  record('admin : les leçons par chapitre', await admin.locator('[data-access-lesson]').count() > 0);
+  await admin.screenshot({ path: `${OUT}/06-admin.png` });
+  await open('jeux', '[data-access-row^="game."]');
+  record('admin : une ligne par jeu', await admin.locator('[data-access-row^="game."]').count() === 6);
+  await open('limites', '[data-access-row="notebook"]');
   record('admin : cahier et travaux', await admin.locator('[data-access-row="notebook"]').count() === 1
     && await admin.locator('[data-access-row="math_lab.documents"]').count() === 1);
-  await admin.screenshot({ path: `${OUT}/06-admin.png`, fullPage: true });
 
-  // Ouvrir « logic » au gratuit (geste non restrictif : pas de confirmation).
-  const row = admin.locator('[data-access-row="math_lab.tool.logic"]');
-  await row.locator('input[role="switch"]').nth(1).check();
-  await row.locator('button').first().click();
+  // Ouvrir « logic » au gratuit : rien n'est retiré, pas de confirmation.
+  await open('atelier', '[data-access-row="math_lab.tool.logic"]');
+  const mode = (name) => admin.locator(`[data-access-row="math_lab.tool.logic"] [data-mode="${name}"]`);
+  await mode('free').click();
   await admin.waitForTimeout(800);
   const after = await api(TOKEN, 'GET', '/me/feature-access');
   record('admin → élève : l’outil s’ouvre sans déploiement', after.data.features?.['math_lab.tool.logic']?.allowed === true);
 
-  // La remise en place est RESTRICTIVE : la confirmation doit apparaître.
-  await row.locator('input[role="switch"]').nth(1).uncheck();
-  await row.locator('button').first().click();
+  // Le rendre payant de nouveau retire quelque chose : la confirmation doit apparaître.
+  await mode('paid').click();
   const dialog = admin.getByRole('dialog');
   await dialog.waitFor({ timeout: 5000 }).catch(() => null);
   record('admin : confirmation d’un geste restrictif', await dialog.count() === 1);

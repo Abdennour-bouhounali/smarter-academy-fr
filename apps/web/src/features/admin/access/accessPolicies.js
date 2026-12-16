@@ -77,3 +77,57 @@ export function isRestrictive(feature, draft) {
 export function isDirty(feature, draft) {
   return JSON.stringify(toDraft(feature)) !== JSON.stringify(draft);
 }
+
+// ── Gratuit, payant, fermé ────────────────────────────────────────────────
+
+/** Les trois états d'un contenu ; une leçon n'a que les deux premiers (la retirer, c'est la dépublier). */
+export const MODES = Object.freeze(['free', 'paid', 'closed']);
+export const LESSON_MODES = Object.freeze(['free', 'paid']);
+
+/** L'état commun d'une liste, ou null quand elle est mélangée (ou vide). */
+export function sharedMode(modes) {
+  return modes.length > 0 && modes.every((mode) => mode === modes[0]) ? modes[0] : null;
+}
+
+/**
+ * Faut-il confirmer ce passage ? « Fermé » toujours : il ferme même à qui a payé. « Payant » seulement quand il retire
+ * quelque chose maintenant : paiements ouverts, et au moins un contenu gratuit dans la liste.
+ *
+ * @returns {'closed'|'paid'|null}
+ */
+export function confirmFor(modes, next, paymentsOpen) {
+  if (next === 'closed') return modes.some((mode) => mode !== 'closed') ? 'closed' : null;
+  return next === 'paid' && paymentsOpen && modes.includes('free') ? 'paid' : null;
+}
+
+export const modeOfTier = (tier) => (tier === 'premium' ? 'paid' : 'free');
+export const tierOfMode = (mode) => (mode === 'paid' ? 'premium' : 'free');
+
+/** Ce que portent les exercices d'une leçon : 'inherit' | 'free' | 'premium', 'mixed', ou null sans banque. */
+export function exercisesState({ inherit, free, premium }) {
+  const total = inherit + free + premium;
+  if (total === 0) return null;
+  if (inherit === total) return 'inherit';
+  if (free === total) return 'free';
+  return premium === total ? 'premium' : 'mixed';
+}
+
+/** « 4,90 » tapé par l'administration → 490 centimes, ou null (illisible, ou hors de 1 à 1 000 euros). */
+export function centsOf(typed) {
+  const raw = String(typed).replace(/\s|€/g, '').replace(',', '.');
+  if (!/^\d+(\.\d{1,2})?$/.test(raw)) return null;
+  const cents = Math.round(Number(raw) * 100);
+  return cents >= 100 && cents <= 100_000 ? cents : null;
+}
+
+/** Les énigmes rangées comme l'élève les rencontre : les méthodes, l'échelle par niveau, le programme. */
+export function puzzleGroups(features) {
+  const rows = features.filter((f) => f.puzzle);
+  const of = (kind) => rows.filter((f) => f.puzzle.kind === kind);
+  const levels = [...new Set(of('ladder').map((f) => f.puzzle.level))].sort((a, b) => (a ?? 0) - (b ?? 0));
+  return [
+    { id: 'lesson', level: null, rows: of('lesson') },
+    ...levels.map((level) => ({ id: `level-${level}`, level, rows: of('ladder').filter((f) => f.puzzle.level === level) })),
+    { id: 'programme', level: null, rows: of('programme') },
+  ].filter((group) => group.rows.length > 0);
+}

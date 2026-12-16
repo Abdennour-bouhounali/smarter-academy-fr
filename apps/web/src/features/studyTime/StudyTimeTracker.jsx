@@ -1,7 +1,9 @@
 import { useContext, useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { AuthContext } from '../../context/AuthContext';
-import { createClock, drain, step, surfaceFor } from './studyClock';
+import { createClock, drain, putBack, step, surfaceFor } from './studyClock';
+import { livePart, onLivePart } from './livePart';
+import { deviceOf, placeFor, placeKey, placeOfKey } from './usagePlace';
 import { isDeadTokenError, registerStudyTimeFlusher, sendStudyTime } from '../../services/studyTimeService';
 
 const TICK_MS = 5_000;
@@ -23,13 +25,15 @@ function pageFocused() {
  * toutes les minutes et quand la page se cache (`keepalive` : le battement
  * survit à la fermeture de l'onglet). Un envoi raté est remis dans l'horloge.
  * Ce que l'élève voit dans « Ce que voit ton parent » est ce que ces battements ont écrit.
+ * Le même battement porte le LIEU (leçon et étape, jeu, énigme : USAGE_TRACKING.md) et le genre d'écran.
  */
 export default function StudyTimeTracker() {
   const { user, token } = useContext(AuthContext);
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   const enabled = user?.role === 'student' && user?.emailVerified !== false && !!token;
 
   const surface = useRef(surfaceFor(pathname));
+  const address = useRef({ pathname, search });
   const clock = useRef(null);
   const lastInputAt = useRef(Date.now());
   const advance = useRef(() => {});
@@ -38,7 +42,8 @@ export default function StudyTimeTracker() {
   useEffect(() => {
     advance.current();
     surface.current = surfaceFor(pathname);
-  }, [pathname]);
+    address.current = { pathname, search };
+  }, [pathname, search]);
 
   useEffect(() => {
     if (!enabled) return undefined;
@@ -53,30 +58,26 @@ export default function StudyTimeTracker() {
         focused: pageFocused(),
         lastInputAt: lastInputAt.current,
         surface: surface.current,
+        place: placeKey(placeFor(address.current.pathname, address.current.search, livePart())),
       });
     };
     advance.current = tick;
 
     const flush = () => {
       tick();
-      const { clock: rest, segments } = drain(clock.current);
+      const { clock: rest, segments, places } = drain(clock.current);
       clock.current = rest;
       if (segments.length === 0 || dead) return Promise.resolve();
-      return sendStudyTime(token, segments).catch((error) => {
+      const beat = {
+        segments,
+        places: places.map(({ key, active, visits }) => ({ ...placeOfKey(key), active, visits })),
+        device: deviceOf(window.innerWidth),
+      };
+      return sendStudyTime(token, beat).catch((error) => {
         // Jeton refusé : on n'insiste pas (la session sera nettoyée par `/me`).
         if (isDeadTokenError(error)) { dead = true; return; }
         // Remis dans l'horloge : le prochain battement les reportera.
-        const buckets = { ...clock.current.buckets };
-        for (const s of segments) {
-          const b = { active: 0, idle: 0, away: 0, leaves: 0, ...buckets[s.surface] };
-          buckets[s.surface] = {
-            active: b.active + s.active * 1000,
-            idle: b.idle + s.idle * 1000,
-            away: b.away + s.away * 1000,
-            leaves: b.leaves + s.leaves,
-          };
-        }
-        clock.current = { ...clock.current, buckets };
+        clock.current = putBack(clock.current, segments, places);
       });
     };
 
@@ -92,8 +93,11 @@ export default function StudyTimeTracker() {
     const tickTimer = window.setInterval(tick, TICK_MS);
     const flushTimer = window.setInterval(flush, FLUSH_MS);
     registerStudyTimeFlusher(flush);
+    // Le monde change d'étape : le temps écoulé appartient à celle qu'il quitte.
+    const offPart = onLivePart(tick);
 
     return () => {
+      offPart();
       registerStudyTimeFlusher(null);
       flush();
       advance.current = () => {};

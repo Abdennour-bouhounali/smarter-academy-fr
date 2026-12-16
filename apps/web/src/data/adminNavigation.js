@@ -1,161 +1,149 @@
-import {
-  LayoutDashboard, BarChart3, BookOpen, Flag, Users, KeyRound, Package,
-  UserCog, ScrollText, Library, ShoppingBag, MessageSquare, UserCheck, GraduationCap, School, Building2, BadgeCheck, Inbox, CreditCard, SlidersHorizontal, Flame,
-} from 'lucide-react';
+import { Activity, BookOpen, CreditCard, House, Library, Settings, Users, Wrench } from 'lucide-react';
 import { isFeatureOn } from '../config/features';
 
 /**
- * L'arborescence du panneau d'administration (spec §4).
+ * LES ESPACES DU PANNEAU D'ADMINISTRATION (docs/architecture/ADMIN_PANEL_ARCHITECTURE.md §4 ; propriétaire,
+ * 2026-12-16 : la barre unique de trente liens était « a mess », il veut passer d'un sujet à un autre d'un geste).
  *
- * Des DONNÉES, pas du balisage — même choix que data/studentNavigation.js et
- * data/teacherNavigation.js : la barre latérale, le fil d'Ariane et les titres
- * de page se dérivent tous d'ici, donc renommer une section se fait à un seul
- * endroit.
+ * Un ESPACE = un sujet (l'usage, le contenu, les personnes, l'argent, les livres, la technique, les réglages). La barre
+ * ne montre que les espaces ; les pages d'un espace sont ses onglets, en haut ; Ctrl + K va à n'importe quelle page. Les
+ * trois se dérivent d'ici : des DONNÉES, pas du balisage — ajouter une page = une ligne.
  *
- * `labelKey` → catalogue `admin` (src/i18n/locales/fr/admin.json, renommé
- * `locales/fr/` à la fin de la traduction), et non un libellé en dur : le panneau parle la langue du produit,
- * comme l'espace élève et l'espace enseignant. Une entrée de navigation ne
- * porte donc plus de texte — seulement la clé qui le désigne.
- *
- * `end: true` sur un chemin qui est le préfixe d'un autre, sinon NavLink
- * l'allume en même temps que ses enfants.
- *
- * `roles` (section ou lien) : qui la voit. Absent = l'administrateur seul.
- * Le gestionnaire de la librairie (`book_manager`, BOOKS_STORE.md §6ter) ne voit
- * que « Livres » et son compte — la vraie porte reste serveur (`can:books`).
+ * `labelKey` → catalogue `admin` (i18n/locales/fr/admin.json), jamais un texte. `end: true` sur un chemin qui est le
+ * préfixe d'un autre. `signal` : la clé du compte « à traiter » que sert `/admin/signals` (une pastille).
+ * `feature` : montré seulement quand elle est allumée (config/features.js).
+ * `roles` : qui voit. Absent = l'administrateur seul. Le gestionnaire de la librairie (`book_manager`, BOOKS_STORE.md
+ * §6ter) ne voit que « Livres » et son compte — la vraie porte reste serveur (`can:books`).
  */
 const BOOKS_ROLES = ['admin', 'book_manager'];
 
-export const adminNavSections = [
+export const adminSpaces = [
   {
-    labelKey: null,
-    links: [{ labelKey: 'nav.dashboard', path: '/admin', icon: LayoutDashboard, end: true }],
+    id: 'home',
+    labelKey: 'spaces.home',
+    icon: House,
+    links: [{ labelKey: 'nav.dashboard', path: '/admin', end: true }],
   },
   {
-    labelKey: 'nav.analytics',
-    icon: BarChart3,
+    // Où va le temps des élèves (USAGE_TRACKING.md), puis ce qu'ils apprennent.
+    id: 'usage',
+    labelKey: 'spaces.usage',
+    icon: Activity,
     links: [
-      { labelKey: 'nav.analyticsPlatform', path: '/admin/analytics/plateforme', icon: BarChart3 },
-      { labelKey: 'nav.analyticsLearning', path: '/admin/analytics/apprentissage', icon: BarChart3 },
-      { labelKey: 'nav.analyticsContent', path: '/admin/analytics/contenu', icon: BarChart3 },
-      { labelKey: 'nav.analyticsPoints', path: '/admin/analytics/points', icon: BarChart3 },
+      { labelKey: 'nav.usageOverview', path: '/admin/usage', end: true },
+      { labelKey: 'nav.usageLessons', path: '/admin/usage/lecons' },
+      { labelKey: 'nav.usageActivities', path: '/admin/usage/activites' },
+      { labelKey: 'nav.usageRhythm', path: '/admin/usage/rythme' },
+      { labelKey: 'nav.usageThemes', path: '/admin/usage/allures' },
+      { labelKey: 'nav.analyticsLearning', path: '/admin/analytics/apprentissage' },
+      { labelKey: 'nav.analyticsPlatform', path: '/admin/analytics/plateforme' },
     ],
   },
   {
-    labelKey: 'nav.content',
+    id: 'content',
+    labelKey: 'spaces.content',
     icon: BookOpen,
+    signal: 'content',
     links: [
-      { labelKey: 'nav.lessons', path: '/admin/contenu/lecons', icon: BookOpen },
-      { labelKey: 'nav.exercises', path: '/admin/contenu/exercices', icon: BookOpen },
+      { labelKey: 'nav.lessons', path: '/admin/contenu/lecons' },
+      { labelKey: 'nav.exercises', path: '/admin/contenu/exercices' },
+      { labelKey: 'nav.analyticsContent', path: '/admin/analytics/contenu' },
+      { labelKey: 'nav.analyticsPoints', path: '/admin/analytics/points' },
+      { labelKey: 'nav.reports', path: '/admin/signalements', signal: 'content' },
+      { labelKey: 'nav.dailyChallenge', path: '/admin/offres/defi-quotidien', feature: 'dailyChallenge' },
     ],
   },
   {
-    labelKey: 'nav.reports',
-    icon: Flag,
-    links: [
-      { labelKey: 'nav.reportsAll', path: '/admin/signalements', icon: Flag, end: true },
-      { labelKey: 'nav.reportsNew', path: '/admin/signalements?status=new', icon: Flag, matchQuery: 'status=new' },
-      { labelKey: 'nav.reportsInReview', path: '/admin/signalements?status=in_review', icon: Flag, matchQuery: 'status=in_review' },
-      { labelKey: 'nav.reportsResolved', path: '/admin/signalements?status=resolved', icon: Flag, matchQuery: 'status=resolved' },
-    ],
-  },
-  {
-    labelKey: 'nav.students',
+    // Les élèves, les professeurs et leurs classes, les établissements (SCHOOL_ADMIN_SPACE.md §5), et qui nous écrit.
+    id: 'people',
+    labelKey: 'spaces.people',
     icon: Users,
     links: [
-      { labelKey: 'nav.studentsAll', path: '/admin/eleves', icon: Users, end: true },
-      { labelKey: 'nav.studentsActive', path: '/admin/eleves?status=active', icon: Users, matchQuery: 'status=active' },
-      { labelKey: 'nav.studentsSuspended', path: '/admin/eleves?status=suspended', icon: Users, matchQuery: 'status=suspended' },
-      { labelKey: 'nav.studentsDisabled', path: '/admin/eleves?status=disabled', icon: Users, matchQuery: 'status=disabled' },
+      { labelKey: 'nav.students', path: '/admin/eleves' },
+      { labelKey: 'nav.teachers', path: '/admin/enseignants' },
+      { labelKey: 'nav.classrooms', path: '/admin/classes' },
+      { labelKey: 'nav.schools', path: '/admin/etablissements' },
+      { labelKey: 'nav.contactMessages', path: '/admin/systeme/messages' },
     ],
   },
   {
-    // Les ENSEIGNANTS et leurs CLASSES. La fiche d'un enseignant est la
-    // surface de contrôle commerciale : offre, activation, demandes,
-    // abonnements, dérogations.
-    labelKey: 'nav.teachers',
-    icon: GraduationCap,
+    // Le modèle commercial : formules, demandes, abonnements, limites, et l'accès par code.
+    id: 'commerce',
+    labelKey: 'spaces.commerce',
+    icon: CreditCard,
+    signal: 'commerce',
     links: [
-      { labelKey: 'nav.teachersAll', path: '/admin/enseignants', icon: GraduationCap, end: true },
-      { labelKey: 'nav.teachersPendingRequests', path: '/admin/enseignants?requests=pending', icon: GraduationCap, matchQuery: 'requests=pending' },
-      { labelKey: 'nav.classrooms', path: '/admin/classes', icon: School },
-      // « Espace établissement » : les établissements et leur directeur (SCHOOL_ADMIN_SPACE.md §5).
-      { labelKey: 'nav.schools', path: '/admin/etablissements', icon: Building2 },
+      { labelKey: 'nav.plansAll', path: '/admin/offres', end: true },
+      { labelKey: 'nav.plansRequests', path: '/admin/offres/demandes', signal: 'commerce' },
+      { labelKey: 'nav.plansSubscriptions', path: '/admin/offres/abonnements' },
+      { labelKey: 'nav.accessLimits', path: '/admin/offres/acces' },
+      { labelKey: 'nav.activationCodes', path: '/admin/codes-activation', end: true },
+      { labelKey: 'nav.activationBatches', path: '/admin/codes-activation/lots' },
+      { labelKey: 'nav.associationCodes', path: '/admin/codes-association' },
     ],
   },
   {
-    // Le MODÈLE COMMERCIAL, configuré ici sans déploiement : offres,
-    // versions, limites, fonctionnalités, prix informatifs. AUCUN paiement
-    // en ligne — l'activation est manuelle (fiche du compte) ou par code.
-    labelKey: 'nav.plans',
-    icon: BadgeCheck,
-    links: [
-      { labelKey: 'nav.plansAll', path: '/admin/offres', icon: BadgeCheck, end: true },
-      { labelKey: 'nav.plansRequests', path: '/admin/offres/demandes', icon: Inbox },
-      { labelKey: 'nav.plansSubscriptions', path: '/admin/offres/abonnements', icon: CreditCard },
-      // « Accès et limites » : outils de l'atelier, cahier et travaux, par palier.
-      { labelKey: 'nav.accessLimits', path: '/admin/offres/acces', icon: SlidersHorizontal },
-      // « Défi du jour » : barème et défauts (DAILY_CHALLENGE.md).
-      { labelKey: 'nav.dailyChallenge', path: '/admin/offres/defi-quotidien', icon: Flame, feature: 'dailyChallenge' },
-    ],
-  },
-  {
-    // L'ACCÈS PAR CODE : des codes d'activation, liés ou non à une formule.
-    labelKey: 'nav.access',
-    icon: KeyRound,
-    links: [
-      { labelKey: 'nav.activationCodes', path: '/admin/codes-activation', icon: KeyRound, end: true },
-      { labelKey: 'nav.activationBatches', path: '/admin/codes-activation/lots', icon: Package },
-      { labelKey: 'nav.associationCodes', path: '/admin/codes-association', icon: Users },
-    ],
-  },
-  {
-    // La LIBRAIRIE : livres papier vendus sans paiement en ligne — commandes,
-    // livraison, encaissements, messages. docs/architecture/BOOKS_STORE.md.
-    labelKey: 'nav.books',
+    // La librairie : livres papier vendus sans paiement en ligne (BOOKS_STORE.md).
+    id: 'books',
+    labelKey: 'spaces.books',
     icon: Library,
     roles: BOOKS_ROLES,
     feature: 'books',
     links: [
-      { labelKey: 'nav.booksOrders', path: '/admin/livres/commandes', icon: ShoppingBag, roles: BOOKS_ROLES },
-      { labelKey: 'nav.booksCatalog', path: '/admin/livres', icon: Library, end: true, roles: BOOKS_ROLES },
-      { labelKey: 'nav.booksMessages', path: '/admin/livres/messages', icon: MessageSquare, roles: BOOKS_ROLES },
+      { labelKey: 'nav.booksOrders', path: '/admin/livres/commandes', roles: BOOKS_ROLES },
+      { labelKey: 'nav.booksCatalog', path: '/admin/livres', end: true, roles: BOOKS_ROLES },
+      { labelKey: 'nav.booksMessages', path: '/admin/livres/messages', roles: BOOKS_ROLES },
       // « Gestionnaires de la librairie » : l'administrateur seul les crée.
-      { labelKey: 'nav.booksManagers', path: '/admin/livres/gestionnaires', icon: UserCheck },
+      { labelKey: 'nav.booksManagers', path: '/admin/livres/gestionnaires' },
     ],
   },
   {
-    labelKey: 'nav.account',
-    icon: UserCog,
+    id: 'technical',
+    labelKey: 'spaces.technical',
+    icon: Wrench,
+    links: [
+      { labelKey: 'nav.registryHealth', path: '/admin/systeme/coherence' },
+      { labelKey: 'nav.activityLog', path: '/admin/systeme/journal' },
+    ],
+  },
+  {
+    // Les interrupteurs de la plateforme, les notifications, et son propre compte.
+    id: 'settings',
+    labelKey: 'spaces.settings',
+    icon: Settings,
     roles: BOOKS_ROLES,
     links: [
-      { labelKey: 'nav.accountProfile', path: '/admin/compte', icon: UserCog, end: true, roles: BOOKS_ROLES },
-      { labelKey: 'nav.accountSecurity', path: '/admin/compte/securite', icon: UserCog, roles: BOOKS_ROLES },
-    ],
-  },
-  {
-    labelKey: 'nav.system',
-    icon: ScrollText,
-    links: [
-      { labelKey: 'nav.activityLog', path: '/admin/systeme/journal', icon: ScrollText },
-      { labelKey: 'nav.registryHealth', path: '/admin/systeme/coherence', icon: ScrollText },
-      { labelKey: 'nav.contactMessages', path: '/admin/systeme/messages', icon: ScrollText },
+      { labelKey: 'nav.platformSettings', path: '/admin/reglages' },
+      { labelKey: 'nav.accountProfile', path: '/admin/compte', end: true, roles: BOOKS_ROLES },
+      { labelKey: 'nav.accountSecurity', path: '/admin/compte/securite', roles: BOOKS_ROLES },
     ],
   },
 ];
 
-/** Tous les liens à plat — utile pour dériver un titre de page depuis l'URL. */
-export const adminNavLinks = adminNavSections.flatMap((section) => section.links);
+/** Tous les liens à plat. */
+export const adminNavLinks = adminSpaces.flatMap((space) => space.links);
 
-// `feature`: shown only while that feature is on (config/features.js). The admin's commercial pages (plans,
-// subscriptions, codes) have none: he sees them whether payments are open or closed.
 const visibleTo = (item, role) => (item.roles ?? ['admin']).includes(role) && (!item.feature || isFeatureOn(item.feature));
 
-/** Les sections que voit un rôle : l'administrateur tout, le gestionnaire de la librairie « Livres » et son compte. */
-export function adminNavSectionsFor(role) {
-  return adminNavSections
-    .filter((section) => visibleTo(section, role))
-    .map((section) => ({ ...section, links: section.links.filter((link) => visibleTo(link, role)) }))
-    .filter((section) => section.links.length > 0);
+/** Les espaces que voit un rôle : l'administrateur tout, le gestionnaire de la librairie « Livres » et son compte. */
+export function adminSpacesFor(role) {
+  return adminSpaces
+    .filter((space) => visibleTo(space, role))
+    .map((space) => ({ ...space, links: space.links.filter((link) => visibleTo(link, role)) }))
+    .filter((space) => space.links.length > 0);
 }
 
+/**
+ * Où l'on est : { space, link } — le lien dont le chemin couvre l'adresse de plus près. Une fiche (`/admin/eleves/12`)
+ * est dans l'espace de sa liste, même sous un lien `end` : une formule ouverte reste dans « Formules ».
+ */
+export function locateAdmin(spaces, pathname) {
+  let best = null;
+  for (const space of spaces) {
+    for (const link of space.links) {
+      const here = pathname === link.path || (link.path !== '/admin' && pathname.startsWith(`${link.path}/`));
+      if (here && (!best || link.path.length > best.link.path.length)) best = { space, link };
+    }
+  }
+  return best;
+}

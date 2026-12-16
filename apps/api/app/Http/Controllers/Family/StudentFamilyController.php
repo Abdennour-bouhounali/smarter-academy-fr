@@ -40,9 +40,14 @@ class StudentFamilyController extends Controller
             'segments.*.idle' => 'required|integer|min:0|max:3600',
             'segments.*.away' => 'required|integer|min:0|max:3600',
             'segments.*.leaves' => 'required|integer|min:0|max:100',
+            // Le détail par lieu (USAGE_TRACKING.md) : trié par UsageRecorder, jamais une raison de refuser le battement.
+            'places' => 'nullable|array|max:60',
+            'device' => 'nullable|string|max:12',
         ]);
 
-        return response()->json(['success' => true, ...$this->time->record($request->user(), $validated['segments'])]);
+        return response()->json(['success' => true, ...$this->time->record(
+            $request->user(), $validated['segments'], $validated['places'] ?? [], $validated['device'] ?? null,
+        )]);
     }
 
     public function index(Request $request): JsonResponse

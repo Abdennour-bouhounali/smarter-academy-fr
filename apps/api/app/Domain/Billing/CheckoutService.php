@@ -4,6 +4,7 @@ namespace App\Domain\Billing;
 
 use App\Domain\Access\AccessTier;
 use App\Domain\Access\EntitlementService;
+use App\Domain\Plans\AccessPriceService;
 use App\Models\Subscription;
 use App\Models\User;
 use DomainException;
@@ -37,6 +38,7 @@ class CheckoutService
         private PaymentProviderRegistry $providers,
         private EntitlementService $entitlements,
         private PaymentGate $gate,
+        private AccessPriceService $price,
     ) {}
 
     /**
@@ -63,6 +65,14 @@ class CheckoutService
         }
 
         $plan = $this->plans->find($planKey);
+
+        // Le prix affiché aux visiteurs est celui de l'administration ; le montant débité est celui du fournisseur.
+        // Tant qu'ils diffèrent, on ne vend pas : personne ne paie un autre prix que celui qu'il a lu.
+        if (! $this->price->matches($plan)) {
+            Log::error('Paiement refusé : le tarif du fournisseur n’est pas le prix affiché.', ['plan' => $planKey]);
+
+            throw new DomainException("Cette offre n'est pas disponible.");
+        }
 
         // ── 2. Cet élève doit-il vraiment s'abonner ? ────────────────────
         $this->assertCanSubscribe($user);

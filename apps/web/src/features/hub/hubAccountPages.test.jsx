@@ -425,6 +425,13 @@ describe('« L’atelier » as a place', () => {
     expect(tagWith(html, `data-ml-tool-card="${tools[1].id}"`)).not.toContain('data-ml-tool-locked');
   });
 
+  it('the whiteboard closed to him says so on its own button', () => {
+    const html = draw(<HubAtelier {...props} isLocked={(tool) => tool.id === whiteboard.id} />);
+    expect(tagWith(html, `data-ml-tool-card="${whiteboard.id}"`)).toContain('data-ml-tool-locked="true"');
+    expect(html).toContain('accès complet');
+    expect(html).not.toContain('Nouveau tableau');
+  });
+
   it('his three latest works, each with its door; the others behind « Tous mes travaux »', () => {
     const html = draw(<HubAtelier {...props} />);
     expect(count(html, 'data-hub-work=')).toBe(3);

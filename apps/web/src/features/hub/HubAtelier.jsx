@@ -20,7 +20,7 @@ const T = {
   all: 'Pour tous',
   base: 'Les outils du collège, réglés pour ton niveau. Pointe un outil pour savoir ce qu’il fait.',
   count: (n) => `${n} outil${n > 1 ? 's' : ''}`,
-  closed: 'fermé',
+  closed: 'accès complet',
   allWorks: 'Tous mes travaux',
   noWork: 'Aucun travail pour l’instant : choisis un outil, ce que tu y fais s’enregistre ici.',
   zero: 'Ici, pas de bonne réponse à trouver : tu essaies.',
@@ -76,8 +76,8 @@ export default function HubAtelier({ backTo, plainTo, labRoot, scope, whiteboard
           <p className="hb-mut hb-cut3" style={{ fontSize: 15 }}>
             {t(whiteboard.descriptionKey)}
           </p>
-          <Link className="hb-sb hb-y" style={{ position: 'absolute', right: 14, bottom: 12 }} to={mathLabToolPath(whiteboard, null, labRoot)} data-ml-tool-card={whiteboard.id}>
-            {t(whiteboard.newLabelKey)}
+          <Link className="hb-sb hb-y" style={{ position: 'absolute', right: 14, bottom: 12 }} to={mathLabToolPath(whiteboard, null, labRoot)} data-ml-tool-card={whiteboard.id} data-ml-tool-locked={isLocked(whiteboard) ? 'true' : undefined}>
+            {isLocked(whiteboard) ? `🔒 ${T.closed}` : t(whiteboard.newLabelKey)}
           </Link>
         </div>
       )}

@@ -39,6 +39,14 @@ const ContentAnalytics = lazy(() =>
 const LearningPointAnalytics = lazy(() =>
   import('./pages/admin/analytics/ContentAnalytics').then((m) => ({ default: m.LearningPointAnalytics })),
 );
+// « Usage » : où va le temps des élèves (docs/architecture/USAGE_TRACKING.md §4).
+const UsageOverview = lazy(() => import('./pages/admin/usage/UsageOverview'));
+const UsageLessons = lazy(() => import('./pages/admin/usage/UsageLessons').then((m) => ({ default: m.UsageLessons })));
+const UsageLesson = lazy(() => import('./pages/admin/usage/UsageLessons').then((m) => ({ default: m.UsageLesson })));
+const UsageActivities = lazy(() => import('./pages/admin/usage/UsageActivities'));
+const UsageRhythm = lazy(() => import('./pages/admin/usage/UsageRhythm'));
+const UsageThemes = lazy(() => import('./pages/admin/usage/UsageThemes'));
+const PlatformSettings = lazy(() => import('./pages/admin/settings/PlatformSettings'));
 const AdminProfile = lazy(() => import('./pages/admin/account/Account').then((m) => ({ default: m.AdminProfile })));
 const AdminSecurity = lazy(() => import('./pages/admin/account/Account').then((m) => ({ default: m.AdminSecurity })));
 const AdminActivationCodes = lazy(() => import('./pages/admin/activation/ActivationCodes'));
@@ -224,6 +232,7 @@ const MathLabToolPage = lazy(() => import('./pages/student/MathLab').then((m) =>
 import ProtectedRoute from './components/auth/ProtectedRoute';
 import AdminOnlyOutlet from './components/auth/AdminOnlyOutlet';
 import { FeatureOutlet, PaidOutlet } from './components/auth/FeatureOutlet';
+import FeatureGate from './components/access/FeatureGate';
 import { prefetchBooksForLocation } from './features/books/bookCache';
 import RequireAccount from './components/auth/RequireAccount';
 import RequireLargeScreen from './components/auth/RequireLargeScreen';
@@ -328,6 +337,14 @@ function AppRoutes() {
           <Route element={<AdminOnlyOutlet />}>
             <Route index element={<AdminDashboard />} />
 
+            <Route path="usage" element={<UsageOverview />} />
+            <Route path="usage/lecons" element={<UsageLessons />} />
+            <Route path="usage/lecons/:code" element={<UsageLesson />} />
+            <Route path="usage/activites" element={<UsageActivities />} />
+            <Route path="usage/rythme" element={<UsageRhythm />} />
+            <Route path="usage/allures" element={<UsageThemes />} />
+            <Route path="reglages" element={<PlatformSettings />} />
+
             <Route path="analytics/plateforme" element={<PlatformAnalytics />} />
             <Route path="analytics/apprentissage" element={<LearningAnalytics />} />
             <Route path="analytics/contenu" element={<ContentAnalytics />} />
@@ -406,7 +423,10 @@ function AppRoutes() {
               demande (propriétaire, 2026-12-09 ; GameSpaceFrame). */}
           <Route element={<GameSpaceFrame />}>
             <Route path="jeux" element={<GamesHub />} />
-            <Route path="jeux/:game" element={<MadarPage />} />
+            {/* Administration › Accès : gratuit, payant ou fermé, jeu par jeu (FeatureGate explique, le serveur refuse). */}
+            <Route element={<FeatureGate feature={(p) => `game.${p.game}`} back="/espace/jeux" />}>
+              <Route path="jeux/:game" element={<MadarPage />} />
+            </Route>
           </Route>
           {/* Les deux écrans de jeu derrière « Je m'entraîne » et « Moi » (STUDENT_HUB.md) : un stand ou une porte par
               page. Une fenêtre étroite n'a pas ces écrans : elle est renvoyée à la première page de la porte. */}
@@ -439,28 +459,40 @@ function AppRoutes() {
             <Route path="revision/:lessonId" element={<RevisionPage />} />
             <Route path="revision/unite/:unitId" element={<UnitSummaryPage />} />
             <Route path="pratique/:lessonCode" element={<PracticeHub />} />
-            <Route path="brevet-blanc" element={<BrevetBlancPage />} />
             <Route path="pratique/:lessonCode/session/:sessionId" element={<PracticeSession />} />
             <Route path="pratique/:lessonCode/bilan/:sessionId" element={<PracticeSummary />} />
             {/* La correction de l'enseignant, ouverte depuis la cloche — en lecture seule. */}
             <Route path="corrections/:reviewId" element={<AnswerReviewPage />} />
+            <Route element={<FeatureGate feature="brevet_blanc" back="/espace" />}>
+              <Route path="brevet-blanc" element={<BrevetBlancPage />} />
+            </Route>
             {/* « Le labo des énigmes » : l'échelle, un défi (par son id stable), un numéro (« Défi 318 »).
               Le serveur juge, compte et ouvre la porte ; ces pages ne font qu'afficher. */}
             <Route element={<FeatureOutlet feature="thinkingLab" home="/espace" />}>
-              <Route path="enigmes" element={<ThinkingHallPage />} />
-              <Route path="enigmes/echelle" element={<ThinkingLadderPage />} />
-              <Route path="enigmes/echelle/niveau/:level" element={<ThinkingLadderLevelPage />} />
-              <Route path="enigmes/methode" element={<ThinkingLessonsPage />} />
-              <Route path="enigmes/methode/:lessonId" element={<ThinkingLessonPage />} />
-              <Route path="enigmes/programme" element={<ThinkingProgrammePage />} />
-              <Route path="enigmes/n/:number" element={<ThinkingNumberPage />} />
-              <Route path="enigmes/:challengeId" element={<ThinkingChallengePage />} />
+              <Route element={<FeatureGate feature="thinking_lab.ladder" back="/espace" />}>
+                <Route path="enigmes" element={<ThinkingHallPage />} />
+                <Route path="enigmes/echelle" element={<ThinkingLadderPage />} />
+                <Route path="enigmes/echelle/niveau/:level" element={<ThinkingLadderLevelPage />} />
+                <Route path="enigmes/methode" element={<ThinkingLessonsPage />} />
+                <Route path="enigmes/programme" element={<ThinkingProgrammePage />} />
+                <Route path="enigmes/n/:number" element={<ThinkingNumberPage />} />
+                <Route element={<FeatureGate feature={(p) => `thinking_lab.challenge.${p.challengeId}`} back="/espace/enigmes" />}>
+                  <Route path="enigmes/:challengeId" element={<ThinkingChallengePage />} />
+                </Route>
+                <Route element={<FeatureGate feature={(p) => `thinking_lab.lesson.${p.lessonId}`} back="/espace/enigmes/methode" />}>
+                  <Route path="enigmes/methode/:lessonId" element={<ThinkingLessonPage />} />
+                </Route>
+              </Route>
             </Route>
             {/* « Ma boussole » : la jauge de départ et son plan (YEAR_COMPASS.md). Le serveur sert et corrige. */}
             <Route element={<FeatureOutlet feature="compass" home="/espace" />}>
-              <Route path="boussole" element={<CompassPage />} />
+              <Route element={<FeatureGate feature="compass" back="/espace" />}>
+                <Route path="boussole" element={<CompassPage />} />
+              </Route>
               <Route path="plan" element={<PlanPage />} />
-              <Route path="controle" element={<TestEvePage />} />
+              <Route element={<FeatureGate feature="test_eve" back="/espace" />}>
+                <Route path="controle" element={<TestEvePage />} />
+              </Route>
             </Route>
           </Route>
           {/* « Défi du jour » : le serveur tient la tentative ; ces

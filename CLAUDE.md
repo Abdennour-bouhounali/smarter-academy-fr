@@ -43,7 +43,7 @@ rebuild: read `docs/FRANCE_REBUILD_PLAN.md` FIRST — it is the programme, the d
   except the books store (switched off). The routes are French words (`/parent`, `/etablissement/…`,
   `/enseignant/seance/…`, `/espace/enigmes`); the old transliterated paths have NO redirect.
 - **Accounts created by a school or a teacher are CLOSED** behind an admin switch (`ManagedAccountsGate`; the admin's
-  card « Comptes créés… » on the dashboard; `hooks/useManagedAccounts.js` hides the roster import and the credential
+  card « Comptes créés… » in Réglages › Plateforme; `hooks/useManagedAccounts.js` hides the roster import and the credential
   buttons of the teacher's and the school's spaces while closed, and fails closed).
 - **NOT done yet — do not be surprised**: the FIRST lesson's screens were walked at 1366×768 (`apps/web/e2e/lessons/`);
   on 2026-11-23 the pages around it were looked at ONCE on a real local API (port 8010, SQLite, demo seed — plan §9):

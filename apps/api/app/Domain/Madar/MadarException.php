@@ -38,6 +38,12 @@ class MadarException extends RuntimeException
     /** L'enseignant a fermé CE jeu pour CET élève (la classe peut y jouer). */
     public const GAME_DISABLED_FOR_STUDENT = 'game_disabled_for_student';
 
+    /** L'administration a fermé CE jeu pour toute la plateforme (Administration › Accès). */
+    public const GAME_CLOSED = 'game_closed';
+
+    /** L'administration a réservé CE jeu à l'accès complet, et l'élève ne l'a pas. */
+    public const GAME_PREMIUM = 'premium_required';
+
     /** « المستكشف » : ce niveau ne s'ouvre qu'une fois le précédent réussi. */
     public const LEVEL_LOCKED = 'level_locked';
 

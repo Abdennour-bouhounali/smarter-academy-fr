@@ -53,6 +53,13 @@ export function isFreeGame(state, game) {
   return entry ? Boolean(entry.free) : FREE_GAMES.includes(game);
 }
 
+/** Qui a fermé un jeu (`closedBy`) → le motif que le serveur donnerait au lancement. */
+const CLOSED_REASON = { student: 'game_disabled_for_student', platform: 'game_closed', premium: 'premium_required' };
+
+/** La phrase de la carte d'un jeu fermé (clé de `madar.json`). */
+export const closedLabelKey = (closedBy) =>
+  ({ student: 'games.closedForYou', premium: 'games.closedPremium', platform: 'games.closedPlatform' })[closedBy] ?? 'games.closed';
+
 /**
  * Ce qui empêche de lancer une partie maintenant (null = rien). Avec `game` :
  * ce jeu fermé (pour la classe ou pour CET élève) bloque, et un jeu gratuit
@@ -63,7 +70,7 @@ export function playBlocker(state, game = null) {
   if (!state.available) return state.reason ?? 'disabled';
   if (game) {
     const entry = (state.games ?? []).find((g) => g.id === game);
-    if (entry && entry.enabled === false) return entry.closedBy === 'student' ? 'game_disabled_for_student' : 'game_disabled';
+    if (entry && entry.enabled === false) return CLOSED_REASON[entry.closedBy] ?? 'game_disabled';
   }
   if (state.runsToday >= state.dailyRunCap) return 'daily_cap';
   if (state.hearts < 1 && !(game && isFreeGame(state, game))) return 'no_hearts';
@@ -73,7 +80,8 @@ export function playBlocker(state, game = null) {
 /** Les jeux de la salle, rangés par famille : adresse puis maths. */
 export function gamesByCategory(games) {
   const groups = { fun: [], math: [] };
-  for (const g of games ?? []) (groups[g.category] ?? groups.fun).push(g);
+  // Un jeu fermé par l'administration quitte la salle, comme un outil coupé quitte l'atelier.
+  for (const g of (games ?? []).filter((game) => game.closedBy !== 'platform')) (groups[g.category] ?? groups.fun).push(g);
   return groups;
 }
 

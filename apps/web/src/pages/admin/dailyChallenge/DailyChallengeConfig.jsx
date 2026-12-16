@@ -47,7 +47,7 @@ export default function DailyChallengeConfig() {
   };
 
   return (
-    <AdminPage eyebrow={t('nav.plans')} title={t('dailyChallenge.title')} subtitle={t('dailyChallenge.subtitle')}
+    <AdminPage eyebrow={t('spaces.content')} title={t('dailyChallenge.title')} subtitle={t('dailyChallenge.subtitle')}
       actions={(
         <div className="flex items-center gap-2">
           <button type="button" className={btnSecondary} disabled={dirtyKeys.length === 0 || pending} onClick={() => setDraft(Object.fromEntries(fields.map((f) => [f.key, f.value])))}>{t('dailyChallenge.reset')}</button>

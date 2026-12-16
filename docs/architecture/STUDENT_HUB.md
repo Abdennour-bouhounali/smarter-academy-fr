@@ -241,7 +241,7 @@ the bar a floating capsule).
   `hub_themes` and `hub_theme_events`): the first `GET /me/hub-theme` of a student draws one of the five at random and
   logs it; `PUT /me/hub-theme` is his choice, logged with the one he left. He changes it in « Mon compte » › Réglages and in
   the « Réglages » window (`ThemePicker`, « L’allure de ton espace »). The admin reads « Les allures de l’espace élève »
-  under Statistiques › Apprentissage (`GET /admin/analytics/hub-themes`): per look, how many received it, KEPT it (never
+  under Usage › Allures (`GET /admin/analytics/hub-themes`): per look, how many received it, KEPT it (never
   left — the fair comparison, since the start is random), chose it, left it, have it now, and the minutes of study and
   lessons finished per student of those who have it now.
 - Checked 2026-12-15 at 1366 × 768 on a local API (copy of the demo database): « Aujourd'hui », « Mes leçons », a chapter

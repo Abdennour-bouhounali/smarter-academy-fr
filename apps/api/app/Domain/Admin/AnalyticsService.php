@@ -8,6 +8,7 @@ use App\Models\Lesson;
 use App\Models\StudentLearningPointProgress;
 use App\Models\StudentLessonProgress;
 use App\Models\StudentReport;
+use App\Models\StudyTimeDay;
 use App\Models\Subscription;
 use App\Models\User;
 use Carbon\CarbonImmutable;
@@ -17,9 +18,9 @@ use Illuminate\Support\Facades\DB;
  * Les statistiques — à partir de ce qui est RÉELLEMENT enregistré.
  *
  * La règle de cette classe : ne jamais inventer un nombre. Certaines mesures
- * demandées par la spec (§6) n'ont aujourd'hui aucune trace en base — il n'y
- * a pas de table d'événements, donc personne n'a jamais enregistré une « vue »
- * de leçon, une durée de session ou un abandon. Pour celles-là, on renvoie
+ * demandées par la spec (§6) n'ont aucune trace en base — les pages vues, les
+ * questions passées, un abandon. (Le temps et les séances en ont une depuis
+ * 2026-12-16 : USAGE_TRACKING.md.) Pour celles-là, on renvoie
  * explicitement `unavailable()` plutôt qu'un zéro : un zéro se lit comme « ça
  * ne marche pas », alors que la vérité est « ce n'est pas encore mesuré ».
  *
@@ -113,11 +114,10 @@ class AnalyticsService
                 'activeSubscriptions' => $this->value(Subscription::where('status', Subscription::STATUS_ACTIVE)->count()),
                 'expiredSubscriptions' => $this->value(Subscription::where('status', Subscription::STATUS_EXPIRED)->count()),
 
-                // Rien n'enregistre l'ouverture d'une page ni la durée d'une
-                // visite : il n'y a pas de table d'événements.
-                'sessions' => $this->unavailable(),
+                // Les séances et leur durée active, mesurées depuis le 2026-12-16 (USAGE_TRACKING.md). Les pages vues
+                // ne le sont pas : la plateforme compte du temps par lieu, jamais un journal de pages.
+                ...$this->sessionMetrics($start, $end),
                 'pageViews' => $this->unavailable(),
-                'averageSessionDuration' => $this->unavailable(),
             ],
             'series' => [
                 'registrations' => $this->dailySeries(
@@ -135,6 +135,17 @@ class AnalyticsService
                 ),
             ],
         ];
+    }
+
+    /** Les séances de la période, ou « pas encore de donnée » : un zéro d'avant la mesure mentirait. */
+    private function sessionMetrics(CarbonImmutable $start, CarbonImmutable $end): array
+    {
+        $row = DB::table('usage_sessions')->whereBetween('started_at', [$start, $end])
+            ->selectRaw('COUNT(*) as c, AVG(active_seconds) as a')->first();
+
+        return (int) $row->c === 0
+            ? ['sessions' => $this->unavailable('no_data'), 'averageSessionDuration' => $this->unavailable('no_data')]
+            : ['sessions' => $this->value((int) $row->c), 'averageSessionDuration' => $this->value((int) round($row->a / 60))];
     }
 
     /** Statistiques d'apprentissage. */
@@ -189,9 +200,11 @@ class AnalyticsService
                     DB::table('learning_evidence')->whereBetween('submitted_at', [$start, $end])->count()
                 ),
 
-                // Aucune horloge ne tourne côté élève, et rien ne distingue
-                // « quitté » de « pas encore revenu ».
-                'timeSpent' => $this->unavailable(),
+                // Les minutes ACTIVES d'étude (PARENT_SPACE.md §3), jeux et pages d'accueil exclus.
+                'timeSpent' => $this->value((int) round(DB::table('study_time_days')
+                    ->whereBetween('day', [$start->toDateString(), $end->toDateString()])
+                    ->whereIn('surface', StudyTimeDay::STUDY_SURFACES)->sum('active_seconds') / 60)),
+                // Rien ne distingue « quitté » de « pas encore revenu ».
                 'skips' => $this->unavailable(),
                 'abandonment' => $this->unavailable(),
             ],

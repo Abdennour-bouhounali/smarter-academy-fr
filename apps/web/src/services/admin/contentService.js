@@ -97,3 +97,12 @@ export function bulkChangeContentTier(token, type, ids, tier) {
     'Impossible de changer le palier d’accès.',
   );
 }
+
+/** Toute la banque d'une leçon d'un seul geste : 'free', 'premium', ou null (« comme la leçon »). */
+export function changeLessonExercisesTier(token, lessonId, tier) {
+  return call(
+    `/admin/content/lesson/${encodeURIComponent(lessonId)}/exercises-tier`,
+    send('PATCH', token, { tier }),
+    'Impossible de changer l’accès aux exercices.',
+  );
+}

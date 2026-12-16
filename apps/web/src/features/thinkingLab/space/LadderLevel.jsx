@@ -17,21 +17,22 @@ const STATE_WORD = { solved: 'solved', learned: 'learned', trying: 'trying', pos
 
 function Card({ stone, next }) {
   const { t } = useTranslation('thinkingSpace');
-  const state = t(`level.state.${STATE_WORD[stone.status] ?? 'open'}`);
+  const state = t(`level.state.${stone.closed ? 'paid' : (STATE_WORD[stone.status] ?? 'open')}`);
   const label = [t('level.cardLabel', { number: stone.number, state }), stone.voiced && t('level.voiced'), stone.world && (stone.world.label ?? stone.world.country)]
     .filter(Boolean)
     .join(', ');
   return (
     <Link
       to={`/espace/enigmes/${stone.id}`}
-      className={`tls-ecard tls-${stoneLook(stone.status)}${next ? ' tls-ecard-next' : ''}`}
+      className={`tls-ecard tls-${stoneLook(stone.status)}${next ? ' tls-ecard-next' : ''}${stone.closed ? ' tls-paid' : ''}`}
+      data-tl-closed={stone.closed ?? undefined}
       data-tl-stone={stone.id}
       data-tl-state={stone.status}
       aria-label={label}
       title={label}
     >
       <b dir="ltr">{stone.number}</b>
-      <em>{state}</em>
+      <em>{stone.closed && '🔒 '}{state}</em>
       {stone.voiced && <Art as="i" className="tls-voice" html={speakerSvg()} />}
       {stone.world?.country && (
         <i className="tls-seal" style={{ background: sealColor(stone.world.country) }}>
@@ -50,7 +51,7 @@ export default function LadderLevel({ home, level }) {
   if (!island) return <Navigate to="/espace/enigmes/echelle" replace />;
 
   const grid = levelGrid(island.total);
-  const next = island.stones.find((s) => !isDone(s.status)) ?? null;
+  const next = island.stones.find((s) => !isDone(s.status) && !s.closed) ?? null;
   return (
     <SpaceFrame
       screen="enigmes-niveau"

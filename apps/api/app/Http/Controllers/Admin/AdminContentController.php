@@ -150,6 +150,24 @@ class AdminContentController extends Controller
         return response()->json(['success' => true] + $result);
     }
 
+    /** Le palier de toute la banque d'une leçon ; `tier: null` = « comme la leçon ». */
+    public function changeLessonExercisesTier(Request $request, int $id)
+    {
+        $validated = $request->validate([
+            'tier' => ['present', 'nullable', Rule::in(AccessTier::TIERS)],
+        ], [
+            'tier.in' => 'Palier inconnu.',
+        ]);
+
+        try {
+            $result = $this->content->changeLessonExercisesTier($request->user(), $id, $validated['tier']);
+        } catch (DomainException $e) {
+            return response()->json(['success' => false, 'message' => $e->getMessage()], 422);
+        }
+
+        return response()->json(['success' => true] + $result);
+    }
+
     /**
      * Changer le PALIER commercial — gratuit / payant.
      *

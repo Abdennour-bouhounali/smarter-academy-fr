@@ -8,7 +8,7 @@ import { features } from './features';
 import { visibleDoors, visibleLinks } from '../data/doors';
 import { studentDoors } from '../data/studentNavigation';
 import { teacherDoors, teacherAccountLinks } from '../data/teacherNavigation';
-import { adminNavSectionsFor } from '../data/adminNavigation';
+import { adminSpacesFor } from '../data/adminNavigation';
 import { navLinks } from '../data/navigation';
 import { pathAfterGrade } from '../pages/student/ChooseGrade';
 import StudentHome from '../pages/student/StudentHome';
@@ -28,7 +28,7 @@ afterEach(() => {
 
 const src = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const pathsOf = (doors) => doors.flatMap((door) => [door.path, ...door.pages.map((page) => page.path)]);
-const adminPaths = () => adminNavSectionsFor('admin').flatMap((section) => section.links.map((link) => link.path));
+const adminPaths = () => adminSpacesFor('admin').flatMap((section) => section.links.map((link) => link.path));
 
 // Each off feature: the addresses of its doors, its admin pages, its public link.
 const OFF = [
@@ -94,7 +94,7 @@ describe('config/features.js — what has no French content yet', () => {
   });
 
   it('the book manager, books off, is sent to his account — never back and forth to a store that is gone', () => {
-    expect(adminNavSectionsFor('book_manager').map((section) => section.labelKey)).toEqual(['nav.account']);
+    expect(adminSpacesFor('book_manager').map((section) => section.labelKey)).toEqual(['spaces.settings']);
     expect(src('../components/auth/AdminOnlyOutlet.jsx')).toMatch(/isFeatureOn\('books'\) \? BOOK_MANAGER_HOME : ACCOUNT_HOME/);
   });
 });
@@ -144,6 +144,6 @@ describe('an off feature calls nothing on page load', () => {
 
   it('the admin is offered no push topic and no access row for an off feature', () => {
     expect(src('../pages/admin/notifications/AdminNotifications.jsx')).toMatch(/filter\(shownTopic\)/);
-    expect(src('../pages/admin/access/AccessLimits.jsx')).toMatch(/isFeatureOn\('thinkingLab'\) \? features\.find/);
+    expect(src('../pages/admin/access/AccessLimits.jsx')).toMatch(/isFeatureOn\('thinkingLab'\) \? \[\['enigmes'/);
   });
 });

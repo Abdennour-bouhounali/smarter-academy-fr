@@ -18,9 +18,10 @@ export const doorKey = (letter) => {
   return SMART.has(up) ? up : 'O';
 };
 
-/** Where he is in a lesson of method: `soon` (it does not exist yet), `start`, `resume`, `done`. */
+/** Where he is in a lesson of method: `soon` (it does not exist yet), `paid` (full access only), `start`, `resume`, `done`. */
 export function lessonState(lesson) {
   if (!lesson) return 'soon';
+  if (lesson.closed) return 'paid'; // its page explains how to open it
   if (lesson.done) return 'done';
   return (lesson.stage ?? 0) > 0 ? 'resume' : 'start';
 }
@@ -100,12 +101,12 @@ export const levelWord = (level) => ['easy', 'medium', 'hard', 'harder'][level -
  * when all are behind him; null when there is none.
  */
 export function zeroLevel(islands = []) {
-  for (const island of islands) if (island.stones.some((s) => !isDone(s.status))) return island.level;
+  for (const island of islands) if (island.stones.some((s) => !isDone(s.status) && !s.closed)) return island.level;
   return islands.length ? islands[islands.length - 1].level : null;
 }
 
 /** The challenge he is on (« Reprendre l'énigme N »): the easiest in progress, else null. */
-export const resumeStone = (trail = []) => [...(trail ?? [])].sort(byRank).find((s) => s.status === 'trying') ?? null;
+export const resumeStone = (trail = []) => [...(trail ?? [])].sort(byRank).find((s) => s.status === 'trying' && !s.closed) ?? null;
 
 /** How a stone is drawn: `done`, `learned`, `trying`, `postponed`, else `open` (nothing is locked any more). */
 export const stoneLook = (status) => ({ solved: 'done', learned: 'learned', trying: 'trying', postponed: 'postponed' })[status] ?? 'open';

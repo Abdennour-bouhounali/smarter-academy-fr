@@ -57,7 +57,7 @@ const ARABIC = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFE
  * gardent leur texte d'origine. Rien d'autre n'est exempté.
  */
 const BOOKS_FILES = /^pages\/admin\/books\//;
-const BOOKS_KEYS = new Set(['nav.books', 'nav.booksOrders', 'nav.booksCatalog', 'nav.booksMessages', 'nav.booksManagers']);
+const BOOKS_KEYS = new Set(['nav.booksOrders', 'nav.booksCatalog', 'nav.booksMessages', 'nav.booksManagers']);
 
 /** Toutes les feuilles du catalogue : `[['common.loading', '…'], …]`. */
 function leaves(node, path = []) {

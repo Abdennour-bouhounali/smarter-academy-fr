@@ -421,7 +421,8 @@ The refusal reasons are `not_found` (404), `locked`, `gate_closed` and `key_lock
 **Access:**
 
 - **Feature key:** `thinking_lab.ladder` (group `thinking_lab`, no quota). It is open to both tiers until the admin closes
-  it in « Accès et limites » (§17 n° 4, proposed). `ACCESS_AND_LIMITS.md` §3 lists it.
+  it in « Accès et prix » (§17 n° 4, proposed). Since 2026-12-16 each challenge and each method lesson also has its own
+  key, asked after this one. `ACCESS_AND_LIMITS.md` §3 lists them.
 - **Not open to teachers for PLAYING:** the routes are student-only (`learner`); a teacher gets a 403. A teacher uses the read-only preview (§8bis).
 
 ## 7. Screens (implemented, phase 1)

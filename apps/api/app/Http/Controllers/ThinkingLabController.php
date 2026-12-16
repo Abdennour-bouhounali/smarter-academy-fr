@@ -32,9 +32,13 @@ class ThinkingLabController extends Controller
         private FeatureAccessService $access,
     ) {}
 
-    private function allow(Request $request): void
+    /** Le labo d'abord, puis CETTE énigme ou CETTE leçon (une clé inconnue est un contenu inconnu : la route dira 404). */
+    private function allow(Request $request, ?string $item = null): void
     {
         $this->access->ensure($request->user(), FeatureRegistry::THINKING_LAB_LADDER);
+        if ($item !== null && FeatureRegistry::exists($item)) {
+            $this->access->ensure($request->user(), $item);
+        }
     }
 
     private static function refuse(ThinkingLabException $e): JsonResponse
@@ -63,7 +67,7 @@ class ThinkingLabController extends Controller
 
     public function show(Request $request, string $id): JsonResponse
     {
-        $this->allow($request);
+        $this->allow($request, FeatureRegistry::challengeKey($id));
         try {
             $challenge = $this->gate->challengeOrFail($id);
             if (! $this->ladder->isReachable($request->user(), $id)) {
@@ -78,7 +82,7 @@ class ThinkingLabController extends Controller
 
     public function attempt(Request $request, string $id): JsonResponse
     {
-        $this->allow($request);
+        $this->allow($request, FeatureRegistry::challengeKey($id));
         $data = $request->validate([
             'answer' => 'required|string|max:'.(int) config('thinking_lab.honest.max_answer_chars', 300),
             'draft' => 'nullable|string|max:'.(int) config('thinking_lab.honest.max_draft_chars', 2000),
@@ -106,7 +110,7 @@ class ThinkingLabController extends Controller
 
     public function openKey(Request $request, string $id, int $k): JsonResponse
     {
-        $this->allow($request);
+        $this->allow($request, FeatureRegistry::challengeKey($id));
         try {
             $this->gate->openKey($request->user(), $id, $k);
 
@@ -118,7 +122,7 @@ class ThinkingLabController extends Controller
 
     public function postpone(Request $request, string $id): JsonResponse
     {
-        $this->allow($request);
+        $this->allow($request, FeatureRegistry::challengeKey($id));
         try {
             $this->gate->postpone($request->user(), $id);
 
@@ -130,7 +134,7 @@ class ThinkingLabController extends Controller
 
     public function replay(Request $request, string $id): JsonResponse
     {
-        $this->allow($request);
+        $this->allow($request, FeatureRegistry::challengeKey($id));
         try {
             [$challenge, $progress] = $this->gate->openReplay($request->user(), $id);
 
@@ -147,7 +151,7 @@ class ThinkingLabController extends Controller
      */
     public function voice(Request $request, string $id, string $line): Response
     {
-        $this->allow($request);
+        $this->allow($request, FeatureRegistry::challengeKey($id));
         try {
             $user = $request->user();
             $challenge = $this->gate->challengeOrFail($id);
@@ -185,7 +189,7 @@ class ThinkingLabController extends Controller
      */
     public function lesson(Request $request, string $id): JsonResponse
     {
-        $this->allow($request);
+        $this->allow($request, FeatureRegistry::methodKey($id));
         $lesson = $this->challenges->lesson($id);
 
         return $lesson === null
@@ -196,7 +200,7 @@ class ThinkingLabController extends Controller
     /** Il a atteint une étape, ou fini la leçon. Ne recule jamais : une étape rouverte ne lui retire rien. */
     public function lessonProgressed(Request $request, string $id): JsonResponse
     {
-        $this->allow($request);
+        $this->allow($request, FeatureRegistry::methodKey($id));
         $lesson = $this->challenges->lesson($id);
         if ($lesson === null) {
             return response()->json(['message' => 'not_found', 'reason' => 'not_found'], 404);
@@ -216,7 +220,7 @@ class ThinkingLabController extends Controller
     /** La voix d'une phrase d'une leçon : aucun secret, mais jamais dans le dossier public (le même chemin que les défis). */
     public function lessonVoice(Request $request, string $id, string $line): Response
     {
-        $this->allow($request);
+        $this->allow($request, FeatureRegistry::methodKey($id));
         $said = ($this->challenges->lesson($id) ?? [])['lines'][$line] ?? null;
         $path = $said === null ? null : VoicedChallenge::clipPath('lesson-'.$id, ['who' => $said['who'], 'spoken' => $said['say'] ?? $said['text']]);
 
@@ -228,7 +232,7 @@ class ThinkingLabController extends Controller
     /** « ارفع السقف » (kind = ceiling) ou une suite de sommet (kind = part, index). */
     public function extra(Request $request, string $id): JsonResponse
     {
-        $this->allow($request);
+        $this->allow($request, FeatureRegistry::challengeKey($id));
         $data = $request->validate([
             'kind' => 'required|in:ceiling,part',
             'index' => 'nullable|integer|min:0|max:9',

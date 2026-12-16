@@ -23,6 +23,7 @@ import { levelAsked, toolPath } from '../../../lessonEntry';
 import { mountRound, mountYard } from './engine/core';
 import { arcade } from './engine/arcade';
 import './slabYard.css';
+import { setLivePart } from '../../../../features/studyTime/livePart';
 import { setSoundPrefs, soundPrefs } from '../../../../sound/service';
 
 // « Mon labo » laid over a running lesson (an engine that offers it calls `onLab`): loaded on his first click
@@ -62,6 +63,12 @@ export default function SlabYard({
   const [lab, setLab] = useState(null);
   const labTable = useRef(null); // what he had on the lab's table, kept while the lesson is open
   useRuntimeFlush(tokenRef, config.id);
+  // the stage he is in, told to the study clock (USAGE_TRACKING.md): which part of which lesson takes the time
+  const scene = useRef(null);
+  useEffect(() => {
+    setLivePart(lab ? 'labo' : scene.current);
+  }, [lab]);
+  useEffect(() => () => setLivePart(null), []);
 
   useEffect(() => {
     const {
@@ -155,6 +162,10 @@ export default function SlabYard({
       onTheme: (theme) => storage.setItem(THEME_KEY, theme),
       onExit: () => go.current.navigate(go.current.exitTo),
       onNext: (path) => go.current.navigate(path),
+      onScene: (id) => {
+        scene.current = id;
+        setLivePart(id);
+      },
       onLab: (node, close) => setLab({ node, close }),
     });
     return () => {

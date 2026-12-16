@@ -14,11 +14,16 @@
  * Un pas ne couvre jamais plus de MAX_STEP_MS (veille de l'ordinateur,
  * onglet gelé). La plateforme ne sait RIEN des autres sites : `away` dit
  * seulement « pas sur cette page ».
+ *
+ * Le temps ACTIF est aussi rangé par LIEU (`places`, clé de usagePlace.js) : dans quelle leçon, à quelle étape, quel
+ * jeu — docs/architecture/USAGE_TRACKING.md. `visits` compte les arrivées dans un lieu.
  */
 export const IDLE_AFTER_MS = 90_000;
 export const IDLE_CAP_MS = 10 * 60_000;
 export const AWAY_CAP_MS = 30 * 60_000;
 export const MAX_STEP_MS = 90_000;
+/** Le serveur refuse un battement de plus de 60 lieux (des envois ratés qui s'accumulent) : le reste attend le suivant. */
+export const MAX_PLACES = 60;
 
 const LESSON_PATH = /^\/courses\/[^/]+\/[^/]+\/[^/]+\/(?!units(?:\/|$))[^/]+/;
 
@@ -38,7 +43,7 @@ export function surfaceFor(pathname) {
 }
 
 export function createClock(now) {
-  return { lastAt: now, mode: 'active', streak: 0, buckets: {} };
+  return { lastAt: now, mode: 'active', streak: 0, buckets: {}, places: {}, at: null };
 }
 
 function modeFor({ now, visible, focused, lastInputAt }) {
@@ -47,7 +52,7 @@ function modeFor({ now, visible, focused, lastInputAt }) {
 }
 
 /** Un pas de l'horloge ; rend une NOUVELLE horloge. */
-export function step(clock, { now, visible, focused, lastInputAt, surface }) {
+export function step(clock, { now, visible, focused, lastInputAt, surface, place = null }) {
   const dt = Math.max(0, Math.min(MAX_STEP_MS, now - clock.lastAt));
   const mode = modeFor({ now, visible, focused, lastInputAt });
   const streakBefore = mode === clock.mode ? clock.streak : 0;
@@ -62,13 +67,24 @@ export function step(clock, { now, visible, focused, lastInputAt, surface }) {
     buckets[surface] = b;
   }
 
-  return { lastAt: now, mode, streak: streakBefore + dt, buckets };
+  let { places } = clock;
+  if (place) {
+    const was = places[place] ?? { active: 0, visits: 0 };
+    const here = {
+      active: was.active + (mode === 'active' ? counted : 0),
+      visits: was.visits + (place === clock.at ? 0 : 1),
+    };
+    places = { ...places, [place]: here };
+  }
+
+  return { lastAt: now, mode, streak: streakBefore + dt, buckets, places, at: place };
 }
 
 /**
  * Ce qui part au serveur : des SECONDES entières par surface. Les
  * millisecondes restantes restent dans l'horloge pour le battement suivant.
- * Rend `{ clock, segments }` ; `segments` est vide s'il n'y a rien à dire.
+ * Rend `{ clock, segments, places }` ; `segments` est vide s'il n'y a rien à dire. Un lieu ne part qu'avec au moins une
+ * seconde active ; un lieu traversé en moins d'une seconde puis quitté est oublié (ce n'est pas une visite).
  */
 export function drain(clock) {
   const buckets = {};
@@ -85,5 +101,35 @@ export function drain(clock) {
       leaves: 0,
     };
   }
-  return { clock: { ...clock, buckets }, segments };
+  const kept = {};
+  const places = [];
+  for (const [key, p] of Object.entries(clock.places)) {
+    const active = Math.floor(p.active / 1000);
+    if (active > 0 && places.length >= MAX_PLACES) kept[key] = p;
+    else if (active > 0) {
+      places.push({ key, active, visits: p.visits });
+      if (key === clock.at) kept[key] = { active: p.active - active * 1000, visits: 0 };
+    } else if (key === clock.at) kept[key] = p;
+  }
+  return { clock: { ...clock, buckets, places: kept }, segments, places };
+}
+
+/** Un battement qui n'est pas parti : ses secondes reviennent dans l'horloge, pour le suivant. */
+export function putBack(clock, segments, places = []) {
+  const buckets = { ...clock.buckets };
+  for (const s of segments) {
+    const b = { active: 0, idle: 0, away: 0, leaves: 0, ...buckets[s.surface] };
+    buckets[s.surface] = {
+      active: b.active + s.active * 1000,
+      idle: b.idle + s.idle * 1000,
+      away: b.away + s.away * 1000,
+      leaves: b.leaves + s.leaves,
+    };
+  }
+  const back = { ...clock.places };
+  for (const p of places) {
+    const b = back[p.key] ?? { active: 0, visits: 0 };
+    back[p.key] = { active: b.active + p.active * 1000, visits: b.visits + p.visits };
+  }
+  return { ...clock, buckets, places: back };
 }

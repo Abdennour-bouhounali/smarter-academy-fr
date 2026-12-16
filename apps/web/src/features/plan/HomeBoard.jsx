@@ -25,12 +25,16 @@ import {
   weekdayName,
 } from './planModel';
 import { T } from './text';
+import { featureState } from '../access/featureAccess';
+import { useFeatureAccess } from '../../hooks/useFeatureAccess';
 import TestFeeling from './TestFeeling';
 
 const BOX = { left: 330, top: 100, width: 992, height: 360 };
 
 export default function HomeBoard({ plan, setPlan, token, lesson, mapTo, mapLabel }) {
   const [busy, setBusy] = useState(false);
+  // Administration › Accès : « Contrôle demain » fermé n'a pas de porte.
+  const eveOpen = featureState(useFeatureAccess().summary, 'test_eve').enabled;
   const state = homeState(plan);
   const now = plan.now ?? {};
   const dep = nextDeparture(plan);
@@ -266,7 +270,7 @@ export default function HomeBoard({ plan, setPlan, token, lesson, mapTo, mapLabe
         />
       )}
       {side}
-      {!(state === 'session' && isTestEve(plan)) && (
+      {eveOpen && !(state === 'session' && isTestEve(plan)) && (
         // « Contrôle demain ? 15 minutes. » — small, above the board, never beside its ONE main button
         <Link
           className="pl-evecard hb-pop"

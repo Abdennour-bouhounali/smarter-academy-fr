@@ -6,6 +6,7 @@ import { usePayments } from '../context/PaymentsContext';
 import { registrationStatus } from '../services/authService';
 import { founder as FOUNDER } from '../config/founder';
 import FounderQuote from '../features/site/FounderQuote';
+import Price from '../features/site/Price';
 import Questions from '../features/site/Questions';
 import SundayMail from '../features/site/SundayMail';
 import { PATHS } from '../features/free/links';
@@ -23,7 +24,7 @@ export const PARRAIN_KEY = 'sa:parrain';
 const PARRAIN_CODE = /^[A-Za-z0-9_-]{1,40}$/;
 
 export default function ParentsLanding() {
-  const { paymentsOpen } = usePayments();
+  const { paymentsOpen, price } = usePayments();
   const [params] = useSearchParams();
   // `null` until the server has answered: neither a button nor « closed » on a guess.
   const [registrationOpen, setRegistrationOpen] = useState(null);
@@ -46,11 +47,12 @@ export default function ParentsLanding() {
     }
   }, [parrain]);
 
-  return <ParentsLandingView registrationOpen={registrationOpen} paymentsOpen={paymentsOpen} founder={FOUNDER} />;
+  return <ParentsLandingView registrationOpen={registrationOpen} paymentsOpen={paymentsOpen} price={price} founder={FOUNDER} />;
 }
 
 /** The page itself, without reading the server: its states are tested here. */
-export function ParentsLandingView({ registrationOpen, paymentsOpen, founder }) {
+export function ParentsLandingView({ registrationOpen, paymentsOpen, price = null, founder }) {
+  const offer = !paymentsOpen ? 'closed' : price ? 'paid' : 'open';
   const { t } = useTranslation('parents');
   const { week, choose } = useWeek();
 
@@ -121,14 +123,11 @@ export function ParentsLandingView({ registrationOpen, paymentsOpen, founder }) 
       </section>
 
       <section className="sec paper">
-        <div className={paymentsOpen ? 'wrap' : 'wrap zeroeuro'}>
-          {!paymentsOpen && <p className="n">0&nbsp;€</p>}
-          <div>
-            <h2 className="h-mid">{t(paymentsOpen ? 'price.openTitle' : 'price.closedTitle')}</h2>
-            <p className="lead gap">{t(paymentsOpen ? 'price.openText' : 'price.closedText')}</p>
-            <MainAction registrationOpen={registrationOpen} />
-          </div>
-        </div>
+        <Price paymentsOpen={paymentsOpen} price={price}>
+          <h2 className="h-mid">{t(`price.${offer}Title`)}</h2>
+          <p className="lead gap">{t(`price.${offer}Text`)}</p>
+          <MainAction registrationOpen={registrationOpen} />
+        </Price>
       </section>
 
       <section className="sec">

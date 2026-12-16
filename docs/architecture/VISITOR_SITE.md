@@ -16,8 +16,11 @@ the Pythagoras scene. Built 2026-12-16 from the approved mockup `docs/reports/mo
   chapitres ») are counted again by `pages/publicCopy.test.jsx`, which fails when they stop being true.
 - A published lesson needs its place in `features/site/places.json`: the build stops without it.
 - The home's strip shows real screens: `features/site/img/<lesson>.webp` + its line in `shots.json`.
-- **When payments open**: « gratuites aujourd’hui » (`seo.home`) and « Aujourd’hui, rien n’est payant. » (`home.free`)
-  become false and must be rewritten. The FAQ, `/parents` and `/contact` already change by themselves.
+- **The price** (`features/site/Price.jsx`, 2026-12-16): the home page and `/parents` write « 0 € » while payments are
+  closed and, once open, the price the administrator set (`ACCESS_AND_LIMITS.md` §3), read from the server at each visit.
+  The HTML written at build time holds « 0 € »: a search engine that runs no script reads it until the next deploy.
+- **When payments open**: « gratuites aujourd’hui » (`seo.home`) becomes false and must be rewritten. The home page, the
+  FAQ, `/parents` and `/contact` change by themselves.
 
 ## 2. The one list, and the HTML written at build time
 

@@ -2,6 +2,9 @@
 
 namespace App\Domain\Madar;
 
+use App\Domain\Access\Features\FeatureAccessService;
+use App\Domain\Access\Features\FeatureDecision;
+use App\Domain\Access\Features\FeatureRegistry;
 use App\Domain\Classroom\StudyContextService;
 use App\Domain\DailyChallenge\ChallengeQuestionPresenter;
 use App\Domain\DailyChallenge\ChallengeQuestionSelector;
@@ -57,6 +60,7 @@ class MadarService
         private AnswerEvaluator $evaluator,
         private ProgressEngine $progress,
         private ExplorerLevels $levels,
+        private FeatureAccessService $access,
     ) {}
 
     /**
@@ -121,9 +125,17 @@ class MadarService
         return ['classroom' => $classroom, 'settings' => $this->config->forClassroom($classroom), 'studentDisabledGames' => $blocked];
     }
 
-    /** Qui a fermé ce jeu pour cet élève : `class`, `student`, ou personne (null). */
-    private function gameClosedBy(array $ctx, string $game): ?string
+    /**
+     * Ce qui ferme ce jeu : `platform` (l'administration l'a fermé), `premium` (réservé à l'accès complet), `class`,
+     * `student`, ou rien (null). Le réglage de l'administration passe AVANT l'enseignant, et vaut aussi pour lui
+     * (FeatureAccessService : un interrupteur coupé coupe tout le monde).
+     */
+    private function gameClosedBy(array $ctx, string $game, User $user): ?string
     {
+        $access = $this->access->decide($user, FeatureRegistry::gameKey($game));
+        if (! $access->allowed) {
+            return $access->reason === FeatureDecision::PREMIUM_REQUIRED ? 'premium' : 'platform';
+        }
         if ($this->isTeacherPlay($ctx)) {
             return null;
         }
@@ -214,8 +226,8 @@ class MadarService
                 'id' => $g,
                 'category' => MadarRun::CATEGORIES[$g],
                 'free' => $this->isFreeFor($ctx, $g),
-                'enabled' => $this->gameClosedBy($ctx, $g) === null,
-                'closedBy' => $this->gameClosedBy($ctx, $g),
+                'enabled' => $this->gameClosedBy($ctx, $g, $student) === null,
+                'closedBy' => $this->gameClosedBy($ctx, $g, $student),
             ], MadarRun::GAMES),
             'teacher' => $this->isTeacherPlay($ctx),
             'defense' => [
@@ -447,9 +459,14 @@ class MadarService
         if (! in_array($game, MadarRun::GAMES, true)) {
             throw new MadarException(MadarException::NOT_FOUND);
         }
-        $closedBy = $this->gameClosedBy($ctx, $game);
+        $closedBy = $this->gameClosedBy($ctx, $game, $student);
         if ($closedBy !== null) {
-            throw new MadarException($closedBy === 'class' ? MadarException::GAME_DISABLED : MadarException::GAME_DISABLED_FOR_STUDENT);
+            throw new MadarException(match ($closedBy) {
+                'platform' => MadarException::GAME_CLOSED,
+                'premium' => MadarException::GAME_PREMIUM,
+                'class' => MadarException::GAME_DISABLED,
+                default => MadarException::GAME_DISABLED_FOR_STUDENT,
+            });
         }
         $startPosition = null;
         if (MadarRun::isMath($game)) {

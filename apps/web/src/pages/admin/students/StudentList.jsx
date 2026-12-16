@@ -38,7 +38,10 @@ export default function AdminStudentList() {
   const [params, setParams] = useSearchParams();
   const status = params.get('status') ?? undefined;
 
-  const [search, setSearch] = useState('');
+  // `?search=` : « Aller à… » (Ctrl + K) ouvre la liste sur un nom, même quand elle est déjà à l'écran.
+  const asked = params.get('search');
+  const [search, setSearch] = useState(asked ?? '');
+  useEffect(() => { if (asked !== null) setSearch(asked); }, [asked]);
   const [grade, setGrade] = useState();
   const [page, setPage] = useState(1);
   const [sort, setSort] = useState({ key: 'created_at', direction: 'desc' });

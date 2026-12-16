@@ -1,7 +1,6 @@
 import {
   ArrowLeft, ArrowRight, ChevronLeft, ChevronRight,
   ChevronsLeft, ChevronsRight,
-  PanelLeftClose, PanelLeftOpen,
 } from 'lucide-react';
 
 // Icons whose MEANING is a reading direction ("forward", "back", "the panel
@@ -17,5 +16,3 @@ export const ChevronBack = ChevronLeft;
 // direction de lecture, comme le simple.
 export const ChevronsForward = ChevronsRight;
 export const ChevronsBack = ChevronsLeft;
-export const PanelStartOpen = PanelLeftOpen;
-export const PanelStartClose = PanelLeftClose;

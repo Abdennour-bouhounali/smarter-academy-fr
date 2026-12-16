@@ -13,7 +13,7 @@ const COL_X = 46;
 const COL_STEP = 322;
 const CARD_W = 300;
 const ROW_Y = [180, 470];
-const KNOWN = ['open', 'trying', 'postponed', 'solved', 'learned', 'locked'];
+const KNOWN = ['paid', 'open', 'trying', 'postponed', 'solved', 'learned', 'locked'];
 const status = (s) => (KNOWN.includes(s) ? s : 'open');
 
 export default function Programme({ home, firstPage = 0 }) {
@@ -36,7 +36,7 @@ export default function Programme({ home, firstPage = 0 }) {
             </div>
           ))}
           {row.cards.map((card) => {
-            const s = status(card.status);
+            const s = card.closed ? 'paid' : status(card.status);
             const inner = (
               <>
                 <h3 className={`tls-pst tls-${s}`}>{t(`programme.status.${s}`)}</h3>

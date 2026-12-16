@@ -301,7 +301,7 @@ The **surface** comes from the URL (`surfaceFor`):
 « Study » = `lesson + practice + challenge + lab`. Games are shown apart.
 
 **Transport.** Every 60 s, and when the page hides or closes, the tracker sends
-`POST /student/study-time {segments:[{surface, active, idle, away, leaves}]}`
+`POST /student/study-time {segments:[{surface, active, idle, away, leaves}], places, device}`
 (seconds) with `fetch keepalive` (it survives tab close). A failed send is put
 back into the clock — except a 401/403 (revoked or expired token): those seconds
 are dropped and the tracker stops sending. On logout, `AuthContext` first awaits
@@ -317,6 +317,9 @@ token, so the last beat never leaves with a dead token. Throttle 30/min,
   than 180 s. An over-claim is scaled down.
 - Rows go into `study_time_days (user_id, day, surface)`: local day (`FamilyClock`, the school time zone, `Europe/Paris` by default),
   counters capped at 16 h. `day` is a plain `Y-m-d` string (no date cast).
+
+- The same beat carries `places` (which lesson, which stage, which game) and the kind of screen, for the admin's space
+  « Usage »: `USAGE_TRACKING.md`. A parent's report does not use them; her data download holds them.
 
 **What it never is.** The platform does not see, log or infer other sites.
 `away` means only « not on this page ». That sentence is shown to the parent
@@ -517,7 +520,7 @@ down is amber, always listed, and says it is part of his plan. No score, no rank
   `apps/web/e2e/parent-share.mjs`.
 - **An association's code**: « Compte › J'ai un code » (`/parent/code-association`), ACCESS_AND_LIMITS.md « Codes
   d'association ».
-- **The legal pages** (`/confidentialite`, `/cgu`, version 2026-12-13 in `config/legal.php`) describe what the code
+- **The legal pages** (`/confidentialite`, `/cgu`, versions 2026-12-16 and 2026-12-13 in `config/legal.php`) describe what the code
   does: the agreement before 15, the 7 days then the deletion, what a parent sees (never the typed answer), the link,
   the e-mails and how to stop them, study time. What the code does not say is a visible mark « À COMPLÉTER »
   (`LegalTodo`); NO lawyer has read them. A change of substance changes the date in `config/legal.php` AND in the page

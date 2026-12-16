@@ -15,6 +15,8 @@ use App\Domain\StudyPlan\StudyPlanService;
 use App\Http\Controllers\Controller;
 use App\Models\ParentalConsent;
 use App\Models\StudyTimeDay;
+use App\Models\UsagePlaceDay;
+use App\Models\UsageSession;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -115,6 +117,19 @@ class ParentController extends Controller
                     'day' => $d->day, 'surface' => $d->surface, 'activeSeconds' => (int) $d->active_seconds,
                     'idleSeconds' => (int) $d->idle_seconds, 'awaySeconds' => (int) $d->away_seconds, 'leaves' => (int) $d->leave_count,
                 ])->values(),
+            // Le détail du même temps, par lieu, et les séances (USAGE_TRACKING.md).
+            'usage' => [
+                'places' => UsagePlaceDay::where('user_id', $student->id)->orderBy('day')->orderBy('id')->get()
+                    ->map(fn ($p) => [
+                        'day' => $p->day, 'space' => $p->space, 'item' => $p->item, 'part' => $p->part,
+                        'activeSeconds' => $p->active_seconds, 'visits' => $p->visits,
+                    ])->values(),
+                'sessions' => UsageSession::where('user_id', $student->id)->orderBy('id')->get()
+                    ->map(fn ($s) => [
+                        'startedAt' => $s->started_at->toIso8601String(), 'lastAt' => $s->last_at->toIso8601String(),
+                        'activeSeconds' => $s->active_seconds, 'device' => $s->device,
+                    ])->values(),
+            ],
             'consents' => ParentalConsent::where('student_id', $student->id)->where('parent_id', $request->user()->id)->orderBy('id')
                 ->get()->map(fn ($c) => [
                     'kind' => $c->kind, 'status' => $c->status, 'method' => $c->method, 'version' => $c->consent_version,

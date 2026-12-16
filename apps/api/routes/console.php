@@ -17,6 +17,9 @@ Schedule::command('smarter:mastery:verify')->dailyAt('03:30')->withoutOverlappin
 // Photos de copie (prototype BEM, 2026-10-06) : effacées au bout de 12 mois.
 Schedule::command('smarter:answer-images:purge')->dailyAt('04:10')->withoutOverlapping();
 
+// L'usage (USAGE_TRACKING.md §5) : le détail par lieu et les séances, effacés au bout de `usage.retention_months`.
+Schedule::command('smarter:usage:purge')->dailyAt('04:20')->withoutOverlapping();
+
 // L'espace parent : le rapport du dimanche — la semaine du lundi au dimanche qui s'achève, chaque dimanche à 18 h dans
 // le fuseau de l'école (PARENT_SPACE.md §5 ; propriétaire, 2026-12-13 : « Chaque dimanche, vous savez où il en est »).
 // La commande est idempotente.

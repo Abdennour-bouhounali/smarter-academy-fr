@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Domain\Access\Features\FeatureAccessAdminService;
+use App\Domain\Admin\ContentService;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use DomainException;
@@ -45,6 +46,32 @@ class AdminAccessPolicyController extends Controller
         }
 
         return response()->json(['success' => true, 'feature' => $feature]);
+    }
+
+    /** Gratuit, payant ou fermé, pour une fonctionnalité ou pour toute une liste d'un seul geste. */
+    public function mode(Request $request): JsonResponse
+    {
+        $data = $request->validate([
+            'keys' => 'required|array|min:1|max:100',
+            'keys.*' => 'required|string|max:120',
+            'mode' => 'required|string',
+        ]);
+
+        try {
+            $features = $this->admin->setMode($request->user(), $data['keys'], $data['mode']);
+        } catch (DomainException $e) {
+            return response()->json(['success' => false, 'message' => $e->getMessage()], 422);
+        }
+
+        return response()->json(['success' => true, 'features' => $features]);
+    }
+
+    /** Les leçons publiées d'un niveau, par chapitre, avec leur palier et celui de leurs exercices. */
+    public function lessons(Request $request, ContentService $content): JsonResponse
+    {
+        $data = $request->validate(['grade' => 'nullable|string|max:8']);
+
+        return response()->json(['success' => true] + $content->accessByUnit($data['grade'] ?? null));
     }
 
     public function usage(): JsonResponse

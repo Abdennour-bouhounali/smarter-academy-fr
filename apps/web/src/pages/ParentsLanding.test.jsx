@@ -60,7 +60,14 @@ describe('the parents’ first page', () => {
     expect(t).toMatch(/(^|[^\d])0(&nbsp;|\s)€/);
   });
 
-  it('payments open: still no amount on this page (no price is decided)', () => {
+  it('payments open: the price the administrator set, with its period, and no 0 €', () => {
+    const t = text(render({ paymentsOpen: true, price: { amountCents: 490, interval: 'month', currency: 'EUR', intervalCount: 1 } }));
+    expect(t).toContain(`4,90${NBSP}€`);
+    expect(t).toContain('par mois');
+    expect(t.match(/€/g)).toHaveLength(1);
+  });
+
+  it('payments open, no price set: no amount on this page', () => {
     const html = render({ paymentsOpen: true });
     expect(text(html)).toContain('Gratuit pour commencer');
     expect(html).not.toMatch(/€|\bEUR\b/);

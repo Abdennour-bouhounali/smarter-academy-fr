@@ -9,7 +9,7 @@ import LegalPage, {
 } from './LegalPage';
 
 /**
- * POLITIQUE DE CONFIDENTIALITÉ — version du 13 décembre 2026.
+ * POLITIQUE DE CONFIDENTIALITÉ — version du 16 décembre 2026.
  *
  * Règle d'écriture : n'y figure QUE ce que le code fait aujourd'hui. Chaque
  * affirmation renvoie à un fichier (la table « fait → fichier » est dans le
@@ -28,7 +28,7 @@ import LegalPage, {
  */
 
 const EMAIL = 'contact@smarter-academy.fr';
-const UPDATED_AT = '13 décembre 2026';
+const UPDATED_AT = '16 décembre 2026';
 
 function Mail() {
   return (
@@ -67,7 +67,10 @@ export default function ConfidentialitePage() {
             Le parent voit le travail de son enfant et reçoit un court résumé chaque dimanche. Il ne voit jamais ce que
             l’enfant a écrit.
           </li>
-          <li>Aucune publicité, aucune revente, aucun outil de mesure d’audience.</li>
+          <li>
+            Nous comptons le temps passé dans chaque leçon et chaque jeu, sur nos seules pages, pour les améliorer. Aucune
+            publicité, aucune revente, aucun outil extérieur de mesure d’audience.
+          </li>
           <li>
             Le parent peut télécharger les données de son enfant et supprimer son compte depuis son espace. Pour tout le
             reste : <Mail />.
@@ -96,6 +99,10 @@ export default function ConfidentialitePage() {
             <li>
               Tu peux voir, dans ton profil, ce que voit ton parent. Tu peux retirer un lien avec un parent : il est
               prévenu par e-mail.
+            </li>
+            <li>
+              Nous comptons le temps que tu passes dans chaque leçon et chaque jeu, pour voir ce qui plaît et ce qui
+              bloque.
             </li>
             <li>Nous ne regardons pas les autres sites que tu visites. Nous ne vendons rien sur toi.</li>
             <li>
@@ -173,8 +180,8 @@ export default function ConfidentialitePage() {
           </li>
         </LegalList>
         <LegalParagraph>
-          Tout cela sert à une chose : lui proposer la bonne leçon et le bon exercice, et montrer sa progression — à
-          lui, à son parent, à son professeur. Rien n’est utilisé pour de la publicité ni vendu. Aucune décision ayant
+          Tout cela sert à lui proposer la bonne leçon et le bon exercice, et à montrer sa progression — à lui, à son
+          parent, à son professeur. Son temps de travail sert aussi à améliorer les leçons et les jeux. Rien n’est utilisé pour de la publicité ni vendu. Aucune décision ayant
           un effet juridique n’est prise automatiquement à partir de ces résultats.
         </LegalParagraph>
 
@@ -332,10 +339,17 @@ export default function ConfidentialitePage() {
       <LegalSection id="temps" number="6" title="Le temps de travail">
         <LegalParagraph>
           Pendant que l’élève est connecté, la page compte trois temps : <strong>actif</strong> (la page est visible et
-          il a fait un geste depuis moins d’une minute), <strong>inactif</strong> (la page est visible, sans geste),{' '}
+          il a fait un geste depuis moins d’une minute et demie), <strong>inactif</strong> (la page est visible, sans geste),{' '}
           <strong>ailleurs</strong> (la page est cachée ou la fenêtre quittée), et combien de fois il l’a quittée. Ces
           compteurs sont envoyés au serveur toutes les quelques minutes, par type d’activité (leçon, exercices, labo,
           jeu…) et par jour. Le serveur refuse un temps plus long que le temps réellement écoulé.
+        </LegalParagraph>
+        <LegalParagraph>
+          Pour le temps actif, nous gardons aussi <strong>l’endroit</strong> : quelle leçon et quelle étape, quel jeu,
+          quelle énigme, quel outil, avec le nombre de secondes et d’entrées par jour — ni l’heure, ni l’ordre. Et{' '}
+          <strong>ses séances</strong> : le début, la fin, le temps actif et le genre d’écran (ordinateur, tablette ou
+          téléphone, d’après la largeur de la page). L’administrateur de la plateforme les voit, pour l’ensemble des
+          élèves et pour chacun : cela montre quelles leçons servent, et où les élèves s’arrêtent.
         </LegalParagraph>
         <LegalParagraph>
           Nous ne savons pas ce que l’élève fait ailleurs : ni les sites visités, ni les applications ouvertes.
@@ -345,8 +359,9 @@ export default function ConfidentialitePage() {
       <LegalSection id="cookies" number="7" title="Cookies, stockage du navigateur, services extérieurs">
         <LegalList>
           <li>
-            <strong>Aucun cookie publicitaire, aucun traceur, aucun outil de mesure d’audience.</strong> Aucune bannière
-            de consentement n’est donc affichée.
+            <strong>Aucun cookie publicitaire, aucun traceur, aucun outil extérieur de mesure d’audience.</strong> Aucune
+            bannière de consentement n’est donc affichée. Le temps compté par la plateforme elle-même est décrit à
+            l’article 6.
           </li>
           <li>
             La connexion tient par un jeton gardé dans le <em>stockage local</em> du navigateur, pas dans un cookie. Ce
@@ -401,7 +416,8 @@ export default function ConfidentialitePage() {
             Compte d’un enfant de moins de 15 ans sans accord : supprimé au bout de 7 jours, ou aussitôt si le parent
             refuse.
           </li>
-          <li>Photos de copie : effacées au bout de 12 mois.</li>
+          <li>Photos de copie : effacées au bout de 12 mois.</li>
+          <li>Détail du temps par leçon, étape et jeu, et séances (article 6) : effacés au bout de 25 mois.</li>
           <li>Lien d’entrée du parent : utilisable 30 minutes ; code pour relier un parent : 72 heures.</li>
           <li>
             Un compte supprimé emporte tout ce qui lui appartient : progression, réponses, temps de travail, boussoles,

@@ -8,7 +8,7 @@ import { useDocumentMeta } from '../../../hooks/useDocumentMeta';
 import { useMadarScope } from '../../../features/madar/madarScope';
 import { ArrowBack } from '../../../components/common/DirectionalIcons';
 import { createAudio } from '../../../features/madar/engine/audio';
-import { formatScore, gamesByCategory } from '../../../features/madar/madarModel';
+import { closedLabelKey, formatScore, gamesByCategory } from '../../../features/madar/madarModel';
 import AdjustmentNotice from '../../../features/madar/components/AdjustmentNotice';
 import HeartsRow from '../../../features/madar/components/HeartsRow';
 import RefuelStation from '../../../features/madar/components/RefuelStation';
@@ -312,7 +312,7 @@ export default function GamesHub() {
                             </Link>
                           ) : (
                             <p className="mt-2 flex min-h-[52px] items-center justify-center gap-2 rounded-2xl bg-white/5 px-3 text-center font-inter text-sm text-white/60" data-closed-by={g.closedBy ?? 'all'}>
-                              <Lock size={16} aria-hidden="true" /> {g.closedBy === 'student' ? t('games.closedForYou') : t('games.closed')}
+                              <Lock size={16} aria-hidden="true" /> {t(closedLabelKey(g.closedBy))}
                             </p>
                           )}
                         </div>

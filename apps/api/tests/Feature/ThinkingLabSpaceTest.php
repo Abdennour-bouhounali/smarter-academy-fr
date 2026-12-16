@@ -46,7 +46,7 @@ class ThinkingLabSpaceTest extends TestCase
     {
         $home = $this->api('GET', '')->assertOk()->json();
         $this->assertSame(['tl-voiced', 'tl-twin'], array_column($home['trail'], 'id'));
-        $this->assertSame([['id' => 'tl-programme', 'grade' => '3e', 'unitCode' => 'unit-code', 'unit' => 'UNIT-NAME', 'title' => 'PROGRAMME-TITLE', 'tagline' => 'PROGRAMME-TAGLINE', 'status' => 'open']], $home['programme']);
+        $this->assertSame([['id' => 'tl-programme', 'grade' => '3e', 'unitCode' => 'unit-code', 'unit' => 'UNIT-NAME', 'title' => 'PROGRAMME-TITLE', 'tagline' => 'PROGRAMME-TAGLINE', 'status' => 'open', 'closed' => null]], $home['programme']);
         $this->assertTrue($home['trail'][0]['voiced']);
         $this->assertSame('tl-voiced', $home['next']['id']);
 
@@ -78,7 +78,7 @@ class ThinkingLabSpaceTest extends TestCase
     public function test_a_lesson_is_served_whole_with_where_he_is(): void
     {
         $home = $this->api('GET', '')->json();
-        $this->assertSame([['id' => 'scan', 'order' => 1, 'letter' => 'S', 'title' => 'LESSON-TITLE', 'tagline' => 'LESSON-TAGLINE', 'stages' => 3, 'stage' => 0, 'done' => false]], $home['lessons']);
+        $this->assertSame([['id' => 'scan', 'order' => 1, 'letter' => 'S', 'title' => 'LESSON-TITLE', 'tagline' => 'LESSON-TAGLINE', 'stages' => 3, 'stage' => 0, 'done' => false, 'closed' => null]], $home['lessons']);
 
         $r = $this->api('GET', '/lessons/scan')->assertOk()->json();
         $this->assertSame('LESSON-LINE-ONE', $r['lesson']['lines']['a1']['text']);

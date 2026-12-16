@@ -353,6 +353,8 @@ GET    /teacher/classrooms/{id}/madar/results?week=YYYY-MM-DD
 GET    /teacher/classrooms/{id}/madar/display?week=
 ```
 
+Since 2026-12-16 the administrator sets each game free, paid or closed (`game.<id>`, `ACCESS_AND_LIMITS.md` §3), before the teacher's choice: `games[].closedBy` is `platform`, `premium`, `class`, `student` or null, and a start is refused with `game_closed` or `premium_required`.
+
 Refusals carry a closed `reason` (`MadarException`): 404 `not_found`; 409 `run_closed`, `already_answered`; 422 for the rest. The client renders the sentence from `madar.json › reasons.*`.
 
 ## 10. Data model

@@ -11,6 +11,8 @@ import { Maximize2, Minimize2 } from 'lucide-react';
 import { AuthContext } from '../../context/AuthContext';
 import Countdown from '../brevet/Countdown';
 import { useExamDate } from '../brevet/useExamDate';
+import { featureState } from '../access/featureAccess';
+import { useFeatureAccess } from '../../hooks/useFeatureAccess';
 import MathLabel from '../../lessons/common/components/MathLabel';
 import { examLevelOpen } from '../../lessons/common/gameworld/kit/journey';
 import { useLesson } from '../../lessons/common/gameworld/kit/LessonContext';
@@ -54,6 +56,7 @@ export default function HubBrevet({ s, game, config, frame }) {
   const { user } = useContext(AuthContext) ?? {};
   const third = (user?.grade ?? user?.level) === '3e';
   const examDate = useExamDate();
+  const mockOpen = featureState(useFeatureAccess().summary, 'brevet_blanc').enabled;
   // the sheets are the lesson's bank: a level's minutes and points are known once it is loaded
   const [, setLoaded] = useState(sittings.ready());
   useEffect(() => {
@@ -127,9 +130,11 @@ export default function HubBrevet({ s, game, config, frame }) {
         )}
         {third && (
           <Countdown exam={examDate} className="hb-br-count">
-            <Link to="/espace/brevet-blanc" className="hb-btn bb-count-door" data-brevet-mock-door>
-              {T.mock}
-            </Link>
+            {mockOpen && (
+              <Link to="/espace/brevet-blanc" className="hb-btn bb-count-door" data-brevet-mock-door>
+                {T.mock}
+              </Link>
+            )}
           </Countdown>
         )}
       </div>

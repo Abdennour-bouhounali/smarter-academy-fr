@@ -40,7 +40,7 @@ return [
     /*
      * Politique de confidentialité — page /confidentialite.
      */
-    'privacy_version' => env('LEGAL_PRIVACY_VERSION', '2026-12-13'),
+    'privacy_version' => env('LEGAL_PRIVACY_VERSION', '2026-12-16'),
 
     /*
      * L'ÉDITEUR. Repris tel quel par les mentions légales : une seule

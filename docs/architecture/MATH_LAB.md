@@ -287,7 +287,7 @@ deleted — a lab only hides the tools to make more of them.
 Change the instrument's `scope.js` (and its `clampToFeatures` if a stored
 state could fall outside), then the classification tests. Never gate by lab
 anywhere else — not in a page, not in the shell, not in CSS. Access tiers
-(« Accès et limites ») are orthogonal: a lab decides what is *shown*, the access
+(« Accès et prix ») are orthogonal: a lab decides what is *shown*, the access
 summary decides what is *open*.
 
 ### 2.2 The student's game look (owner, 2026-12-09)
@@ -524,7 +524,7 @@ key fallback in `MathLabShell.jsx`).
 6. **Layout**: it obeys « d'un seul regard » (§3.5) — objects and their operation in one sight, information beside figures, secondary blocks in `LabPanel`s.
 7. Nothing for access: its feature key `math_lab.tool.<id>` derives from
    `MathLabTools` and is **open to both tiers** until the admin closes it in
-   « Accès et limites » (`ACCESS_AND_LIMITS.md` §11). Never gate a tool in
+   « Accès et prix » (`ACCESS_AND_LIMITS.md` §11). Never gate a tool in
    code; to ship it premium, a migration inserts its policy row.
 
 Nothing else: no route, no shell change, no persistence change, no

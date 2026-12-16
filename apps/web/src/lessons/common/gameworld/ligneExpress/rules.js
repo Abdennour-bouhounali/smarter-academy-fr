@@ -5,8 +5,22 @@
  * server re-computes: kit2d's runner sends them (`kit2d/world2d.js › evidence`, `vault/rules.js › numbersOf`).
  */
 
-/** The evening's segments, in the order he rides them; a save's `stage` is an index of this list. */
-export const SEGMENTS = ['check', 'borne', 'gps', 'convoi', 'crepe', 'depot', 'rush'];
+/**
+ * The evening's stops, in the order he rides them: their names on the map, the rides' signs, the top bar, and the
+ * administration's « Usage » of the lesson (pages/admin/usage/lessonStages.js).
+ */
+export const ROUTE = [
+  { id: 'check', icon: '🩺', name: 'Check-up' },
+  { id: 'borne', icon: '🔌', name: 'La borne' },
+  { id: 'gps', icon: '🛰️', name: 'Le GPS' },
+  { id: 'convoi', icon: '🤝', name: 'Le convoi' },
+  { id: 'crepe', icon: '🥞', name: 'La crêperie' },
+  { id: 'depot', icon: '🏭', name: 'Le dépôt' },
+  { id: 'rush', icon: '🏁', name: 'La dernière tournée' },
+];
+
+/** The evening's segments; a save's `stage` is an index of this list. */
+export const SEGMENTS = ROUTE.map((stop) => stop.id);
 
 /**
  * The generic helpers live in kit2d (`kit2d/num.js`, 2026-12-08): the map's rule `reachable` (read by `kit2d/map.js`, owner, 2026-12-07: « the

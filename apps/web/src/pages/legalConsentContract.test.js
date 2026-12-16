@@ -249,14 +249,14 @@ describe('Les pages légales elles-mêmes', () => {
    * rétablis le 2026-11-22, puis réécrits le 2026-12-13 pour dire ce que fait
    * le code depuis l'espace parent (l'accord du parent avant 15 ans, le résumé
    * du dimanche) : version 2026-12-13 — celle que le serveur écrit dans chaque
-   * consentement. Les contrats ci-dessous protègent l'accord entre la page et
+   * consentement ; la confidentialité est passée à 2026-12-16 (le temps par lieu). Les contrats ci-dessous protègent l'accord entre la page et
    * le serveur, et l'adresse de contact.
    */
   it('portent la version qui correspond à celle du serveur', () => {
     expect(legalPhp).toContain("'terms_version' => env('LEGAL_TERMS_VERSION', '2026-12-13')");
-    expect(legalPhp).toContain("'privacy_version' => env('LEGAL_PRIVACY_VERSION', '2026-12-13')");
+    expect(legalPhp).toContain("'privacy_version' => env('LEGAL_PRIVACY_VERSION', '2026-12-16')");
     expect(pages.CGU).toContain("const UPDATED_AT = '13 décembre 2026'");
-    expect(pages['Confidentialité']).toContain("const UPDATED_AT = '13 décembre 2026'");
+    expect(pages['Confidentialité']).toContain("const UPDATED_AT = '16 décembre 2026'");
     expect(pages.CGU).toContain('updatedAt={UPDATED_AT}');
     expect(pages['Confidentialité']).toContain('updatedAt={UPDATED_AT}');
   });

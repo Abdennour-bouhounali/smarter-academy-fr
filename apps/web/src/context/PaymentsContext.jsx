@@ -13,12 +13,13 @@ import { fetchBillingStatus } from '../services/billingStatusService';
  * FAILS CLOSED: until an answer arrives, and if the read fails, payments are closed — showing a price on a guess
  * would sell what the server refuses.
  */
-let state = { open: false, loaded: false };
+let state = { open: false, loaded: false, price: null };
 const listeners = new Set();
 
 function emit(next) {
-  if (next.open === state.open && next.loaded === state.loaded) return;
-  state = next;
+  const merged = { ...state, ...next };
+  if (merged.open === state.open && merged.loaded === state.loaded && merged.price === state.price) return;
+  state = merged;
   listeners.forEach((listener) => listener());
 }
 
@@ -36,8 +37,8 @@ export function notePaymentsOpen(value) {
 /** (Re)reads GET /billing/status. A failure settles as closed, unless another answer already settled it. */
 export function loadPaymentsStatus() {
   return fetchBillingStatus()
-    .then((open) => {
-      notePaymentsOpen(open);
+    .then(({ open, price }) => {
+      emit({ open, price, loaded: true });
       return open;
     })
     .catch(() => {
@@ -46,7 +47,7 @@ export function loadPaymentsStatus() {
     });
 }
 
-const CLOSED = Object.freeze({ paymentsOpen: false, loaded: true, refresh: () => Promise.resolve(false) });
+const CLOSED = Object.freeze({ paymentsOpen: false, price: null, loaded: true, refresh: () => Promise.resolve(false) });
 const PaymentsContext = createContext(CLOSED);
 
 /**
@@ -62,13 +63,13 @@ export function PaymentsProvider({ children, value = null }) {
 
   const context = useMemo(() => {
     if (value) return { ...CLOSED, ...value, paymentsOpen: value.paymentsOpen === true };
-    return { paymentsOpen: current.open, loaded: current.loaded, refresh: loadPaymentsStatus };
+    return { paymentsOpen: current.open, price: current.open ? current.price : null, loaded: current.loaded, refresh: loadPaymentsStatus };
   }, [value, current]);
 
   return <PaymentsContext.Provider value={context}>{children}</PaymentsContext.Provider>;
 }
 
-/** `{ paymentsOpen, loaded, refresh }`. */
+/** `{ paymentsOpen, price, loaded, refresh }` — `price`: what the full access costs, as the server says it, or null. */
 export function usePayments() {
   return useContext(PaymentsContext);
 }

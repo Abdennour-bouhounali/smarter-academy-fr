@@ -3,6 +3,7 @@
 use App\Http\Controllers\AccessController;
 use App\Http\Controllers\ActivationCodeController;
 use App\Http\Controllers\Admin\AdminAccessPolicyController;
+use App\Http\Controllers\Admin\AdminAccessPriceController;
 use App\Http\Controllers\Admin\AdminAccountController;
 use App\Http\Controllers\Admin\AdminActivationCodeController;
 use App\Http\Controllers\Admin\AdminAssociationCodeController;
@@ -30,6 +31,7 @@ use App\Http\Controllers\Admin\AdminSchoolController;
 use App\Http\Controllers\Admin\AdminStudentController;
 use App\Http\Controllers\Admin\AdminSubscriptionController;
 use App\Http\Controllers\Admin\AdminTeacherController;
+use App\Http\Controllers\Admin\AdminUsageController;
 use App\Http\Controllers\Admin\AdminUserDeletionController;
 use App\Http\Controllers\AnswerImageController;
 use App\Http\Controllers\AuthController;
@@ -864,6 +866,18 @@ Route::prefix('v1')->group(function () {
             // Which look of the student's space works best (owner, 2026-12-15).
             Route::get('/analytics/hub-themes', [\App\Http\Controllers\HubThemeController::class, 'report']);
 
+            // « Usage » : où va le temps des élèves (USAGE_TRACKING.md §4). Lecture seule.
+            Route::prefix('usage')->group(function () {
+                Route::get('/overview', [AdminUsageController::class, 'overview']);
+                Route::get('/lessons', [AdminUsageController::class, 'lessons']);
+                Route::get('/lessons/{code}', [AdminUsageController::class, 'lesson'])->where('code', '[A-Za-z0-9_-]+');
+                Route::get('/activities', [AdminUsageController::class, 'activities']);
+                Route::get('/rhythm', [AdminUsageController::class, 'rhythm']);
+                Route::get('/students/{id}', [AdminUsageController::class, 'student'])->whereNumber('id');
+            });
+            // Les pastilles de la barre du panneau : ce qui attend une décision, par espace.
+            Route::get('/signals', [AdminUsageController::class, 'signals']);
+
             // Rejeux de maîtrise (Mastery V2) : reconstruire l'état depuis la
             // preuve immuable, dans une version donnée — dry-run par défaut.
             Route::get('/mastery/replays', [AdminMasteryReplayController::class, 'index']);
@@ -899,6 +913,10 @@ Route::prefix('v1')->group(function () {
             Route::patch('/content/lesson/{id}/exercises-status', [AdminContentController::class, 'changeLessonExercisesStatus'])
                 ->whereNumber('id');
 
+            // Le palier de TOUTE la banque d'une leçon (null = comme la leçon).
+            Route::patch('/content/lesson/{id}/exercises-tier', [AdminContentController::class, 'changeLessonExercisesTier'])
+                ->whereNumber('id');
+
             Route::get('/reports', [AdminReportController::class, 'index']);
             Route::get('/reports/clusters', [AdminReportController::class, 'clusters']);
             Route::get('/reports/{id}', [AdminReportController::class, 'show'])->whereNumber('id');
@@ -916,6 +934,9 @@ Route::prefix('v1')->group(function () {
             // `/payments/switch` et non `/payments` : `GET /admin/payments` est déjà la liste des paiements reçus.
             Route::get('/payments/switch', [AdminPaymentsController::class, 'show']);
             Route::patch('/payments/switch', [AdminPaymentsController::class, 'update']);
+            // Le prix de l'accès complet, celui que lisent les pages des visiteurs (AccessPriceService).
+            Route::get('/access-price', [AdminAccessPriceController::class, 'show']);
+            Route::patch('/access-price', [AdminAccessPriceController::class, 'update']);
 
             Route::get('/students', [AdminStudentController::class, 'index']);
             // Un compte élève créé par l'administrateur ; le mot de passe rendu une fois.
@@ -1039,8 +1060,10 @@ Route::prefix('v1')->group(function () {
 
             // ── « الوصول والحدود » : paliers × fonctionnalités, sans déploiement ──
             Route::get('/access-policies', [AdminAccessPolicyController::class, 'index']);
+            Route::post('/access-policies/mode', [AdminAccessPolicyController::class, 'mode']);
+            Route::get('/access-lessons', [AdminAccessPolicyController::class, 'lessons']);
             Route::put('/access-policies/{key}', [AdminAccessPolicyController::class, 'update'])
-                ->where('key', '[a-zA-Z0-9_.]+');
+                ->where('key', '[a-zA-Z0-9_.-]+');
             Route::get('/access-usage', [AdminAccessPolicyController::class, 'usage']);
             Route::get('/users/{id}/feature-usage', [AdminAccessPolicyController::class, 'userUsage'])->whereNumber('id');
 
