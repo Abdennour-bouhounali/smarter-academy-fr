@@ -55,6 +55,8 @@ apps/api/database/curriculum-sync/
 # PDFs are never versioned (official books, exercise sheets, etc.)
 *.pdf
 *.PDF
+# … except OUR sheets of the free pages, which the site serves (docs/architecture/FREE_CONTENT.md)
+!apps/web/public/pdf/*.pdf
 
 # Annales BEM 2007–2025 (sujets + corrigés) : jamais versionnées — le fichier des corrigés n’a pas d’extension .pdf
 docs/official-BREVET-exams/

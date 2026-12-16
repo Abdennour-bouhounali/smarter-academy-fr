@@ -1,5 +1,7 @@
 # The visitor site
 
+The free pages (brevet blanc, Thalès, exercises…): `FREE_CONTENT.md`.
+
 The pages a person without an account reads: what they are, how they become real HTML, what a wrong address answers, and
 the Pythagoras scene. Built 2026-12-16 from the approved mockup `docs/reports/mockups/site-visiteurs.html`.
 
@@ -46,7 +48,7 @@ writes `dist/share/<page>.html` (`accueil.html` for « / »): the text in `#root
   text hidden by an animation's first state, an image missing from the build, or a title / description already taken.
 - **No file of `dist` carries a public path** (BOOKS_STORE.md §6bis: LiteSpeed redirects such a folder).
 - The page must render without a browser: no `window`, storage or canvas while rendering. What needs one starts in an
-  effect, and its place holds a sentence of real text (`Puzzle.jsx`, `PythagoreBox` of `Methode.jsx`).
+  effect, and its place holds a sentence of real text (`Puzzle.jsx`, `SceneBox.jsx`).
 - The renderer is imported by its plain file name: with a `?query`, its chunks would import a SECOND copy of the contexts.
 
 **In the browser**: `main.jsx` waits for the page's code and texts, then React draws the same page in the place of the
@@ -56,10 +58,11 @@ written one, in one picture (`createRoot`, not hydration). Measured on the 17 pa
 
 ## 3. The Pythagoras scene of « La méthode »
 
-`features/site/pythagore/`: `PythagoreScene.jsx` (the frame), `scene.js` (what happens), `engine.js` (hands, sounds,
-drawing loop), `voice.js` (Zéro's sentences), `pythagore.css` (every class begins with `py-`). The owner chose it among
-six rules; it is played with the opening film's own drawings (`virtual:logo-film`, patched in memory from
-`scripts/brand/smarter-logo-dive.js`: never a second copy).
+`features/site/pythagore/`: `PythagoreScene.jsx`, `SceneFrame.jsx` (the frame), `scene.js` (what happens), `engine.js`
+(hands, sounds, drawing loop), `voice.js` (Zéro's sentences), `pythagore.css` (every class begins with `py-`). The frame and
+the engine also play the scenes of the chapter pages (`FREE_CONTENT.md`). The owner chose Pythagoras among six rules; it is played with the
+opening film's own drawings (`virtual:logo-film`, patched in memory from `scripts/brand/smarter-logo-dive.js`: never a
+second copy).
 
 - **Played in the page** (owner, 2026-12-16), full screen only on its key; Escape comes back.
 - **As soon as it is seen, a hand shows the gesture** with « Fais glisser », until the first touch.

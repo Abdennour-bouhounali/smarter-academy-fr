@@ -1,7 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import SceneBox from '../features/site/SceneBox';
 import { brevetCopy, pythagorePoster } from '../features/site/shots';
+
+const playPythagore = () => import('../features/site/pythagore/PythagoreScene');
 
 /**
  * /methode — the method is not explained, it is done: the visitor finds the Pythagorean theorem in a voiced scene that
@@ -20,7 +22,7 @@ export default function Methode() {
             <h1 className="h-long">{t('method.title')}</h1>
             <p className="lead">{t('method.lead')}</p>
           </div>
-          <PythagoreBox />
+          <SceneBox load={playPythagore} poster={pythagorePoster} alt={t('method.poster')} />
         </div>
       </section>
 
@@ -78,56 +80,5 @@ export default function Methode() {
         </div>
       </section>
     </div>
-  );
-}
-
-/**
- * The scene plays here, in the page. Its code comes when the place nears the screen; until then, and in the HTML written
- * at build time, its first picture holds the place.
- */
-function PythagoreBox() {
-  const { t } = useTranslation('marketing');
-  const box = useRef(null);
-  const [near, setNear] = useState(false);
-  const [failed, setFailed] = useState(false);
-  const [Scene, setScene] = useState(null);
-
-  useEffect(() => {
-    const eye = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), { rootMargin: '400px' });
-    eye.observe(box.current);
-    return () => eye.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!near || failed) return undefined;
-    let here = true;
-    import('../features/site/pythagore/PythagoreScene').then(
-      (module) => here && setScene(() => module.default),
-      () => here && setFailed(true),
-    );
-    return () => {
-      here = false;
-    };
-  }, [near, failed]);
-
-  return (
-    <>
-      <div className="stagebox" ref={box}>
-        <img src={pythagorePoster} width="1232" height="498" alt={t('method.poster')} />
-        {Scene && <Scene />}
-      </div>
-      <p className="small note" role="status">
-        {failed ? (
-          <>
-            {t('method.failed')}{' '}
-            <button type="button" className="link" onClick={() => setFailed(false)}>
-              {t('method.retry')}
-            </button>
-          </>
-        ) : (
-          t('method.playNote')
-        )}
-      </p>
-    </>
   );
 }

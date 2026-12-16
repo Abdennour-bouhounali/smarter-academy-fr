@@ -5,7 +5,10 @@ import { AuthContext } from '../../context/AuthContext';
 import { navLinks } from '../../data/navigation';
 import { CONTACT_EMAIL } from '../../data/contact';
 
-/** The last word of a page: `marketing:footer.cta.<key>`, where it leads, and how Zéro stands there. */
+/**
+ * The last word of a page: `marketing:footer.cta.<key>`, where it leads, and how Zéro stands there. `quiet`: a page of free
+ * content keeps its whole screen on a phone, its call to act is only at the end.
+ */
 const CTA = {
   '/': { key: 'home' },
   '/parents': { key: 'parents', to: '/register?type=parent' },
@@ -13,7 +16,26 @@ const CTA = {
   '/programme': { key: 'programme' },
   '/about': { key: 'about' },
   '/faq': { key: 'faq' },
+  '/brevet-maths': { key: 'brevet', quiet: true },
+  '/brevet-blanc-maths': { key: 'mock', quiet: true },
+  '/automatismes-brevet-maths': { key: 'series', quiet: true },
+  '/3e/theoreme-de-thales': { key: 'thales', zero: 'cheer', quiet: true },
+  '/3e': { key: 'exercises', quiet: true },
+  '/exercices-brevet-maths': { key: 'exercises', quiet: true },
+  '/controles-maths-3e': { key: 'exercises', quiet: true },
+  '/formules-maths-brevet': { key: 'formulas', quiet: true },
+  '/planning-revision-brevet': { key: 'planning', quiet: true },
+  '/calcul-note-brevet': { key: 'mark', quiet: true },
+  '/brevet-2027-parents': { key: 'brevetParents', to: '/register?type=parent', quiet: true },
 };
+/** The pages of one family end alike: the papers, the chapters, the exercises of one chapter. */
+const FAMILIES = [
+  ['/sujets-de-reference-brevet-maths', CTA['/brevet-blanc-maths']],
+  ['/brevet-blanc-maths/', CTA['/brevet-blanc-maths']],
+  ['/exercices-brevet-maths/', CTA['/exercices-brevet-maths']],
+  ['/3e/', { key: 'chapter', zero: 'cheer', quiet: true }],
+];
+const ctaOf = (path) => CTA[path] ?? FAMILIES.find(([start]) => path.startsWith(start))?.[1] ?? null;
 
 const LINKS = [
   { to: '/faq', key: 'faq' },
@@ -33,7 +55,7 @@ export default function Footer() {
   const { t } = useTranslation('marketing');
   const { user } = useContext(AuthContext);
   const { pathname } = useLocation();
-  const cta = user ? null : CTA[pathname.replace(/(.)\/$/, '$1')];
+  const cta = user ? null : ctaOf(pathname.replace(/(.)\/$/, '$1'));
   const to = cta?.to ?? '/register';
 
   return (
@@ -84,7 +106,7 @@ export default function Footer() {
           </div>
         </div>
       </footer>
-      {cta && (
+      {cta && !cta.quiet && (
         <div className="dockcta">
           <Link className="btn" to={to}>
             {t(`footer.cta.${cta.key}.go`)}

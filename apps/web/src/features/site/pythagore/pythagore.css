@@ -221,6 +221,12 @@
   background: rgba(255, 255, 255, 0.16);
   box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.7);
 }
+/* on the drawing itself, without the film's dark veil behind it */
+.pytha:not(.py-ends) .py-b.py-soft {
+  background: #fff;
+  color: #0b2a6f;
+  box-shadow: inset 0 0 0 2px #a5b4fc;
+}
 .pytha .py-dots {
   position: absolute;
   left: 50%;

@@ -8,6 +8,7 @@ import { founder as FOUNDER } from '../config/founder';
 import FounderQuote from '../features/site/FounderQuote';
 import Questions from '../features/site/Questions';
 import SundayMail from '../features/site/SundayMail';
+import { PATHS } from '../features/free/links';
 import { FIRST_WEEK, YEAR } from '../features/site/year';
 
 /**
@@ -141,6 +142,11 @@ export function ParentsLandingView({ registrationOpen, paymentsOpen, founder }) 
               a: t(`faq.items.${id}.a`),
             }))}
           />
+          <p className="gap">
+            <Link className="lnk" to={PATHS.parents}>
+              {t('faq.brevet')}
+            </Link>
+          </p>
         </div>
       </section>
     </div>

@@ -64,6 +64,9 @@ const ON_DEMAND_NAMESPACES = {
   // features/tours/TourOverlay (lot paresseux, sous sa propre <Suspense>).
   // Le libellé du bouton « Visite de la page » vit dans `nav`.
   tour: () => import('./locales/fr/tour.json'),
+  // Le contenu gratuit des pages visiteur (brevet blanc, automatismes, Thalès…, FREE_CONTENT.md). Lu seulement par
+  // pages/free et features/free ; leurs titres et descriptions de recherche y sont aussi (`free.seo`).
+  free: () => import('./locales/fr/free.json'),
   // « Espace parent », le parent du profil élève, le guide de protection de l'appareil (PARENT_SPACE.md).
   family: () => import('./locales/fr/family.json'),
   // « Espace établissement », l'espace du directeur d'un établissement (SCHOOL_ADMIN_SPACE.md).

@@ -7,6 +7,8 @@ import { isFeatureOn } from '../config/features';
 const ALL_LINKS = [
   { labelKey: 'method', path: '/methode' },
   { labelKey: 'programme', path: '/programme' },
+  // the one door of all the free content: its pages are reached from it, never from the bar; `opens`: it stays lit on them
+  { labelKey: 'brevet', path: '/brevet-maths', opens: 'free' },
   { labelKey: 'parents', path: '/parents' },
   { labelKey: 'about', path: '/about' },
   { labelKey: 'books', path: '/books', feature: 'books' },

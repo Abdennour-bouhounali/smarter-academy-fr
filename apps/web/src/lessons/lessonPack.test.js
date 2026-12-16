@@ -1,3 +1,4 @@
+import units from 'virtual:site-programme';
 import { describe, it, expect } from 'vitest';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -112,11 +113,15 @@ describe('the pack of a lesson — the ONE place where it says what it gives the
       rotation: ['features/mathlab/tools/transformations/', 'lessons/common/gameworld/tileWorkshop/'],
     };
     const isTransformationWord = (rel, id) => (TRANSFORMATION_WORDS[id] ?? []).some((dir) => rel.startsWith(dir));
+    // the code of a CHAPTER may hold the id of one of its lessons (« thales-et-triangles-semblables »): the free pages
+    // name chapters (2026-12-16), which is not naming a lesson; nor is the address of a free page (`/3e/fonction-affine`)
+    const chapters = units.map((u) => u.code).filter((code) => !WITH_PACK.includes(code));
     const named = [];
     for (const file of files) {
       const rel = file.slice(SRC.length);
       if (ALLOWED.includes(rel)) continue;
-      const text = readFileSync(file, 'utf8');
+      const source = readFileSync(file, 'utf8').replace(/'\/3e\/[a-z-]+'/g, '');
+      const text = chapters.reduce((s, code) => s.replaceAll(code, ''), source);
       for (const id of WITH_PACK)
         if (!isTransformationWord(rel, id) && names(text, id)) named.push(`${rel} names ${id}`);
     }

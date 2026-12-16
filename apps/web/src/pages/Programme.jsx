@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import units from 'virtual:site-programme';
 import { AuthContext } from '../context/AuthContext';
+import { pageOf } from '../features/free/links';
 import { shotOf } from '../features/site/shots';
 
 const LESSONS = units.flatMap((unit) => unit.lessons.map((lesson) => ({ ...lesson, unit })));
@@ -135,6 +136,11 @@ export default function Programme() {
               <div>
                 <h2>{unit.title}</h2>
                 <p>{unit.subtitle}.</p>
+                {pageOf(unit.code) && (
+                  <Link className="lnk" to={pageOf(unit.code)}>
+                    {t('programme.play')}
+                  </Link>
+                )}
               </div>
               <div className="ls">
                 {lessons.map((l) => (

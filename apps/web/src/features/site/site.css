@@ -237,7 +237,7 @@
   white-space: nowrap;
 }
 .vs .nav nav a:hover,
-.vs .nav nav a[aria-current='page'] {
+.vs .nav nav a[aria-current] {
   border-color: var(--indigo);
 }
 .vs .nav .btn {
@@ -1465,7 +1465,21 @@
 .vs .dockcta {
   display: none;
 }
-@media (max-width: 1080px) {
+@media (max-width: 1340px) {
+  .vs .nav .wrap {
+    gap: 20px;
+  }
+  .vs .nav nav {
+    gap: 18px;
+    margin-left: 4px;
+  }
+  .vs .nav nav a,
+  .vs .nav .login {
+    font-size: 15.5px;
+  }
+}
+/* under this width the five links and the two buttons no longer fit: the menu takes them */
+@media (max-width: 1180px) {
   .vs .nav nav,
   .vs .nav .login {
     display: none;
@@ -1495,6 +1509,8 @@
     font-size: 20px;
     padding: 12px 0;
   }
+}
+@media (max-width: 1080px) {
   .vs .chap {
     grid-template-columns: 84px 1fr;
     gap: 20px;
@@ -1508,7 +1524,7 @@
     grid-column: 1/-1;
   }
 }
-@media (min-width: 1081px) {
+@media (min-width: 1181px) {
   .vs .only-m {
     display: none;
   }

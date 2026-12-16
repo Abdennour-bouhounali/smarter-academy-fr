@@ -10,6 +10,7 @@ const Courses = lazy(() => import('./pages/Courses'));
 // No pricing, checkout or return page exists in this tree yet (plan §4, step 1F). What sells is behind
 // `PaidOutlet` (payments switch, §4ter); what has no French content yet behind `FeatureOutlet` (config/features.js).
 const RevisionQa = lazy(() => import('./features/revision/RevisionQa'));
+const SheetQa = lazy(() => import('./features/free/SheetQa'));
 const LessonHomeQa = lazy(() => import('./features/lessonHome/LessonHomeQa'));
 const VerificationEmail = lazy(() => import('./pages/VerificationEmail'));
 const AuthGoogle = lazy(() => import('./pages/AuthGoogle'));
@@ -638,6 +639,8 @@ function AppRoutes() {
           <Route path="reglages" element={<SchoolSettings />} />
         </Route>
       </Route>
+
+      {import.meta.env.DEV && <Route path="/__qa/feuille/:name" element={<SheetQa />} />}
 
       <Route element={<MainLayout />}>
         {/* LES PAGES PUBLIQUES — une seule liste, features/site/publicPages.js (VISITOR_SITE.md) : vitrine, parents,

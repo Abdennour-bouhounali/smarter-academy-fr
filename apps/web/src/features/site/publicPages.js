@@ -1,3 +1,22 @@
+import { CHAPTER_PAGES } from '../free/links.js';
+
+/** The chapters of 3e that have their page of corrected exercises (features/free/content/problems.js). */
+const CHAPTERS = [
+  'multiples-et-diviseurs',
+  'developper-et-factoriser',
+  'thales-et-triangles-semblables',
+  'resoudre-des-equations',
+  'la-notion-de-fonction',
+  'puissances-et-racines',
+  'trigonometrie',
+  'fonctions-lineaires-et-affines',
+  'statistiques-et-probabilites',
+  'programmer-avec-des-blocs',
+  'rotations-et-homotheties',
+  'grandeurs-et-volumes',
+  'representer-l-espace',
+];
+
 /**
  * THE PUBLIC PAGES — the one list (docs/architecture/VISITOR_SITE.md §2). From it come: the routes of App.jsx, the HTML
  * file written for each page at build time, its rule in `.htaccess`, `sitemap.xml` and the noindex mark
@@ -46,6 +65,113 @@ export const PUBLIC_PAGES = [
     index: true,
   },
   { path: '/cgu', load: () => import('../../pages/legal/CGU'), meta: 'marketing:seo.terms', index: true },
+
+  // the free content, without an account (docs/architecture/FREE_CONTENT.md)
+  {
+    path: '/brevet-maths',
+    load: () => import('../../pages/free/BrevetMaths'),
+    meta: 'free:seo.hub',
+    index: true,
+    ns: ['free'],
+  },
+  {
+    path: '/sujets-de-reference-brevet-maths',
+    load: () => import('../../pages/free/References'),
+    meta: 'free:seo.reference',
+    index: true,
+    ns: ['free'],
+  },
+  ...[1, 2].map((number) => ({
+    path: `/sujets-de-reference-brevet-maths/n${number}`,
+    load: () => import('../../pages/free/Reference'),
+    meta: `free:seo.references.${number}`,
+    index: true,
+    ns: ['free'],
+  })),
+  {
+    path: '/brevet-blanc-maths',
+    load: () => import('../../pages/free/BrevetsBlancs'),
+    meta: 'free:seo.mock',
+    index: true,
+    ns: ['free'],
+  },
+  ...[1, 2, 3].map((number) => ({
+    path: `/brevet-blanc-maths/n${number}`,
+    load: () => import('../../pages/free/BrevetBlanc'),
+    meta: `free:seo.papers.${number}`,
+    index: true,
+    ns: ['free'],
+  })),
+  {
+    path: '/automatismes-brevet-maths',
+    load: () => import('../../pages/free/Automatismes'),
+    meta: 'free:seo.series',
+    index: true,
+    ns: ['free'],
+  },
+  {
+    path: '/3e',
+    load: () => import('../../pages/free/Chapitres'),
+    meta: 'free:seo.chapters',
+    index: true,
+    ns: ['free'],
+  },
+  ...Object.entries(CHAPTER_PAGES).map(([key, { path }]) => ({
+    path,
+    load: () => import('../../pages/free/Chapitre'),
+    meta: `free:seo.page.${key}`,
+    index: true,
+    ns: ['free'],
+  })),
+  {
+    path: '/exercices-brevet-maths',
+    load: () => import('../../pages/free/Exercices'),
+    meta: 'free:seo.exercises',
+    index: true,
+    ns: ['free'],
+  },
+  ...CHAPTERS.map((code) => ({
+    path: `/exercices-brevet-maths/${code}`,
+    load: () => import('../../pages/free/Exercices'),
+    meta: `free:seo.chapter.${code}`,
+    index: true,
+    ns: ['free'],
+  })),
+  {
+    path: '/controles-maths-3e',
+    load: () => import('../../pages/free/Controles'),
+    meta: 'free:seo.tests',
+    index: true,
+    ns: ['free'],
+  },
+  {
+    path: '/formules-maths-brevet',
+    load: () => import('../../pages/free/Formules'),
+    meta: 'free:seo.formulas',
+    index: true,
+    ns: ['free'],
+  },
+  {
+    path: '/planning-revision-brevet',
+    load: () => import('../../pages/free/Planning'),
+    meta: 'free:seo.planning',
+    index: true,
+    ns: ['free'],
+  },
+  {
+    path: '/calcul-note-brevet',
+    load: () => import('../../pages/free/CalculNote'),
+    meta: 'free:seo.mark',
+    index: true,
+    ns: ['free'],
+  },
+  {
+    path: '/brevet-2027-parents',
+    load: () => import('../../pages/free/BrevetParents'),
+    meta: 'free:seo.parents',
+    index: true,
+    ns: ['free'],
+  },
 
   { path: '/login', load: () => import('../../pages/Login'), meta: 'marketing:seo.login', index: false },
   { path: '/register', load: () => import('../../pages/Register'), meta: 'marketing:seo.register', index: false },

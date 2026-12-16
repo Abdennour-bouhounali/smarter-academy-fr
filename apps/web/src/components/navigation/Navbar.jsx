@@ -1,9 +1,10 @@
 import { useContext, useEffect, useState } from 'react';
-import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AuthContext } from '../../context/AuthContext';
 import { navLinks } from '../../data/navigation';
 import { needsEmailVerification } from '../../utils/emailVerification';
+import { PUBLIC_PAGES } from '../../features/site/publicPages';
 import '../../features/site/site.css';
 
 /** Where each role finds its space, and the name of the door. The student and the teacher first prove their address. */
@@ -39,6 +40,14 @@ function SpaceLink({ user }) {
   ) : null;
 }
 
+/** The page itself, or a page behind this link: one below its address, or one of the free pages for « Brevet 2027 ». */
+const currentOf = ({ path, opens }, pathname) => {
+  const here = pathname.replace(/\/+$/, '');
+  if (here === path) return 'page';
+  const below = here.startsWith(`${path}/`);
+  return below || (opens && PUBLIC_PAGES.some((p) => p.path === here && p.ns?.includes(opens))) ? 'true' : undefined;
+};
+
 /**
  * The bar of the visitor's pages (docs/architecture/VISITOR_SITE.md).
  *
@@ -58,8 +67,8 @@ export default function Navbar() {
     await logout();
     navigate('/');
   };
-  // On the parents' page the door is the parent's.
-  const parent = pathname === '/parents';
+  // On the parents' pages the door is the parent's.
+  const parent = /^\/(parents|brevet-2027-parents)\/?$/.test(pathname);
 
   const door = user ? (
     <button type="button" className="login" onClick={leave}>
@@ -83,9 +92,9 @@ export default function Navbar() {
           </Link>
           <nav id="site-menu" aria-label={t('main')}>
             {navLinks.map((link) => (
-              <NavLink key={link.path} to={link.path}>
+              <Link key={link.path} to={link.path} aria-current={currentOf(link, pathname)}>
                 {t(link.labelKey)}
-              </NavLink>
+              </Link>
             ))}
             <span className="only-m">{door}</span>
           </nav>

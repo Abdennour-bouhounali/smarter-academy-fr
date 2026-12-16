@@ -1,6 +1,6 @@
 /**
- * The player of the Pythagoras scene, in the page or full screen (docs/architecture/VISITOR_SITE.md §3). The scene is drawn again at
- * every frame from its state; its handles are real buttons laid over the drawing, so a mouse, a finger and the keyboard
+ * The player of the site's scenes — Pythagoras, Thalès —, in the page or full screen (docs/architecture/VISITOR_SITE.md §3).
+ * A scene gives its steps, its drawing and its hands; it is drawn again at every frame from its state; its handles are real buttons laid over the drawing, so a mouse, a finger and the keyboard
  * do the same things. Sound goes through `src/sound/service.js`. `play()` returns `stop()`, which takes everything down.
  */
 import katex from 'katex';
@@ -17,8 +17,6 @@ import {
   soundUrl,
   stopVoice,
 } from '../../../sound/service';
-import { pythagoreScene } from './scene';
-import { VOICE } from './voice';
 
 const { max, min, sin, cos, abs, exp, hypot: hyp, random } = Math;
 const NAVY = '#0B2A6F';
@@ -40,9 +38,9 @@ const tex = (s) => {
   }
   return cache.get(s);
 };
-/** A sentence of voice.js as HTML: French spaces, formulas in KaTeX, two groups that never break. */
-const sentence = (id) =>
-  (VOICE.lines[id].screen ?? VOICE.lines[id].say)
+/** A sentence of a scene's voice.js as HTML: French spaces, formulas in KaTeX, two groups that never break. */
+const sentence = ({ say: spoken, screen = spoken }) =>
+  screen
     .replace(/Est-ce que|va-t-il/g, '<span style="white-space:nowrap">$&</span>')
     .replace(/ :/g, ' :')
     .replace(/ ([?;!])/g, ' $1')
@@ -109,7 +107,7 @@ function makeSound() {
 }
 
 /** Zéro's voice: one recorded sentence at a time, cut only by the visitor's own gesture. */
-function makeVoice() {
+function makeVoice(folder) {
   let last = '';
   let turn = 0;
   let busy = false;
@@ -126,7 +124,7 @@ function makeVoice() {
     if (!awake) return;
     const mine = turn;
     busy = true;
-    say(soundUrl(`pythagore/voice/${id}`)).then(() => {
+    say(soundUrl(`${folder}/${id}`)).then(() => {
       if (mine === turn) busy = false;
     });
   };
@@ -155,10 +153,11 @@ export const soundOn = () => soundPrefs().fx || soundPrefs().voice;
 export const setSound = (on) => setSoundPrefs({ fx: on, voice: on });
 
 /**
- * @param {HTMLElement} root  the overlay of PythagoreScene.jsx
- * @param {{ call: string, onEnd: () => void, onRestart: () => void }} o
+ * @param {HTMLElement} root  the overlay of SceneFrame.jsx
+ * @param {{ scene: Function, lines: object, folder: string, call: string, onEnd: () => void, onRestart: () => void }} o
+ *   `scene` builds the scene from the tools below; `lines` are its sentences (voice.js), recorded in `folder` of public/sounds
  */
-export function play(root, { call, onEnd, onRestart }) {
+export function play(root, { scene: make, lines, folder, call, onEnd, onRestart }) {
   const $ = (s) => root.querySelector(s);
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const canvas = $('canvas');
@@ -167,7 +166,7 @@ export function play(root, { call, onEnd, onRestart }) {
   const labs = $('.py-labs');
   const over = new AbortController();
   const snd = makeSound();
-  const voice = makeVoice();
+  const voice = makeVoice(folder);
   const CALL = 1.6; // seconds without a gesture before the hand shows what to do
   let fresh = true; // nobody has touched the scene yet
   const st = { root, i: 0, A: null, k: 1, P: false, clock: 0, held: null, answered: null };
@@ -219,7 +218,7 @@ export function play(root, { call, onEnd, onRestart }) {
   const clear = () => {
     st.answered = null;
   };
-  const scene = pythagoreScene({ st, $, snd, voice, calm, clamp, mix, hyp, ft, lab, ease, go, mark, clear });
+  const scene = make({ st, c, $, snd, voice, calm, clamp, mix, hyp, ft, lab, ease, go, burst, mark, clear });
   const step = () => scene.steps[st.i];
 
   const size = () => {
@@ -233,6 +232,8 @@ export function play(root, { call, onEnd, onRestart }) {
     const top = ($('.py-top').getBoundingClientRect().bottom - y) / k + 4;
     const bot = ($('.py-bot').getBoundingClientRect().top - y) / k - 4;
     const W = w / k;
+    st.W = W;
+    st.H = h / k;
     st.A = { x0: 20, x1: W - 20, y0: top, y1: bot, w: W - 40, h: bot - top, cx: W / 2, cy: (top + bot) / 2 };
     shown.size = `${w}x${h}`;
   };
@@ -247,7 +248,7 @@ export function play(root, { call, onEnd, onRestart }) {
     const s = step();
     const last = st.i === scene.steps.length - 1;
     const line = st.answered ? st.answered.line : s.say(S);
-    put('say', $('.py-say'), sentence(line));
+    put('say', $('.py-say'), sentence(lines[line]));
     voice.say(line);
     $('.py-who').classList.toggle('py-talks', voice.busy());
     put('f', $('.py-f'), tex(s.f(S)));
@@ -266,7 +267,8 @@ export function play(root, { call, onEnd, onRestart }) {
           ? `<button type="button" class="py-b py-pulse" data-do="next">${s.go.replace(' ?', ' ?')}</button>`
           : '';
     put('act', $('.py-act'), act);
-    const end = Boolean(st.answered?.ok) && root.classList.contains('py-ends');
+    // a scene that closes on a film ends with it (`film`); the others, on the last right answer
+    const end = Boolean(st.answered?.ok) && (!scene.film || root.classList.contains('py-ends'));
     if (end && !ended) onEnd();
     ended = end;
   };
@@ -407,14 +409,15 @@ export function play(root, { call, onEnd, onRestart }) {
     if (fresh) {
       c.font = '800 13px Manrope, Inter, sans-serif';
       const w = c.measureText(call).width + 22;
-      // above the finger, and never out of the picture
+      // above the finger — under it when the formula is there —, and never out of the picture
+      const top = y - 56 * big > st.A.y0 ? -56 : 54;
       const left = clamp(x - (w / 2) * big, 8, st.A.x1 - w * big) - x;
-      pill(left / big, -56, w, 28, 14, SUN);
+      pill(left / big, top, w, 28, 14, SUN);
       c.lineWidth = 2;
       c.stroke();
       c.fillStyle = NAVY;
       c.textBaseline = 'middle';
-      c.fillText(call, left / big + 11, -41.5);
+      c.fillText(call, left / big + 11, top + 14.5);
     }
     c.restore();
   };
@@ -477,6 +480,11 @@ export function play(root, { call, onEnd, onRestart }) {
     st.clock += dt;
     idle += dt;
     const r = root.getBoundingClientRect();
+    // no room yet (the page is still being laid out): nothing can be placed, look again at the next frame
+    if (!r.width || !r.height) {
+      raf = requestAnimationFrame(frame);
+      return;
+    }
     if (shown.size !== `${r.width}x${r.height}`) size();
     labels = [];
     c.clearRect(0, 0, r.width / st.k, r.height / st.k);
@@ -546,7 +554,7 @@ export function play(root, { call, onEnd, onRestart }) {
       over.abort();
       eye.disconnect();
       cancelAnimationFrame(raf);
-      scene.leave();
+      scene.leave?.();
       snd.stop();
       voice.stop();
     },

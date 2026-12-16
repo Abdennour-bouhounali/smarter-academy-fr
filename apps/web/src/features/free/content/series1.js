@@ -1,0 +1,72 @@
+/** AUTOMATISMES, series n° 1, on the model of part 1 of the ministry's reference paper n° 01 (checked by content.test.js). */
+const r = String.raw;
+export const SERIES = [
+  {
+    chapter: 'multiples-et-diviseurs',
+    text: r`Calculer $A = \dfrac{7}{4} - \dfrac{5}{6}$. Donner le résultat sous forme de fraction irréductible.`,
+    answer: { frac: [11, 12] },
+    solution: r`$\dfrac{7}{4} - \dfrac{5}{6} = \dfrac{21}{12} - \dfrac{10}{12} = \dfrac{11}{12}$`,
+    show: r`$\dfrac{11}{12}$`,
+  },
+  {
+    chapter: 'puissances-et-racines',
+    text: r`Calculer $B = 5{,}2 \times 10^2 - 4 \times 10 + 3 \times 10^{-1}$.`,
+    answer: { num: 480.3 },
+    solution: r`$B = 520 - 40 + 0{,}3 = 480{,}3$`,
+    show: '480,3',
+  },
+  {
+    chapter: 'developper-et-factoriser',
+    text: r`Calculer $(3 + 2\sqrt{5})(3 - 2\sqrt{5})$.`,
+    answer: { num: -11 },
+    solution: r`On reconnaît $(a + b)(a - b) = a^2 - b^2$ : $3^2 - (2\sqrt{5})^2 = 9 - 4 \times 5 = -11$.`,
+    show: '$-11$',
+  },
+  {
+    chapter: 'multiples-et-diviseurs',
+    text: r`Classer par ordre croissant les nombres suivants : $2{,}3$ ; $\dfrac{5}{2}$ ; $2 + \dfrac{9}{100}$ ; $2{,}25$.`,
+    answer: { order: [2.09, 2.25, 2.3, 2.5] },
+    solution: r`$2 + \dfrac{9}{100} = 2{,}09$ et $\dfrac{5}{2} = 2{,}5$, donc $2 + \dfrac{9}{100} < 2{,}25 < 2{,}3 < \dfrac{5}{2}$.`,
+    show: r`$2 + \dfrac{9}{100} < 2{,}25 < 2{,}3 < \dfrac{5}{2}$`,
+  },
+  {
+    chapter: 'resoudre-des-equations',
+    text: r`Déterminer la solution de l’équation $5x - 4 = 31$.`,
+    answer: { num: 7 },
+    before: '$x =$',
+    solution: r`$5x = 35$, donc $x = 7$.`,
+    show: '$x = 7$',
+  },
+  {
+    chapter: 'developper-et-factoriser',
+    text: r`Réduire l’expression $4x - 5 - 2(3x - 1)$.`,
+    answer: { expr: '-2x-3' },
+    solution: r`$4x - 5 - 6x + 2 = -2x - 3$. Le signe « moins » agit sur les deux termes de la parenthèse.`,
+    show: '$-2x - 3$',
+  },
+  {
+    chapter: 'rotations-et-homotheties',
+    text: r`La figure est composée de 6 triangles rectangles isocèles superposables. Par la translation qui transforme le point $E$ en $G$, quel triangle est l’image du triangle $EAB$ ?`,
+    figure: 'frieze',
+    answer: { name: 'GCD' },
+    solution: r`La translation avance de deux carrés vers la droite : $E$ va en $G$, $A$ va en $C$ et $B$ va en $D$. L’image est le triangle $GCD$.`,
+    show: '$GCD$',
+  },
+  {
+    chapter: 'trigonometrie',
+    text: r`Le triangle $ABC$ est rectangle en $A$. Déterminer la longueur $BC$.`,
+    figure: 'rect',
+    answer: { num: 13 },
+    after: 'cm',
+    solution: r`$BC^2 = 5^2 + 12^2 = 25 + 144 = 169$, donc $BC = 13$ cm.`,
+    show: '13 cm',
+  },
+  {
+    chapter: 'fonctions-lineaires-et-affines',
+    text: 'Un objet coûte 50 euros. Quel sera son prix après une augmentation de 30 % ?',
+    answer: { num: 65 },
+    after: '€',
+    solution: r`Augmenter de 30 %, c’est multiplier par $1{,}3$ : $50 \times 1{,}3 = 65$ €.`,
+    show: '65 €',
+  },
+];

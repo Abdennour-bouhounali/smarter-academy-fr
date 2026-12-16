@@ -58,7 +58,19 @@ describe('the list of public pages', () => {
     const lines = [...read('src/features/site/publicPages.js').matchAll(/load: (\(\) => import\('[^']+'\))/g)].map(
       (m) => m[1],
     );
-    expect(lines).toHaveLength(pages.length);
+    // a family of pages shares one line: the mock exams, the chapters to play, the chapters of exercises
+    const families = {
+      '/sujets-de-reference-brevet-maths/': 2,
+      '/brevet-blanc-maths/': 3,
+      '/3e/': 5,
+      '/exercices-brevet-maths/': 13,
+    };
+    let shared = 0;
+    for (const [start, count] of Object.entries(families)) {
+      expect(pages.filter((p) => p.path.startsWith(start))).toHaveLength(count);
+      shared += count - 1;
+    }
+    expect(lines).toHaveLength(pages.length - shared);
     for (const line of lines) {
       const source = moduleOf({ load: line });
       expect(existsSync(resolve(process.cwd(), `src/${source}.jsx`)), line).toBe(true);
@@ -80,11 +92,13 @@ describe('each page, drawn as the build draws it', () => {
       expect(view.html, link).toContain(`href="${link}"`);
   });
 
-  it('never links to a visitor address that does not exist', async () => {
+  it('never links to a visitor address or to a sheet that does not exist', async () => {
     for (const page of pages) {
       const { html } = await render(page);
       for (const [, href] of html.matchAll(/<a\b[^>]*\bhref="(\/[^"#?]*)/g))
-        expect(served(href), `${page.path} → ${href}`).not.toBeNull();
+        if (href.startsWith('/pdf/'))
+          expect(existsSync(resolve(process.cwd(), `public${href}`)), `${page.path} → ${href}`).toBe(true);
+        else expect(served(href), `${page.path} → ${href}`).not.toBeNull();
     }
   });
 });

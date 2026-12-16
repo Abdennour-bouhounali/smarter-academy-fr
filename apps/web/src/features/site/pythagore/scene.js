@@ -507,8 +507,7 @@ export function pythagoreScene({ st, $, snd, voice, calm, clamp, mix, hyp, ft, l
     }
   };
   return {
-    key: 'pythagore',
-    name: 'Pythagore',
+    film: true,
     leave: shut,
     start: () => {
       shut();
