@@ -499,8 +499,9 @@ down is amber, always listed, and says it is part of his plan. No score, no rank
   phone. The line « Chaque dimanche, vous savez où il en est. »; ONE button to `/register?type=parent` (the form is the
   first door since `5921ffd4`) or, while `GET /registration` says closed, an honest sentence and `/contact`; the Sunday
   e-mail drawn in the order of `ParentWeeklyReportNotification` / `WeekHeadline`, marked « Exemple » (a test compares it
-  with the PHP); three steps; « Qui est derrière ? » from `config/founder.js` (EMPTY: no name, no face); four promises;
-  « Gratuit pour commencer », never an amount; four questions. `?parrain=<code>` is kept in
+  with the PHP). In the visitors' look since 2026-12-16 (VISITOR_SITE.md): she slides over the school year and the e-mail
+  changes; four steps; the founder from `config/founder.js` (his name and photo, given by the owner); two promises; « Aujourd’hui,
+  rien n’est payant. » and « 0 € », the only amount; four questions. `?parrain=<code>` is kept in
   `sessionStorage['sa:parrain']`. The home links to it. Walk: `apps/web/e2e/parents-landing.mjs`.
 - **Inviting a family.** Each parent has ONE code (8 characters without 0/O/1/I, `ReferralService`); her link is
   `/parents?parrain=CODE`. The code travels with her sign-up — the form and Google (`AuthController::register`,
@@ -569,7 +570,7 @@ provider, which is an owner decision.
 
 ## 6. The device guide « Réserver l’appareil aux devoirs »
 
-- Public at `/protection` (footer link `marketing.footer.deviceGuide`). It ends on
+- Public at `/protection` (`pages/Protection.jsx`, in the list of VISITOR_SITE.md §2; footer link). It ends on
   how to get the « lien parent » (from the child's profile or the teacher's card);
   there is no account to create.
 - Linked from the bottom of `/p/:token`.

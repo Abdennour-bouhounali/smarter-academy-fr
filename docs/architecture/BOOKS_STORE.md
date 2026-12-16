@@ -230,6 +230,9 @@ pour chaque entrée de `apps/web/src/features/books/shareCards.json`, un fichier
 (`apps/web/vite-plugin-share-pages.js`, testé par `vite-plugin-share-pages.test.js`), et remplace
 le marqueur `# @share-pages` par UNE règle explicite par page
 (`RewriteRule ^books/smart-protocol/?$ share/books/smart-protocol.html [L]`, avec ou sans « / » final).
+Les pages PUBLIQUES du site suivent le même principe avec leur propre plugin et leur propre marqueur
+(`vite-plugin-public-pages.js`, `# @public-pages`, VISITOR_SITE.md §2 et §4), qui écrit aussi `sitemap.xml` (2026-12-16) ;
+les livres, fermés en France, n'y sont pas.
 Le plugin ne relit JAMAIS `dist/` comme source (depuis le 2026-10-29) : le modèle est `public/.htaccess`, le résultat
 est écrit dans `dist/.htaccess`, et l'`index.html` de base est pris dans le lot du build (`writeBundle`). Un `dist/`
 laissé par un autre build — deux builds lancés en même temps dans le même arbre — ne fait plus échouer `npm run build`.
@@ -259,8 +262,7 @@ le domaine nu : le site n'a qu'un hôte, celui de `VITE_API_URL`. Si l'API ne r�
 contenu visible à ≈ 1,0 s au lieu de 4,8 s, sans écran de chargement. **Un nouveau livre** : une entrée dans `shareCards.json`,
 sa carte 1200×630 dans `public/og/` (`python3 scripts/og-book-card.py <couverture>.webp "<titre>"
 --eyebrow "…" -o apps/web/public/og/<slug>.png` : la VRAIE couverture + le titre ;
-`scripts/og-card.py` reste le gabarit texte seul) et une ligne dans
-`public/sitemap.xml`. Le premier livre : `og/smart-protocol.png`.
+`scripts/og-card.py` reste le gabarit texte seul). Le premier livre : `og/smart-protocol.png`.
 Limite : titre/description de partage sont figés au build — les modifier dans
 l'admin ne change pas l'aperçu avant un nouveau build.
 

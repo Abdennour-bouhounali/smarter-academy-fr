@@ -58,6 +58,7 @@ the interface is French and reads left to right (since 2026-11-22), and no real 
 | Teachers, classes, plans, seats, activation | [`architecture/TEACHER_CLASSROOM_ARCHITECTURE.md`](./architecture/TEACHER_CLASSROOM_ARCHITECTURE.md) (history: [`reports/TEACHER_PEDAGOGICAL_MONITORING_PLAN_2026-09-24.md`](./reports/TEACHER_PEDAGOGICAL_MONITORING_PLAN_2026-09-24.md)) | imported, corrected — not yet French (the commercial model is Algerian, plan 1F) |
 | Parents (the private link, study time) | [`architecture/PARENT_SPACE.md`](./architecture/PARENT_SPACE.md) | imported, corrected — French |
 | The school space | [`architecture/SCHOOL_ADMIN_SPACE.md`](./architecture/SCHOOL_ADMIN_SPACE.md) | imported, corrected — French interface; the school data model is still Algerian (not yet French) |
+| The visitor site: the public pages, their HTML, the sitemap, the 404 | [`architecture/VISITOR_SITE.md`](./architecture/VISITOR_SITE.md) | current (2026-12-16) |
 | The books store | [`architecture/BOOKS_STORE.md`](./architecture/BOOKS_STORE.md) | imported, corrected — OFF (`config/features.js`, server `BOOKS_ENABLED`); its pages keep their Arabic until the French books exist |
 | Feature access per tier, quotas | [`architecture/ACCESS_AND_LIMITS.md`](./architecture/ACCESS_AND_LIMITS.md) | imported, corrected |
 | The admin panel, lesson tier | [`architecture/ADMIN_PANEL_ARCHITECTURE.md`](./architecture/ADMIN_PANEL_ARCHITECTURE.md) | imported, corrected — French (the books pages excepted, off) |

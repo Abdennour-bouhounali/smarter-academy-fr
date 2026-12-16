@@ -186,11 +186,12 @@ pale sky with Zéro beside the name). The same for EVERY visitor (pupil, parent,
 pieces and a² fill c²; the three squares fold into the cube, it falls into his hand; the camera goes into the hand, a
 blue light opens in his palm and covers everything: the logo alone and the name, in white.
 
-- The FULL film (7 s) plays at EVERY load of the page and after EVERY sign-in (his words: « yes play the full video »,
-  « when I load or log in I see only this, no animation » — a first rule, once per device then the logo alone, was
-  refused). `AuthContext.login` calls `window.saOpening()`, which does nothing while the film is already on screen. It is
-  played to its end; « Passer », a click, Enter, Space or Escape passes it. After it the logo waits, alive, for a page
-  that is not ready. Reduced motion and test browsers (`navigator.webdriver`) get the finished logo and never wait.
+- **On a load, the film is there only while the site loads** (owner, 2026-12-16: « it is used only on loading, if the
+  website is loaded skipped directly »; it replaces « the full video at every load » of the day before): it leaves as
+  soon as the page is ready, wherever it is. After a SIGN-IN the full film (7 s) plays: `AuthContext.login` calls
+  `window.saOpening()`, which does nothing while the film is already on screen. « Passer », a click, Enter, Space or
+  Escape passes it. If the page is slower than the film, the logo waits, alive. Reduced motion and test browsers
+  (`navigator.webdriver`) get the finished logo and never wait.
 - Upright screens have their own composition (`tall`), the others `wide`. No sound: a browser refuses it before a click.
 - It stays while a `[data-boot-wait]` screen is up (the router's, the guard's, `StudentWaiting`), then fades; it gives up
   after 15 s. No scroll bar while it shows (`html.sa-booting`).
