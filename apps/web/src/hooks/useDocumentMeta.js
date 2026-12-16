@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 
 const DEFAULT_TITLE = 'Smarter Academy';
-const SITE_SUFFIX = ' — Smarter Academy';
+export const SITE_SUFFIX = ' — Smarter Academy';
 
 /**
  * Minimal per-page <title> + meta description, since nothing in this app

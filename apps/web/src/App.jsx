@@ -4,29 +4,15 @@ import MainLayout from './components/layout/MainLayout';
 import HomeRedirect from './components/auth/HomeRedirect';
 import StudentLayout from './components/layout/StudentLayout';
 import CourseLayout from './components/layout/CourseLayout';
-const Methode = lazy(() => import('./pages/Methode'));
-const About = lazy(() => import('./pages/About'));
+import PublicPage from './features/site/PublicPage';
+import { NOT_FOUND, PUBLIC_PAGES } from './features/site/publicPages';
 const Courses = lazy(() => import('./pages/Courses'));
 // No pricing, checkout or return page exists in this tree yet (plan §4, step 1F). What sells is behind
 // `PaidOutlet` (payments switch, §4ter); what has no French content yet behind `FeatureOutlet` (config/features.js).
-const FAQ = lazy(() => import('./pages/FAQ'));
 const RevisionQa = lazy(() => import('./features/revision/RevisionQa'));
 const LessonHomeQa = lazy(() => import('./features/lessonHome/LessonHomeQa'));
-const Contact = lazy(() => import('./pages/Contact'));
-// « Pour les parents » : la première page écrite pour le parent ; son texte (`parents`, à la demande) part avec le lot.
-const ParentsLanding = lazy(() => {
-  preloadNamespace('parents');
-  return import('./pages/ParentsLanding');
-});
-import Login from './pages/Login';
-import Register from './pages/Register';
-const ForgotPassword = lazy(() => import('./pages/ForgotPassword'));
-const ResetPassword = lazy(() => import('./pages/ResetPassword'));
 const VerificationEmail = lazy(() => import('./pages/VerificationEmail'));
 const AuthGoogle = lazy(() => import('./pages/AuthGoogle'));
-const MentionsLegales = lazy(() => import('./pages/legal/MentionsLegales'));
-const Confidentialite = lazy(() => import('./pages/legal/Confidentialite'));
-const CGU = lazy(() => import('./pages/legal/CGU'));
 // Le cadre et SES TEXTES partent ensemble : `admin` est un namespace à la demande (BUNDLE_BOUNDARIES.md §3).
 const AdminLayout = lazy(() => {
   preloadNamespace('admin');
@@ -131,7 +117,6 @@ const ChildAccount = lazy(() => import('./pages/parent/ChildAccount'));
 // « Codes associations » : l'écran de l'administrateur et « J'ai un code » du parent (features/access/association/).
 const AdminAssociationCodes = lazy(() => import('./features/access/association/AdminAssociationCodes'));
 const RedeemAssociationCode = lazy(() => import('./features/access/association/RedeemAssociationCode'));
-const AccessCodeLogin = lazy(() => import('./pages/AccessCodeLogin'));
 // « Espace établissement » : le directeur d'un établissement (SCHOOL_ADMIN_SPACE.md).
 // Tout est paresseux ; les chaînes sont dans `idara` (à la demande).
 const SchoolLayout = lazy(() => import('./components/layout/SchoolLayout'));
@@ -655,25 +640,13 @@ function AppRoutes() {
       </Route>
 
       <Route element={<MainLayout />}>
-        {/* Connexion et inscription SOUS la coquille visiteur : ce sont
-            des pages publiques, et arriver sur « Se connecter » sans
-            barre de navigation laissait le visiteur sans retour vers le
-            site — le seul chemin était le bouton « retour » du
-            navigateur. Elles se redirigent d'elles-mêmes une fois la
-            session ouverte, donc aucun risque de les montrer ici. */}
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-        {/* L'enfant dont le parent a créé le compte entre par son code d'accès. */}
-        <Route path="/code" element={<AccessCodeLogin />} />
-        <Route path="/mot-de-passe-oublie" element={<ForgotPassword />} />
-        <Route path="/reinitialiser-mot-de-passe" element={<ResetPassword />} />
-        <Route path="/methode" element={<Methode />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/faq" element={<FAQ />} />
+        {/* LES PAGES PUBLIQUES — une seule liste, features/site/publicPages.js (VISITOR_SITE.md) : vitrine, parents,
+            programme, pages légales, connexion, inscription. « / » est plus bas (HomeRedirect). */}
+        {PUBLIC_PAGES.filter((page) => page.path !== '/').map((page) => (
+          <Route key={page.path} path={page.path} element={<PublicPage key={page.path} page={page} />} />
+        ))}
         {import.meta.env.DEV && <Route path="/__qa/revision/:lessonId" element={<RevisionQa />} />}
         {import.meta.env.DEV && <Route path="/__qa/accueil/:lessonId" element={<LessonHomeQa />} />}
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/parents" element={<ParentsLanding />} />
 
         {/* L'écran d'attente entre l'inscription et l'espace élève.
             Publique : l'élève y arrive aussi en revenant du lien reçu
@@ -694,21 +667,12 @@ function AppRoutes() {
         <Route path="/rejoindre/classe/:token" element={<JoinClassLink />} />
         <Route path="/rejoindre/:token" element={<JoinClassLink />} />
 
-        {/* ── Les pages légales ───────────────────────────────────
-            Publiques et accessibles SANS compte : on doit pouvoir lire
-            ce que l'on accepte avant de l'accepter. Elles sont liées
-            depuis le pied de page et depuis la case de consentement. */}
-        <Route path="/mentions-legales" element={<MentionsLegales />} />
-        <Route path="/confidentialite" element={<Confidentialite />} />
-        <Route path="/cgu" element={<CGU />} />
-        {/* « Un appareil pour étudier » : le guide des parents, PUBLIC (PARENT_SPACE.md §6). */}
-        <Route path="/protection" element={<DeviceGuidePage />} />
-
         <Route element={<FeatureOutlet feature="books" home="/" />}>
           <Route path="/books" element={<BooksPage />} />
           <Route path="/books/:slug" element={<BookDetailPage />} />
         </Route>
-        <Route path="*" element={<HomeRedirect />} />
+        {/* Une adresse qui n’existe pas : le serveur répond 404 avec cette même page (share/404.html). */}
+        <Route path="*" element={<PublicPage page={NOT_FOUND} />} />
       </Route>
 
       <Route element={<CourseLayout />}>

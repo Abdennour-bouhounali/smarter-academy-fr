@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 import Navbar from '../navigation/Navbar';
 import Footer from '../navigation/Footer';
 import BackgroundLayer from '../common/BackgroundLayer';
@@ -13,19 +13,23 @@ export default function MainLayout() {
   // « barre latérale » du contrat ne s'applique pas ici — `--sa-sidebar-w`
   // reste absente, la règle CSS retombe alors sur 0px.
   const { isPrior, contentGutter } = useWorkspaceLayout();
+  const { pathname } = useLocation();
+  // Le décor d'avant ne sert plus que sous les leçons et la librairie : les pages visiteur ont le leur (site.css).
+  const backdrop = /^\/(courses|books)(\/|$)/.test(pathname);
 
   return (
     <div className="relative min-h-screen bg-[#FAFAFA] flex flex-col justify-between">
       <ScrollToTop />
 
       {/* Fixed background layer — z-0 */}
-      <BackgroundLayer />
+      {backdrop && <BackgroundLayer />}
 
       {/* Fixed Top Navigation — z-50 */}
       <Navbar />
 
       {/* Page Content — z-10 */}
       <main
+        id="contenu"
         className="sa-workspace-main relative z-10 flex-1"
         style={{ '--sa-gutter-w': `${contentGutter}px` }}
         data-workspace-prior={isPrior ? 'true' : undefined}
@@ -37,7 +41,7 @@ export default function MainLayout() {
             SOUS le pli. À 60vh il se peignait à mi-écran puis était chassé par la
             page — le plus gros décalage de mise en page des pages visiteur
             (CLS 0,40 sur la fiche d'un livre, mesuré le 2026-10-17). */}
-        <Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
+        <Suspense fallback={<div className="min-h-screen" data-boot-wait="" aria-busy="true" />}>
           <Outlet />
         </Suspense>
       </main>

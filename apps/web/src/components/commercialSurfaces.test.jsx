@@ -12,9 +12,8 @@ import { visibleLinks } from '../data/doors';
 import { teacherAccountLinks } from '../data/teacherNavigation';
 import QuotaMeter from './access/QuotaMeter';
 import FeatureLockedPanel from './access/FeatureLockedPanel';
-import FAQSection from './faq/FAQSection';
-import ContactSection from './contact/ContactSection';
-import Home from '../pages/Home';
+import FAQ from '../pages/FAQ';
+import Contact from '../pages/Contact';
 import Profil from '../pages/student/Profil';
 import TeacherHome from '../pages/teacher/TeacherHome';
 import MembersTab from '../features/teacher/members/MembersTab';
@@ -86,11 +85,10 @@ const SURFACES = [
     'href="/espace/activation"',
   ],
   ['the « raise this limit » sentence on a refusal', () => <FeatureLockedPanel reason="quota_exceeded" quota={{ used: 10, limit: 10, remaining: 0 }} />, ta('feature.quota_exceeded.bodyPremium')],
-  ['the FAQ about the activation code', () => <FAQSection />, tm('faq.items.activation.q')],
-  ['the FAQ about the locked lessons', () => <FAQSection />, tm('faq.items.premiumVisible.q')],
-  ['the FAQ about paying cash', () => <FAQSection />, tm('faq.items.noCard.q')],
-  ['the contact form’s « prices » subject', () => <ContactSection />, tm('contact.subjects.pricing')],
-  ['the home page’s free / paid teaser', () => <Home />, tm('freePremium.body'), { user: null }],
+  ['the FAQ about the activation code', () => <FAQ />, tm('faq.items.activation.q')],
+  ['the FAQ about the locked lessons', () => <FAQ />, tm('faq.items.premiumVisible.q')],
+  ['the FAQ about paying cash', () => <FAQ />, tm('faq.items.noCard.q')],
+  ['the contact form’s « prices » subject', () => <Contact />, tm('contact.subjects.pricing')],
   ['the profile’s plan card and its code link', () => <Profil />, 'href="/espace/activation"', { url: '/espace/profil' }],
   ['the profile’s « free account » plan', () => <Profil />, ts('profile.planFree'), { url: '/espace/profil' }],
   [
@@ -152,9 +150,9 @@ describe('payments closed: nothing sells, nothing locks — open: everything as 
   });
 
   it('closed, the FAQ says the platform is free for now instead of « one free lesson »', () => {
-    expect(render(<FAQSection />, { paymentsOpen: false })).toContain(tm('faq.items.freeNow.q'));
-    expect(render(<FAQSection />, { paymentsOpen: false })).not.toContain(tm('faq.items.free.q'));
-    expect(render(<FAQSection />, { paymentsOpen: true })).not.toContain(tm('faq.items.freeNow.q'));
+    expect(render(<FAQ />, { paymentsOpen: false })).toContain(tm('faq.items.freeNow.q'));
+    expect(render(<FAQ />, { paymentsOpen: false })).not.toContain(tm('faq.items.free.q'));
+    expect(render(<FAQ />, { paymentsOpen: true })).not.toContain(tm('faq.items.freeNow.q'));
   });
 
   it('no padlock and no « premium » mark on a lesson: the cards, rows, lesson index and lesson gate read these sets', () => {

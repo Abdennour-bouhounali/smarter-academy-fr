@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { PUBLIC_PAGES } from '../features/site/publicPages';
 
 const SRC = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(SRC, p), 'utf8');
@@ -182,11 +183,12 @@ describe('Le service d’authentification', () => {
 
 describe('Les routes légales', () => {
   const app = read('App.jsx');
+  const listed = PUBLIC_PAGES.map((page) => page.path);
 
-  it('les trois pages sont routées — sinon elles retombent sur l’accueil', () => {
-    expect(app).toContain('path="/mentions-legales"');
-    expect(app).toContain('path="/confidentialite"');
-    expect(app).toContain('path="/cgu"');
+  it('les trois pages sont routées — sinon elles répondent « page introuvable »', () => {
+    // App.jsx monte une route par page de features/site/publicPages.js
+    expect(app).toMatch(/PUBLIC_PAGES\.filter\(\(page\) => page\.path !== '\/'\)\.map\(/);
+    for (const path of ['/mentions-legales', '/confidentialite', '/cgu']) expect(listed).toContain(path);
   });
 
   it('les écrans d’authentification sont routés eux aussi', () => {
@@ -198,9 +200,8 @@ describe('Les routes légales', () => {
     const bloc = app.slice(app.indexOf('<Route element={<MainLayout />}>'));
     const fin = bloc.indexOf('</Route>');
     const dansLaCoquille = bloc.slice(0, fin);
-    for (const route of ['/mentions-legales', '/confidentialite', '/cgu', '/verification-email']) {
-      expect(dansLaCoquille).toContain(`path="${route}"`);
-    }
+    expect(dansLaCoquille).toContain('PUBLIC_PAGES.filter(');
+    expect(dansLaCoquille).toContain('path="/verification-email"');
   });
 });
 
@@ -219,7 +220,6 @@ describe('Le pied de page', () => {
 });
 
 describe('Les pages légales elles-mêmes', () => {
-  const app = read('App.jsx');
   const footer = read('components/navigation/Footer.jsx');
   const pages = {
     'Mentions légales': read('pages/legal/MentionsLegales.jsx'),
@@ -287,7 +287,8 @@ describe('Les pages légales elles-mêmes', () => {
    * page et depuis le cadre commun, et elle affiche le bloc de l'éditeur.
    */
   it('exposent la page des mentions légales, avec le bloc de l’éditeur', () => {
-    expect(app).toContain('path="/mentions-legales" element={<MentionsLegales />}');
+    const listed = PUBLIC_PAGES.find((entry) => entry.path === '/mentions-legales');
+    expect(listed.load.toString()).toContain('pages/legal/MentionsLegales');
     expect(footer).toContain("to: '/mentions-legales'");
     expect(read('pages/legal/LegalPage.jsx')).toContain("to: '/mentions-legales'");
     const page = pages['Mentions légales'];
@@ -380,24 +381,27 @@ describe('Le retour de Google', () => {
 
 describe('La largeur des pages légales', () => {
   const layout = read('pages/legal/LegalPage.jsx');
+  const css = read('features/site/site.css');
+  const rule = (selector) => css.slice(css.indexOf(`\n${selector} {`)).match(/\{([^}]*)\}/)[1];
 
   /**
    * La plainte d'origine était que les pages étaient TROP ÉTROITES
    * (max-w-3xl, soit 768px, avec 16px de gouttière). Ce test empêche un
    * retour silencieux à cette valeur.
    */
-  it('la page fait 1200px et le texte ~1050px', () => {
-    expect(layout).toContain('max-w-[1200px]');
-    expect(layout).toContain('max-w-[1050px]');
+  it('la page a la largeur des pages visiteur, et le texte prend tout ce que laisse le sommaire', () => {
+    expect(layout).toContain('className="wrap legal"');
+    expect(Number(rule('.vs .wrap').match(/(\d+)px/)[1])).toBeGreaterThanOrEqual(1200);
+    expect(rule('.vs .legal')).toContain('grid-template-columns: 260px minmax(0, 1fr)');
   });
 
   it('l’ancienne largeur étroite a bien disparu', () => {
-    expect(layout).not.toContain('max-w-3xl');
+    expect(layout).not.toContain('max-w-');
   });
 
   it('les gouttières viennent du cadre PARTAGÉ, pas d’une neuvième largeur', () => {
-    // `.sa-page` porte déjà 60/40/20px — les redéfinir ici les ferait
-    // diverger du reste de la plateforme au premier ajustement.
-    expect(layout).toContain('sa-page');
+    // `.wrap` porte déjà celles de toutes les pages visiteur — les redéfinir ici les ferait
+    // diverger du reste du site au premier ajustement.
+    expect(rule('.vs .legal')).not.toMatch(/(^|\s)(width|max-width|margin|padding-inline)\s*:/);
   });
 });

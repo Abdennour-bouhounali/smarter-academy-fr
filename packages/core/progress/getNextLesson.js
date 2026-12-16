@@ -19,20 +19,3 @@ export function getFlatAvailableLessons(courseLevels) {
   });
   return allAvailableLessons;
 }
-
-/**
- * Finds the next available lesson chronologically after a given lesson.
- * 
- * @param {Array} courseLevels - The full curriculum hierarchy.
- * @param {string} currentLessonId - The ID of the lesson just completed.
- * @returns {Object|null} The next lesson object or null if at the end.
- */
-export function getNextLesson(courseLevels, currentLessonId) {
-  const flatLessons = getFlatAvailableLessons(courseLevels);
-  const currentIndex = flatLessons.findIndex(item => item.lesson.id === currentLessonId);
-  
-  if (currentIndex !== -1 && currentIndex + 1 < flatLessons.length) {
-    return flatLessons[currentIndex + 1];
-  }
-  return null;
-}

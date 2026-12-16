@@ -3,7 +3,6 @@ import { useNavigate, Link, useSearchParams } from 'react-router-dom';
 import { storedParrain } from '../features/family/share/referralService';
 import { useTranslation } from 'react-i18next';
 import { AuthContext } from '../context/AuthContext';
-import { Check, Circle, Eye, EyeOff, GraduationCap, Presentation, Users } from 'lucide-react';
 import { register as registerRequest, registrationStatus } from '../services/authService';
 import Waitlist from '../components/auth/Waitlist';
 import { postAuthPath, readPendingClassJoin } from '../features/classJoin/pendingClassJoin';
@@ -11,7 +10,8 @@ import ClassJoinNotice from '../components/auth/ClassJoinNotice';
 import AgeConfirmCheckbox from '../components/auth/AgeConfirmCheckbox';
 import GoogleButton from '../components/auth/GoogleButton';
 import PersonNameFields from '../components/auth/PersonNameFields';
-import AuthShell, { AUTH_TONES, AuthDivider, AuthSubmit, authInputClass } from '../components/auth/AuthShell';
+import AuthShell, { AuthDivider, AuthSubmit } from '../components/auth/AuthShell';
+import PasswordInput from '../components/auth/PasswordInput';
 import { nameError, normalizeName, personNameErrors } from '../utils/personName';
 
 // Le formulaire du 2026-12-14 (propriétaire) — miroirs des règles du serveur (AuthController::register).
@@ -28,8 +28,6 @@ export default function Register() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmation, setConfirmation] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmation, setShowConfirmation] = useState(false);
   // « J'ai 15 ans ou plus, ou un parent est d'accord » : remplace la date de naissance et l'adresse du parent.
   const [ageConfirmed, setAgeConfirmed] = useState(false);
   const [fieldErrors, setFieldErrors] = useState({});
@@ -152,9 +150,9 @@ export default function Register() {
       //
       // `verificationEmailSent: false` : le compte est créé mais le serveur de courriel a refusé le premier envoi.
       if (data.user?.emailVerified !== false) return;
-      navigate(data.verificationEmailSent === false
-        ? '/verification-email?statut=envoi-echoue'
-        : '/verification-email');
+      navigate(
+        data.verificationEmailSent === false ? '/verification-email?statut=envoi-echoue' : '/verification-email',
+      );
     } catch (err) {
       setErrorMsg(err.message);
     } finally {
@@ -164,228 +162,242 @@ export default function Register() {
 
   // REGISTRATIONS CLOSED (owner, 2026-11-20): the platform is under test — this page shows the waiting list instead of
   // the form. A student who comes from the link of his teacher's class still signs up (the server checks the link).
-  if (registration === null) return null;
-  if (!registration.open && !(registration.classLinks && pendingJoin)) return <Waitlist />;
+  if (registration && !registration.open && !(registration.classLinks && pendingJoin)) return <Waitlist />;
 
-  const tone = accountType;
-  const heading = { student: t('registerHeading'), teacher: t('registerTeacherHeading'), parent: t('registerParentHeading') };
-  const subtitle = { student: t('registerSubtitle'), teacher: t('registerTeacherSubtitle'), parent: t('registerParentSubtitle') };
-  const typeColour = { student: 'text-nav-accent', teacher: 'text-teal-600', parent: 'text-violet-600' };
-  const typeButton = (type, Icon, label) => {
-    const active = accountType === type;
-    return (
-      <button
-        type="button"
-        onClick={() => switchType(type)}
-        aria-pressed={active}
-        className={`flex h-11 flex-1 items-center justify-center gap-2 rounded-lg text-sm font-semibold transition ${
-          active ? 'bg-white text-slate-900 shadow-sm ring-1 ring-slate-200' : 'text-slate-500 hover:text-slate-700'
-        }`}
-      >
-        <Icon size={17} className={active ? typeColour[type] : ''} aria-hidden="true" />
-        {label}
-      </button>
-    );
+  const heading = {
+    student: t('registerHeading'),
+    teacher: t('registerTeacherHeading'),
+    parent: t('registerParentHeading'),
   };
+  const subtitle = {
+    student: t('registerSubtitle'),
+    teacher: t('registerTeacherSubtitle'),
+    parent: t('registerParentSubtitle'),
+  };
+
+  // THE SQUARE: one piece per answer that is right. The parent has four of them, and one piece is in from the start.
+  const named = USERNAME.test(username.trim());
+  const mailed = EMAIL.test(email.trim());
+  const strong = passwordLongEnough && passwordMixed;
+  const answers = {
+    student: [grade, named, strong, strong && passwordsMatch, ageConfirmed],
+    parent: [true, named, mailed, strong, strong && passwordsMatch],
+    teacher: [
+      nameError(names.firstName) === null,
+      nameError(names.lastName) === null,
+      mailed,
+      strong,
+      strong && passwordsMatch,
+    ],
+  }[accountType];
+  const filled = answers.filter(Boolean).length;
+  const who = isStudent ? 'student' : 'other';
+  const say = t(
+    filled === 5 ? `shell.full.${who}` : filled > (isParent ? 1 : 0) ? 'shell.piece' : `shell.hello.${who}`,
+  );
+
+  const typeButton = (type, label) => (
+    <button type="button" onClick={() => switchType(type)} aria-pressed={accountType === type}>
+      {label}
+    </button>
+  );
 
   return (
     <AuthShell
-      tone={tone}
+      filled={registration ? filled : 0}
+      say={registration ? say : ''}
       title={heading[accountType]}
       subtitle={subtitle[accountType]}
-      footer={(
+      footer={
         <>
           {t('alreadyHaveAccount')}{' '}
-          <Link to="/login" className={`font-semibold ${AUTH_TONES[tone].link}`}>
+          <Link to="/login" className="lnk">
             {t('loginLink')}
           </Link>
         </>
-      )}
+      }
     >
-      {/* Trois portes, un formulaire : la bascule dit QUI s'inscrit. */}
-      <p className="mb-1.5 text-sm font-medium text-slate-700">{t('register.iAm')}</p>
-      <div className="mb-6 flex gap-1 rounded-xl bg-slate-100 p-1" role="group" aria-label={t('register.iAm')}>
-        {typeButton('student', GraduationCap, t('register.typeStudent'))}
-        {typeButton('parent', Users, t('register.typeParent'))}
-        {typeButton('teacher', Presentation, t('register.typeTeacher'))}
-      </div>
+      {registration === null ? (
+        <p className="lead" aria-busy="true" />
+      ) : (
+        <>
+          {/* Trois portes, un formulaire : la bascule dit QUI s'inscrit. */}
+          {isStudent && <p className="phone-note">{t('register.phoneNote')}</p>}
+          <p className="field" id="register-type">
+            {t(isStudent ? 'register.iAm' : 'register.iAmFormal')}
+          </p>
+          <div className="seg" role="group" aria-labelledby="register-type">
+            {typeButton('student', t('register.typeStudent'))}
+            {typeButton('parent', t('register.typeParent'))}
+            {typeButton('teacher', t('register.typeTeacher'))}
+          </div>
 
-      {/* Google, pour l'élève COMME pour l'enseignant : le type de compte
+          {/* Google, pour l'élève COMME pour l'enseignant : le type de compte
           choisi ici part avec la navigation et revient sur l'écran de
           consentement, où il peut encore être confirmé. */}
-      {pendingJoin && accountType === 'student' && <ClassJoinNotice text={t('classJoinPendingRegister', { name: pendingJoin.classroomName || '—' })} />}
-      <GoogleButton label={t('continueWithGoogleRegister')} accountType={accountType} />
-      <AuthDivider />
+          {pendingJoin && accountType === 'student' && (
+            <ClassJoinNotice text={t('classJoinPendingRegister', { name: pendingJoin.classroomName || '—' })} />
+          )}
+          <GoogleButton label={t('continueWithGoogleRegister')} accountType={accountType} />
+          <AuthDivider />
 
-      <form className="space-y-5" onSubmit={handleSubmit} noValidate>
-        {errorMsg && (
-          <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
-            {errorMsg}
-          </div>
-        )}
+          <form onSubmit={handleSubmit} noValidate>
+            {errorMsg && (
+              <div role="alert" className="fb">
+                {errorMsg}
+              </div>
+            )}
 
-        {isStudent && (
-          <fieldset>
-            <legend className="block text-sm font-medium text-slate-700">{t('register.gradeLabel')}</legend>
-            <div className="mt-1.5 grid grid-cols-4 gap-2" role="radiogroup" aria-label={t('register.gradeLabel')}>
-              {GRADES.map((g) => (
-                <button
-                  key={g}
-                  type="button"
-                  role="radio"
-                  aria-checked={grade === g}
-                  onClick={() => {
-                    setGrade(g);
-                    setFieldErrors((prev) => ({ ...prev, grade: undefined }));
-                  }}
-                  className={`h-11 rounded-lg text-sm font-semibold ring-1 transition ${
-                    grade === g ? 'bg-slate-900 text-white ring-slate-900' : 'bg-white text-slate-700 ring-slate-200 hover:ring-slate-300'
-                  }`}
-                >
-                  {g}
-                </button>
-              ))}
-            </div>
-            <FieldError text={fieldErrors.grade} />
-          </fieldset>
-        )}
+            {isStudent && (
+              <fieldset>
+                <legend>{t('register.gradeLabel')}</legend>
+                <div className="seg" role="radiogroup" aria-label={t('register.gradeLabel')}>
+                  {GRADES.map((g) => (
+                    <button
+                      key={g}
+                      type="button"
+                      role="radio"
+                      aria-checked={grade === g}
+                      onClick={() => {
+                        setGrade(g);
+                        setFieldErrors((prev) => ({ ...prev, grade: undefined }));
+                      }}
+                    >
+                      {g}
+                    </button>
+                  ))}
+                </div>
+                <FieldError text={fieldErrors.grade} />
+              </fieldset>
+            )}
 
-        {isTeacher ? (
-          <PersonNameFields
-            idPrefix="register"
-            value={names}
-            onChange={(next) => {
-              setNames(next);
-              setNameErrors({});
-            }}
-            errors={nameErrors}
-            disabled={loading}
-            autoFocus
-            tone="teal"
-            hint={null}
-          />
-        ) : (
-          <>
+            {isTeacher ? (
+              <PersonNameFields
+                idPrefix="register"
+                value={names}
+                onChange={(next) => {
+                  setNames(next);
+                  setNameErrors({});
+                }}
+                errors={nameErrors}
+                disabled={loading}
+                autoFocus
+                hint={null}
+              />
+            ) : (
+              <>
+                <div>
+                  <label htmlFor="register-first-name">
+                    {t('name.firstLabel')} <span>{t('register.optional')}</span>
+                  </label>
+                  <input
+                    id="register-first-name"
+                    name="firstName"
+                    type="text"
+                    autoComplete="given-name"
+                    maxLength={50}
+                    value={names.firstName}
+                    onChange={(e) => edit(setNames, 'firstName')({ ...names, firstName: e.target.value })}
+                    className="inp"
+                  />
+                  <FieldError text={fieldErrors.firstName} />
+                </div>
+
+                <div>
+                  <label htmlFor="register-username">{t('register.usernameLabel')}</label>
+                  <input
+                    id="register-username"
+                    name="username"
+                    type="text"
+                    required
+                    autoComplete="username"
+                    autoCapitalize="none"
+                    spellCheck={false}
+                    maxLength={50}
+                    value={username}
+                    onChange={(e) => edit(setUsername, 'username')(e.target.value)}
+                    className="inp"
+                  />
+                  <p className="hint">{isStudent ? t('register.usernameHint') : t('register.usernameInvalid')}</p>
+                  <FieldError text={fieldErrors.username} />
+                </div>
+              </>
+            )}
+
             <div>
-              <label htmlFor="register-first-name" className="block text-sm font-medium text-slate-700">
-                {t('name.firstLabel')} <span className="font-normal text-slate-400">{t('register.optional')}</span>
+              <label htmlFor="email">
+                {isTeacher ? t('emailLabel') : t('register.emailShort')}
+                {isStudent && <span> {t('register.recommended')}</span>}
               </label>
               <input
-                id="register-first-name"
-                name="firstName"
-                type="text"
-                autoComplete="given-name"
-                maxLength={50}
-                value={names.firstName}
-                onChange={(e) => edit(setNames, 'firstName')({ ...names, firstName: e.target.value })}
-                className={`mt-1.5 text-start ${authInputClass(tone)}`}
+                id="email"
+                name="email"
+                type="email"
+                required={!isStudent}
+                autoComplete="email"
+                value={email}
+                onChange={(e) => edit(setEmail, 'email')(e.target.value)}
+                className="inp"
               />
-              <FieldError text={fieldErrors.firstName} />
+              {!isTeacher && (
+                <p className="hint">{t(isStudent ? 'register.emailHintStudent' : 'register.emailHintParent')}</p>
+              )}
+              <FieldError text={fieldErrors.email} />
             </div>
+
+            <PasswordField
+              id="password"
+              label={t('passwordLabel')}
+              value={password}
+              onChange={edit(setPassword, 'password')}
+            />
+            <div>
+              <Rule ok={passwordLongEnough} text={t('register.ruleLength')} />
+              <Rule ok={passwordMixed} text={t('register.ruleMixed')} />
+              <FieldError text={fieldErrors.password} />
+            </div>
+
+            <PasswordField
+              id="password-confirmation"
+              label={t('register.confirmationLabel')}
+              value={confirmation}
+              onChange={edit(setConfirmation, 'confirmation')}
+            />
+            <div>
+              <Rule ok={passwordsMatch} text={t('register.ruleMatch')} />
+              <FieldError text={fieldErrors.confirmation} />
+            </div>
+
+            {isStudent && (
+              <AgeConfirmCheckbox
+                checked={ageConfirmed}
+                onChange={(next) => {
+                  setAgeConfirmed(next);
+                  if (next) setFieldErrors((prev) => ({ ...prev, ageConfirmed: undefined }));
+                }}
+                error={fieldErrors.ageConfirmed}
+                disabled={loading}
+              />
+            )}
 
             <div>
-              <label htmlFor="register-username" className="block text-sm font-medium text-slate-700">
-                {t('register.usernameLabel')}
-              </label>
-              <input
-                id="register-username"
-                name="username"
-                type="text"
-                required
-                autoComplete="username"
-                autoCapitalize="none"
-                spellCheck={false}
-                maxLength={50}
-                value={username}
-                onChange={(e) => edit(setUsername, 'username')(e.target.value)}
-                className={`mt-1.5 text-start ${authInputClass(tone)}`}
-              />
-              <p className="mt-1.5 text-xs text-slate-500">{isStudent ? t('register.usernameHint') : t('register.usernameInvalid')}</p>
-              <FieldError text={fieldErrors.username} />
+              <AuthSubmit loading={loading}>{loading ? t('registerButtonLoading') : t('registerButton')}</AuthSubmit>
+              {/* Les CGU : une ligne sous le bouton, plus de case (propriétaire, 2026-12-14). */}
+              <p className="hint">
+                En créant {isStudent ? 'ton' : 'votre'} compte, {isStudent ? 'tu acceptes' : 'vous acceptez'} les{' '}
+                <Link to="/cgu" target="_blank" rel="noopener noreferrer">
+                  Conditions générales d’utilisation
+                </Link>{' '}
+                et la{' '}
+                <Link to="/confidentialite" target="_blank" rel="noopener noreferrer">
+                  Politique de confidentialité
+                </Link>
+                .
+              </p>
             </div>
-          </>
-        )}
-
-        <div>
-          <label htmlFor="email" className="block text-sm font-medium text-slate-700">
-            {isTeacher ? t('emailLabel') : t('register.emailShort')}
-            {isStudent && <span className="font-normal text-slate-400"> {t('register.recommended')}</span>}
-          </label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            required={!isStudent}
-            autoComplete="email"
-            value={email}
-            onChange={(e) => edit(setEmail, 'email')(e.target.value)}
-            className={`mt-1.5 text-start ${authInputClass(tone)}`}
-          />
-          {isStudent && <p className="mt-1.5 text-xs text-slate-500">{t('register.emailHintStudent')}</p>}
-          <FieldError text={fieldErrors.email} />
-        </div>
-
-        <PasswordField
-          id="password"
-          label={t('passwordLabel')}
-          value={password}
-          onChange={edit(setPassword, 'password')}
-          shown={showPassword}
-          onToggle={() => setShowPassword(!showPassword)}
-          tone={tone}
-          t={t}
-        />
-        <div className="-mt-3 space-y-0.5">
-          <Rule ok={passwordLongEnough} text={t('register.ruleLength')} />
-          <Rule ok={passwordMixed} text={t('register.ruleMixed')} />
-          <FieldError text={fieldErrors.password} />
-        </div>
-
-        <PasswordField
-          id="password-confirmation"
-          label={t('register.confirmationLabel')}
-          value={confirmation}
-          onChange={edit(setConfirmation, 'confirmation')}
-          shown={showConfirmation}
-          onToggle={() => setShowConfirmation(!showConfirmation)}
-          tone={tone}
-          t={t}
-        />
-        <div className="-mt-3">
-          <Rule ok={passwordsMatch} text={t('register.ruleMatch')} />
-          <FieldError text={fieldErrors.confirmation} />
-        </div>
-
-        {isStudent && (
-          <AgeConfirmCheckbox
-            checked={ageConfirmed}
-            onChange={(next) => {
-              setAgeConfirmed(next);
-              if (next) setFieldErrors((prev) => ({ ...prev, ageConfirmed: undefined }));
-            }}
-            error={fieldErrors.ageConfirmed}
-            disabled={loading}
-          />
-        )}
-
-        <div className="pt-1">
-          <AuthSubmit tone={tone} loading={loading}>
-            {loading ? t('registerButtonLoading') : t('registerButton')}
-          </AuthSubmit>
-          {/* Les CGU : une ligne sous le bouton, plus de case (propriétaire, 2026-12-14). */}
-          <p className="mt-3 text-center text-xs leading-relaxed text-slate-500">
-            En créant {isStudent ? 'ton' : 'votre'} compte, {isStudent ? 'tu acceptes' : 'vous acceptez'} les{' '}
-            <Link to="/cgu" target="_blank" rel="noopener noreferrer" className="font-medium underline underline-offset-2">
-              Conditions générales d’utilisation
-            </Link>{' '}
-            et la{' '}
-            <Link to="/confidentialite" target="_blank" rel="noopener noreferrer" className="font-medium underline underline-offset-2">
-              Politique de confidentialité
-            </Link>
-            .
-          </p>
-        </div>
-      </form>
+          </form>
+        </>
+      )}
     </AuthShell>
   );
 }
@@ -393,7 +405,7 @@ export default function Register() {
 function FieldError({ text }) {
   if (!text) return null;
   return (
-    <p role="alert" className="mt-1.5 text-sm font-medium text-rose-700">
+    <p role="alert" className="hint err">
       {text}
     </p>
   );
@@ -401,43 +413,14 @@ function FieldError({ text }) {
 
 /** A rule of the password, ticked while the person types. */
 function Rule({ ok, text }) {
-  const Icon = ok ? Check : Circle;
-  return (
-    <p className={`flex items-center gap-1.5 text-xs ${ok ? 'text-emerald-700' : 'text-slate-500'}`}>
-      <Icon size={12} aria-hidden="true" />
-      {text}
-    </p>
-  );
+  return <p className={ok ? 'rule-line ok' : 'rule-line'}>{text}</p>;
 }
 
-function PasswordField({ id, label, value, onChange, shown, onToggle, tone, t }) {
+function PasswordField({ id, label, value, onChange }) {
   return (
     <div>
-      <label htmlFor={id} className="block text-sm font-medium text-slate-700">
-        {label}
-      </label>
-      <div className="relative mt-1.5">
-        <input
-          id={id}
-          name={id}
-          type={shown ? 'text' : 'password'}
-          required
-          minLength={8}
-          autoComplete="new-password"
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-          className={`pe-12 text-start ${authInputClass(tone)}`}
-        />
-        {/* The reveal toggle sits at the field's end. */}
-        <button
-          type="button"
-          onClick={onToggle}
-          aria-label={shown ? t('hidePassword') : t('showPassword')}
-          className="absolute inset-y-0 end-0 flex items-center pe-3.5 text-slate-400 hover:text-slate-600 focus:outline-none"
-        >
-          {shown ? <EyeOff className="h-5 w-5" aria-hidden="true" /> : <Eye className="h-5 w-5" aria-hidden="true" />}
-        </button>
-      </div>
+      <label htmlFor={id}>{label}</label>
+      <PasswordInput id={id} name={id} minLength={8} autoComplete="new-password" value={value} onChange={onChange} />
     </div>
   );
 }

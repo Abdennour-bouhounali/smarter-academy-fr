@@ -76,6 +76,9 @@ const KIT2D = 'kit2d’s API for the 2D lessons (GAME_WORLD.md §0); the next le
 const MISSION_MODE =
   'the atelier’s mission mode lost its host with the gallery world (2026-12-10); the founder decides';
 const KEPT = {
+  // the visitor pages as HTML: called by apps/web/vite-plugin-public-pages.js on the built module (VISITOR_SITE.md §2)
+  'apps/web/src/features/site/render.jsx#pages': 'read by the build plugin',
+  'apps/web/src/features/site/render.jsx#render': 'called by the build plugin',
   // road kinds no lesson opens since 2026-12-12 (their lessons moved to their own flat worlds); kept until the deletion
   // of the tunable road's former kinds is decided
   ...Object.fromEntries(

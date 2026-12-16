@@ -40,6 +40,8 @@ const KEPT = {
     'the tunable road — no lesson opens it since 2026-12-12; deletion awaits the founder',
   'lessons/common/gameworld/tunable/lesson.js':
     'the tunable road — no lesson opens it since 2026-12-12; deletion awaits the founder',
+  // The visitor pages as HTML: the entry of the build's own render (VISITOR_SITE.md §2).
+  'features/site/render.jsx': 'loaded by apps/web/vite-plugin-public-pages.js at build time',
   // Read by a script, not by the app.
   'lessons/common/components/statementFigure.js': 'imported by scripts/validate-exercises.mjs',
   // kit2d's gesture library, its base (2026-12-11): reached only through the block verbs kept below

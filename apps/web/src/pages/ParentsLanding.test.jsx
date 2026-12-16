@@ -31,7 +31,8 @@ describe('the parents’ first page', () => {
     expect(html).toContain('data-parents-registration="open"');
     expect(html).not.toContain('data-parents-registration="closed"');
     expect(html.match(/href="\/register\?type=parent"/g)).toHaveLength(2); // the hero and the price: one per screen
-    expect(html).toContain('Commencer pour mon enfant, gratuitement');
+    expect(html).toContain('Commencer pour mon enfant');
+    expect(text(html)).toContain('Gratuit pour commencer, sans carte bancaire.');
     expect(html).not.toContain('href="/contact"');
     expect(html.indexOf('<h1')).toBeLessThan(html.indexOf('href="/register?type=parent"'));
   });
@@ -51,16 +52,18 @@ describe('the parents’ first page', () => {
     expect(html).toContain('aria-busy="true"');
   });
 
-  it('payments closed: « Gratuit pour commencer » and no amount anywhere', () => {
-    const html = render({ paymentsOpen: false });
-    expect(text(html)).toContain('Gratuit pour commencer');
-    expect(html).not.toMatch(/€|\bEUR\b|\b39\b/);
+  it('payments closed: nothing is paid today, and the only amount is 0 €', () => {
+    const t = text(render({ paymentsOpen: false }));
+    expect(t).toContain('Gratuit pour commencer');
+    expect(t).toContain('Aujourd’hui, rien n’est payant.');
+    expect(t.match(/\d[\d\s]*€|\bEUR\b/g) ?? t.match(/0&nbsp;€/g)).toHaveLength(1);
+    expect(t).toMatch(/(^|[^\d])0(&nbsp;|\s)€/);
   });
 
   it('payments open: still no amount on this page (no price is decided)', () => {
     const html = render({ paymentsOpen: true });
     expect(text(html)).toContain('Gratuit pour commencer');
-    expect(html).not.toMatch(/€|\bEUR\b|\b39\b/);
+    expect(html).not.toMatch(/€|\bEUR\b/);
   });
 
   it('shows the Sunday e-mail in the real e-mail’s order, marked as an example', () => {
@@ -69,8 +72,8 @@ describe('the parents’ first page', () => {
       `Inès${NBSP}: 3${NBSP}séances sur${NBSP}3 cette semaine`,
       'Exemple',
       'Bonjour,',
-      `Inès a fait toutes ses séances cette semaine (3${NBSP}sur 3).`,
-      'Semaine du lundi 7 au dimanche 13 décembre 2026.',
+      `Inès a fait toutes ses séances cette semaine (3${NBSP}sur${NBSP}3).`,
+      'Semaine du lundi',
       `Son travail${NBSP}:`,
       `Ce qui est acquis cette semaine${NBSP}:`,
       `Brevet${NBSP}: 4${NBSP}chapitres prêts sur${NBSP}13.`,
@@ -117,11 +120,30 @@ describe('the parents’ first page', () => {
     }
   });
 
-  it('the three steps, the four promises and the four questions', () => {
+  it('the four steps, the two promises and the four questions', () => {
     const t = text(render({}));
-    for (const s of ['Ma boussole', `10${NBSP}minutes`, 'Il reçoit son plan', 'Vous recevez le courriel du dimanche']) expect(t).toContain(s);
-    for (const s of ['Le programme officiel', 'Avec le cours, jamais contre', 'Ses réponses restent à lui', `Votre accord avant 15${NBSP}ans`]) expect(t).toContain(s);
-    for (const s of ['Combien de temps par semaine', 'De quoi a-t-il besoin', 'Et s’il ne fait rien', 'Comment arrêter']) expect(t).toContain(s);
+    for (const s of [
+      'Vous créez les comptes',
+      'Ma boussole',
+      `10${NBSP}minutes`,
+      'Il suit son plan',
+      'Vous recevez le courriel du dimanche',
+    ])
+      expect(t).toContain(s);
+    for (const s of [
+      'Le programme officiel',
+      'jamais contre le professeur',
+      'Vous voyez ses progrès, pas ses copies',
+      `Avant 15${NBSP}ans, son compte attend votre accord`,
+    ])
+      expect(t).toContain(s);
+    for (const s of [
+      'Combien de temps par semaine',
+      'De quoi a-t-il besoin',
+      'Et s’il ne fait rien',
+      'Comment arrêter',
+    ])
+      expect(t).toContain(s);
   });
 
   it('headings in order: one h1, then h2 for each block', () => {
@@ -132,18 +154,21 @@ describe('the parents’ first page', () => {
     for (let i = 1; i < levels.length; i += 1) expect(levels[i] - levels[i - 1]).toBeLessThanOrEqual(1);
   });
 
-  it('the teacher: empty config → a sentence with no name and no face; filled → his photo and his name', () => {
-    expect(FOUNDER).toEqual({ name: '', role: '', photo: '' }); // nothing invented by default
+  it('who is behind: what the owner gave; without a name, a sentence with no name and no face', () => {
+    expect(FOUNDER.name).toBe('Abdennour Bouhounali'); // given by the owner, 2026-12-16
+    expect(FOUNDER.photo).toBeTruthy();
     const empty = render({ founder: EMPTY });
     expect(empty).toContain('data-founder="anonymous"');
     expect(text(empty)).toContain('Smarter Academy est faite par un professeur de mathématiques.');
     expect(empty).not.toContain('<img');
 
-    const named = render({ founder: { name: 'Camille Exemple', role: 'professeur de mathématiques', photo: '/founder/photo.jpg' } });
+    const named = render({
+      founder: { name: 'Camille Exemple', role: 'Professeur de mathématiques.', photo: '/founder/photo.jpg' },
+    });
     expect(named).toContain('data-founder="named"');
     expect(named).toContain('src="/founder/photo.jpg"');
-    expect(named).toContain('alt="Photo de Camille Exemple"');
-    expect(text(named)).toContain('Camille Exemple , professeur de mathématiques');
+    expect(named).toContain('alt="Camille Exemple, fondateur de Smarter Academy"');
+    expect(text(named)).toMatch(/Camille Exemple\s+Professeur de mathématiques\./);
   });
 
   it('keeps the referral code under the key the sign-up reads', () => {

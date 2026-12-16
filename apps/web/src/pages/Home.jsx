@@ -1,63 +1,194 @@
-import Hero from '../components/hero/Hero';
-import { lazy, Suspense, useContext } from 'react';
-import { AuthContext } from '../context/AuthContext';
-import MethodTeaser from '../components/home/MethodTeaser';
-import TrustRelevanceSection from '../components/home/TrustRelevanceSection';
-import FreePremiumTeaser from '../components/home/FreePremiumTeaser';
-import SmarterEverydaySection from '../components/home/SmarterEverydaySection';
-import CtaBanner from '../components/common/CtaBanner';
-import { useTranslation } from 'react-i18next';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import { useTranslation } from 'react-i18next';
+import site from 'virtual:site-chapters';
+import places from '../features/site/places.json';
+import Puzzle from '../features/site/Puzzle';
+import SundayMail from '../features/site/SundayMail';
+import { FIRST_WEEK } from '../features/site/year';
+import { strip } from '../features/site/shots';
 import { usePayments } from '../context/PaymentsContext';
 
-// The banner reads the full catalogue (resume lesson): lazy, so the catalogue stays out of the entry
-// chunk (BUNDLE_BOUNDARIES.md §3). It renders nothing for visitors and admins.
-const StudentHomeBanner = lazy(() => import('../components/student/StudentHomeBanner'));
+const count = site.lessonCount;
 
-// Five sections, five jobs — Attention/Curiosity/Experience (Hero),
-// Understanding (MethodTeaser), Trust/Relevance (TrustRelevanceSection),
-// Desire (FreePremiumTeaser + SmarterEveryday), Action (CtaBanner).
-// Nothing here repeats what another visitor page already owns: the full
-// methodology lives on /methode, the mission on /about — Home experiences the
-// idea, it doesn't re-explain it. While payments are closed there is no
-// free/paid teaser: nothing is paid (FRANCE_REBUILD_PLAN.md §4ter).
+/**
+ * THE HOME PAGE (VISITOR_SITE.md): the visitor does maths before he reads about it — the Pythagoras puzzle is the hero —,
+ * then the real screens, « Contrôle demain ? », the parent's Sunday e-mail, and what it costs today.
+ */
 export default function Home() {
   const { t } = useTranslation('marketing');
-  const { user } = useContext(AuthContext);
   const { paymentsOpen } = usePayments();
-
-  useDocumentMeta(t('home.metaTitle'), t('home.metaDescription'));
+  const [won, setWon] = useState(false);
 
   return (
-    <>
-      <Hero />
-      {/* The parent's way in: one visible link to the page written for her (/parents). */}
-      <div className="relative z-10 px-4 py-4 text-center">
-        <Link
-          to="/parents"
-          className="inline-flex min-h-[44px] flex-wrap items-center justify-center gap-x-2 rounded-full border border-[#DCD9F5] bg-white px-5 py-2 font-inter text-[15px] text-[#0B1B3F] shadow-sm transition hover:border-nav-accent focus:outline-none focus-visible:ring-4 focus-visible:ring-indigo-200"
-        >
-          <b className="font-space">{t('home.parentLink')}</b>
-          <span className="text-nav-accent underline underline-offset-4">{t('home.parentLinkMore')}</span>
-        </Link>
+    <div className="vs vs-page">
+      <section className="hero paper">
+        <div className="wrap">
+          <div>
+            <h1>
+              <span>{t('home.title1')}</span> <span className="two">{t('home.title2')}</span>
+            </h1>
+            <div className="swap" aria-live="polite">
+              {won ? (
+                <p className="lead new" key="won">
+                  {t('home.won', { count })}{' '}
+                  <Link className="lnk" to="/methode">
+                    {t('home.wonLink')}
+                  </Link>
+                </p>
+              ) : (
+                <p className="lead">{t('home.lead')}</p>
+              )}
+            </div>
+            <div className="row">
+              <Link className="btn" to="/register">
+                {t('home.start')}
+              </Link>
+              <Link className="lnk" to="/parents">
+                {t('home.parent')}
+              </Link>
+            </div>
+            <p className="small">{t('home.note')}</p>
+          </div>
+          <Puzzle label={t('home.puzzle')} play onWin={() => setWon(true)} />
+        </div>
+      </section>
+
+      <RealScreens />
+      <TestTomorrow />
+
+      <section className="sec">
+        <div className="wrap duo">
+          <div>
+            <h2>{t('home.parents.title')}</h2>
+            <p className="lead gap">{t('home.parents.lead')}</p>
+            <Link className="btn btn--line" to="/parents">
+              {t('home.parents.go')}
+            </Link>
+          </div>
+          <SundayMail week={FIRST_WEEK} />
+        </div>
+      </section>
+
+      <section className="sec paper">
+        {paymentsOpen ? (
+          <div className="wrap">
+            <h2>{t('freePremium.title')}</h2>
+            <p className="lead gap">{t('freePremium.body')}</p>
+            <Link className="btn" to="/register">
+              {t('freePremium.cta')}
+            </Link>
+          </div>
+        ) : (
+          <div className="wrap zeroeuro">
+            <p className="n">0&nbsp;€</p>
+            <div>
+              <h2 className="h-mid">{t('home.free.title')}</h2>
+              <p className="lead gap">{t('home.free.lead')}</p>
+            </div>
+          </div>
+        )}
+      </section>
+    </div>
+  );
+}
+
+function RealScreens() {
+  const { t } = useTranslation('marketing');
+  const row = useRef(null);
+  const move = (way) =>
+    row.current.scrollBy({ left: way * (row.current.firstElementChild.offsetWidth + 26), behavior: 'smooth' });
+  return (
+    <section className="sec">
+      <div className="wrap sec-head">
+        <h2>
+          {t('home.strip.title1', { count })}
+          <br />
+          {t('home.strip.title2', { count })}
+        </h2>
+        <div>
+          <p className="lead">{t('home.strip.lead')}</p>
+          <div className="arrows">
+            <button type="button" aria-label={t('home.strip.prev')} onClick={() => move(-1)}>
+              <Chevron d="M14 3l-8 8 8 8" />
+            </button>
+            <button type="button" aria-label={t('home.strip.next')} onClick={() => move(1)}>
+              <Chevron d="M8 3l8 8-8 8" />
+            </button>
+          </div>
+        </div>
       </div>
-      {user?.role === 'student' && (
-        <Suspense fallback={null}>
-          <StudentHomeBanner />
-        </Suspense>
-      )}
-      <MethodTeaser />
-      <TrustRelevanceSection />
-      {paymentsOpen && <FreePremiumTeaser />}
-      <SmarterEverydaySection />
-      <CtaBanner
-        eyebrow={t('home.ctaEyebrow')}
-        title={t('home.ctaTitle')}
-        subtitle={t('home.ctaBody')}
-        primaryLabel={t('home.ctaButton')}
-        primaryTo="/register"
-      />
-    </>
+      <div className="strip" ref={row} tabIndex={0} role="region" aria-label={t('home.strip.aria')}>
+        {strip.map(({ code, src }) => (
+          <figure className="shot" key={code}>
+            <img
+              src={src}
+              width="1366"
+              height="768"
+              loading="lazy"
+              alt={t('home.strip.alt', { place: places[code] })}
+            />
+            <figcaption className="q">
+              <h3>{places[code]}</h3>
+              <p>{t(`shots.${code}`)}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <p className="wrap after-strip">
+        <Link className="lnk" to="/programme">
+          {t('home.strip.all', { count })}
+        </Link>
+      </p>
+    </section>
+  );
+}
+
+const Chevron = ({ d }) => (
+  <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+    <path d={d} fill="none" stroke="#0B2A6F" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+function TestTomorrow() {
+  const { t } = useTranslation('marketing');
+  const [code, setCode] = useState(site.chapters[2].code);
+  const chapter = site.chapters.find((c) => c.code === code);
+  return (
+    <section className="sec eve">
+      <div className="wrap">
+        <div>
+          <h2>{t('home.eve.title')}</h2>
+          <label htmlFor="eve-chapter">{t('home.eve.label')}</label>
+          <select id="eve-chapter" value={code} onChange={(e) => setCode(e.target.value)}>
+            {site.chapters.map((c) => (
+              <option key={c.code} value={c.code}>
+                {c.title}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="quarter" aria-live="polite">
+          <h3>{chapter.title}</h3>
+          <ul>
+            <li>
+              <b>{t('home.eve.first')}</b>
+              <span>{t('home.eve.firstText', { count: chapter.lessons })}</span>
+            </li>
+            <li>
+              <b>{t('home.eve.then')}</b>
+              <span>{t('home.eve.thenText')}</span>
+            </li>
+            <li>
+              <b>{t('home.eve.last')}</b>
+              <span>{t('home.eve.lastText')}</span>
+            </li>
+          </ul>
+          <Link className="btn wide" to="/register">
+            {t('home.eve.go')}
+          </Link>
+        </div>
+      </div>
+    </section>
   );
 }

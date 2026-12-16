@@ -128,7 +128,6 @@ describe('les appelants n’assemblent plus l’URL à la main', () => {
   const CALLERS = [
     ['pages/Courses.jsx', /continueCourse\.resumePath/],
     ['features/home/compass/CompassHomeSections.jsx', /resume\.resumePath/],
-    ['components/student/StudentHomeBanner.jsx', /continueCourse\.resumePath/],
   ];
 
   it.each(CALLERS)('%s utilise resumePath', (file, pattern) => {

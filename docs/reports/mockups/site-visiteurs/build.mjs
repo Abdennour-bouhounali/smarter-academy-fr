@@ -1,0 +1,21 @@
+// node docs/reports/mockups/site-visiteurs/build.mjs  → docs/reports/mockups/site-visiteurs.html (one file, opens with a double click)
+import { readFileSync as r, writeFileSync, readdirSync, existsSync } from 'node:fs';
+import { dirname, join } from 'node:path'; import { fileURLToPath } from 'node:url';
+const D = dirname(fileURLToPath(import.meta.url)), R = join(D, '../../../..'), M = join(R, '../Marketing FR/brand-facebook/assets');
+const b64 = (f, t) => `data:${t};base64,${r(f).toString('base64')}`, put = (s, k, v) => { if (!s.includes(k)) throw new Error('missing ' + k); return s.replace(k, () => v); };
+const K = join(R, 'node_modules/katex/dist');
+let kcss = r(join(K, 'katex.min.css'), 'utf8').replace(/@font-face\{[^}]*\}/g, (f) => { const m = f.match(/fonts\/(KaTeX_(?:Main-Regular|Main-Bold|Math-Italic|Size1-Regular)\.woff2)/); return m ? f.replace(/src:[^}]*/, `src:url(${b64(join(K, 'fonts', m[1]), 'font/woff2')}) format("woff2")`) : ''; });
+const font = `@font-face{font-family:Manrope;font-weight:200 800;font-display:block;src:url(${b64(join(D, 'img/manrope.woff2'), 'font/woff2')}) format("woff2")}`;
+const J = (f) => JSON.parse(r(join(R, 'packages/core/curriculum/fr', f), 'utf8'));
+const places = JSON.parse(r(join(D, 'places.json'), 'utf8')), ls = J('lessons_3e_2026_2027.json').lessons;
+const units = J('units_3e_2026_2027.json').units.map((u) => ({ code: u.code, number: u.number, title: u.title, subtitle: u.subtitle, theme: u.chapterId, lessons: ls.filter((l) => l.unitId === u.code && l.status === 'available').sort((a, b) => a.order - b.order).map((l) => ({ code: l.code, title: l.title, place: places[l.code] ?? (() => { throw new Error('no place ' + l.code); })(), points: l.pointsToLearn })) }));
+const strip = JSON.parse(r(join(D, 'strip.json'), 'utf8')).map((s) => ({ ...s, src: b64(join(D, 'img', s.code + '.webp'), 'image/webp') }));
+const IMG = { strip, founder: b64(join(R, 'apps/web/src/assets/myimage.webp'), 'image/webp'), copy: b64(join(D, 'img/copie.webp'), 'image/webp') };
+const uniq = (s, p) => { const ids = [...s.matchAll(/id="([^"]+)"/g)].map((m) => m[1]); for (const i of ids) s = s.replaceAll(`"${i}"`, `"${p}${i}"`).replaceAll(`url(#${i})`, `url(#${p}${i})`); return s; };
+const svg = (f, p) => uniq(r(join(M, f), 'utf8').replace(/<\?xml[^>]*>/, '').trim(), p);
+const zero = Object.fromEntries(['hello', 'point', 'think', 'cheer'].map((m) => [m, r(join(M, `zero-${m}.svg`), 'utf8')]));
+let pz = put(r(join(D, 'puzzle.js'), 'utf8'), '/*ZERO*/{}', JSON.stringify(zero));
+let js = r(join(D, 'site.js'), 'utf8'); js = put(js, '/*DATA*/{}', JSON.stringify({ units })); js = put(js, '/*IMG*/{}', JSON.stringify(IMG)); js = put(js, "/*LOGO*/''", JSON.stringify(svg('logo-horizontal-color.svg', 'c'))); js = put(js, "/*LOGOW*/''", JSON.stringify(svg('logo-horizontal-white.svg', 'w'))); js = put(js, '/*BENCH*/', r(join(D, 'bench.js'), 'utf8')); js = put(js, '/*MENTIONS*/', r(join(D, 'mentions.html'), 'utf8').trim());
+const safe = (s) => s.replaceAll('</script', '<\\/script');
+const out = `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Smarter Academy</title><meta name="claude:search" content="Interactive mockup of a visitor website for an online maths platform for French collège pupils: home, parents, method, programme, about, questions, contact, sign-up and login pages. The visitor solves a Pythagoras puzzle, moves through a year of weekly emails and plays a mini lesson. Pale squared paper, navy text, violet and cyan pieces."><meta name="viewport" content="width=device-width,initial-scale=1"><style>${font}${kcss}${r(join(D, 'site.css'), 'utf8')}</style></head><body><div class="site"></div><div class="rev" role="group" aria-label="Barre de relecture, hors du site"><span>Maquette</span><select aria-label="Page"></select><button>Voir en téléphone</button></div><script>${safe(r(join(K, 'katex.min.js'), 'utf8'))}</script><script>${safe(pz)}\n${safe(js)}</script></body></html>`;
+writeFileSync(join(D, '../site-visiteurs.html'), out); console.log('site-visiteurs.html', (out.length / 1e6).toFixed(2), 'MB', units.length, 'chapters', units.flatMap((u) => u.lessons).length, 'lessons');

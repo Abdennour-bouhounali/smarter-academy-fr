@@ -1,10 +1,8 @@
 import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { AlertTriangle } from 'lucide-react';
 import { resetPassword } from '../services/authService';
-import AuthShell, { AuthSubmit, authInputClass } from '../components/auth/AuthShell';
-import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import AuthShell, { AuthSubmit } from '../components/auth/AuthShell';
 
 /**
  * « Choisissez un nouveau mot de passe » — la page où mène le lien du courriel
@@ -27,7 +25,8 @@ export default function ResetPassword() {
   const [errorMsg, setErrorMsg] = useState('');
   const [linkBroken, setLinkBroken] = useState(!token || !email);
 
-  useDocumentMeta(t('resetMetaTitle'), t('resetMetaDescription'));
+  // Mêmes règles que le serveur : 8 caractères, une lettre, un chiffre.
+  const strong = password.length >= 8 && /\p{L}/u.test(password) && /\d/.test(password);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -50,7 +49,7 @@ export default function ResetPassword() {
 
   const field = (id, label, value, setValue, autoComplete) => (
     <div>
-      <label htmlFor={id} className="block text-sm font-medium text-slate-700">{label}</label>
+      <label htmlFor={id}>{label}</label>
       <input
         id={id}
         name={id}
@@ -60,7 +59,7 @@ export default function ResetPassword() {
         autoComplete={autoComplete}
         value={value}
         onChange={(e) => setValue(e.target.value)}
-        className={`mt-1.5 text-start ${authInputClass()}`}
+        className="inp"
       />
     </div>
   );
@@ -69,32 +68,31 @@ export default function ResetPassword() {
     <AuthShell
       title={t('resetTitle')}
       subtitle={t('resetSubtitle')}
-      footer={(
-        <Link to="/login" className="font-semibold text-nav-accent hover:text-nav-accent">
+      filled={3 + (strong ? 1 : 0) + (strong && password === confirmation ? 1 : 0)}
+      say={t('shell.reset')}
+      footer={
+        <Link to="/login" className="lnk">
           {t('backToLogin')}
         </Link>
-      )}
+      }
     >
       {linkBroken ? (
-        <div role="alert" className="space-y-4">
-          <div className="flex gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
-            <AlertTriangle className="h-5 w-5 shrink-0" aria-hidden="true" />
-            <p>{errorMsg || t('resetMissingLink')}</p>
-          </div>
-          <Link to="/mot-de-passe-oublie" className="block text-center text-sm font-semibold text-nav-accent hover:text-nav-accent">
+        <div role="alert">
+          <p className="fb warn">{errorMsg || t('resetMissingLink')}</p>
+          <Link to="/mot-de-passe-oublie" className="lnk">
             {t('resetRequestNew')}
           </Link>
         </div>
       ) : (
-        <form className="space-y-5" onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit}>
           {errorMsg && (
-            <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+            <div role="alert" className="fb">
               {errorMsg}
             </div>
           )}
           {field('new-password', t('resetNewPassword'), password, setPassword, 'new-password')}
           {field('confirm-password', t('resetConfirmPassword'), confirmation, setConfirmation, 'new-password')}
-          <p className="text-xs text-slate-500">{t('passwordHint')}</p>
+          <p className="hint">{t('passwordHint')}</p>
           <AuthSubmit loading={loading}>{loading ? t('resetButtonLoading') : t('resetButton')}</AuthSubmit>
         </form>
       )}

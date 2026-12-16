@@ -1,12 +1,11 @@
 import { useContext, useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { MailCheck, CheckCircle2, AlertTriangle } from 'lucide-react';
 import { AuthContext } from '../context/AuthContext';
 import { resendVerificationEmail } from '../services/authService';
 import { postAuthPath } from '../features/classJoin/pendingClassJoin';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import AuthShell from '../components/auth/AuthShell';
 import { CONTACT_EMAIL } from '../data/contact';
 
 /**
@@ -79,11 +78,7 @@ export default function VerificationEmail() {
     setErrorMsg('');
     try {
       const data = await resendVerificationEmail(token);
-      setFeedback(
-        data.alreadyVerified
-          ? t('verifyAlreadyShort')
-          : t('verifyResent'),
-      );
+      setFeedback(data.alreadyVerified ? t('verifyAlreadyShort') : t('verifyResent'));
     } catch (err) {
       setErrorMsg(err.message);
     } finally {
@@ -101,125 +96,76 @@ export default function VerificationEmail() {
     setSearchParams(searchParams, { replace: true });
   };
 
+  const done = statut === 'succes' || statut === 'deja-verifie';
+
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col justify-center px-4 pt-24 pb-12 sm:px-6 lg:px-8 relative overflow-hidden">
-      <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-blue-400/20 blur-3xl pointer-events-none" />
-      <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-teal-400/20 blur-3xl pointer-events-none" />
+    <AuthShell
+      title={t('verifyTitle')}
+      subtitle={statut === 'envoi-echoue' ? undefined : t('verifySent', { email: user?.email || '—' })}
+      filled={done ? 5 : 4}
+      say={t(done ? 'shell.full.other' : 'shell.verify')}
+      footer={
+        <>
+          {t('wrongAddress')}{' '}
+          <a href={`mailto:${CONTACT_EMAIL}`} className="lnk">
+            {CONTACT_EMAIL}
+          </a>
+        </>
+      }
+    >
+      {statut === 'invalide' && (
+        <p role="alert" className="fb warn">
+          {t('verifyLinkExpired')}
+        </p>
+      )}
+      {statut === 'envoi-echoue' && (
+        <p role="alert" className="fb warn">
+          {t('verifySendFailed')}
+        </p>
+      )}
+      {statut === 'deja-verifie' && <p className="fb ok">{t('verifyAlready')}</p>}
+      {statut === 'succes' && <p className="fb ok">{t('verifyDone')}</p>}
 
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="sm:mx-auto sm:w-full sm:max-w-md z-10"
-      >
-        <div className="bg-white/70 backdrop-blur-xl py-8 px-6 shadow-xl shadow-slate-200/50 sm:rounded-2xl sm:px-10 border border-white/50">
-          <div className="flex justify-center">
-            <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-nav-accent-soft text-nav-accent">
-              <MailCheck className="h-7 w-7" aria-hidden="true" />
-            </span>
-          </div>
+      <p className="hint">{t('verifyValidity')}</p>
 
-          <h1 className="mt-5 text-center text-2xl font-bold tracking-tight text-slate-900 font-display">
-            {t('verifyTitle')}
-          </h1>
+      {user?.consentStatus === 'pending' && (
+        <p data-guardian-note className="fb warn">
+          {t('birth.guardianNote')}
+        </p>
+      )}
+      {feedback && (
+        <p role="status" className="fb ok">
+          {feedback}
+        </p>
+      )}
+      {errorMsg && (
+        <p role="alert" className="fb">
+          {errorMsg}
+        </p>
+      )}
 
-          {statut === 'invalide' && (
-            <div role="alert" className="mt-5 flex gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
-              <AlertTriangle className="h-5 w-5 shrink-0" aria-hidden="true" />
-              <p>{t('verifyLinkExpired')}</p>
-            </div>
-          )}
-
-          {statut === 'envoi-echoue' && (
-            <div role="alert" className="mt-5 flex gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
-              <AlertTriangle className="h-5 w-5 shrink-0" aria-hidden="true" />
-              <p>{t('verifySendFailed')}</p>
-            </div>
-          )}
-
-          {statut === 'deja-verifie' && (
-            <div className="mt-5 flex gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800">
-              <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" />
-              <p>{t('verifyAlready')}</p>
-            </div>
-          )}
-
-          {statut === 'succes' && (
-            <div className="mt-5 flex gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800">
-              <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" />
-              <p>{t('verifyDone')}</p>
-            </div>
-          )}
-
-          {statut !== 'envoi-echoue' && (
-            <p className="mt-5 text-center text-sm leading-relaxed text-slate-600">
-              {t('verifySent', { email: user?.email || '—' })}
-            </p>
-          )}
-
-          <p className="mt-2 text-center text-xs text-slate-500">
-            {t('verifyValidity')}
-          </p>
-
-          {user?.consentStatus === 'pending' && (
-            <p data-guardian-note className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-center text-sm text-amber-900">
-              {t('birth.guardianNote')}
-            </p>
-          )}
-
-          {feedback && (
-            <p role="status" className="mt-5 rounded-xl border border-blue-200 bg-nav-accent-soft p-3 text-center text-sm text-nav-accent">
-              {feedback}
-            </p>
-          )}
-
-          {errorMsg && (
-            <p role="alert" className="mt-5 rounded-xl border border-red-200 bg-red-50 p-3 text-center text-sm text-red-700">
-              {errorMsg}
-            </p>
-          )}
-
-          {token ? (
-            <div className="mt-6 space-y-3">
-              <button
-                type="button"
-                onClick={() => {
-                  clearStatut();
-                  handleResend();
-                }}
-                disabled={sending}
-                className="flex w-full justify-center rounded-xl border border-transparent bg-nav-accent py-3 px-4 text-sm font-medium text-white shadow-sm transition-colors hover:bg-[#3350c4] focus:outline-none focus:ring-2 focus:ring-nav-accent focus:ring-offset-2 disabled:opacity-70"
-              >
-                {sending ? t('sending') : t('resendEmail')}
-              </button>
-
-              <button
-                type="button"
-                onClick={handleLogout}
-                className="flex w-full justify-center rounded-xl border border-slate-300 bg-white py-3 px-4 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-nav-accent focus:ring-offset-2"
-              >
-                {t('logout')}
-              </button>
-            </div>
-          ) : (
-            <div className="mt-6">
-              <Link
-                to="/login"
-                className="flex w-full justify-center rounded-xl border border-transparent bg-nav-accent py-3 px-4 text-sm font-medium text-white shadow-sm transition-colors hover:bg-[#3350c4]"
-              >
-                {t('login')}
-              </Link>
-            </div>
-          )}
-
-          <p className="mt-6 text-center text-xs text-slate-500">
-            {t('wrongAddress')}{' '}
-            <a href={`mailto:${CONTACT_EMAIL}`} className="font-medium text-nav-accent hover:text-nav-accent">
-              {CONTACT_EMAIL}
-            </a>
-            .
-          </p>
-        </div>
-      </motion.div>
-    </div>
+      {token ? (
+        <>
+          <button
+            type="button"
+            className="btn wide"
+            onClick={() => {
+              clearStatut();
+              handleResend();
+            }}
+            disabled={sending}
+          >
+            {sending ? t('sending') : t('resendEmail')}
+          </button>
+          <button type="button" className="btn btn--line wide" onClick={handleLogout}>
+            {t('logout')}
+          </button>
+        </>
+      ) : (
+        <Link to="/login" className="btn wide">
+          {t('login')}
+        </Link>
+      )}
+    </AuthShell>
   );
 }

@@ -1,124 +1,96 @@
-import { Link } from 'react-router-dom';
-import { m } from 'framer-motion';
-import { Mail } from 'lucide-react';
-import { ArrowForward } from '../common/DirectionalIcons';
+import { useContext } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { AuthContext } from '../../context/AuthContext';
 import { navLinks } from '../../data/navigation';
 import { CONTACT_EMAIL } from '../../data/contact';
 
+/** The last word of a page: `marketing:footer.cta.<key>`, where it leads, and how Zéro stands there. */
+const CTA = {
+  '/': { key: 'home' },
+  '/parents': { key: 'parents', to: '/register?type=parent' },
+  '/methode': { key: 'method', zero: 'cheer' },
+  '/programme': { key: 'programme' },
+  '/about': { key: 'about' },
+  '/faq': { key: 'faq' },
+};
+
+const LINKS = [
+  { to: '/faq', key: 'faq' },
+  { to: '/contact', key: 'contact' },
+  { to: '/protection', key: 'device' },
+  { to: '/code', key: 'code' },
+  { to: '/mentions-legales', key: 'legalNotice' },
+  { to: '/confidentialite', key: 'privacy' },
+  { to: '/cgu', key: 'terms' },
+];
+
+/**
+ * The end of every visitor page: the blue of the opening film, one call to act (only for a visitor, only where the page
+ * has one), then the links of the whole site — a robot finds every public page from here.
+ */
 export default function Footer() {
-  const { t } = useTranslation('nav');
-  const { t: tm } = useTranslation('marketing');
+  const { t } = useTranslation('marketing');
+  const { user } = useContext(AuthContext);
+  const { pathname } = useLocation();
+  const cta = user ? null : CTA[pathname.replace(/(.)\/$/, '$1')];
+  const to = cta?.to ?? '/register';
+
   return (
-    <footer className="relative z-10 bg-slate-900 text-white pt-16 pb-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Top row */}
-        <div className="flex flex-col md:flex-row justify-between items-start gap-10 mb-12">
-          {/* Brand */}
-          <m.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="max-w-xs"
-          >
-            <div className="flex items-center gap-3 mb-4">
-              <img src="/brand/mark-white.svg" width="200" height="200" decoding="async" alt="Smarter Academy" className="h-12 w-12" />
-              <div>
-                <p className="font-space font-bold text-white text-lg">Smarter Academy</p>
-              </div>
+    <div className="vs">
+      <footer className="end">
+        {cta && (
+          <div className="wrap cta">
+            <div className="word-end">
+              <h2>{t(`footer.cta.${cta.key}.title`)}</h2>
+              <p className="lead">{t(`footer.cta.${cta.key}.lead`)}</p>
+              <Link className="btn btn--white" to={to}>
+                {t(`footer.cta.${cta.key}.go`)}
+              </Link>
             </div>
-            <p className="font-inter text-slate-400 text-sm leading-relaxed mb-4">
-              {tm('footer.tagline')}
-            </p>
-
-            <p className="flex items-start gap-2 text-xs font-inter text-slate-400">
-              <Mail size={13} className="text-blue-400 flex-shrink-0 mt-0.5" />
-              <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-white transition-colors break-words">{CONTACT_EMAIL}</a>
-            </p>
-          </m.div>
-
-          {/* Navigation */}
-          <m.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-          >
-            <h4 className="font-space font-bold text-slate-300 text-sm mb-4 uppercase tracking-widest">{tm('footer.navigation')}</h4>
-            <ul className="space-y-2">
-              {navLinks.map((link) => (
-                <li key={link.path}>
-                  <Link
-                    to={link.path}
-                    className="font-inter text-slate-400 hover:text-white text-sm transition-colors duration-200"
-                  >
-                    {t(link.labelKey)}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </m.div>
-
-          {/* CTA column */}
-          <m.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="max-w-xs"
-          >
-            <h4 className="font-space font-bold text-slate-300 text-sm mb-4 uppercase tracking-widest">{tm('footer.joinUs')}</h4>
-            <p className="font-inter text-slate-400 text-sm leading-relaxed mb-4">
-              {tm('footer.joinBody')}
-            </p>
-            <Link
-              to="/register"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5"
-              style={{ background: 'linear-gradient(135deg, #3B82F6, #8B5CF6)' }}
-            >
-              {tm('footer.startFree')}
-              <ArrowForward size={14} />
+            <img
+              className="zero"
+              src={`/brand/zero-${cta.zero ?? 'hello'}.svg`}
+              width="330"
+              height="350"
+              loading="lazy"
+              alt=""
+            />
+          </div>
+        )}
+        <div className="foot">
+          <div className="wrap">
+            <Link className="logo" to="/" aria-label={t('footer.home')}>
+              <img src="/brand/logo-horizontal-white.svg" width="108" height="44" loading="lazy" alt="" />
             </Link>
-          </m.div>
-        </div>
-
-        {/* Divider */}
-        <div className="border-t border-slate-800 pt-6">
-          {/* Les pages légales, dans le pied de page PARTAGÉ — donc présentes
-              sur toutes les pages visiteur d'un coup, plutôt que recopiées
-              page par page. C'est aussi là qu'on va les chercher. */}
-          <nav aria-label={tm('footer.legalAria')} className="mb-5">
-            <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 sm:justify-start">
-              {[
-                // Les trois documents de l'ancien site, rétablis le 2026-11-22.
-                { to: '/mentions-legales', label: t('legalNotice') },
-                { to: '/confidentialite', label: t('privacy') },
-                { to: '/cgu', label: t('terms') },
-                // Le guide de protection de l'appareil (PARENT_SPACE.md §6) : public, pour les parents.
-                { to: '/protection', label: tm('footer.deviceGuide') },
-              ].map((item) => (
-                <li key={item.to}>
-                  <Link
-                    to={item.to}
-                    className="font-inter text-slate-400 hover:text-white text-sm transition-colors duration-200"
-                  >
-                    {item.label}
-                  </Link>
+            <nav aria-label={t('footer.aria')}>
+              <ul>
+                {navLinks.map((link) => (
+                  <li key={link.path}>
+                    <Link to={link.path}>{t(`nav:${link.labelKey}`)}</Link>
+                  </li>
+                ))}
+                {LINKS.map((link) => (
+                  <li key={link.to}>
+                    <Link to={link.to}>{t(`footer.links.${link.key}`)}</Link>
+                  </li>
+                ))}
+                <li>
+                  <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
                 </li>
-              ))}
-            </ul>
-          </nav>
-
-          <div className="flex flex-col sm:flex-row justify-between items-center gap-3">
-            <p className="font-inter text-slate-500 text-sm text-center">
-              {tm('footer.rights', { year: new Date().getFullYear() })}
-            </p>
-            <div className="flex items-center gap-2">
-              <span className="font-inter text-slate-500 text-xs">{tm('footer.motto')}</span>
-            </div>
+              </ul>
+            </nav>
+            <p className="small">{t('footer.rights', { year: new Date().getFullYear() })}</p>
           </div>
         </div>
-      </div>
-    </footer>
+      </footer>
+      {cta && (
+        <div className="dockcta">
+          <Link className="btn" to={to}>
+            {t(`footer.cta.${cta.key}.go`)}
+          </Link>
+        </div>
+      )}
+    </div>
   );
 }

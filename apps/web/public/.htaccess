@@ -7,7 +7,9 @@
   # s'affichait, puis « ce livre n’existe pas »).
   RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
   RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
-  RewriteRule ^index\.html$ - [L]
+  # /index.html n'est pas une adresse : c'est la coquille de l'application
+  RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
+  RewriteRule ^index\.html$ / [R=301,L]
   # Pages de partage des livres : vite-plugin-share-pages.js remplace la ligne
   # suivante, dans dist/.htaccess, par UNE règle explicite par page
   # (`^books/smart-protocol/?$ → share/books/smart-protocol.html`). Les fichiers
@@ -15,11 +17,16 @@
   # (Hostinger) redirige tout dossier existant vers « …/ » AVANT ces règles, et
   # ignore DirectorySlash (constaté le 2026-10-17 : un 301 avant tout affichage).
   # @share-pages
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteCond %{REQUEST_URI} !^/api [NC]
-  RewriteRule . /index.html [L]
+  # Les pages publiques et les adresses de l'application : vite-plugin-public-pages.js remplace la ligne suivante, dans
+  # dist/.htaccess, par UNE règle explicite par page et par adresse (docs/architecture/VISITOR_SITE.md §4). Il n'y a
+  # PLUS de règle « tout le reste → index.html » : une adresse que rien ne nomme répond un vrai 404.
+  # @public-pages
 </IfModule>
+
+# « / » : la page d'accueil écrite au build (la règle ci-dessus la sert déjà ; ceci vaut sans mod_rewrite).
+DirectoryIndex share/accueil.html index.html
+# Une adresse inconnue : 404, avec la page du site.
+ErrorDocument 404 /share/404.html
 
 # The app shell is never cached without revalidation: it names the hashed
 # assets of the CURRENT build, so a deploy must reach visitors on their next

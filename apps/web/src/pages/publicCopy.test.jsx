@@ -1,20 +1,27 @@
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import '../i18n';
 import PersonNameFields from '../components/auth/PersonNameFields';
 
 /**
  * The public copy and the registration in French (FRANCE_REBUILD_PLAN.md §4quater): what a French family reads must be
- * true of this product today — no lesson yet, nothing sold — and carry no trace of the Algerian product.
+ * true of this product today — the 3e whole, nothing sold — and carry no trace of the Algerian product. The numbers it
+ * gives are counted again here, in the catalogue and in the exercise banks.
  */
 const json = (ns) => JSON.parse(readFileSync(new URL(`../i18n/locales/fr/${ns}.json`, import.meta.url), 'utf8'));
 const marketing = json('marketing');
 const auth = json('auth');
 const access = json('access');
-const student = json('student');
 const parents = json('parents');
-const methode = readFileSync(new URL('./Methode.jsx', import.meta.url), 'utf8');
+const curriculum = (file) =>
+  JSON.parse(readFileSync(new URL(`../../../../packages/core/curriculum/fr/${file}_3e_2026_2027.json`, import.meta.url), 'utf8'))[file];
+const open3e = curriculum('lessons').filter((l) => l.status === 'available');
+/** The exercises of one lesson, counted in its bank. */
+const bankOf = (code) =>
+  readdirSync(new URL(`../../../../content/practice/3e/${code}/`, import.meta.url), { recursive: true }).filter((f) =>
+    /ex-[^/]+\.json$/.test(f),
+  ).length;
 
 const values = (node) => (typeof node === 'string' ? [node] : Object.values(node).flatMap(values));
 
@@ -30,17 +37,12 @@ describe('the public copy', () => {
 
   it('claims nothing the product does not do today', () => {
     for (const s of [...values(marketing), ...values(parents)]) {
-      expect(s, s).not.toMatch(/Terminale|\b50\sexercices|\b10\sexercices|2007|35\s?€|manuel|livre scolaire/i);
+      expect(s, s).not.toMatch(/Terminale|\b10\sexercices|2007|35\s?€|manuel|livre scolaire/i);
     }
-    // No lesson is open: the home page has a sentence for that case, never « 0 leçon ».
-    expect(marketing.trust.lessonsNone).toMatch(/aucune/);
-    // The first lesson is open (2026-11-23): outside the « no lesson » case of the home's counter, no sentence says that
-    // none is, or that the 3e lessons are all still in preparation.
-    const said = [...values(marketing), ...values(auth)].filter((s) => s !== marketing.trust.lessonsNone);
-    for (const s of said) {
-      expect(s, s).not.toMatch(/aucune n’est encore ouverte|leçons de 3e sont en préparation|les premières, en 3e, sont en préparation/);
+    // The 3e is whole since 2026-12-15: no sentence says that its lessons are still to come.
+    for (const s of [...values(marketing), ...values(auth)]) {
+      expect(s, s).not.toMatch(/aucune n’est encore ouverte|en préparation|première leçon de 3e est ouverte/);
     }
-    expect(marketing.faq.items.levels.a).toContain('« Décomposer un nombre en facteurs premiers »');
     // A phone opens no lesson (RequireLargeScreen): the FAQ says so.
     expect(marketing.faq.items.device.a).toMatch(/ne s’ouvrent pas/);
   });
@@ -54,22 +56,32 @@ describe('the public copy', () => {
   });
 });
 
-describe('the Méthode page', () => {
-  it('names the five levels exactly as the student’s practice space does', () => {
-    expect(marketing.method.exercises.levels).toEqual(student.practice.levelNames);
-    expect(Object.values(student.practice.levelNames)).toEqual([
-      'Je reprends les bases',
-      'J’applique',
-      'Je m’exerce',
-      'J’approfondis',
-      'Défi',
-    ]);
+describe('the numbers the site gives', () => {
+  const plain = (s) => s.replace(/[\u00a0\u202f]/g, ' ');
+  const banks = open3e.map((l) => bankOf(l.code));
+
+  it('« 50 exercices par leçon »: every open lesson has at least that many', () => {
+    const [bank] = marketing.method.around.items;
+    expect(bank.t).toBe('exercices par leçon');
+    expect(Math.min(...banks)).toBe(Number(bank.n));
   });
 
-  it('shows no capture of the Arabic interface: it is typographic', () => {
-    expect(methode).not.toMatch(/<(?:motion\.)?img\b/);
-    expect(methode).not.toMatch(/['"`]\/images\/methode/);
-    expect(methode).toContain("t(`method.steps.${step.id}.alt`)");
+  it('« 2 350 exercices » is the sum of the banks', () => {
+    const total = banks.reduce((a, b) => a + b, 0);
+    expect(plain(marketing.home.free.lead)).toContain(`${String(total).replace(/(\d)(\d{3})$/, '$1 $2')} exercices`);
+  });
+
+  it('« 13 chapitres » is the number of chapters that have an open lesson', () => {
+    const chapters = new Set(open3e.map((l) => l.unitId)).size;
+    expect(plain(parents.trust.programme.text)).toContain(`dans ${chapters} chapitres`);
+    expect(plain(parents.mail.brevet_other)).toContain(`sur ${chapters}.`);
+  });
+
+  it('every number written in a title or a description of a search result is one of those', () => {
+    const known = new Set([open3e.length, new Set(open3e.map((l) => l.unitId)).size, 3, 2027]);
+    for (const s of values(marketing.seo)) {
+      for (const [n] of s.matchAll(/\d+/g)) expect(known.has(Number(n)) || /avant 15/.test(plain(s)), `${n} — ${s}`).toBe(true);
+    }
   });
 });
 

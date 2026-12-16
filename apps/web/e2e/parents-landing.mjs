@@ -75,16 +75,16 @@ try {
     await page.waitForSelector('[data-parents-registration="open"]', { timeout: 20000 });
     check((await page.locator('h1').innerText()).includes('Chaque dimanche, vous savez où il en est.'), `${size}: the one line is the title`);
     check(/Pour les parents/.test(await page.title()), `${size}: the page has its own title (${await page.title()})`);
-    const ctas = page.locator('a[href="/register?type=parent"]');
+    const ctas = page.locator('main a[href="/register?type=parent"]'); // the phone's menu has its own
     check((await ctas.count()) === 2, `${size}: the button to the parent's door, in the hero and with the price`);
     // the first screen: the line AND the button are visible without scrolling
     const box = await ctas.first().boundingBox();
     check(box && box.y + box.height <= SIZES[size].height, `${size}: the main button is on the first screen (bottom ${Math.round(box?.y + box?.height)}px)`);
     check(await page.getByText('Exemple', { exact: true }).isVisible(), `${size}: the e-mail is marked « Exemple »`);
     const body = await page.locator('main').innerText();
-    check(!/€|\bEUR\b|\b39\b/.test(body), `${size}: no amount anywhere`);
+    check((body.match(/€/g) ?? []).length === 1 && /(^|\D)0\s€/.test(body), `${size}: the only amount is 0 €`);
     check(body.includes('Gratuit pour commencer'), `${size}: « Gratuit pour commencer »`);
-    check(body.includes('Smarter Academy est faite par un professeur de mathématiques.'), `${size}: the teacher, with no invented name`);
+    check(body.includes('Abdennour Bouhounali'), `${size}: the founder, by his name`);
     check((await page.evaluate(() => sessionStorage.getItem('sa:parrain'))) === 'AMI-42', `${size}: ?parrain= kept in sessionStorage › sa:parrain`);
     const levels = await page.evaluate(() => [...document.querySelectorAll('main h1, main h2, main h3')].map((h) => Number(h.tagName[1])));
     check(levels[0] === 1 && levels.every((l, i) => i === 0 || l - levels[i - 1] <= 1), `${size}: headings in order (${levels.join(' ')})`);
@@ -100,7 +100,7 @@ try {
     const closed = await open(size, { registration: false });
     await closed.page.goto(`${BASE}/parents`);
     await closed.page.waitForSelector('[data-parents-registration="closed"]', { timeout: 20000 });
-    check((await closed.page.locator('a[href="/register?type=parent"]').count()) === 0, `${size} closed: no button to a door that would refuse`);
+    check((await closed.page.locator('main a[href="/register?type=parent"]').count()) === 0, `${size} closed: no button to a door that would refuse`);
     check((await closed.page.locator('a[href="/contact"]').count()) >= 1, `${size} closed: the contact page is offered`);
     await shot(closed.page, `${size}-03-closed-first-screen`, false);
     await closed.page.locator('[data-parents-registration="closed"] a[href="/contact"]').first().click();
@@ -112,9 +112,9 @@ try {
   // ── the home page's link ──
   const home = await open('phone');
   await home.page.goto(`${BASE}/`);
-  const link = home.page.locator('a[href="/parents"]').first();
+  const link = home.page.locator('main a[href="/parents"]').first();
   await link.waitFor({ timeout: 20000 });
-  check((await link.innerText()).includes('Vous êtes parent'), 'home: the link « Vous êtes parent ? »');
+  check((await link.innerText()).includes('Je suis parent'), 'home: the link « Je suis parent »');
   await link.scrollIntoViewIfNeeded();
   await shot(home.page, 'phone-04-home-link', false);
   await link.click();

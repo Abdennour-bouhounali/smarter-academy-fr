@@ -1,234 +1,275 @@
 {
-  "home": {
-    "metaTitle": "Comprendre les maths, pas les réciter",
-    "metaDescription": "Smarter Academy, une plateforme interactive pour manipuler, découvrir et maîtriser les maths, sur le programme officiel du collège, de la 6e à la 3e. Essaie sans compte.",
-    "parentLink": "Vous êtes parent ?",
-    "parentLinkMore": "Ce que vous recevez chaque dimanche",
-    "ctaEyebrow": "Les premières leçons arrivent",
-    "ctaTitle": "Sois parmi les premiers",
-    "ctaBody": "La première leçon de 3e est ouverte ; les autres arrivent bientôt. Inscris-toi pour les ouvrir dès leur sortie.",
-    "ctaButton": "Je m’inscris"
-  },
-  "hero": {
-    "eyebrow": "Essaie ci-dessous, sans compte",
-    "titleLine1": "Les maths ne se récitent pas.",
-    "titleLine2": "Elles se comprennent.",
-    "pillarManipulate": "Manipule",
-    "pillarDiscover": "Découvre",
-    "pillarUnderstand": "Comprends",
-    "pillarMaster": "Maîtrise",
-    "ctaPrimary": "Je m’inscris",
-    "ctaSecondary": "Découvrir la méthode",
-    "badgeNoAccount": "Sans compte",
-    "loadingSimulator": "Chargement du simulateur…",
-    "simulatorHint": "Change a et b : la droite bouge en direct.",
-    "slope": "Coefficient directeur",
-    "slopeCoefficient": "le nombre a",
-    "decreaseA": "Diminuer a",
-    "increaseA": "Augmenter a",
-    "intercept": "Ordonnée à l’origine",
-    "interceptConstant": "le nombre b",
-    "decreaseB": "Diminuer b",
-    "increaseB": "Augmenter b",
-    "rangeMinus5To5": "de −5 à +5",
-    "launchFullSimulator": "Je m’inscris ➔",
-    "discoverPlatform": "Découvrir la plateforme",
-    "widgetTitle": "La fonction affine en direct"
-  },
-  "method": {
-    "metaTitle": "Notre méthode",
-    "metaDescription": "Apprendre les maths en les pratiquant : la méthode de Smarter Academy, de la manipulation à la maîtrise.",
-    "eyebrow": "Notre méthode",
-    "title": "Apprendre les maths en les pratiquant",
-    "subtitle": "Pas un cours écouté en silence : une boucle active, la même dans chaque leçon.",
-    "closingLead": "Nous ne voulons pas seulement que l’élève sache quoi faire.",
-    "closingPunch": "Nous voulons qu’il sache pourquoi.",
-    "discoverCta": "Découvrir la méthode",
-    "teaserTitle": "Apprendre en pratiquant",
-    "ctaEyebrow": "Les premières leçons arrivent",
-    "ctaTitle": "Vivez la méthode plutôt que de la lire",
-    "ctaBody": "La première leçon de 3e est ouverte ; les autres arrivent bientôt. Inscrivez-vous pour les ouvrir dès leur sortie.",
-    "ctaSecondary": "Voir les leçons",
-    "ctaPrimary": "S’inscrire",
-    "steps": {
-      "situation": {
-        "title": "Une situation concrète",
-        "desc": "On part d’un vrai problème, pas d’une définition.",
-        "story": "La leçon s’ouvre sur un terrain de sport, avant toute définition : 15 joueurs attendent, et l’élève doit former 3 équipes égales.",
-        "alt": "15 joueurs, 3 équipes égales : est-ce possible ?"
-      },
-      "manipulate": {
-        "title": "Manipuler",
-        "desc": "On déplace, on essaie, on change, et l’effet se voit tout de suite.",
-        "story": "Il fait glisser chaque joueur vers une équipe. S’il en remplit une avant les autres, le terrain refuse et montre pourquoi : les équipes doivent rester égales.",
-        "alt": "15 = 5 + 5 + 5"
-      },
-      "observe": {
-        "title": "Observer",
-        "desc": "Qu’est-ce qui change ? Qu’est-ce qui reste ?",
-        "story": "Il recommence avec 16 joueurs : les trois équipes se remplissent à 5, et un joueur reste sur le banc. De son propre geste naît l’égalité 16 = 3 × 5 + 1.",
-        "alt": "16 = 3 × 5 + 1"
-      },
-      "question": {
-        "title": "Se poser la question",
-        "desc": "Une question précise mène à l’idée clé.",
-        "story": "« Qu’as-tu remarqué ? Quand ne reste-t-il personne sur le banc ? » Une seule question, posée après qu’il a vu les deux cas de ses yeux.",
-        "alt": "Quand ne reste-t-il personne sur le banc ?"
-      },
-      "discover": {
-        "title": "Découvrir",
-        "desc": "La règle sort de l’expérience, pas du par-cœur.",
-        "story": "Il écrit sa propre règle : personne ne reste quand le nombre d’équipes divise le nombre de joueurs, c’est-à-dire quand le reste est nul. Le terrain la met à l’épreuve sur ses propres essais ; alors seulement elle reçoit son nom : a = b × q + r.",
-        "alt": "a = b × q + r"
-      },
-      "understand": {
-        "title": "Comprendre",
-        "desc": "Savoir pourquoi la règle marche, pas seulement comment l’appliquer.",
-        "story": "Sur la fiche de connaissances, il lit la définition exacte : b est un diviseur de a quand le reste de la division euclidienne de a par b est nul. Puis une question vérifie qu’il l’a comprise, et pas seulement retenue.",
-        "alt": "Reste nul : b est un diviseur de a"
-      },
-      "practice": {
-        "title": "S’exercer",
-        "desc": "Des exercices progressifs, corrigés sur le moment, avec des indices.",
-        "story": "Il répond, puis voit aussitôt ce qui s’est passé dans sa réponse. Ici, une erreur sert à comprendre : elle se corrige, elle ne compte pas contre lui.",
-        "alt": "47 = 6 × 7 + 5"
-      },
-      "apply": {
-        "title": "Appliquer",
-        "desc": "Réutiliser ce qu’on a appris dans une situation nouvelle.",
-        "story": "Un problème sur le modèle du brevet : 756 livres à ranger sur des étagères de 32 ou de 36 livres. Il relève les données, les traduit, calcule, puis rédige sa solution comme sur une copie.",
-        "alt": "756 livres, des étagères de 32 ou de 36 : lesquelles choisir ?"
-      },
-      "master": {
-        "title": "La maîtrise",
-        "desc": "Cinq paliers d’exercices, des bases jusqu’au défi.",
-        "story": "Après le test de fin de leçon vient la maîtrise : les maths se pratiquent. Cinq paliers dans la même leçon, de « Je reprends les bases » à « Défi », avec des exercices sur le modèle du brevet. Les premières réponses comptent pour la maîtrise de chaque savoir-faire.",
-        "alt": "Je reprends les bases → Défi"
-      },
-      "test": {
-        "title": "Le test de fin de leçon",
-        "desc": "Quelques questions vérifient chaque savoir-faire de la leçon.",
-        "story": "Au bout du chemin, le test de fin de leçon : quelques questions, au moins une par savoir-faire. Chaque étape d’avant l’y a préparé.",
-        "alt": "Une question au moins par savoir-faire"
-      }
+  "seo": {
+    "home": {
+      "title": "Les maths, ça se vit",
+      "description": "Les maths de 3e en jouant : l’élève découpe, déplace, construit, et trouve la règle avant qu’on la lui donne. 47 leçons du programme officiel, gratuites aujourd’hui."
     },
-    "scrollHint": "Faites défiler pour commencer le voyage",
-    "station": "Station {{n}}",
-    "acts": {
-      "touch": {
-        "label": "Premier temps",
-        "title": "Toucher",
-        "lead": "Avant toute définition, l’élève entre dans la situation de ses mains."
-      },
-      "grasp": {
-        "label": "Deuxième temps",
-        "title": "Comprendre",
-        "lead": "De l’observation naît la question, et de la question naît la règle."
-      },
-      "own": {
-        "label": "Troisième temps",
-        "title": "Maîtriser",
-        "lead": "Ce qui est compris se fixe en s’exerçant, puis se vérifie dans des situations nouvelles."
-      }
+    "method": {
+      "title": "La méthode : la règle arrive à la fin",
+      "description": "Retrouvez le théorème de Pythagore avec vos mains, en trois minutes et sans compte. C’est ainsi que se jouent toutes les leçons de 3e de Smarter Academy."
     },
-    "journeyIntro": "La première leçon de 3e est ouverte, les autres arrivent bientôt. Voici, sur un exemple — reconnaître un diviseur d’un nombre entier —, le chemin que chacune fera suivre à l’élève.",
-    "screenLabel": "Dans la leçon",
-    "exercises": {
-      "title": "Les cinq paliers",
-      "perLevel": "en préparation",
-      "levels": {
-        "1": "Je reprends les bases",
-        "2": "J’applique",
-        "3": "Je m’exerce",
-        "4": "J’approfondis",
-        "5": "Défi"
-      }
+    "programme": {
+      "title": "Le programme de maths de 3e, leçon par leçon",
+      "description": "Tout le programme officiel de maths de 3e en 13 chapitres et 47 leçons : Thalès, fonctions, équations, trigonométrie, probabilités, Scratch. Cherchez la vôtre."
+    },
+    "about": {
+      "title": "Qui sommes-nous",
+      "description": "Pourquoi Abdennour Bouhounali, ingénieur et ancien professeur de mathématiques, a construit Smarter Academy, et ce à quoi nous tenons."
+    },
+    "faq": {
+      "title": "Questions fréquentes",
+      "description": "Prix, niveaux, appareils, durée d’une leçon, suivi par les parents, classes : les réponses aux questions posées avant de commencer Smarter Academy."
+    },
+    "contact": {
+      "title": "Nous écrire",
+      "description": "Écrivez à l’équipe de Smarter Academy : une question sur la plateforme, un problème technique ou autre chose. Une personne vous répond par e-mail."
+    },
+    "legalNotice": {
+      "title": "Mentions légales",
+      "description": "Éditeur, directeur de la publication, hébergeur et conditions d’utilisation du site Smarter Academy."
+    },
+    "login": {
+      "title": "Se connecter",
+      "description": "Retrouvez votre espace Smarter Academy avec votre identifiant ou votre e-mail, avec Google, ou avec un code d’accès."
+    },
+    "register": {
+      "title": "Créer un compte",
+      "description": "Créez un compte élève, parent ou professeur sur Smarter Academy, en une minute et sans carte bancaire."
+    },
+    "notFound": {
+      "title": "Page introuvable",
+      "description": "Cette adresse ne mène à aucune page de Smarter Academy."
+    },
+    "parents": {
+      "title": "Pour les parents : suivre les maths de 3e chaque dimanche",
+      "description": "Maths de 3e jusqu’au brevet 2027 : votre enfant suit son plan de trois séances par semaine, et chaque dimanche un courriel vous dit où il en est. Gratuit pour commencer."
+    },
+    "device": {
+      "title": "Réserver l’appareil aux devoirs",
+      "description": "Ordinateur Windows, tablette Android, iPad ou box Internet : les réglages gratuits, pas à pas, pour que l’appareil de votre enfant serve à travailler."
+    },
+    "privacy": {
+      "title": "Politique de confidentialité",
+      "description": "Quelles données Smarter Academy enregistre, pourquoi, pendant combien de temps, ce que voit un parent, et comment exercer vos droits."
+    },
+    "terms": {
+      "title": "Conditions générales d’utilisation",
+      "description": "Les règles d’utilisation de Smarter Academy : comptes, accord du parent avant 15 ans, contenus, responsabilités."
+    },
+    "code": {
+      "title": "Entrer avec un code d’accès",
+      "description": "L’élève dont un parent a créé le compte entre ici avec le code à huit signes que son parent lui a donné."
+    },
+    "forgot": {
+      "title": "Mot de passe oublié",
+      "description": "Recevez par e-mail un lien pour choisir un nouveau mot de passe Smarter Academy."
+    },
+    "reset": {
+      "title": "Choisir un nouveau mot de passe",
+      "description": "Choisissez un nouveau mot de passe pour votre compte Smarter Academy, avec le lien reçu par e-mail."
     }
   },
-  "trust": {
-    "title": "Programme officiel du collège",
-    "subtitle": "De la 6e à la 3e",
-    "lessonsAvailable": "Leçons ouvertes aujourd’hui : {{lessonCount}}.",
-    "seeFullProgramme": "Voir le programme",
-    "lessonsNone": "Les leçons de 3e sont en préparation : aucune n’est encore ouverte."
+  "home": {
+    "title1": "Les maths,",
+    "title2": "ça se vit.",
+    "lead": "En 3e, tu découpes, tu déplaces, tu construis. Et tu trouves la règle avant qu’on te la donne.",
+    "start": "Commencer gratuitement",
+    "parent": "Je suis parent",
+    "note": "Sans carte bancaire. Les leçons s’ouvrent sur ordinateur ou tablette.",
+    "puzzle": "Le théorème de Pythagore, à faire avec les mains : cinq morceaux à glisser dans le grand carré.",
+    "won": "Tu viens de retrouver le théorème de Pythagore avec tes mains. Les {{count}} leçons de 3e se jouent comme ça.",
+    "wonLink": "Jouer la suite avec la voix de Zéro",
+    "strip": {
+      "title1": "{{count}} leçons de 3e.",
+      "title2": "{{count}} vrais endroits.",
+      "lead": "Chaque leçon commence par un problème à résoudre quelque part. Zéro, le petit robot, t’accompagne d’une étape à l’autre.",
+      "prev": "Leçons précédentes",
+      "next": "Leçons suivantes",
+      "aria": "Écrans de vraies leçons",
+      "alt": "Écran de la leçon « {{place}} »",
+      "all": "Voir les {{count}} leçons du programme"
+    },
+    "eve": {
+      "title": "Contrôle demain ? 15 minutes.",
+      "label": "Ton contrôle porte sur quel chapitre ?",
+      "first": "D’abord",
+      "firstText": "L’essentiel du chapitre : {{count}} leçons, une fiche à relire.",
+      "then": "Ensuite",
+      "thenText": "Des questions d’entraînement, corrigées tout de suite.",
+      "last": "Enfin",
+      "lastText": "Le point : tu vois ce qui tient et ce qui reste à revoir.",
+      "go": "Réviser ce chapitre"
+    },
+    "parents": {
+      "title": "Parents : chaque dimanche, vous savez où il en est.",
+      "lead": "Un courriel court : ce qu’il a fait, ce qui est acquis, où il en est pour le brevet, et une phrase à lui dire.",
+      "go": "Voir une année de courriels"
+    },
+    "free": {
+      "title": "Aujourd’hui, rien n’est payant.",
+      "lead": "Toutes les leçons de 3e, les 2 350 exercices et le courriel du dimanche. Aucune carte bancaire ne vous est demandée."
+    }
   },
   "freePremium": {
     "title": "Une leçon complète, gratuite.",
     "body": "Le reste du programme s’ouvre avec un code d’activation.",
     "cta": "Je m’inscris"
   },
-  "everyday": {
-    "brand": "Smarter Everyday",
-    "line1": "Une petite découverte aujourd’hui.",
-    "line2": "Une difficulté dépassée demain.",
-    "line3": "Une notion enfin comprise.",
-    "line4": "Un exercice résolu seul.",
-    "line5": "Puis un autre.",
-    "closing1": "Chaque jour, un pas de plus.",
-    "closing2": "Chaque jour, un peu plus capable."
+  "shots": {
+    "rotation": "Une ampoule de la grande roue est grillée. De quel angle faut-il tourner pour l’amener à la nacelle ?",
+    "volume-boule-et-assemblages": "Le chocolat d’une demi-boule tient-il dans un cylindre ? L’élève verse, et il voit.",
+    "difference-de-deux-carres": "On change la forme d’un tatami sans perdre un morceau. Quelle place manque-t-il dans le coin ?",
+    "notion-de-fonction": "Léa a perdu le programme de sa caisse. Quel prix doit-elle afficher pour 3 wraps livrés ?",
+    "decomposer-en-facteurs-premiers": "60 pots de miel à partager en parts égales, encore et encore. Quand est-ce que ça s’arrête ?",
+    "double-distributivite": "La pâtissière coupe un gâteau dont personne ne connaît encore la taille. Combien mesure chaque part ?",
+    "fonction-lineaire": "La borne recharge les vélos de livraison. Combien de minutes pour faire le plein ?",
+    "notation-scientifique-en-probleme": "Comment écrire sur un même panneau un bassin de 2 400 000 litres et une larve de quelques millimètres ?"
+  },
+  "method": {
+    "title": "La règle arrive à la fin.",
+    "lead": "Dans un cours, on donne la règle puis on l’applique. Ici, c’est l’inverse. Essaie avec une règle que tout le monde connaît : le théorème de Pythagore.",
+    "playNote": "Trois minutes, sans compte, ici même. Zéro te parle dès que tu touches au dessin.",
+    "poster": "Un triangle rectangle, et un carré construit sur chacun de ses trois côtés.",
+    "failed": "La scène n’a pas pu s’ouvrir.",
+    "retry": "Réessayer",
+    "scene": {
+      "title": "Le théorème de Pythagore, avec les mains",
+      "call": "Fais glisser",
+      "full": "Plein écran",
+      "close": "Revenir à la page",
+      "soundOn": "Son : oui",
+      "soundOff": "Son : non",
+      "repeat": "Réécouter Zéro",
+      "again": "Rejouer",
+      "start": "Commencer gratuitement"
+    },
+    "steps": {
+      "title": "Ce qui va se passer",
+      "items": [
+        {
+          "t": "Tu découpes",
+          "p": "Tu traces deux coups de ciseaux dans le carré du grand côté. Il se sépare en quatre morceaux."
+        },
+        {
+          "t": "Tu remplis",
+          "p": "Les quatre morceaux et le petit carré entrent dans le grand, sans un trou. Tu viens de voir pourquoi a² + b² = c²."
+        },
+        {
+          "t": "Tu t’en sers",
+          "p": "Une échelle doit atteindre le bord d’un toit, de l’autre côté de l’eau. Tu choisis sa longueur, et Zéro monte."
+        }
+      ]
+    },
+    "error": {
+      "title": "Une erreur ne donne jamais la réponse.",
+      "p1": "Elle montre ce qui s’est passé. Si l’échelle choisie est trop courte, elle s’arrête avant le toit, et tu vois ce qui manque.",
+      "p2": "Personne ne se moque, et la bonne réponse reste à trouver."
+    },
+    "around": {
+      "title": "Autour de chaque leçon",
+      "items": [
+        {
+          "n": "50",
+          "t": "exercices par leçon",
+          "p": "Du plus simple au niveau brevet, corrigés sur le moment."
+        },
+        {
+          "n": "1 page",
+          "t": "pour réviser",
+          "p": "L’essentiel de la leçon sur une page, à relire avant un contrôle."
+        },
+        {
+          "n": "15 min",
+          "t": "pour une séance",
+          "p": "Le plan choisit la suite. L’élève n’a pas à se demander par où commencer."
+        }
+      ]
+    },
+    "brevet": {
+      "title": "Le brevet, sur copie.",
+      "lead": "Dans les leçons, l’élève rédige aussi : une situation, des questions, une justification, une conclusion avec son unité. Comme le jour de l’examen.",
+      "go": "Choisir une leçon",
+      "alt": "Un exercice type brevet à compléter dans une leçon"
+    }
+  },
+  "programme": {
+    "title": "Ton contrôle porte sur quoi ?",
+    "search": "Chercher une leçon",
+    "placeholder": "Thalès, fractions, vitesse…",
+    "words": [
+      "Thalès",
+      "fonction",
+      "équation",
+      "probabilité",
+      "volume",
+      "Scratch"
+    ],
+    "all": "Le programme officiel de 3e en {{chapters}} chapitres et {{count}} leçons, toutes ouvertes.",
+    "found_one": "{{count}} leçon pour « {{word}} ».",
+    "found_other": "{{count}} leçons pour « {{word}} ».",
+    "foundZero": "Aucune leçon pour « {{word}} ».",
+    "none": "Aucune leçon ne contient ces mots. Essaie ceux du titre de ton chapitre, ou",
+    "ask": "demande-nous",
+    "tile": "Une case, une leçon.",
+    "play": "Jouer cette leçon",
+    "listTitle": "Les {{chapters}} chapitres de 3e",
+    "alt": "Écran de la leçon"
   },
   "about": {
-    "metaTitle": "Notre mission",
-    "metaDescription": "Notre mission : rendre un enseignement exigeant des maths accessible au plus grand nombre, au-delà des notes.",
-    "eyebrow": "Notre mission",
-    "title": "Et si apprendre les maths changeait plus que les notes ?",
-    "subtitle": "Les maths ne se récitent pas. Elles se comprennent.",
-    "wantsLead": "Nous voulons que chaque élève ose",
-    "wantSearch": "chercher",
-    "wantManipulate": "manipuler",
-    "wantExperiment": "expérimenter",
-    "wantFail": "se tromper",
-    "wantDiscover": "découvrir",
-    "wantUnderstand": "comprendre",
-    "quote": "« Je sais pourquoi. »",
-    "quoteCaption": "Le sentiment que nous visons",
-    "missionLead": "Nous ne voulons pas seulement préparer des élèves à réussir leurs examens.",
-    "missionPunch": "Nous voulons former une génération capable de comprendre, d’imaginer et de construire.",
-    "buildTitle": "Ce que nous construisons",
-    "buildLine1": "Un enseignement exigeant.",
-    "buildLine2": "Accessible au plus grand nombre.",
-    "ctaEyebrow": "Rejoignez l’aventure",
-    "ctaTitle": "Les premières leçons arrivent",
-    "ctaBody": "La première leçon de 3e est ouverte ; les autres arrivent bientôt. Inscrivez-vous pour être parmi les premiers à les ouvrir.",
-    "ctaButton": "S’inscrire",
-    "closing1": "Le monde de demain aura besoin de personnes capables de comprendre, d’imaginer et de construire.",
-    "closing2": "Commençons par leur donner le goût d’apprendre."
+    "sentence": "Je ne comprends pas",
+    "word": "encore.",
+    "hint": "Il manque un mot à cette phrase. Glisse-le à sa place.",
+    "done": "Voilà toute l’idée de Smarter Academy.",
+    "valuesTitle": "Ce à quoi nous tenons",
+    "values": [
+      {
+        "t": "On apprend avec les mains",
+        "p": "L’élève déplace, coupe et construit avant de lire la règle."
+      },
+      {
+        "t": "Personne n’est nul en maths",
+        "p": "Une erreur est une étape. On ne s’en moque pas, et on ne donne pas la réponse à la place de l’élève."
+      },
+      {
+        "t": "Le parent sait",
+        "p": "Des chiffres clairs, des mots simples, et rien de promis qui ne soit prêt."
+      },
+      {
+        "t": "Avec l’école, jamais contre",
+        "p": "Nous suivons le programme officiel et la leçon faite en classe."
+      }
+    ],
+    "write": "M’écrire"
   },
   "founder": {
-    "eyebrow": "Pourquoi Smarter Academy existe",
-    "title": "Une conviction née sur le terrain",
-    "alt": "Abdennour Bouhounali, fondateur de Smarter Academy",
-    "name": "Abdennour Bouhounali — fondateur, Smarter Academy",
-    "role": "Ingénieur, titulaire d’un master 2, ancien professeur de mathématiques",
-    "bio1": "Après plusieurs années à enseigner les mathématiques au lycée et en accompagnement individuel, j’ai vu le même schéma se répéter : des élèves capables, mais convaincus d’être « nuls en maths », simplement parce qu’on ne leur avait jamais laissé le temps de comprendre — seulement celui de retenir.",
-    "bio2": "Smarter Academy est née de cette conviction : donner à chaque élève, et pas seulement à ceux qui peuvent se payer des heures de soutien, le temps et les outils pour vraiment comprendre."
+    "photoAlt": "{{name}}, fondateur de Smarter Academy",
+    "quote": "« Les maths ne se récitent pas. Elles se comprennent. »",
+    "parentsQuote": "« J’ai vu des élèves capables, mais convaincus d’être nuls en maths, parce qu’on ne leur avait jamais laissé le temps de comprendre. »",
+    "letter": [
+      "Après plusieurs années à enseigner les mathématiques au lycée et en accompagnement individuel, j’ai vu le même schéma se répéter : des élèves capables, mais convaincus d’être « nuls en maths », simplement parce qu’on ne leur avait jamais laissé le temps de comprendre, seulement celui de retenir.",
+      "On leur avait demandé de comprendre avec les yeux ce qui se comprend avec les mains.",
+      "Alors j’ai construit Smarter Academy : des leçons où l’élève découpe, déplace, construit, et trouve la règle avant qu’on la lui donne. Zéro, notre petit robot, l’accompagne d’une étape à l’autre.",
+      "Je l’ai construite pour chaque élève, et pas seulement pour ceux qui peuvent se payer des heures de soutien."
+    ]
   },
   "faq": {
-    "metaTitle": "Questions fréquentes",
-    "metaDescription": "Les réponses aux questions fréquentes sur Smarter Academy : niveaux, programme, méthode, suivi des progrès.",
-    "eyebrow": "Questions fréquentes",
-    "title": "Les questions qu’on nous pose le plus",
-    "subtitle": "Celles que se posent les élèves et leurs parents avant de commencer.",
-    "ctaEyebrow": "Les premières leçons arrivent",
-    "ctaTitle": "Soyez parmi les premiers à les ouvrir",
-    "ctaBody": "La première leçon de 3e est ouverte ; les autres arrivent bientôt. Inscrivez-vous pour les ouvrir dès leur sortie.",
-    "ctaButton": "S’inscrire",
+    "title": "Vos questions",
+    "lead": "La vôtre n’y est pas ?",
+    "write": "Écrivez-nous",
+    "leadEnd": ", nous répondons nous-mêmes.",
+    "groups": {
+      "start": "Commencer",
+      "learn": "Apprendre",
+      "follow": "Suivre"
+    },
     "items": {
-      "levels": {
-        "q": "Quels niveaux sont couverts ?",
-        "a": "Smarter Academy suit le programme officiel du collège, de la 6e à la 3e. En 3e, la première leçon est ouverte — « Décomposer un nombre en facteurs premiers » —, les autres arrivent bientôt ; les autres niveaux suivront."
-      },
-      "programme": {
-        "q": "Le contenu suit-il le programme officiel ?",
-        "a": "Oui. Chaque leçon est définie à partir des textes officiels de l’Éducation nationale — le programme et ses attendus de fin d’année —, avec les mots employés en classe."
-      },
       "free": {
         "q": "Que peut-on essayer gratuitement ?",
         "a": "Une leçon complète, avec ses activités, ses exercices et son test de fin de leçon — pas une version tronquée. De quoi juger avant toute décision."
       },
       "freeNow": {
         "q": "La plateforme est-elle payante ?",
-        "a": "Non, pas pour l’instant : chaque compte a accès à tout, gratuitement."
+        "a": "Non, pas pour l’instant : chaque compte a accès à tout, gratuitement, et aucune carte bancaire n’est demandée."
       },
       "activation": {
         "q": "Comment ouvrir le reste des leçons ?",
@@ -242,32 +283,99 @@
         "q": "Pourquoi certaines leçons sont-elles fermées ?",
         "a": "Elles restent visibles dans le sommaire pour que l’élève sache ce qui l’attend. Elles s’ouvrent toutes avec un code d’activation."
       },
+      "levels": {
+        "q": "Quels niveaux sont couverts ?",
+        "a": "La 3e est complète : {{count}} leçons dans {{chapters}} chapitres. La 6e, la 5e et la 4e suivront."
+      },
+      "device": {
+        "q": "Sur quel appareil ?",
+        "a": "Les leçons et les exercices s’ouvrent sur un ordinateur ou une tablette. Ils ne s’ouvrent pas sur un téléphone. Le parent, lui, suit tout depuis le sien."
+      },
+      "email": {
+        "q": "Faut-il une adresse e-mail ?",
+        "a": "Pas pour un élève. Il invente un identifiant, ou il entre avec le code que son parent lui donne."
+      },
+      "programme": {
+        "q": "Le contenu suit-il le programme officiel ?",
+        "a": "Oui. Chaque leçon est définie à partir des textes officiels de l’Éducation nationale — le programme et ses attendus de fin d’année —, avec les mots employés en classe."
+      },
+      "time": {
+        "q": "Combien de temps dure une leçon ?",
+        "a": "Elle se joue en plusieurs étapes. L’élève s’arrête quand il veut et reprend exactement où il était."
+      },
       "progress": {
         "q": "La progression est-elle enregistrée ?",
         "a": "Oui. Elle est enregistrée automatiquement dans le compte de l’élève, qui la retrouve telle quelle sur n’importe quel appareil."
       },
       "parents": {
         "q": "Un parent peut-il suivre son enfant ?",
-        "a": "Oui, grâce au lien parent : vous voyez ses progrès et les savoir-faire qu’il maîtrise, leçon par leçon, sans jamais lire ses réponses."
+        "a": "Oui : un courriel chaque dimanche, et un espace où l’on voit chaque chapitre. Les progrès se voient, ce que l’élève a écrit reste à lui."
       },
-      "device": {
-        "q": "La plateforme fonctionne-t-elle sur un téléphone ?",
-        "a": "Les leçons et les exercices s’ouvrent sur un ordinateur ou une tablette. Sur un téléphone, ils ne s’ouvrent pas pour l’instant."
+      "teacher": {
+        "q": "Je suis professeur, puis-je l’utiliser en classe ?",
+        "a": "Oui. Un compte professeur permet de créer une classe, d’inviter les élèves par un lien et de projeter les leçons."
+      },
+      "remove": {
+        "q": "Comment supprimer un compte ?",
+        "a": "Un parent supprime le compte de son enfant depuis son espace, rubrique « Compte ». Dans les autres cas, écrivez-nous."
       }
     }
   },
   "footer": {
-    "tagline": "Une plateforme de maths interactive, sur le programme officiel du collège.",
-    "navigation": "Navigation",
-    "joinUs": "Nous rejoindre",
-    "joinBody": "La première leçon de 3e est ouverte ; les autres arrivent bientôt.",
-    "startFree": "S’inscrire",
-    "legalAria": "Informations légales",
-    "privacy": "Politique de confidentialité",
-    "terms": "Conditions générales d’utilisation",
-    "deviceGuide": "Parents : réserver l’appareil aux études",
-    "rights": "© {{year}} Smarter Academy — Tous droits réservés",
-    "motto": "Manipule. Découvre. Comprends. Maîtrise."
+    "cta": {
+      "home": {
+        "title": "À toi de jouer.",
+        "lead": "Un compte en une minute, et ta première leçon s’ouvre.",
+        "go": "Commencer gratuitement"
+      },
+      "parents": {
+        "title": "Le premier courriel arrive dimanche.",
+        "lead": "Créez votre compte maintenant, il fera sa première séance cette semaine.",
+        "go": "Commencer pour mon enfant"
+      },
+      "method": {
+        "title": "Maintenant, une vraie leçon.",
+        "lead": "Le même principe, avec une histoire autour et Zéro à côté.",
+        "go": "Jouer une vraie leçon"
+      },
+      "programme": {
+        "title": "Toute la 3e est là.",
+        "lead": "Choisis ta première leçon, elle s’ouvre dès que ton compte est créé.",
+        "go": "Commencer gratuitement"
+      },
+      "about": {
+        "title": "Il comprendra.",
+        "lead": "Donnez-lui le temps, et de quoi essayer.",
+        "go": "Commencer gratuitement"
+      },
+      "faq": {
+        "title": "Le plus simple est d’essayer.",
+        "lead": "Une minute pour créer un compte.",
+        "go": "Commencer gratuitement"
+      }
+    },
+    "links": {
+      "faq": "Questions fréquentes",
+      "contact": "Nous écrire",
+      "device": "Réserver l’appareil aux devoirs",
+      "code": "J’ai un code d’accès",
+      "legalNotice": "Mentions légales",
+      "privacy": "Confidentialité",
+      "terms": "Conditions d’utilisation"
+    },
+    "aria": "Liens du site",
+    "rights": "© {{year}} Smarter Academy. Mathématiques du collège, d’après le programme officiel.",
+    "home": "Smarter Academy, accueil"
+  },
+  "notFound": {
+    "title": "Cette page n’existe pas.",
+    "lead": "L’adresse contient peut-être une faute, ou la page a changé de place. Voici où aller.",
+    "home": "Revenir à l’accueil",
+    "programme": "Le programme de 3e",
+    "method": "La méthode",
+    "parents": "Pour les parents",
+    "contact": "Nous écrire",
+    "zero": "Il manque le dernier morceau. Je l’ai cherché partout."
   },
   "consent": {
     "terms": "Conditions générales d’utilisation",
@@ -275,66 +383,27 @@
     "privacy": "Politique de confidentialité",
     "required": "Il faut accepter les conditions générales d’utilisation et la politique de confidentialité."
   },
-  "studentBanner": {
-    "greeting": "Bonjour {{name}}",
-    "chooseGrade": "Choisis ton niveau",
-    "resume": "Reprendre : {{title}}",
-    "discoverCourses": "Découvre les leçons de {{grade}}",
-    "discoverCoursesGeneric": "Découvre tes leçons",
-    "continue": "Continuer",
-    "seeMyCourses": "Voir mes leçons",
-    "chooseMyGrade": "Choisir mon niveau"
-  },
   "contact": {
-    "metaTitle": "Nous contacter",
-    "metaDescription": "Écrivez à l’équipe de Smarter Academy : une question sur la plateforme, un problème technique ou autre chose. Nous vous répondons nous-mêmes, par e-mail.",
-    "eyebrow": "Nous contacter",
-    "title": "Une question ? Nous sommes là pour y répondre",
-    "subtitle": "Une question sur la plateforme, un problème technique ? Écrivez-nous : votre message arrive directement à notre équipe.",
-    "stepsTitle": "Que se passe-t-il après l’envoi ?",
-    "steps": {
-      "received": {
-        "title": "Votre message nous arrive aussitôt",
-        "body": "Il est rangé dans la boîte de l’équipe, pas perdu dans une messagerie générale."
-      },
-      "read": {
-        "title": "Nous le lisons avec attention",
-        "body": "Chaque message est lu par une personne de l’équipe, qui en comprend le contexte avant de répondre."
-      },
-      "answer": {
-        "title": "Nous vous répondons par e-mail",
-        "body": "À l’adresse que vous nous laissez."
-      }
-    },
-    "emailLabel": "Adresse e-mail",
-    "faqHint": "Votre réponse se trouve peut-être dans les questions fréquentes.",
+    "title": "Écrivez-nous.",
+    "lead": "Votre message est lu par une personne de l’équipe, qui vous répond par e-mail.",
     "faqLink": "Voir les questions fréquentes",
-    "formTitle": "Envoyer un message",
-    "formSubtitle": "Les champs marqués d’un astérisque (*) sont obligatoires.",
-    "subjectLabel": "Objet du message",
+    "subjectLabel": "C’est à propos de",
     "subjects": {
-      "general": "Question générale",
+      "general": "Une question",
       "pricing": "Tarifs et code d’activation",
-      "technical": "Problème technique",
+      "technical": "Un problème",
       "other": "Autre chose"
     },
-    "nameLabel": "Nom complet",
-    "namePlaceholder": "Prénom et nom",
-    "emailFieldLabel": "Votre adresse e-mail",
+    "nameLabel": "Votre nom",
+    "emailFieldLabel": "Votre e-mail",
     "phoneLabel": "Téléphone",
     "optional": "facultatif",
-    "phonePlaceholder": "06 12 34 56 78",
     "messageLabel": "Votre message",
-    "messagePlaceholder": "Décrivez votre question ou ce qui se passe, avec le plus de détails possible…",
-    "messageHint": "10 caractères au moins",
+    "messageHint": "Une phrase au moins.",
     "submit": "Envoyer le message",
     "submitting": "Envoi…",
-    "successTitle": "Votre message est bien arrivé",
-    "successBody": "Merci. Nous vous répondrons par e-mail.",
-    "sendAnother": "Envoyer un autre message",
-    "ctaEyebrow": "Les premières leçons arrivent",
-    "ctaTitle": "Soyez prévenu de leur ouverture",
-    "ctaBody": "La première leçon de 3e est ouverte ; les autres arrivent bientôt. Inscrivez-vous pour les ouvrir dès leur sortie.",
-    "ctaButton": "S’inscrire"
+    "successTitle": "Votre message est bien arrivé.",
+    "successBody": "Nous vous répondons par e-mail.",
+    "sendAnother": "Envoyer un autre message"
   }
 }

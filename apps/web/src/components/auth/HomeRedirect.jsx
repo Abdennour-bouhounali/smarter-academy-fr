@@ -1,7 +1,8 @@
 import { useContext } from 'react';
 import { Navigate } from 'react-router-dom';
-import Home from '../../pages/Home';
 import { AuthContext } from '../../context/AuthContext';
+import PublicPage from '../../features/site/PublicPage';
+import { publicPageAt } from '../../features/site/publicPages';
 
 /**
  * « / » n'est pas la même page pour tout le monde.
@@ -23,10 +24,9 @@ import { AuthContext } from '../../context/AuthContext';
  * ── Attendre `loading`, impérativement ───────────────────────────────────
  * La session est relue au démarrage (jeton en stockage, puis vérification).
  * Pendant ce temps `user` est nul SANS que cela signifie « pas connecté ».
- * Rediriger tout de suite afficherait donc la page de vente à un abonné le
- * temps d'un battement, puis le déplacerait sous ses yeux. On laisse la page
- * d'accueil se peindre pendant ce court instant — elle est le bon défaut —
- * et la redirection n'a lieu qu'une fois la réponse connue.
+ * Un jeton en stockage sans compte encore connu : ni page de vente ni
+ * redirection, une place vide — marquée `data-boot-wait`, l'écran d'ouverture
+ * reste posé dessus. Sans jeton, c'est un visiteur : la page tout de suite.
  *
  * `replace` : l'accueil ne doit pas rester dans l'historique, sinon le bouton
  * « retour » du navigateur rejoue la redirection et l'élève se retrouve
@@ -37,7 +37,7 @@ import { AuthContext } from '../../context/AuthContext';
  * normalement.
  */
 export default function HomeRedirect() {
-  const { user, loading } = useContext(AuthContext);
+  const { user, loading, token } = useContext(AuthContext);
 
   if (!loading && user?.role === 'student') {
     return <Navigate to="/espace" replace />;
@@ -59,5 +59,7 @@ export default function HomeRedirect() {
     return <Navigate to="/etablissement" replace />;
   }
 
-  return <Home />;
+  if (loading && token) return <div className="min-h-screen" data-boot-wait="" aria-busy="true" />;
+
+  return <PublicPage page={publicPageAt('/')} />;
 }

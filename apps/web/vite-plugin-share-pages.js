@@ -155,7 +155,8 @@ export default function sharePages({ cards }) {
   let baseHtml = null;
   return {
     name: 'sa-share-pages',
-    apply: 'build',
+    // le rendu des pages publiques (vite-plugin-public-pages.js) lance un second build, pour Node : pas de pages de partage
+    apply: (_config, env) => env.command === 'build' && !env.isSsrBuild,
     configResolved(config) {
       outDir = config.build.outDir;
       projectRoot = config.root;

@@ -1,14 +1,9 @@
 {
-  "meta": {
-    "title": "Pour les parents",
-    "description": "Maths de 3e jusqu’au brevet 2027 : votre enfant suit son plan de trois séances par semaine, et chaque dimanche un courriel vous dit où il en est. Gratuit pour commencer."
-  },
   "hero": {
-    "eyebrow": "Pour les parents · maths de 3e",
     "title": "Chaque dimanche, vous savez où il en est.",
-    "sub": "Les maths de 3e, jusqu’au brevet 2027. Votre enfant travaille à son rythme ; vous recevez le dimanche un courriel qui se lit en quinze secondes.",
-    "cta": "Commencer pour mon enfant, gratuitement",
-    "ctaNote": "Deux minutes : votre compte, puis celui de votre enfant.",
+    "sub": "Les maths de 3e jusqu’au brevet 2027, trois séances de 15 minutes par semaine. Vous n’avez rien à surveiller : un courriel vous raconte la semaine.",
+    "cta": "Commencer pour mon enfant",
+    "ctaNote": "Gratuit pour commencer, sans carte bancaire. Deux minutes, depuis votre téléphone.",
     "loading": "Un instant…"
   },
   "closed": {
@@ -19,95 +14,114 @@
   "mail": {
     "badge": "Exemple",
     "caption": "Le courriel tel qu’il arrive. Le prénom et les chiffres sont inventés.",
-    "from": "Smarter Academy",
-    "when": "dimanche, 18 h",
-    "subject": "Inès : 3 séances sur 3 cette semaine",
+    "from": "Smarter Academy, dimanche {{day}}, 18 h",
     "greeting": "Bonjour,",
-    "verdict": "Inès a fait toutes ses séances cette semaine (3 sur 3).",
-    "period": "Semaine du lundi 7 au dimanche 13 décembre 2026.",
+    "subject": [
+      "Inès : pas de travail cette semaine",
+      "Inès : 1 séance sur 3 cette semaine",
+      "Inès : 2 séances sur 3 cette semaine",
+      "Inès : 3 séances sur 3 cette semaine"
+    ],
+    "verdict": [
+      "Inès n’a pas travaillé cette semaine (0 séance sur 3).",
+      "Inès a fait 1 séance sur 3 cette semaine.",
+      "Inès a fait 2 séances sur 3 cette semaine.",
+      "Inès a fait toutes ses séances cette semaine (3 sur 3)."
+    ],
+    "period": "Semaine du lundi {{from}} au dimanche {{to}}.",
     "workLabel": "Son travail :",
-    "work": "3 jours sur 7, 45 min de vrai travail.",
+    "work_one": "{{count}} jour sur 7, {{minutes}} min de vrai travail.",
+    "work_other": "{{count}} jours sur 7, {{minutes}} min de vrai travail.",
     "acquiredLabel": "Ce qui est acquis cette semaine :",
-    "acquired": "Décomposer un nombre en facteurs premiers — 3 points sur 4",
     "brevetLabel": "Brevet :",
-    "brevet": "4 chapitres prêts sur 13.",
+    "brevet_one": "{{count}} chapitre prêt sur 13.",
+    "brevet_other": "{{count}} chapitres prêts sur 13.",
     "nextLabel": "Le prochain point :",
-    "next": "Thalès et triangles semblables.",
     "sayLabel": "Une chose à lui dire :",
-    "say": "« Tu as fait toutes tes séances cette semaine. Bravo, continue comme ça. »",
     "button": "Ouvrir mon espace",
     "stop": "Pour ne plus recevoir ce courriel : votre espace, puis « Compte ».",
-    "signature": "L’équipe Smarter Academy"
+    "signature": "L’équipe Smarter Academy",
+    "say": [
+      "Quel moment de la semaine te va le mieux pour un quart d’heure de maths ?",
+      "J’ai vu ta séance cette semaine. On choisit ensemble un moment pour la prochaine ?",
+      "J’ai vu tes 2 séances cette semaine. On choisit ensemble un moment pour la prochaine ?",
+      "Tu as fait toutes tes séances cette semaine. Bravo, continue comme ça."
+    ],
+    "acquired_one": "• {{title}} — {{count}} point sur {{count}}",
+    "acquired_other": "• {{title}} — {{count}} points sur {{count}}"
   },
   "steps": {
-    "title": "Comment ça marche",
+    "title": "Deux minutes pour vous. Le reste, c’est lui.",
     "items": {
+      "accounts": {
+        "when": "Aujourd’hui, 2 minutes",
+        "title": "Vous créez les comptes",
+        "text": "Le vôtre et le sien, sur votre téléphone. Il entre avec un code, sans adresse e-mail."
+      },
       "compass": {
+        "when": "Le premier jour, 10 minutes",
         "title": "Il fait « Ma boussole »",
-        "text": "Un parcours en jeu de 10 minutes : on voit ce qu’il sait déjà et ce qui reste à revoir."
+        "text": "Un parcours en jeu qui montre ce qu’il sait déjà et ce qui reste à revoir."
       },
       "plan": {
-        "title": "Il reçoit son plan",
-        "text": "Trois séances par semaine, les jours qu’il choisit. Chaque séance lui dit quoi faire."
+        "when": "Trois fois par semaine",
+        "title": "Il suit son plan",
+        "text": "Il choisit les jours et la durée : 5, 15 ou 30 minutes. Le plan lui dit quoi faire."
       },
       "mail": {
+        "when": "Dimanche, 18 h",
         "title": "Vous recevez le courriel du dimanche",
-        "text": "Ses séances, ce qu’il a acquis, où il en est pour le brevet, et une phrase à lui dire."
+        "text": "Une semaine sans travail y est dite aussi, simplement, sans reproche."
       }
     }
   },
   "founder": {
-    "title": "Qui est derrière ?",
     "anonymous": "Smarter Academy est faite par un professeur de mathématiques.",
-    "lessons": "Chaque leçon part du programme officiel de 3e et se joue : votre enfant manipule, cherche, puis retient.",
-    "photoAlt": "Photo de {{name}}"
+    "more": "Lire pourquoi j’ai construit Smarter Academy"
   },
   "trust": {
-    "title": "Ce que vous pouvez attendre",
-    "items": {
-      "programme": {
-        "title": "Le programme officiel",
-        "text": "Tout suit le programme de mathématiques de 3e et prépare le brevet."
-      },
-      "class": {
-        "title": "Avec le cours, jamais contre",
-        "text": "La plateforme accompagne la leçon faite en classe. Elle ne contredit ni l’école ni le professeur."
-      },
-      "private": {
-        "title": "Ses réponses restent à lui",
-        "text": "Vous voyez où en est chaque chapitre, pas ses réponses une à une."
-      },
-      "consent": {
-        "title": "Votre accord avant 15 ans",
-        "text": "Si votre enfant a moins de 15 ans, son compte attend votre accord."
-      }
+    "programme": {
+      "title": "Le programme officiel, avec le cours.",
+      "text": "{{count}} leçons dans 13 chapitres, d’après les textes de l’Éducation nationale. Elles accompagnent la leçon faite en classe, jamais contre le professeur.",
+      "go": "Voir le programme"
+    },
+    "private": {
+      "title": "Vous voyez ses progrès, pas ses copies.",
+      "text": "Vous savez ce qui est acquis et ce qui reste à revoir. Jamais ce qu’il a écrit : il peut se tromper tranquille.",
+      "consent": "Avant 15 ans, son compte attend votre accord."
     }
   },
   "price": {
-    "title": "Le prix",
-    "free": "Gratuit pour commencer",
-    "closedText": "Aujourd’hui, rien n’est payant : aucune carte bancaire ne vous est demandée.",
+    "closedTitle": "Aujourd’hui, rien n’est payant.",
+    "closedText": "Aucune carte bancaire ne vous est demandée. Si une formule payante arrive un jour, son prix vous sera montré avant tout paiement.",
+    "openTitle": "Gratuit pour commencer",
     "openText": "Vous commencez sans payer. Si une formule payante vous est proposée, son prix vous est montré avant tout paiement."
   },
   "faq": {
-    "title": "Vos questions",
+    "title": "Ce que les parents demandent",
     "items": {
-      "time": {
-        "q": "Combien de temps par semaine ?",
-        "a": "Trois séances de 5, 15 ou 30 minutes : il choisit la durée et les jours."
-      },
       "need": {
         "q": "De quoi a-t-il besoin ?",
-        "a": "D’un ordinateur ou d’une tablette (les leçons ne s’ouvrent pas sur un téléphone) et du code d’accès que vous lui donnez. Pas d’adresse e-mail pour lui."
+        "a": "D’un ordinateur ou d’une tablette (les leçons ne s’ouvrent pas sur un téléphone) et du code d’accès que vous lui donnez. Vous, en revanche, vous suivez tout depuis votre téléphone."
       },
       "nothing": {
         "q": "Et s’il ne fait rien ?",
-        "a": "Le courriel le dit simplement : « Pas de séance cette semaine. » Sans reproche, avec une phrase pour en parler avec lui."
+        "a": "Le courriel le dit simplement : « Pas de travail cette semaine. » Il ajoute une phrase pour en parler avec lui, sans dispute."
+      },
+      "time": {
+        "q": "Combien de temps par semaine ?",
+        "a": "Trois séances de 5, 15 ou 30 minutes. Il choisit les jours et la durée."
       },
       "stop": {
         "q": "Comment arrêter ?",
-        "a": "Dans votre espace, « Compte » : vous arrêtez le courriel quand vous voulez, et vous pouvez supprimer le compte de votre enfant."
+        "a": "Dans votre espace, rubrique « Compte » : vous arrêtez le courriel quand vous voulez, et vous pouvez supprimer le compte de votre enfant."
       }
     }
+  },
+  "year": {
+    "hint": "Glissez sur l’année : le courriel change.",
+    "aria": "Semaine de l’année",
+    "now_one": "Dimanche {{day}} : le brevet de maths est demain",
+    "now_other": "Dimanche {{day}} : {{count}} jours avant le brevet de maths"
   }
 }

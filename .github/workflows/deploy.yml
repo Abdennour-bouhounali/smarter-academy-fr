@@ -112,9 +112,15 @@ jobs:
         run: |
           test -d apps/web/dist
           test -f apps/web/dist/index.html
-          # The SPA fallback ships inside the bundle. Without it every deep
-          # link (/cours/..., /progression) would 404 in production.
+          # The rules ship inside the bundle: one per public page and per address
+          # of the application. Without them every address but « / » would 404
+          # (docs/architecture/VISITOR_SITE.md §4).
           test -f apps/web/dist/.htaccess
+          grep -q 'share/app.html' apps/web/dist/.htaccess
+          test -s apps/web/dist/share/accueil.html
+          test -s apps/web/dist/share/app.html
+          test -s apps/web/dist/share/404.html
+          test -s apps/web/dist/sitemap.xml
           test -d apps/web/dist/assets
           # Long-term caching of the hashed files; without it the server sends
           # « no-store » and every visit re-downloads the app (BUNDLE_BOUNDARIES.md §8).
@@ -737,6 +743,10 @@ jobs:
             || { echo "::error::The homepage does not contain the SPA root element."; exit 1; }
           grep -qE '<script[^>]+src="/assets/' <<<"$body" \
             || { echo "::error::The homepage references no /assets/ bundle."; exit 1; }
+          # « / » is the home page written at build time, its text inside — not
+          # the empty shell of the application (VISITOR_SITE.md §2).
+          grep -q 'data-static-page="/"' <<<"$body" \
+            || { echo "::error::The homepage is served without its text."; exit 1; }
           echo "Frontend responded and serves the SPA."
 
       - name: Verify the assets and SPA routing
@@ -761,13 +771,17 @@ jobs:
             *) echo "::error::$asset served with wrong MIME type: $ctype"; exit 1 ;;
           esac
 
-          # Deep link: React Router owns this path, so the server must fall
-          # back to index.html instead of returning 404.
-          code="$(curl --silent --max-time 30 -o /dev/null -w '%{http_code}' \
-            "$base/progression")"
-          [ "$code" = "200" ] \
-            || { echo "::error::SPA fallback broken: /progression returned $code"; exit 1; }
-          echo "SPA deep-link routing works."
+          # Direct opening: a public page, the application's own addresses, a
+          # link with a token — and a wrong address, which must say 404.
+          for line in '200 /methode' '200 /programme' '200 /espace' '200 /parent' \
+            '200 /courses' '200 /auth/google' '200 /entrer/verification' \
+            '200 /sitemap.xml' '404 /adresse-qui-n-existe-pas'; do
+            want="${line%% *}"; path="${line#* }"
+            code="$(curl --silent --max-time 30 -o /dev/null -w '%{http_code}' "$base$path")"
+            [ "$code" = "$want" ] \
+              || { echo "::error::$path returned $code instead of $want"; exit 1; }
+          done
+          echo "Every kind of address answers as it should."
           # No book-page check: the books store is OFF in France (BOOKS_ENABLED,
           # config/features.js). The Algerian check of /books/smart-protocol
           # was removed for the first French deployment (plan §8bis).

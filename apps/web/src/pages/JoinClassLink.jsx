@@ -1,14 +1,13 @@
 import { useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { AlertCircle, CheckCircle2, Lock, UserPlus, LogIn, Users, MailCheck } from 'lucide-react';
 import { getAllGrades } from '@smarter-academy/core';
 import { AuthContext } from '../context/AuthContext';
 import { useStudyContext } from '../context/StudyContextContext';
 import { useContentAvailability } from '../context/ContentAvailabilityContext';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { joinClassGroup, previewJoinLink } from '../services/studyContextService';
-import AuthShell, { AUTH_TONES } from '../components/auth/AuthShell';
+import AuthShell from '../components/auth/AuthShell';
 import SharingDisclosure from '../components/student/SharingDisclosure';
 import {
   autoJoinRequest,
@@ -80,50 +79,66 @@ export default function JoinClassLink() {
     let cancelled = false;
     setStatus('loading');
     previewJoinLink(linkToken, studentToken)
-      .then((data) => { if (!cancelled) { setPreview(data); setStatus('ready'); } })
+      .then((data) => {
+        if (!cancelled) {
+          setPreview(data);
+          setStatus('ready');
+        }
+      })
       .catch((err) => {
         if (cancelled) return;
         setStatus(err?.reason === 'invalid' ? 'invalid' : 'error');
         if (err?.reason === 'invalid') clearPendingClassJoin();
       });
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, [loading, linkToken, studentToken]);
 
-  const goToClass = useCallback(async (alreadyMember) => {
-    clearPendingClassJoin();
-    // Tout ce que l'adhésion vient de changer, relu AVANT d'arriver sur
-    // « Ma classe », sans rechargement de la page :
-    //   — le compte : un compte neuf reçoit le niveau de la classe, et la
-    //     garde « choisis ton niveau » de l'espace élève l'arrêterait sinon ;
-    //   — le contexte d'étude : la classe, son professeur, le bandeau d'accueil ;
-    //   — l'accès : la couverture par la formule du professeur (« Accès complet »).
-    // Aussi quand l'élève était « déjà membre » : la vérification d'adresse a
-    // pu rejoindre côté serveur après que ces lectures ont été faites.
-    await Promise.all([
-      refreshUser?.(),
-      refreshStudyContext().catch(() => {}),
-      refreshAvailability().catch(() => {}),
-    ]);
-    navigate('/espace/classe', { replace: true, state: { joinedClassroom: preview?.classroomName ?? '', alreadyMember: Boolean(alreadyMember) } });
-  }, [navigate, preview, refreshUser, refreshStudyContext, refreshAvailability]);
-
-  const join = useCallback(async (request) => {
-    if (!request) return;
-    setJoining(true);
-    setError(null);
-    try {
-      const result = await joinClassGroup(authToken, request);
-      await goToClass(result?.alreadyMember);
-    } catch (err) {
-      // L'attente est levée : un échec (classe complète, fermée…) ne doit
-      // pas se rejouer à chaque visite. Le bouton reste là pour réessayer.
+  const goToClass = useCallback(
+    async (alreadyMember) => {
       clearPendingClassJoin();
-      setError(messageFor(err));
-    } finally {
-      setJoining(false);
-    }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [authToken, goToClass]);
+      // Tout ce que l'adhésion vient de changer, relu AVANT d'arriver sur
+      // « Ma classe », sans rechargement de la page :
+      //   — le compte : un compte neuf reçoit le niveau de la classe, et la
+      //     garde « choisis ton niveau » de l'espace élève l'arrêterait sinon ;
+      //   — le contexte d'étude : la classe, son professeur, le bandeau d'accueil ;
+      //   — l'accès : la couverture par la formule du professeur (« Accès complet »).
+      // Aussi quand l'élève était « déjà membre » : la vérification d'adresse a
+      // pu rejoindre côté serveur après que ces lectures ont été faites.
+      await Promise.all([
+        refreshUser?.(),
+        refreshStudyContext().catch(() => {}),
+        refreshAvailability().catch(() => {}),
+      ]);
+      navigate('/espace/classe', {
+        replace: true,
+        state: { joinedClassroom: preview?.classroomName ?? '', alreadyMember: Boolean(alreadyMember) },
+      });
+    },
+    [navigate, preview, refreshUser, refreshStudyContext, refreshAvailability],
+  );
+
+  const join = useCallback(
+    async (request) => {
+      if (!request) return;
+      setJoining(true);
+      setError(null);
+      try {
+        const result = await joinClassGroup(authToken, request);
+        await goToClass(result?.alreadyMember);
+      } catch (err) {
+        // L'attente est levée : un échec (classe complète, fermée…) ne doit
+        // pas se rejouer à chaque visite. Le bouton reste là pour réessayer.
+        clearPendingClassJoin();
+        setError(messageFor(err));
+      } finally {
+        setJoining(false);
+      }
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    },
+    [authToken, goToClass],
+  );
 
   // Membre → sa classe. Revenu après son geste de consentement POUR CE
   // LIEN (connexion, inscription, Google, adresse vérifiée) → il rejoint sans
@@ -168,65 +183,88 @@ export default function JoinClassLink() {
   if (!isJoinLinkToken(linkToken) || status === 'invalid' || status === 'error') {
     const invalid = status !== 'error';
     return (
-      <AuthShell plain title={invalid ? t('qism.joinLink.invalidTitle') : t('qism.errors.generic')}>
-        <div role="alert" className="flex items-start gap-3 rounded-xl border border-rose-200 bg-rose-50 p-4" data-join-link-invalid>
-          <AlertCircle className="h-5 w-5 shrink-0 text-rose-600 mt-0.5" aria-hidden="true" />
-          <p className="text-sm text-rose-800">{invalid ? t('qism.joinLink.invalidBody') : t('qism.errors.generic')}</p>
-        </div>
-        <div className="mt-6 grid gap-2 sm:flex">
+      <AuthShell
+        title={invalid ? t('qism.joinLink.invalidTitle') : t('qism.errors.generic')}
+        filled={4}
+        say={t('auth:shell.forgot')}
+      >
+        <p role="alert" className="fb" data-join-link-invalid>
+          {invalid ? t('qism.joinLink.invalidBody') : t('qism.errors.generic')}
+        </p>
+        <div>
           {!invalid && (
-            <button type="button" onClick={() => window.location.reload()} className="flex h-12 items-center justify-center rounded-xl px-5 text-sm font-semibold text-white" style={{ background: AUTH_TONES.student.gradient }}>{t('qism.joinLink.retry')}</button>
+            <button type="button" onClick={() => window.location.reload()} className="btn wide">
+              {t('qism.joinLink.retry')}
+            </button>
           )}
-          <Link to="/" className="flex h-12 items-center justify-center rounded-xl border border-slate-300 bg-white px-5 text-sm font-semibold text-slate-700 hover:bg-slate-50">{t('qism.joinLink.home')}</Link>
+          <Link to="/" className="btn btn--line wide">
+            {t('qism.joinLink.home')}
+          </Link>
         </div>
       </AuthShell>
     );
   }
 
   return (
-    <AuthShell plain title={t('qism.joinLink.heading')} subtitle={t('qism.joinLink.subtitle')}>
+    <AuthShell
+      title={t('qism.joinLink.heading')}
+      subtitle={t('qism.joinLink.subtitle')}
+      filled={4}
+      say={t('auth:shell.classJoin')}
+    >
       {status === 'loading' || !preview ? (
-        <p role="status" className="text-sm text-slate-500">{t('qism.joinLink.loading')}</p>
+        <p role="status" className="hint">
+          {t('qism.joinLink.loading')}
+        </p>
       ) : (
-        <div className="space-y-5" data-join-link-page>
+        <div data-join-link-page>
           <ClassSummary preview={preview} gradeName={gradeName} />
 
           {error && (
-            <div role="alert" className="flex items-start gap-3 rounded-xl border border-rose-200 bg-rose-50 p-3">
-              <AlertCircle className="h-5 w-5 shrink-0 text-rose-600 mt-0.5" aria-hidden="true" />
-              <p className="text-sm text-rose-800">{error}</p>
-            </div>
+            <p role="alert" className="fb">
+              {error}
+            </p>
           )}
 
           {(() => {
             if (verifiedStudent && preview.alreadyMember) {
-              return <Notice icon={CheckCircle2} tone="emerald">{t('qism.joinLink.alreadyMember')}</Notice>;
+              return <Notice tone="emerald">{t('qism.joinLink.alreadyMember')}</Notice>;
             }
             if (verifiedStudent && preview.currentClassroomName) {
               return (
                 <div data-join-link-other-class>
-                  <Notice icon={AlertCircle} tone="amber" title={t('qism.joinLink.otherClassTitle')}>{t('qism.joinLink.otherClassBody', { name: preview.currentClassroomName })}</Notice>
-                  <Link to="/espace/classe" className="mt-4 flex h-12 items-center justify-center rounded-xl border border-slate-300 bg-white px-5 text-sm font-semibold text-slate-700 hover:bg-slate-50">{t('qism.joinLink.openClass')}</Link>
+                  <Notice tone="amber" title={t('qism.joinLink.otherClassTitle')}>
+                    {t('qism.joinLink.otherClassBody', { name: preview.currentClassroomName })}
+                  </Notice>
+                  <Link to="/espace/classe" className="btn btn--line wide">
+                    {t('qism.joinLink.openClass')}
+                  </Link>
                 </div>
               );
             }
             if (!preview.joiningOpen) {
               return (
                 <div data-join-link-closed>
-                  <Notice icon={Lock} tone="amber" title={t('qism.joinLink.closedTitle')}>{t('qism.joinLink.closedBody', { name: preview.classroomName })}</Notice>
-                  <Link to="/" className="mt-4 flex h-12 items-center justify-center rounded-xl border border-slate-300 bg-white px-5 text-sm font-semibold text-slate-700 hover:bg-slate-50">{t('qism.joinLink.home')}</Link>
+                  <Notice tone="amber" title={t('qism.joinLink.closedTitle')}>
+                    {t('qism.joinLink.closedBody', { name: preview.classroomName })}
+                  </Notice>
+                  <Link to="/" className="btn btn--line wide">
+                    {t('qism.joinLink.home')}
+                  </Link>
                 </div>
               );
             }
             if (user && !isStudent) {
-              return <Notice icon={AlertCircle} tone="amber">{t('qism.joinLink.notAStudent')}</Notice>;
+              return <Notice tone="amber">{t('qism.joinLink.notAStudent')}</Notice>;
             }
             if (isStudent && !verifiedStudent) {
               return (
                 <>
                   <SharingDisclosure schoolName={preview.schoolName} />
-                  <Notice icon={MailCheck} tone="sky">{t('qism.joinLink.verifyFirst')}</Notice>
-                  <PrimaryButton onClick={() => consentThen('/verification-email')} icon={MailCheck} dataAttr="data-join-link-verify">{t('qism.joinLink.verifyAction')}</PrimaryButton>
+                  <Notice tone="sky">{t('qism.joinLink.verifyFirst')}</Notice>
+                  <PrimaryButton onClick={() => consentThen('/verification-email')} dataAttr="data-join-link-verify">
+                    {t('qism.joinLink.verifyAction')}
+                  </PrimaryButton>
                 </>
               );
             }
@@ -234,11 +272,17 @@ export default function JoinClassLink() {
               return (
                 <>
                   <SharingDisclosure schoolName={preview.schoolName} />
-                  <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto]">
-                    <PrimaryButton onClick={() => join({ link: linkToken, consent: true })} disabled={joining} icon={Users} dataAttr="data-join-link-consent">
+                  <div>
+                    <PrimaryButton
+                      onClick={() => join({ link: linkToken, consent: true })}
+                      disabled={joining}
+                      dataAttr="data-join-link-consent"
+                    >
                       {joining ? t('qism.joinLink.joining') : t('qism.consentJoin')}
                     </PrimaryButton>
-                    <Link to="/espace" className="flex h-12 items-center justify-center rounded-xl border border-slate-300 bg-white px-5 text-sm font-semibold text-slate-700 hover:bg-slate-50">{t('qism.joinLink.decline')}</Link>
+                    <Link to="/espace" className="btn btn--line wide">
+                      {t('qism.joinLink.decline')}
+                    </Link>
                   </div>
                 </>
               );
@@ -247,19 +291,23 @@ export default function JoinClassLink() {
             return (
               <>
                 <SharingDisclosure schoolName={preview.schoolName} />
-                <p className="text-sm text-slate-600">{t('qism.joinLink.afterAuth')}</p>
-                {/* Deux lignes pleine largeur, pas deux colonnes : chaque libellé
-                    tient sur UNE ligne, même sur téléphone. */}
-                <div className="grid gap-4">
-                  <div className="space-y-2">
-                    <p className="text-xs font-semibold text-slate-500">{t('qism.joinLink.newStudent')}</p>
-                    <PrimaryButton onClick={() => consentThen('/register')} icon={UserPlus} dataAttr="data-join-link-register">{t('qism.joinLink.createAndJoin')}</PrimaryButton>
+                <p className="hint">{t('qism.joinLink.afterAuth')}</p>
+                <div>
+                  <div>
+                    <p className="field">{t('qism.joinLink.newStudent')}</p>
+                    <PrimaryButton onClick={() => consentThen('/register')} dataAttr="data-join-link-register">
+                      {t('qism.joinLink.createAndJoin')}
+                    </PrimaryButton>
                   </div>
-                  <div className="space-y-2">
-                    <p className="text-xs font-semibold text-slate-500">{t('qism.joinLink.existingStudent')}</p>
-                    <button type="button" onClick={() => consentThen('/login')} data-join-link-login
-                      className="flex min-h-[3.5rem] w-full items-center justify-center gap-2.5 rounded-xl border border-slate-300 bg-white px-6 py-3 text-[15px] font-semibold leading-snug text-slate-800 hover:bg-slate-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-nav-accent/30">
-                      <LogIn size={17} aria-hidden="true" /> {t('qism.joinLink.loginAndJoin')}
+                  <div>
+                    <p className="field">{t('qism.joinLink.existingStudent')}</p>
+                    <button
+                      type="button"
+                      onClick={() => consentThen('/login')}
+                      data-join-link-login
+                      className="btn btn--line wide"
+                    >
+                      {t('qism.joinLink.loginAndJoin')}
                     </button>
                   </div>
                 </div>
@@ -276,46 +324,30 @@ export default function JoinClassLink() {
 function ClassSummary({ preview, gradeName }) {
   const { t } = useTranslation('student');
   return (
-    <div className="flex items-start gap-4 rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5" data-join-link-class>
-      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-nav-accent"><Users size={22} aria-hidden="true" /></div>
-      <div className="min-w-0">
-        <p className="break-words font-display text-xl font-bold text-slate-900" data-join-link-name>{preview.classroomName}</p>
-        {preview.teacherName && <p className="mt-1 text-sm text-slate-600">{t('qism.joinLink.teacher', { teacher: preview.teacherName })}</p>}
-        {preview.grade && <p className="text-sm text-slate-600">{t('qism.joinLink.grade', { grade: gradeName(preview.grade) })}</p>}
-      </div>
+    <div className="quarter gap" data-join-link-class>
+      <h2 className="h-small" data-join-link-name>
+        {preview.classroomName}
+      </h2>
+      {preview.teacherName && <p>{t('qism.joinLink.teacher', { teacher: preview.teacherName })}</p>}
+      {preview.grade && <p>{t('qism.joinLink.grade', { grade: gradeName(preview.grade) })}</p>}
     </div>
   );
 }
 
-const NOTICE_TONES = {
-  emerald: 'border-emerald-200 bg-emerald-50 text-emerald-900',
-  amber: 'border-amber-200 bg-amber-50 text-amber-900',
-  sky: 'border-sky-200 bg-sky-50 text-sky-900',
-};
+const NOTICE_TONES = { emerald: 'fb ok', amber: 'fb warn', sky: 'fb info' };
 
-function Notice({ icon: Icon, tone, title, children }) {
+function Notice({ tone, title, children }) {
   return (
-    <div role="status" className={`flex items-start gap-3 rounded-xl border p-4 text-sm ${NOTICE_TONES[tone]}`}>
-      <Icon className="h-5 w-5 shrink-0 mt-0.5" aria-hidden="true" />
-      <div>
-        {title && <p className="font-semibold">{title}</p>}
-        <p>{children}</p>
-      </div>
+    <div role="status" className={NOTICE_TONES[tone]}>
+      {title && <p>{title}</p>}
+      <p>{children}</p>
     </div>
   );
 }
 
-function PrimaryButton({ onClick, disabled, icon: Icon, dataAttr, children }) {
+function PrimaryButton({ onClick, disabled, dataAttr, children }) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      {...{ [dataAttr]: '' }}
-      className="flex min-h-[3.5rem] w-full items-center justify-center gap-2.5 rounded-xl px-6 py-3 text-[15px] font-semibold leading-snug text-white shadow-lg shadow-blue-500/20 transition hover:-translate-y-0.5 focus:outline-none focus-visible:ring-4 focus-visible:ring-nav-accent/30 disabled:translate-y-0 disabled:opacity-70"
-      style={{ background: AUTH_TONES.student.gradient }}
-    >
-      {Icon && <Icon size={17} aria-hidden="true" />}
+    <button type="button" onClick={onClick} disabled={disabled} {...{ [dataAttr]: '' }} className="btn wide">
       {children}
     </button>
   );

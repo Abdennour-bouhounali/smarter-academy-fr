@@ -26,18 +26,12 @@ import { Link } from 'react-router-dom';
  * La zone tactile fait 24px et le conteneur offre une marge de frappe
  * confortable — une case de 16px seule est difficile à viser sur téléphone.
  */
-export default function LegalConsentCheckbox({
-  checked,
-  onChange,
-  error,
-  disabled = false,
-  id = 'accept-legal',
-}) {
+export default function LegalConsentCheckbox({ checked, onChange, error, disabled = false, id = 'accept-legal' }) {
   const errorId = `${id}-error`;
 
   return (
     <div>
-      <div className="flex items-start gap-3">
+      <div className="check">
         <input
           id={id}
           name={id}
@@ -47,27 +41,14 @@ export default function LegalConsentCheckbox({
           onChange={(e) => onChange(e.target.checked)}
           aria-invalid={error ? 'true' : undefined}
           aria-describedby={error ? errorId : undefined}
-          className="mt-0.5 h-6 w-6 shrink-0 cursor-pointer rounded border-slate-300 text-nav-accent focus:ring-2 focus:ring-nav-accent focus:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60"
         />
-        <label htmlFor={id} className="text-sm leading-relaxed text-slate-700 cursor-pointer select-none">
+        <label htmlFor={id}>
           J’accepte les{' '}
-          <Link
-            to="/cgu"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={(e) => e.stopPropagation()}
-            className="font-medium text-nav-accent underline underline-offset-2 hover:text-nav-accent"
-          >
+          <Link to="/cgu" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>
             Conditions Générales d’Utilisation
           </Link>{' '}
           et la{' '}
-          <Link
-            to="/confidentialite"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={(e) => e.stopPropagation()}
-            className="font-medium text-nav-accent underline underline-offset-2 hover:text-nav-accent"
-          >
+          <Link to="/confidentialite" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>
             Politique de confidentialité
           </Link>{' '}
           de Smarter Academy.
@@ -75,7 +56,7 @@ export default function LegalConsentCheckbox({
       </div>
 
       {error && (
-        <p id={errorId} role="alert" className="mt-2 text-sm text-red-600">
+        <p id={errorId} role="alert" className="hint err">
           {error}
         </p>
       )}

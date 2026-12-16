@@ -1,49 +1,54 @@
-import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { HelpCircle } from 'lucide-react';
-import FAQSection from '../components/faq/FAQSection';
-import CtaBanner from '../components/common/CtaBanner';
-import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import site from 'virtual:site-chapters';
+import Questions from '../features/site/Questions';
+import { usePayments } from '../context/PaymentsContext';
 
-export default function FAQPage() {
+/** Question and answer: `marketing:faq.items.<id>.q` / `.a`. */
+const GROUPS = {
+  start: ['free', 'activation', 'noCard', 'premiumVisible', 'levels', 'device', 'email'],
+  learn: ['programme', 'time', 'progress'],
+  follow: ['parents', 'teacher', 'remove'],
+};
+// The answers about a paid access: only while payments are open. Closed, « free » becomes « free for now »
+// (FRANCE_REBUILD_PLAN.md §4ter: the public copy says what is true at the time).
+const PAID = new Set(['free', 'activation', 'noCard', 'premiumVisible']);
+const idsOf = (group, paymentsOpen) =>
+  paymentsOpen
+    ? GROUPS[group]
+    : GROUPS[group].flatMap((id) => (id === 'free' ? ['freeNow'] : PAID.has(id) ? [] : [id]));
+
+export default function FAQ() {
   const { t } = useTranslation('marketing');
-
-  useDocumentMeta(t('faq.metaTitle'), t('faq.metaDescription'));
+  const { paymentsOpen } = usePayments();
+  const numbers = { count: site.lessonCount, chapters: site.chapters.length };
 
   return (
-    <div className="pt-16">
-      {/* Page Header */}
-      <section className="py-16 px-4 text-center">
-        <div className="max-w-4xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-nav-accent-soft border border-blue-200 text-nav-accent text-xs font-mono-jetbrains font-semibold uppercase tracking-wider mb-4">
-              <HelpCircle size={14} className="text-blue-500" />
-              {t('faq.eyebrow')}
-            </div>
-            <h1 className="font-space font-bold text-4xl sm:text-5xl text-slate-900 mb-4">
-              {t('faq.title')}
-            </h1>
-            <p className="font-inter text-slate-600 text-lg max-w-2xl mx-auto leading-relaxed">
-              {t('faq.subtitle')}
-            </p>
-          </motion.div>
+    <div className="vs vs-page">
+      <section className="paper top-sec">
+        <div className="wrap">
+          <h1>{t('faq.title')}</h1>
+          <p className="lead gap">
+            {t('faq.lead')} <Link to="/contact">{t('faq.write')}</Link>
+            {t('faq.leadEnd')}
+          </p>
         </div>
       </section>
-
-      {/* Main FAQ Component */}
-      <FAQSection />
-
-      <CtaBanner
-        eyebrow={t('faq.ctaEyebrow')}
-        title={t('faq.ctaTitle')}
-        subtitle={t('faq.ctaBody')}
-        primaryLabel={t('faq.ctaButton')}
-        primaryTo="/register"
-      />
+      <div className="wrap narrow faq" id="faq">
+        {Object.keys(GROUPS).map((group, i) => (
+          <section key={group}>
+            <h2>{t(`faq.groups.${group}`)}</h2>
+            <Questions
+              openFirst={i === 0}
+              items={idsOf(group, paymentsOpen).map((id) => ({
+                id,
+                q: t(`faq.items.${id}.q`),
+                a: t(`faq.items.${id}.a`, numbers),
+              }))}
+            />
+          </section>
+        ))}
+      </div>
     </div>
   );
 }
