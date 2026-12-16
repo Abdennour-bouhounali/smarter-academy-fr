@@ -711,7 +711,6 @@ seats and their frozen price (`SeatPricingTest::test_les_prix_sont_versionnes…
 | `progress.student` | feature | per-student progress view |
 | `analytics.advanced` | feature | declared; no consumer yet (`Planned`) |
 | `reports.export` | feature | declared; no consumer yet (`Planned`) |
-| `students.covered` | feature | **Model B**: members of this teacher's classes get premium through the teacher |
 | `content.allowed_grades` | list | grade codes a class may be created for |
 
   A limit is an integer, `null` = unlimited. An unknown key is refused (422)
@@ -807,25 +806,16 @@ activate a capacity below usage either. `SubscriptionLifecycleTest` and
 ## 6. The two student access models
 
 ```text
-A  the student's own access          activation code / manual student subscription → entitlements   (unchanged)
-B  covered by the teacher            active membership in a class of a teacher whose RUNNING subscription
-                                     has students.covered = true → premium, reason teacher_subscription
-C  covered by the school's licence  active membership in an active class of a school whose licence RUNS → premium,
-                                     reason school_licence, ordered BEFORE teacher_subscription; the class's students
-                                     use the SCHOOL's seats, not the teacher's (2026-10-26 — SCHOOL_ADMIN_SPACE.md §5bis)
+A  the student's own access          subscription paid online / activation code → entitlements
+C  covered by the school's licence   active membership in an active class of a school whose licence RUNS → premium,
+                                     reason school_licence; the class's students use the SCHOOL's seats
+                                     (SCHOOL_ADMIN_SPACE.md §5bis)
 ```
 
-Model B is evaluated **dynamically** in `EntitlementService` through
-`Domain\Plans\TeacherCoverage` (fourth per-request memo, flushed with the
-others). No per-student row is written: suspending or expiring the teacher's
-subscription closes the coverage on the next request. The allow reason is
-`AccessDecision::VIA_TEACHER_SUBSCRIPTION` (`teacher_subscription`), ordered after
-`activation_code`; `EntitlementService::summarize()` exposes `teacherCoverageActive`
-and `usePremiumStatus().viaTeacher` renders it. Annexe A6
-of `ADMIN_PANEL_ARCHITECTURE.md` now lists four allow reasons while
-`entitlements.type` stays three values. `PaymentProviderBoundaryTest` still
-forbids any `Domain\Billing` import in `Domain\Access`: the resolver lives in
-`Domain\Plans`.
+Model B (covered by the teacher's plan, reason `teacher_subscription`, key `students.covered`) was REMOVED on 2026-12-16 by
+the owner: a class is free and free to join, and each student pays for the paid lessons. ACCESS_AND_LIMITS.md « A class is
+free ». A teacher with NO plan has every limit lifted; `teacher-free` (PlanSeeder) has no seat limit, and no seat-based
+plan is seeded any more. The seat mechanism stays for a plan the administrator would create.
 
 ## 7. Study context (the student side)
 
@@ -875,14 +865,13 @@ gutter variables and a fixed rail (96 px since 2026-11-23: the French door names
 `docs/reports/NAVIGATION_REBUILD_PLAN.md` §0):
 
 ```text
-/enseignant                      TeacherHome          usage tiles (UsageMeter, N / M in dir="ltr"), classes, next steps
+/enseignant                      TeacherHome          his classes this week, copies to correct
 /enseignant/classes              ClassGroupList       « قسم جديد » opens ClassGroupForm in a centred Modal, on the page
 /enseignant/classes/nouveau      ClassGroupCreate     same form full-page (direct links, bookmarks); grade from getAllGrades() ∩ allowedGrades
 /enseignant/classes/:id          ClassGroupDetail     JoinAccessCard on top (join LINK, then the CODE below), then tabs نظرة عامة (default) / التلاميذ / الكفاءات / التدخّلات / التحدّي اليومي / الدروس / الإعدادات
 /enseignant/classes/:id/eleves/:studentId   StudentProgressPage   « لمحة », signals, interventions, completion, mastery, timeline
 /enseignant/classes/:id/eleves/:studentId/cahier   StudentNotebookPage   read-only, paginated
 /enseignant/classes/:id/defi/affichage   ChallengeDisplayPage   the daily challenge on the classroom screen — outside TeacherLayout, full screen (DAILY_CHALLENGE.md §10)
-/enseignant/offre                SubscriptionPage     « عرضي »
 /enseignant/profil               TeacherProfile
 /enseignant/etablissement             TeacherSchoolPage    « مؤسستي »: what the school sees (TeacherFacts), attach classes, leave — SCHOOL_ADMIN_SPACE.md §7
 /rejoindre/etablissement/:token  TeacherSchoolJoin   join a school after reading what it will see

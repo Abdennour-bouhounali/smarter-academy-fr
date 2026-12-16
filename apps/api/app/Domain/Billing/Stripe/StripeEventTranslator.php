@@ -2,6 +2,7 @@
 
 namespace App\Domain\Billing\Stripe;
 
+use App\Domain\Billing\CompletedCheckout;
 use App\Domain\Billing\ProviderEventFormatException;
 use App\Domain\Billing\ProviderPaymentState;
 use App\Domain\Billing\ProviderSubscriptionState;
@@ -72,6 +73,7 @@ class StripeEventTranslator
             subscription: $this->subscriptionFrom($type, $object, $occurredAt),
             payment: $this->paymentFrom($type, $object, $occurredAt),
             providerObjectId: is_array($object) ? ($object['id'] ?? null) : null,
+            checkout: $type === 'checkout.session.completed' ? $this->completedCheckout($object, $occurredAt) : null,
         );
     }
 
@@ -127,7 +129,9 @@ class StripeEventTranslator
             ? 'canceled'
             : (string) ($object['status'] ?? 'incomplete');
 
-        $cancelAtPeriodEnd = (bool) ($object['cancel_at_period_end'] ?? false);
+        // Une fin programmée s'écrit `cancel_at_period_end` (mode classique) ou une date `cancel_at` (mode flexible,
+        // ce que pose alors le portail client) : les deux disent « ne se renouvellera pas ».
+        $cancelAtPeriodEnd = (bool) ($object['cancel_at_period_end'] ?? false) || $this->timestamp($object['cancel_at'] ?? null) !== null;
         $deleted = $type === 'customer.subscription.deleted';
 
         // Une suppression n'est PAS une résiliation programmée : il ne reste
@@ -165,6 +169,9 @@ class StripeEventTranslator
      */
     private function fromCheckoutSession(array $object, ?Carbon $occurredAt): ?ProviderSubscriptionState
     {
+        if (($object['mode'] ?? null) === 'payment') {
+            return $this->fromSinglePayment($object, $occurredAt);
+        }
         if (($object['mode'] ?? null) !== 'subscription') {
             return null;
         }
@@ -193,6 +200,51 @@ class StripeEventTranslator
             cancelAtPeriodEnd: false,
             occurredAt: $occurredAt,
             clientReferenceId: $this->stringOrNull($object['client_reference_id'] ?? null),
+            payerReferenceId: $this->stringOrNull($object['metadata']['payer_id'] ?? null),
+        );
+    }
+
+    /**
+     * Un accès payé UNE fois, jusqu'à une date (StripePaymentProvider::createPaymentSession). Il devient un abonnement
+     * local au statut fournisseur `paid` : rien ne se renouvelle, rien n'est à résilier. La date vient de ce que NOTRE
+     * serveur a écrit dans la session ; sans elle, ce paiement n'est pas un accès et n'ouvre rien.
+     */
+    private function fromSinglePayment(array $object, ?Carbon $occurredAt): ?ProviderSubscriptionState
+    {
+        $checkout = $this->completedCheckout($object, $occurredAt);
+        $until = $this->timestamp($checkout?->metadata['access_end'] ?? null);
+        if ($checkout === null || $until === null || ($checkout->metadata['kind'] ?? null) !== CompletedCheckout::KIND_ACCESS) {
+            return null;
+        }
+
+        return new ProviderSubscriptionState(
+            provider: StripePaymentProvider::NAME,
+            providerSubscriptionId: $checkout->paymentId,
+            providerCustomerId: $this->stringOrNull($object['customer'] ?? null),
+            providerStatus: ProviderSubscriptionState::PAID_ONCE,
+            providerPriceId: $this->stringOrNull($checkout->metadata['price'] ?? null),
+            currentPeriodStart: $occurredAt,
+            currentPeriodEnd: $until,
+            occurredAt: $occurredAt,
+            clientReferenceId: $this->stringOrNull($object['client_reference_id'] ?? null),
+            payerReferenceId: $this->stringOrNull($checkout->metadata['payer_id'] ?? null),
+        );
+    }
+
+    private function completedCheckout(array $object, ?Carbon $occurredAt): ?CompletedCheckout
+    {
+        $payment = $this->stringOrNull($object['payment_intent'] ?? null) ?? $this->stringOrNull($object['invoice'] ?? null);
+        if (($object['payment_status'] ?? null) !== 'paid' || $payment === null) {
+            return null;
+        }
+
+        return new CompletedCheckout(
+            provider: StripePaymentProvider::NAME,
+            paymentId: $payment,
+            amountCents: (int) ($object['amount_total'] ?? 0),
+            currency: strtoupper((string) ($object['currency'] ?? 'eur')),
+            metadata: array_map('strval', array_filter((array) ($object['metadata'] ?? []), 'is_scalar')),
+            paidAt: $occurredAt,
         );
     }
 
@@ -201,6 +253,10 @@ class StripeEventTranslator
      */
     private function paymentFrom(string $type, array $object, ?Carbon $occurredAt): ?ProviderPaymentState
     {
+        if ($type === 'checkout.session.completed') {
+            return $this->firstPaymentFrom($object, $occurredAt);
+        }
+
         if (! in_array($type, ['invoice.paid', 'invoice.payment_failed'], true)) {
             return null;
         }
@@ -223,11 +279,56 @@ class StripeEventTranslator
             currency: strtoupper((string) ($object['currency'] ?? 'eur')),
             providerInvoiceId: $id,
             providerCustomerId: $this->stringOrNull($object['customer'] ?? null),
-            providerSubscriptionId: $this->stringOrNull($object['subscription'] ?? null),
+            // Depuis la version 2025-03-31 de l'API, la facture range son abonnement sous `parent`.
+            providerSubscriptionId: $this->stringOrNull($object['parent']['subscription_details']['subscription'] ?? null)
+                ?? $this->stringOrNull($object['subscription'] ?? null),
             paidAt: $succeeded ? ($this->timestamp($object['status_transitions']['paid_at'] ?? null) ?? $occurredAt) : null,
             // Un CODE, jamais le message : un message de fournisseur finirait
             // affiché à un élève ou recopié dans un journal.
             failureCode: $succeeded ? null : $this->stringOrNull($object['last_finalization_error']['code'] ?? null),
+            occurredAt: $occurredAt,
+        );
+    }
+
+    /**
+     * Le PREMIER paiement, lu sur la session. Stripe ne garantit aucun ordre : sa facture arrive souvent avant que
+     * l'élève ne soit rattaché à son client, et serait perdue. La session porte le même identifiant de facture ; les
+     * deux évènements écrivent donc la même ligne, quel que soit l'ordre.
+     */
+    private function firstPaymentFrom(array $object, ?Carbon $occurredAt): ?ProviderPaymentState
+    {
+        $single = $this->fromSinglePayment($object, $occurredAt);
+        if (($object['mode'] ?? null) === 'payment' && $single !== null) {
+            return new ProviderPaymentState(
+                provider: StripePaymentProvider::NAME,
+                providerPaymentId: $single->providerSubscriptionId,
+                status: Payment::STATUS_SUCCEEDED,
+                amountCents: (int) ($object['amount_total'] ?? 0),
+                currency: strtoupper((string) ($object['currency'] ?? 'eur')),
+                providerCustomerId: $single->providerCustomerId,
+                providerSubscriptionId: $single->providerSubscriptionId,
+                paidAt: $occurredAt,
+                occurredAt: $occurredAt,
+            );
+        }
+
+        $invoice = $this->stringOrNull($object['invoice'] ?? null);
+        if (($object['mode'] ?? null) !== 'subscription' || ($object['payment_status'] ?? null) !== 'paid'
+            || $invoice === null || ! isset($object['amount_total'])) {
+            return null;
+        }
+
+        return new ProviderPaymentState(
+            provider: StripePaymentProvider::NAME,
+            providerPaymentId: $invoice,
+            status: Payment::STATUS_SUCCEEDED,
+            amountCents: (int) $object['amount_total'],
+            currency: strtoupper((string) ($object['currency'] ?? 'eur')),
+            providerInvoiceId: $invoice,
+            providerCustomerId: $this->stringOrNull($object['customer'] ?? null),
+            providerSubscriptionId: $this->stringOrNull($object['subscription'] ?? null),
+            paidAt: $occurredAt,
+            failureCode: null,
             occurredAt: $occurredAt,
         );
     }

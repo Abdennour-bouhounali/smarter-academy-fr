@@ -40,6 +40,20 @@ production : **ne pas les modifier, ne pas les supprimer, ne pas les réécrire.
 | `STRIPE_WEBHOOK_TOLERANCE=300` | **Valeur imposée — ne pas modifier.** |
 | `STRIPE_PRICE_ANNUAL`, `BILLING_MODE`, `BILLING_PROVIDER` | Configuration d'abonnement en service. |
 
+> **Paiement en ligne (2026-12-16) — à vérifier avant d'ouvrir.** Les valeurs Stripe du serveur datent de l'ancien site et
+> n'ont pas été contrôlées ; c'est le seul cas où les remplacer est prévu.
+>
+> 1. `STRIPE_SECRET` : la clé secrète. `BILLING_MODE` : `test` avec une clé `sk_test_…`, `live` avec `sk_live_…` ; s'ils ne
+>    s'accordent pas, le paiement refuse de s'ouvrir.
+> 2. Dans Stripe, un webhook vers `https://smarter-academy.fr/api/v1/webhooks/stripe`, avec ces évènements :
+>    `checkout.session.completed`, `customer.subscription.created`, `customer.subscription.updated`,
+>    `customer.subscription.deleted`, `invoice.paid`, `invoice.payment_failed`. Son secret va dans `STRIPE_WEBHOOK_SECRET`.
+> 3. Dans Stripe, enregistrer une fois les réglages du portail client.
+> 4. `BILLING_SUCCESS_URL`, `BILLING_CANCEL_URL`, `BILLING_PORTAL_RETURN_URL` : absentes (les anciennes adresses n'existent plus).
+> 5. `STRIPE_PRICE_ANNUAL` ne sert plus dès qu'un prix est réglé dans « Offres ».
+> 6. Dans l'admin, « Vérifier avec Stripe », puis un paiement d'essai, puis ouvrir.
+
+
 > Remarque : le code lit `env('STRIPE_SECRET', env('STRIPE_SECRET_KEY'))`.
 > Les deux noms fonctionnent ; garder celui déjà en place.
 

@@ -41,7 +41,7 @@ export default function PremiumCard({ premiumCount, isPremium, canSeeUpgrade }) 
         </p>
       </div>
       <Link
-        to={open ? '/espace/cours' : '/espace/activation'}
+        to={open ? '/espace/cours' : '/espace/abonnement'}
         className={`group inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-xl border bg-white text-sm font-bold transition-colors focus:outline-none focus-visible:ring-2 flex-shrink-0 ${
           open
             ? 'border-violet-200 text-violet-700 hover:border-violet-400 focus-visible:ring-violet-500'

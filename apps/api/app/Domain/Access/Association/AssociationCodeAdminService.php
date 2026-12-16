@@ -25,7 +25,7 @@ class AssociationCodeAdminService
     public function __construct(private ActivityLogger $log) {}
 
     /**
-     * @param  array{associationName: string, seats: int, redeemUntil: string, accessUntil?: ?string}  $attrs
+     * @param  array{associationName: string, seats: int, redeemUntil: string, accessUntil?: ?string, purchase?: array<string, mixed>}  $attrs
      */
     public function create(User $admin, array $attrs): AssociationCode
     {
@@ -43,6 +43,7 @@ class AssociationCodeAdminService
             'access_until' => $attrs['accessUntil'] ?? self::DEFAULT_ACCESS_UNTIL,
             'status' => AssociationCode::STATUS_ACTIVE,
             'created_by' => $admin->id,
+            ...($attrs['purchase'] ?? []),
         ]);
 
         $this->log->log($admin, 'association_code.created', 'association_code', $row->id, null, [
@@ -90,6 +91,8 @@ class AssociationCodeAdminService
             'state' => $state,
             'createdAt' => $code->created_at?->toIso8601String(),
             'stoppedAt' => $code->stopped_at?->toIso8601String(),
+            // Né d'un achat de groupe (`school`, `parents`), sinon null : offert par l'administration.
+            'audience' => $code->audience,
             ...($withCode ? ['code' => $code->code_secret] : []),
         ];
     }

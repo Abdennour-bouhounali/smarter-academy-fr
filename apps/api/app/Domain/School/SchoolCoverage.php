@@ -12,7 +12,7 @@ use Illuminate\Support\Carbon;
  * Le modèle C : l'accès payant d'un élève COUVERT par la licence de son
  * établissement (SCHOOL_ADMIN_SPACE.md, D1).
  *
- * Comme TeacherCoverage, évalué DYNAMIQUEMENT, jamais matérialisé : une
+ * Évalué DYNAMIQUEMENT, jamais matérialisé : une
  * adhésion qui cesse, une classe archivée, une licence suspendue ou finie
  * ferment la couverture à l'appel suivant. Deux conditions :
  *
@@ -20,8 +20,8 @@ use Illuminate\Support\Carbon;
  *   2. cet établissement a une licence qui COURT.
  *
  * Appelé par EntitlementService, et par lui seul. L'ordre des motifs y est
- * « code / abonnement propre → licence d'établissement → offre de
- * l'enseignant ».
+ * « code / abonnement propre → licence d'établissement ». La classe d'un
+ * professeur, elle, n'ouvre rien de payant.
  */
 class SchoolCoverage
 {

@@ -35,7 +35,7 @@ return [
     /*
      * Conditions Générales d'Utilisation — page /cgu.
      */
-    'terms_version' => env('LEGAL_TERMS_VERSION', '2026-12-13'),
+    'terms_version' => env('LEGAL_TERMS_VERSION', '2026-12-16'),
 
     /*
      * Politique de confidentialité — page /confidentialite.

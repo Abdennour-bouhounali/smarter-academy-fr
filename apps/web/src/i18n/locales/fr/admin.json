@@ -75,18 +75,18 @@
     "teachers": "Professeurs",
     "classrooms": "Classes",
     "schools": "Établissements",
-    "plansAll": "Formules",
+    "plansAll": "Offres",
     "plansRequests": "Demandes",
     "plansSubscriptions": "Abonnements",
     "activationCodes": "Codes d’activation",
     "activationBatches": "Lots de codes",
-    "associationCodes": "Codes associations",
+    "associationCodes": "Codes de groupe",
     "accountProfile": "Mon compte",
     "accountSecurity": "Sécurité",
     "activityLog": "Journal d’activité",
     "registryHealth": "Santé du registre",
     "contactMessages": "Messages reçus",
-    "accessLimits": "Accès et prix",
+    "accessLimits": "Gratuit ou payant",
     "dailyChallenge": "Défi du jour",
     "booksOrders": "الطلبات",
     "booksCatalog": "الكتب",
@@ -519,7 +519,7 @@
     "columnHeading": "Intitulé",
     "columnTaughtPoints": "Savoir-faire enseignés",
     "allGrades": "Tous les niveaux",
-    "allStates": "Tous les états",
+    "allStates": "Tous, sauf archivées",
     "allTiers": "Tous les niveaux d’accès",
     "columnUnit": "Chapitre",
     "allUnits": "Tous les chapitres",
@@ -728,7 +728,7 @@
     "createHint": "La formule est créée en brouillon, avec une première version à régler puis à publier.",
     "detailMetaTitle": "Formule n° {{id}} — Administration",
     "detailFallbackTitle": "Formule n° {{id}}",
-    "backToList": "Toutes les formules",
+    "backToList": "Offres",
     "displayOrder": "Ordre d’affichage",
     "isPublic": "Visible par les utilisateurs",
     "isDefault": "Formule par défaut de ce type (la formule gratuite attribuée d’office)",
@@ -1395,7 +1395,7 @@
   },
   "access": {
     "metaTitle": "Accès et prix — Administration",
-    "title": "Accès et prix",
+    "title": "Gratuit ou payant",
     "subtitle": "Ce qui est gratuit, payant ou fermé dans la plateforme. Chaque changement s’applique aussitôt, sans mise en ligne.",
     "tierFree": "Gratuit",
     "tierPremium": "Accès complet",
@@ -1441,15 +1441,14 @@
       "save": "Impossible d’enregistrer le réglage."
     },
     "paymentsClosed": "Le paiement est fermé : tout ce qui est « Payant » reste ouvert à tous. Vos choix sont gardés et s’appliqueront à l’ouverture du paiement. « Fermé » s’applique déjà.",
-    "paymentsClosedLink": "Réglages de la plateforme",
+    "paymentsClosedLink": "Ouvrir le paiement",
     "tab": {
       "lessons": "Leçons",
       "games": "Jeux",
       "lab": "Atelier",
       "puzzles": "Énigmes",
       "spaces": "Autres espaces",
-      "limits": "Limites",
-      "price": "Prix"
+      "limits": "Limites"
     },
     "mode": {
       "free": "Gratuit",
@@ -1501,21 +1500,6 @@
       "paidTitle": "Rendre payant : {{name}}",
       "paidBody": "Les élèves sans abonnement n’y auront plus accès. Ceux qui ont déjà un abonnement le gardent jusqu’à sa fin. Le travail des élèves est conservé.",
       "paidAction": "Rendre payant"
-    },
-    "price": {
-      "title": "Prix de l’accès complet",
-      "amount": "Montant en euros",
-      "interval": "Période",
-      "month": "par mois",
-      "year": "par an",
-      "saved": "Prix enregistré.",
-      "invalid": "Écrivez un montant entre 1 et 1 000 euros, par exemple 35 ou 4,90.",
-      "shownOpen": "Les pages des visiteurs affichent {{price}}.",
-      "shownNone": "Aucun prix n’est fixé : les pages des visiteurs n’affichent aucun montant.",
-      "shownClosed": "Les pages des visiteurs affichent {{zero}} tant que le paiement est fermé, puis ce prix dès son ouverture.",
-      "subscribers_one": "{{count}} élève a un abonnement en cours : il garde son offre et son accès jusqu’à sa date de fin, même si le prix change.",
-      "subscribers_other": "{{count}} élèves ont un abonnement en cours : ils gardent leur offre et leur accès jusqu’à leur date de fin, même si le prix change.",
-      "mismatch": "Le tarif réglé chez Stripe n’est pas ce prix. Aucun paiement ne partira tant que les deux diffèrent : mettez d’abord à jour le tarif Stripe."
     }
   },
   "dailyChallenge": {
@@ -1678,7 +1662,40 @@
     "saving": "Enregistrement…",
     "error": "Impossible de changer l’état du paiement. Réessayez.",
     "loadError": "Impossible de lire l’état du paiement.",
-    "refusedNotConfigured": "Ouverture refusée : le fournisseur de paiement n’est pas configuré. Il manque :"
+    "missingHelp": {
+      "STRIPE_SECRET": "La clé secrète de Stripe, à mettre dans le fichier .env du serveur :",
+      "STRIPE_WEBHOOK_SECRET": "Le secret de signature des messages de Stripe, dans le même fichier :",
+      "STRIPE_PRICE_ANNUAL": "Le prix : réglez-le dans « Accès et prix », rien à mettre dans .env :",
+      "BILLING_MODE": "Le mode ne correspond pas à la clé, « test » ou « live » :",
+      "BILLING_PROVIDER": "Le nom du prestataire de paiement, « stripe » :",
+      "billing_plans": "Aucune formule à vendre :"
+    },
+    "refusedNotConfigured": "Ouverture refusée : le fournisseur de paiement n’est pas configuré. Il manque :",
+    "check": {
+      "button": "Vérifier avec Stripe",
+      "busy": "Vérification…",
+      "error": "La vérification n’a pas abouti. Réessayez.",
+      "account": "Le compte Stripe peut encaisser",
+      "webhook": "Stripe prévient la plateforme de chaque paiement",
+      "portal": "Les abonnés peuvent changer leur carte et lire leurs reçus",
+      "reason": {
+        "local": "Sur votre ordinateur, laissez tourner « stripe listen » dans un terminal : il relaie les messages de Stripe. Sur le site en ligne, ce sera un webhook.",
+        "no_key": "La clé secrète manque sur le serveur.",
+        "bad_key": "Stripe refuse la clé secrète.",
+        "key_not_allowed": "Cette clé n’a pas le droit de lire ce réglage : vérifiez-le dans Stripe.",
+        "unreachable": "Stripe ne répond pas.",
+        "charges_disabled_test": "Les paiements d’essai fonctionnent quand même. Avant de vendre pour de vrai, terminez l’inscription dans Stripe.",
+        "charges_disabled": "Le compte n’est pas encore activé : terminez l’inscription dans Stripe.",
+        "not_found": "Dans Stripe, ajoutez un webhook à l’adresse ci-dessous, avec ces six évènements.",
+        "disabled": "Le webhook existe, mais il est désactivé dans Stripe.",
+        "events_missing": "Il manque des évènements au webhook : choisissez les six ci-dessous.",
+        "not_saved": "Dans Stripe, ouvrez les réglages du portail client et enregistrez-les une fois."
+      },
+      "address": "Adresse :",
+      "events": "Évènements :",
+      "lastEvent": "Dernier message reçu de Stripe le {{date}}.",
+      "noEvent": "Aucun message reçu de Stripe pour l’instant : faites un paiement d’essai avant d’ouvrir."
+    }
   },
   "managedAccounts": {
     "title": "Comptes créés par un établissement ou un professeur",
@@ -1878,6 +1895,99 @@
     "exam": {
       "brevet-blanc": "Brevet blanc",
       "controle": "Contrôle demain"
+    }
+  },
+  "offers": {
+    "metaTitle": "Offres — Administration",
+    "title": "Offres",
+    "subtitle": "Ce que la plateforme vend, et à qui. Le compte du professeur est toujours gratuit.",
+    "saved": "Enregistré.",
+    "on": "Ouvert",
+    "off": "Fermé",
+    "noPrice": "Aucun prix",
+    "per": {
+      "month": "par mois",
+      "year": "par an",
+      "one_time": "en une fois"
+    },
+    "visitorsFree": "Le paiement est fermé : les visiteurs lisent {{zero}}, et rien ne se vend.",
+    "visitorsRead": "Le paiement est ouvert : les visiteurs lisent {{price}}.",
+    "visitorsNone": "Le paiement est ouvert, mais aucun prix n’est en vente : les visiteurs n’en lisent aucun.",
+    "openPayments": "Ouvrir le paiement",
+    "managePayments": "Régler le paiement",
+    "student": {
+      "title": "Élève",
+      "name": "Nom lu sur la page de paiement",
+      "namePlaceholder": "Accès complet",
+      "period": "Période",
+      "periods": {
+        "month": "Par mois",
+        "year": "Par an",
+        "one_time": "En une fois, jusqu’à une date"
+      },
+      "periodHint": {
+        "month": "Le paiement se renouvelle chaque mois, jusqu’à ce que la famille l’arrête.",
+        "year": "Le paiement se renouvelle chaque année, jusqu’à ce que la famille l’arrête.",
+        "one_time": "La famille paie une seule fois. L’accès se ferme à la fin du jour choisi, et rien ne se renouvelle."
+      },
+      "accessUntil": "Accès ouvert jusqu’au",
+      "prices": "Les prix, dans l’ordre",
+      "stepAmount": "Prix de départ {{n}}, en euros",
+      "stepUntil": "€ jusqu’au",
+      "stepDate": "Dernier jour du prix de départ {{n}}",
+      "stepIncluded": "inclus",
+      "stepRemove": "Retirer le prix de départ {{n}}",
+      "amount": "Prix normal, en euros",
+      "then": "€ ensuite : le prix normal",
+      "always": "€ : le prix normal",
+      "addStep": "Ajouter un prix de départ",
+      "stepsHint": "Le prix monte tout seul le lendemain de chaque date. Une famille garde le prix de son premier paiement à chaque renouvellement.",
+      "stepsHintOnce": "Le prix monte tout seul le lendemain de chaque date.",
+      "details": "Durée, niveaux et contenu",
+      "subscribers_one": "{{count}} élève a un abonnement en cours : son prix et son accès ne changent pas.",
+      "subscribers_other": "{{count}} élèves ont un abonnement en cours : leur prix et leur accès ne changent pas.",
+      "ended": "Cette offre s’est arrêtée le {{date}} : plus rien ne se vend. Choisissez une nouvelle date ou une autre période.",
+      "errors": {
+        "amount": "Écrivez chaque prix en euros, entre 1 et 1 000, par exemple 35 ou 4,90.",
+        "accessUntil": "Choisissez le dernier jour de l’accès.",
+        "stepDate": "Choisissez le dernier jour de chaque prix de départ."
+      }
+    },
+    "school": {
+      "title": "Groupe d’élèves",
+      "lead": "Un établissement achète des places en une fois, depuis son espace, et reçoit un code à donner à ses élèves.",
+      "licences": "Licences des établissements"
+    },
+    "parents": {
+      "title": "Groupe de parents",
+      "lead": "Un parent paie en une fois pour plusieurs enfants, les siens ou ceux d’autres familles, et partage le code reçu."
+    },
+    "group": {
+      "from": "À partir de",
+      "students": "élèves :",
+      "percent": "% de moins",
+      "each": "soit {{price}} par élève",
+      "minAria": "Nombre d’élèves, ligne {{n}}",
+      "percentAria": "Réduction en pourcentage, ligne {{n}}",
+      "remove": "Retirer la ligne {{n}}",
+      "add": "Ajouter une ligne",
+      "follows": "La réduction se calcule sur le prix de l’élève du moment : si ce prix change, celui-ci le suit.",
+      "needsPrice": "Fixez d’abord le prix de l’élève : la réduction se calcule dessus.",
+      "sold_one": "{{count}} groupe : {{used}} places utilisées sur {{seats}}.",
+      "sold_other": "{{count}} groupes : {{used}} places utilisées sur {{seats}}.",
+      "soldNone": "Aucun groupe pour l’instant.",
+      "codes": "Voir les codes",
+      "whole": "Écrivez des nombres entiers : le nombre d’élèves et la réduction."
+    },
+    "referral": {
+      "title": "Parrainage",
+      "lead": "Chaque parent a son lien à partager. Quand la famille invitée paie pour la première fois, les deux familles gagnent une réduction.",
+      "friend": "La famille invitée gagne (€)",
+      "friendHint": "Retiré de son premier paiement.",
+      "referrer": "La famille qui invite gagne (€)",
+      "referrerHint": "Retiré de son prochain paiement. Jamais versé en argent.",
+      "figures": "Familles venues par un lien : {{joined}}. Parmi elles, {{paid}} ont payé.",
+      "invalid": "Écrivez un montant en euros, ou 0 pour aucune réduction."
     }
   }
 }

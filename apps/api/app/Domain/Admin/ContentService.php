@@ -12,6 +12,7 @@ use App\Models\Unit;
 use App\Models\User;
 use DomainException;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -87,6 +88,10 @@ class ContentService
 
         if ($status = ($filters['status'] ?? null)) {
             $query->where('publication_status', $status);
+        } else {
+            // Une leçon archivée a quitté la plateforme : on ne la voit qu'en la demandant. Mêlée aux autres, « tout
+            // sélectionner » sur un chapitre la republiait (2026-12-16).
+            $query->where('publication_status', '!=', Lesson::PUB_ARCHIVED);
         }
 
         if ($tier = ($filters['tier'] ?? null)) {
@@ -354,7 +359,7 @@ class ContentService
      * structurels : publier une leçon dont AUCUN module ne tient debout
      * reste refusé (assertPublishable).
      *
-     * @return array{apply: \Illuminate\Support\Collection<int, LessonModule>, skipped: array<int, array{id: int, message: string}>, sound: int, registered: int}
+     * @return array{apply: Collection<int, LessonModule>, skipped: array<int, array{id: int, message: string}>, sound: int, registered: int}
      */
     private function moduleCascade(Lesson $lesson, string $status): array
     {

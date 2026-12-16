@@ -83,7 +83,8 @@ export default function Profil() {
   const plan = (() => {
     // Payments closed: the platform is free, and full access for the reason `payments_closed` is NOT a subscription —
     // one sentence, no plan, no code to enter (FRANCE_REBUILD_PLAN.md §4ter).
-    if (!paymentsOpen) {
+    // A subscriber keeps his card, and its way to stop, even then.
+    if (!paymentsOpen && !access?.subscriptionActive) {
       return { premium: false, free: true, title: t('profile.planFreeForNow'), detail: null, iconClass: 'bg-emerald-50 text-emerald-600' };
     }
     if (access?.subscriptionActive) {
@@ -132,7 +133,7 @@ export default function Profil() {
         gradeBusy={saving}
         gradeSaved={saved}
         plan={plan}
-        planLink={plan.free ? null : { to: '/espace/activation', label: t('home.premiumLockedCta') }}
+        planLink={plan.free ? null : { to: '/espace/abonnement', label: t('home.premiumLockedCta') }}
         onLogout={handleLogout}
       />
     );
@@ -210,7 +211,7 @@ export default function Profil() {
             y empiler une seconde carte ; un élève sans accès y entre la
             sienne. Seul le libellé change. */}
         {!plan.free && <Link
-          to="/espace/activation"
+          to="/espace/abonnement"
           className={plan.premium
             ? 'inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-space font-bold text-xs text-slate-700 border border-slate-300 transition-all hover:bg-slate-50'
             : 'inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-space font-bold text-xs text-white transition-all hover:-translate-y-0.5'}

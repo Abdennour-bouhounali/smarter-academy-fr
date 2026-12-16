@@ -4,6 +4,7 @@ namespace App\Domain\Billing\Stripe;
 
 use App\Domain\Billing\CheckoutFailedException;
 use App\Domain\Billing\CheckoutSession;
+use App\Domain\Billing\OneOffPayments;
 use App\Domain\Billing\PaymentProvider;
 use App\Domain\Billing\PortalSession;
 use App\Domain\Billing\ProviderSubscriptionState;
@@ -36,7 +37,7 @@ use Stripe\Webhook;
  * les accepter. C'est le sens sûr : le défaut d'une vérification manquante
  * doit être le refus, jamais la confiance.
  */
-class StripePaymentProvider implements PaymentProvider
+class StripePaymentProvider implements OneOffPayments, PaymentProvider
 {
     public const NAME = 'stripe';
 
@@ -109,6 +110,9 @@ class StripePaymentProvider implements PaymentProvider
         ?string $customerId = null,
         ?string $customerEmail = null,
         ?string $idempotencyKey = null,
+        ?string $payerReferenceId = null,
+        int $discountCents = 0,
+        array $metadata = [],
     ): CheckoutSession {
         if ($this->apiKey === null || $this->apiKey === '') {
             throw new CheckoutFailedException('Aucune clé d\'API Stripe configurée.');
@@ -124,7 +128,79 @@ class StripePaymentProvider implements PaymentProvider
             // LE PONT vers le compte local. Posé par notre serveur, relu par
             // le webhook (voir ProviderSubscriptionAdapter::resolveUser).
             'client_reference_id' => $clientReferenceId,
+            // La page de paiement en français, quel que soit le navigateur.
+            'locale' => 'fr',
         ];
+
+        if ($payerReferenceId !== null) {
+            $metadata['payer_id'] = $payerReferenceId;
+        }
+
+        return $this->openSession($params, $metadata, $customerId, $customerEmail, $idempotencyKey, $discountCents, 'eur');
+    }
+
+    /**
+     * Voir OneOffPayments. La carte seule (Apple Pay et Google Pay compris) : un moyen dont l'argent arrive des jours
+     * plus tard demanderait un évènement de plus. Le reçu part à l'adresse de celui qui paie.
+     */
+    public function createPaymentSession(
+        string $productName,
+        int $unitCents,
+        string $currency,
+        int $quantity,
+        string $clientReferenceId,
+        string $successUrl,
+        string $cancelUrl,
+        array $metadata,
+        ?string $customerId = null,
+        ?string $customerEmail = null,
+        ?string $idempotencyKey = null,
+        int $discountCents = 0,
+    ): CheckoutSession {
+        $params = [
+            'mode' => 'payment',
+            'payment_method_types' => ['card'],
+            'line_items' => [[
+                'price_data' => ['currency' => strtolower($currency), 'unit_amount' => $unitCents, 'product_data' => ['name' => $productName]],
+                'quantity' => $quantity,
+            ]],
+            'success_url' => $successUrl,
+            'cancel_url' => $cancelUrl,
+            'client_reference_id' => $clientReferenceId,
+            'locale' => 'fr',
+        ];
+        if ($customerEmail !== null) {
+            $params['payment_intent_data'] = ['receipt_email' => $customerEmail];
+        }
+
+        return $this->openSession($params, $metadata, $customerId, $customerEmail, $idempotencyKey, $discountCents, $currency);
+    }
+
+    public function creditCustomer(string $customerId, int $amountCents, string $currency, string $reason, string $idempotencyKey): void
+    {
+        $this->requireKey();
+        try {
+            // Négatif chez Stripe : une somme que nous devons au client, déduite de sa prochaine facture.
+            $this->client()->customers->createBalanceTransaction(
+                $customerId,
+                ['amount' => -$amountCents, 'currency' => strtolower($currency), 'description' => $reason],
+                ['idempotency_key' => $idempotencyKey],
+            );
+        } catch (ApiErrorException $e) {
+            throw new CheckoutFailedException($e->getMessage(), previous: $e);
+        }
+    }
+
+    /**
+     * @param  array<string, mixed>  $params
+     * @param  array<string, string>  $metadata
+     */
+    private function openSession(array $params, array $metadata, ?string $customerId, ?string $customerEmail, ?string $idempotencyKey, int $discountCents, string $currency): CheckoutSession
+    {
+        $this->requireKey();
+        if ($metadata !== []) {
+            $params['metadata'] = $metadata;
+        }
 
         // Réutiliser le client existant, sinon pré-remplir l'adresse. Les
         // deux à la fois est refusé par Stripe.
@@ -135,6 +211,9 @@ class StripePaymentProvider implements PaymentProvider
         }
 
         try {
+            if ($discountCents > 0) {
+                $params['discounts'] = [['coupon' => $this->coupon($discountCents, strtolower($currency))]];
+            }
             $session = $this->client()->checkout->sessions->create(
                 $params,
                 // L'idempotence est celle de Stripe : la même clé rejouée
@@ -161,6 +240,30 @@ class StripePaymentProvider implements PaymentProvider
             url: $session->url,
             customerId: is_string($session->customer) ? $session->customer : null,
         );
+    }
+
+    /** Un bon d'un montant donné, pour UN paiement. Son identifiant dit son montant : il n'en existe qu'un par somme. */
+    private function coupon(int $cents, string $currency): string
+    {
+        $id = "reduction-{$cents}-{$currency}";
+        try {
+            $this->client()->coupons->create([
+                'id' => $id, 'amount_off' => $cents, 'currency' => $currency, 'duration' => 'once', 'name' => 'Parrainage',
+            ]);
+        } catch (ApiErrorException $e) {
+            if ($e->getStripeCode() !== 'resource_already_exists') {
+                throw $e;
+            }
+        }
+
+        return $id;
+    }
+
+    private function requireKey(): void
+    {
+        if ($this->apiKey === null || $this->apiKey === '') {
+            throw new CheckoutFailedException('Aucune clé d\'API Stripe configurée.');
+        }
     }
 
     /**
@@ -219,7 +322,13 @@ class StripePaymentProvider implements PaymentProvider
     /** Annule la résiliation programmée — l'abonnement reprend son cours. */
     public function resumeSubscription(string $providerSubscriptionId): ProviderSubscriptionState
     {
-        return $this->updateSubscription($providerSubscriptionId, ['cancel_at_period_end' => false]);
+        // Le portail client programme une fin de deux façons selon le mode de facturation : `cancel_at_period_end`
+        // (classique) ou une date `cancel_at` (flexible, le défaut des versions récentes de l'API). On efface celle
+        // qui est posée ; Stripe refuse les deux dans un même appel.
+        $current = $this->rawSubscription($providerSubscriptionId);
+        $dated = ($current['cancel_at_period_end'] ?? false) !== true && ($current['cancel_at'] ?? null) !== null;
+
+        return $this->updateSubscription($providerSubscriptionId, $dated ? ['cancel_at' => ''] : ['cancel_at_period_end' => false]);
     }
 
     /**
@@ -248,6 +357,49 @@ class StripePaymentProvider implements PaymentProvider
         }
 
         return $this->translator->fromApiSubscription($subscription->toArray());
+    }
+
+    /** Voir PaymentProvider::ensurePrice. La clé de recherche vit CHEZ Stripe : le mode test et le mode réel ont chacun la leur. */
+    public function ensurePrice(string $lookupKey, int $amountCents, string $currency, string $interval, string $productName): string
+    {
+        if ($this->apiKey === null || $this->apiKey === '') {
+            throw new CheckoutFailedException('Aucune clé d\'API Stripe configurée.');
+        }
+        $currency = strtolower($currency);
+
+        try {
+            $found = $this->client()->prices->all(['lookup_keys' => [$lookupKey], 'active' => true, 'limit' => 1])->data[0] ?? null;
+            // Un tarif retouché à la main dans Stripe ne porte plus ce montant : on ne le vend pas, on en crée un.
+            if ($found !== null && $found->unit_amount === $amountCents && $found->currency === $currency
+                && ($found->recurring->interval ?? null) === $interval && ($found->recurring->interval_count ?? 1) === 1) {
+                return (string) $found->id;
+            }
+
+            return (string) $this->client()->prices->create([
+                'currency' => $currency,
+                'unit_amount' => $amountCents,
+                'recurring' => ['interval' => $interval],
+                'lookup_key' => $lookupKey,
+                'transfer_lookup_key' => true,
+                'product_data' => ['name' => $productName],
+            ])->id;
+        } catch (ApiErrorException $e) {
+            throw new CheckoutFailedException($e->getMessage(), previous: $e);
+        }
+    }
+
+    /** @return array<string, mixed> */
+    private function rawSubscription(string $providerSubscriptionId): array
+    {
+        if ($this->apiKey === null || $this->apiKey === '') {
+            throw new CheckoutFailedException('Aucune clé d\'API Stripe configurée.');
+        }
+
+        try {
+            return $this->client()->subscriptions->retrieve($providerSubscriptionId)->toArray();
+        } catch (ApiErrorException $e) {
+            throw new CheckoutFailedException($e->getMessage(), previous: $e);
+        }
     }
 
     /**

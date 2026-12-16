@@ -116,7 +116,7 @@ describe('la porte de palier côté élève', () => {
     // SAISIE D'UN CODE, jamais une page de tarifs.
     const panel = read('src/lessons/common/components/PremiumLessonLocked.jsx');
     expect(panel).toContain("t('lockedHint')");
-    expect(panel).toContain('/espace/activation');
+    expect(panel).toContain('/espace/abonnement');
     expect(panel).not.toContain('/tarifs');
   });
 

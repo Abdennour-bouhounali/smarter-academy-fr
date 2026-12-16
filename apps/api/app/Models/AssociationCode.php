@@ -28,6 +28,11 @@ class AssociationCode extends Model
         'status',
         'stopped_at',
         'created_by',
+        // Un code né d'un achat de groupe (GroupOfferService) : qui a payé, pour qui, combien, par quel paiement.
+        'buyer_id',
+        'audience',
+        'amount_cents',
+        'payment_reference',
     ];
 
     protected $hidden = ['code_hash', 'code_secret'];

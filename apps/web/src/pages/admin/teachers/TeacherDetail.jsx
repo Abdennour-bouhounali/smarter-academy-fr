@@ -8,7 +8,6 @@ import DataTable from '../../../components/admin/ui/DataTable';
 import { LoadingState, ErrorState, EmptyState } from '../../../components/admin/ui/states';
 import { ConfirmDialog } from '../../../components/admin/ui/Modal';
 import AmbassadorSwitch from '../../../components/admin/ui/AmbassadorSwitch';
-import CommercialPanel from '../../../components/admin/commercial/CommercialPanel';
 import FeatureUsagePanel from '../../../components/admin/commercial/FeatureUsagePanel';
 import DeleteUserSection from '../../../components/admin/DeleteUserSection';
 import { AuthContext } from '../../../context/AuthContext';
@@ -131,7 +130,6 @@ export default function AdminTeacherDetail() {
             </section>
           )}
 
-          <CommercialPanel role="teachers" userId={id} planType="teacher" onChanged={reload} />
           <FeatureUsagePanel userId={id} />
 
           <section className="rounded-xl border border-slate-200 bg-white p-4" data-entitlements-block>

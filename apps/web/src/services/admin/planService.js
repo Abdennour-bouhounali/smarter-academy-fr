@@ -16,10 +16,6 @@ export function fetchPlan(token, id) {
   return call(`/admin/plans/${encodeURIComponent(id)}`, get(token), 'Impossible de charger l’offre.');
 }
 
-export function createPlan(token, payload) {
-  return call('/admin/plans', send('POST', token, payload), 'Impossible de créer l’offre.').then((d) => d.plan);
-}
-
 export function updatePlan(token, id, payload) {
   return call(`/admin/plans/${encodeURIComponent(id)}`, send('PATCH', token, payload), 'Impossible de modifier l’offre.').then((d) => d.plan);
 }

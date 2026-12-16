@@ -24,6 +24,9 @@ use Illuminate\Support\Carbon;
  */
 final class ProviderSubscriptionState
 {
+    /** Le statut d'un accès payé une seule fois : il court jusqu'à sa date, rien ne se renouvelle. */
+    public const PAID_ONCE = 'paid';
+
     public function __construct(
         /** Le nom du fournisseur — 'stripe'. */
         public readonly string $provider,
@@ -77,5 +80,8 @@ final class ProviderSubscriptionState
          * digne de confiance (voir ProviderSubscriptionAdapter::resolveUser).
          */
         public readonly ?string $clientReferenceId = null,
+
+        /** Le compte local qui PAIE, posé par notre serveur à l'ouverture de la session. Null : inconnu ici. */
+        public readonly ?string $payerReferenceId = null,
     ) {}
 }

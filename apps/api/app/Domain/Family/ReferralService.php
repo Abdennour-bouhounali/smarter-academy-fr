@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\Log;
  * fois. Un code inconnu, le sien, ou un compte qui existait déjà : rien n'est noté, et l'inscription n'est jamais
  * bloquée. Le parrain ne voit qu'un nombre — jamais le nom ni l'adresse de la famille venue (vie privée).
  *
- * La récompense n'est PAS décidée : `family.referral.reward_cents` est vide, rien n'est promis, rien n'est payé.
+ * La réduction gagnée quand la famille invitée paie : App\Domain\Billing\ReferralRewardService.
  */
 class ReferralService
 {

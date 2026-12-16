@@ -1,5 +1,8 @@
 # Phase 5 — Audit d'architecture : intégration d'un fournisseur de paiement
 
+> **Since 2026-12-16** web pages sell online again: `docs/architecture/ACCESS_AND_LIMITS.md` « Paying online ». The note below is
+> older.
+>
 > **Status (2026-11-22).** A point-in-time report of the OLD French product (2026-09-11), kept as the history of the
 > Stripe code. That code came back with the Algerian import (DZ `dev` `7f4cef1c`, 2026-11-22) and is in this tree:
 > `apps/api/app/Domain/Billing/*`, `BillingCheckoutController`, `BillingSubscriptionController`, `POST /webhooks/{provider}`

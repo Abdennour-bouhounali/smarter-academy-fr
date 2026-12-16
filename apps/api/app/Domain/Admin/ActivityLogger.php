@@ -229,6 +229,8 @@ class ActivityLogger
     /** Le paiement en ligne ouvert ou fermé par l'administrateur (PaymentGate::update) — ancien → nouveau. */
     public const PAYMENTS_SETTINGS_CHANGED = 'payments.settings_changed';
 
+    public const OFFER_SETTINGS_CHANGED = 'offers.settings_changed';
+
     /** Les comptes élèves créés par un établissement ou un enseignant, ouverts ou fermés (ManagedAccountsGate::update). */
     public const MANAGED_ACCOUNTS_SETTINGS_CHANGED = 'managed_accounts.settings_changed';
 

@@ -14,6 +14,9 @@ export default function RenameDialog({ open, initialTitle = '', onRename, onCanc
   const inputRef = useRef(null);
   const previouslyFocused = useRef(null);
   const [value, setValue] = useState(initialTitle);
+  // Read when a key is pressed; as a dependency, a new `onCancel` at each render would take the focus back.
+  const cancel = useRef(onCancel);
+  cancel.current = onCancel;
 
   useEffect(() => { if (open) setValue(initialTitle); }, [open, initialTitle]);
 
@@ -21,7 +24,7 @@ export default function RenameDialog({ open, initialTitle = '', onRename, onCanc
     if (!open) return undefined;
     previouslyFocused.current = document.activeElement;
     const timer = setTimeout(() => { inputRef.current?.focus(); inputRef.current?.select(); }, 0);
-    const onKey = (e) => { if (e.key === 'Escape') { e.stopPropagation(); onCancel?.(); } };
+    const onKey = (e) => { if (e.key === 'Escape') { e.stopPropagation(); cancel.current?.(); } };
     document.addEventListener('keydown', onKey, true);
 
     return () => {
@@ -29,7 +32,7 @@ export default function RenameDialog({ open, initialTitle = '', onRename, onCanc
       document.removeEventListener('keydown', onKey, true);
       previouslyFocused.current?.focus?.();
     };
-  }, [open, onCancel]);
+  }, [open]);
 
   if (!open) return null;
 

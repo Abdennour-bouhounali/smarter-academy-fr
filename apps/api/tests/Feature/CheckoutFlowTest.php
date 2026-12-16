@@ -604,10 +604,13 @@ class FakeCheckoutProvider implements PaymentProvider
         ?string $customerId = null,
         ?string $customerEmail = null,
         ?string $idempotencyKey = null,
+        ?string $payerReferenceId = null,
+        int $discountCents = 0,
+        array $metadata = [],
     ): CheckoutSession {
         $this->lastCall = compact(
             'priceId', 'clientReferenceId', 'successUrl', 'cancelUrl',
-            'customerId', 'customerEmail', 'idempotencyKey',
+            'customerId', 'customerEmail', 'idempotencyKey', 'payerReferenceId',
         );
 
         if ($this->failure !== null) {
@@ -626,6 +629,11 @@ class FakeCheckoutProvider implements PaymentProvider
     // Enregistrés comme le reste : ce qu'on veut pouvoir affirmer, c'est
     // QUEL identifiant est parti au fournisseur — c'est là que se joue
     // l'appartenance.
+
+    public function ensurePrice(string $lookupKey, int $amountCents, string $currency, string $interval, string $productName): string
+    {
+        return 'price_'.$lookupKey;
+    }
 
     public function createPortalSession(string $customerId, string $returnUrl): PortalSession
     {

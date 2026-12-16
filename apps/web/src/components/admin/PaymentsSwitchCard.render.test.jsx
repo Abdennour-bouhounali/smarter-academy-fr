@@ -112,6 +112,31 @@ describe('« Paiement en ligne » — the administrator’s switch', () => {
     expect(out).toContain('role="alert"');
     expect(out).toContain(t('payments.refusedNotConfigured'));
     expect(out).toContain('STRIPE_PRICE_ANNUAL');
+    expect(out).toContain(t('payments.missingHelp.STRIPE_PRICE_ANNUAL'));
+  });
+
+  it('« Vérifier avec Stripe »: each answer of Stripe in words, and what to enter in Stripe when its webhook is missing', () => {
+    const result = {
+      checks: [
+        { id: 'account', ok: true, reason: null },
+        { id: 'webhook', ok: false, reason: 'not_found' },
+        { id: 'portal', ok: false, reason: 'not_saved' },
+      ],
+      webhookUrl: 'https://example.test/api/v1/webhooks/stripe',
+      events: ['invoice.paid', 'checkout.session.completed'],
+      lastEventAt: null,
+    };
+    const out = html({ onCheck: () => {}, check: { result } });
+    expect(out).toMatch(/data-check="account" data-check-ok="yes"/);
+    expect(out).toContain(t('payments.check.reason.not_found'));
+    expect(out).toContain(t('payments.check.reason.not_saved'));
+    expect(out).toContain(result.webhookUrl);
+    expect(out).toContain('invoice.paid, checkout.session.completed');
+    expect(out).toContain(t('payments.check.noEvent'));
+
+    const ready = { ...result, checks: result.checks.map((c) => ({ ...c, ok: true, reason: null })) };
+    expect(html({ onCheck: () => {}, check: { result: ready } })).not.toContain(result.webhookUrl);
+    expect(html({ onCheck: () => {}, check: { error: true } })).toContain(t('payments.check.error'));
   });
 
   it('shows the loading and error lines', () => {

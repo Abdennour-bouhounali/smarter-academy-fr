@@ -99,20 +99,9 @@ export default function TeacherHome() {
               role="status"
               data-seats-full
             >
-              {t('home.seatsFull', { count: ent.students.maximum })}{' '}
-              <Link to="/enseignant/offre" className="font-bold underline">
-                {t('home.plan')}
-              </Link>
+              {t('home.seatsFull', { count: ent.students.maximum })}
             </p>
           ) : null}
-          {paymentsOpen && ent.request && (
-            <p
-              className="rounded-2xl border border-nav-line bg-white p-3 font-inter text-sm text-nav-ink"
-              role="status"
-            >
-              {t('home.pendingRequest', { plan: ent.request.planName })}
-            </p>
-          )}
           {classes.length === 0 ? (
             <div className={`${CARD} p-10 text-center`}>
               <Users size={28} className="mx-auto mb-3 text-nav-muted" aria-hidden="true" />

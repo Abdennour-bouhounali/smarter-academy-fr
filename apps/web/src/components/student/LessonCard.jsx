@@ -109,7 +109,7 @@ const LessonCard = forwardRef(function LessonCard({ lesson, onClick, eyebrow = n
     return (
       <motion.div ref={ref} {...MOTION} className="h-full">
         <Link
-          to="/espace/activation"
+          to="/espace/abonnement"
           className={`${SHELL} border-nav-line bg-white transition-shadow hover:shadow-md`}
           title={lesson.description}
         >

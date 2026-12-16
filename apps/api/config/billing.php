@@ -60,12 +60,19 @@ return [
      * n'ouvre aucun accès — seul le webhook fait foi. Voir CheckoutService.
      */
     'return_urls' => [
-        'success' => env('BILLING_SUCCESS_URL', env('FRONTEND_URL', 'http://localhost:5173').'/abonnement/retour?statut=succes'),
-        'cancel' => env('BILLING_CANCEL_URL', env('FRONTEND_URL', 'http://localhost:5173').'/abonnement/retour?statut=annule'),
+        'success' => env('BILLING_SUCCESS_URL', env('FRONTEND_URL', 'http://localhost:5173').'/espace/abonnement?statut=succes'),
+        'cancel' => env('BILLING_CANCEL_URL', env('FRONTEND_URL', 'http://localhost:5173').'/espace/abonnement?statut=annule'),
         // Où le portail client ramène l'élève. Même règle : imposée par le
         // serveur, et ce retour ne prouve rien non plus — ce que l'élève a
         // fait dans le portail revient par webhook signé.
-        'portal' => env('BILLING_PORTAL_RETURN_URL', env('FRONTEND_URL', 'http://localhost:5173').'/abonnement'),
+        'portal' => env('BILLING_PORTAL_RETURN_URL', env('FRONTEND_URL', 'http://localhost:5173').'/espace/abonnement'),
+        // Les mêmes retours quand c'est un PARENT qui paie ou gère : il revient dans son espace.
+        'parent_success' => env('FRONTEND_URL', 'http://localhost:5173').'/parent/abonnement?statut=succes',
+        'parent_cancel' => env('FRONTEND_URL', 'http://localhost:5173').'/parent/abonnement?statut=annule',
+        // Le groupe payé en une fois : l'acheteur revient là où son code l'attend (`?statut=` est ajouté).
+        'parents_group' => env('FRONTEND_URL', 'http://localhost:5173').'/parent/groupe',
+        'school_group' => env('FRONTEND_URL', 'http://localhost:5173').'/etablissement/places',
+        'parent_portal' => env('FRONTEND_URL', 'http://localhost:5173').'/parent/abonnement',
     ],
 
     /*

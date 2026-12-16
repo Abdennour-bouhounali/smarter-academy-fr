@@ -52,7 +52,7 @@ describe('the four doors', () => {
     expect(door('/enseignant/atelier')).toBe('tools');
     expect(door('/enseignant/seance/qasim-adad-tabii')).toBe('lessons');
     expect(door('/enseignant/dossier/qasim-adad-tabii')).toBe('lessons');
-    expect(door('/enseignant/offre')).toBeNull();
+    expect(door('/enseignant/etablissement')).toBeNull();
   });
 
   it('shows the line of pages only on a door’s own pages', () => {

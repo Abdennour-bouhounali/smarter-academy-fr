@@ -2,7 +2,6 @@
 
 namespace App\Domain\Access;
 
-use App\Domain\Plans\TeacherCoverage;
 use App\Domain\School\SchoolCoverage;
 use App\Models\Entitlement;
 use App\Models\User;
@@ -132,19 +131,14 @@ class EntitlementService
             }
         }
 
-        // Le modèle C (licence d'établissement), APRÈS les droits propres et
-        // AVANT l'enseignant : c'est l'établissement qui paie ses élèves.
+        // Le modèle C (licence d'établissement), APRÈS les droits propres :
+        // c'est l'établissement qui paie ses élèves.
         if ($this->schoolCoverageFor($user)['covered']) {
             return AccessDecision::allow(AccessDecision::VIA_SCHOOL_LICENCE);
         }
 
-        // Le modèle B, APRÈS les droits propres : quand un élève a payé sa
-        // carte ET est couvert par son enseignant, c'est sa carte qui
-        // explique son accès. La couverture ne produit aucune ligne ; elle
-        // se recalcule à chaque requête (mémorisée le temps de celle-ci).
-        if ($this->coverageFor($user)['covered']) {
-            return AccessDecision::allow(AccessDecision::VIA_TEACHER_SUBSCRIPTION);
-        }
+        // Être dans la CLASSE d'un professeur n'ouvre rien de payant (propriétaire, 2026-12-16) : la classe est gratuite,
+        // l'élève la rejoint gratuitement, et il paie lui-même (ou son parent) pour les leçons payantes.
 
         // Le paiement en ligne est FERMÉ : personne n'est enfermé par un palier qu'il ne peut pas payer. Évalué en
         // DERNIER, pour qu'un vrai droit garde son vrai motif ; aucune ligne n'est écrite.
@@ -162,27 +156,8 @@ class EntitlementService
     }
 
     /**
-     * La couverture par l'offre de l'enseignant (modèle B), mémorisée par
-     * requête comme les droits. Résolue paresseusement : un élève
-     * indépendant ne coûte que la requête d'adhésion.
-     *
-     * @return array{covered: bool, teacherId: ?int, endsAt: ?Carbon}
-     */
-    private function coverageFor(User $user): array
-    {
-        if (! isset($this->coverage[$user->id])) {
-            $this->coverage[$user->id] = app(TeacherCoverage::class)->coverageFor($user);
-        }
-
-        return $this->coverage[$user->id];
-    }
-
-    /** @var array<int, array{covered: bool, teacherId: ?int, endsAt: ?Carbon}> */
-    private array $coverage = [];
-
-    /**
      * La couverture par la licence de l'établissement (modèle C), mémorisée
-     * par requête comme la couverture de l'enseignant.
+     * par requête comme les droits.
      *
      * @return array{covered: bool, schoolId: ?int, endsAt: ?Carbon}
      */
@@ -241,13 +216,12 @@ class EntitlementService
     {
         if ($user === null) {
             $this->cache = [];
-            $this->coverage = [];
             $this->schoolCoverage = [];
 
             return;
         }
 
-        unset($this->cache[$user->id], $this->coverage[$user->id], $this->schoolCoverage[$user->id]);
+        unset($this->cache[$user->id], $this->schoolCoverage[$user->id]);
     }
 
     /**
@@ -258,7 +232,7 @@ class EntitlementService
      * connaître la référence externe d'un abonnement pour savoir qu'il est
      * actif (spec §25).
      *
-     * @return array{freeAccess: bool, subscriptionActive: bool, activationCodeActive: bool, adminOverrideActive: bool, teacherCoverageActive: bool, premiumAccess: bool, reason: string, paymentsOpen: bool, expiresAt: ?string}
+     * @return array{freeAccess: bool, subscriptionActive: bool, activationCodeActive: bool, adminOverrideActive: bool, premiumAccess: bool, reason: string, paymentsOpen: bool, expiresAt: ?string}
      */
     public function summarize(?User $user): array
     {
@@ -266,9 +240,6 @@ class EntitlementService
         $valid = $user !== null && $user->hasActiveAccount()
             ? $this->validEntitlements($user, Carbon::now())
             : collect();
-        $coverage = $user !== null && $user->hasActiveAccount()
-            ? $this->coverageFor($user)
-            : ['covered' => false, 'teacherId' => null, 'endsAt' => null];
         $schoolCoverage = $user !== null && $user->hasActiveAccount()
             ? $this->schoolCoverageFor($user)
             : ['covered' => false, 'schoolId' => null, 'endsAt' => null];
@@ -278,15 +249,13 @@ class EntitlementService
             'subscriptionActive' => $valid->contains('type', Entitlement::TYPE_SUBSCRIPTION),
             'activationCodeActive' => $valid->contains('type', Entitlement::TYPE_ACTIVATION_CODE),
             'adminOverrideActive' => $valid->contains('type', Entitlement::TYPE_ADMIN_OVERRIDE),
-            // Le modèle B : couvert par l'offre de son enseignant.
-            'teacherCoverageActive' => $coverage['covered'],
             // Le modèle C : couvert par la licence de son établissement.
             'schoolCoverageActive' => $schoolCoverage['covered'],
             'premiumAccess' => $decision->allowed,
             // POURQUOI (ou pourquoi pas) : `payments_closed` quand c'est l'interrupteur qui ouvre, pas un droit.
             'reason' => $decision->reason,
             'paymentsOpen' => $this->paymentsOpen(),
-            'expiresAt' => optional($this->accessEndsAt($valid, $coverage, $schoolCoverage))->toIso8601String(),
+            'expiresAt' => optional($this->accessEndsAt($valid, $schoolCoverage))->toIso8601String(),
         ];
     }
 
@@ -304,20 +273,16 @@ class EntitlementService
      * renvoie null plutôt qu'une date qui serait fausse. C'est aussi ce qui
      * était rendu avant l'introduction des codes, pour un abonnement sans fin.
      *
-     * La couverture par l'enseignant entre dans le même calcul : sa fin est
-     * celle de l'abonnement de l'enseignant (null = sans terme).
+     * La licence de l'établissement entre dans le même calcul (null = sans terme).
      *
      * @param  Collection<int, Entitlement>  $valid
-     * @param  array{covered: bool, teacherId: ?int, endsAt: ?Carbon}  $coverage
+     * @param  array{covered: bool, schoolId: ?int, endsAt: ?Carbon}  $schoolCoverage
      */
-    private function accessEndsAt($valid, array $coverage = ['covered' => false, 'teacherId' => null, 'endsAt' => null], array $schoolCoverage = ['covered' => false, 'schoolId' => null, 'endsAt' => null]): ?Carbon
+    private function accessEndsAt($valid, array $schoolCoverage = ['covered' => false, 'schoolId' => null, 'endsAt' => null]): ?Carbon
     {
         // `toBase()` : une collection Eloquent VIDE reste Eloquent après map(),
         // et son contains() prend alors un Carbon pour une clé de modèle.
         $ends = $valid->toBase()->map(fn (Entitlement $e) => $e->expires_at);
-        if ($coverage['covered']) {
-            $ends->push($coverage['endsAt']);
-        }
         if ($schoolCoverage['covered']) {
             $ends->push($schoolCoverage['endsAt']);
         }

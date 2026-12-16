@@ -12,8 +12,10 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
 /**
- * LE PRIX de l'accès complet de l'élève — un montant, une périodicité, réglés par l'administration et lus par les pages
- * des visiteurs (GET /billing/status).
+ * LE PRIX de l'accès complet de l'élève, réglé par l'administration et lu par les pages des visiteurs
+ * (GET /billing/status) : par mois, par an, ou en une fois jusqu'à une date. Avant le prix normal, des ÉTAPES facultatives
+ * (19 € jusqu'au 23, puis 29 €…) : le jour choisit le prix, aucune tâche ne passe. Qui s'est abonné à une étape garde
+ * son prix à chaque renouvellement.
  *
  * Changer le prix PUBLIE une nouvelle version de l'offre : un abonnement garde la version sous laquelle il a été pris et
  * sa date de fin. Qui a déjà payé n'est donc jamais touché par un changement de prix.
@@ -29,12 +31,16 @@ class AccessPriceService
     /**
      * Le prix public en cours, ou null tant qu'aucun n'est fixé (une offre à 0 attend son prix : PlanSeeder).
      *
-     * @return array{amountCents: int, currency: string, interval: string, intervalCount: int}|null
+     * `accessUntil` : l'accès s'achète en une fois, jusqu'à ce jour. `until` et `next` : le dernier jour de ce prix et
+     * celui qui suit.
+     *
+     * @return array{amountCents: int, currency: string, interval: string, intervalCount: int, accessUntil?: string, until?: string, next?: array{amountCents: int}}|null
      */
     public function current(): ?array
     {
-        $price = $this->plan()?->currentVersion?->activePrice;
-        if ($price === null || $price->amount_cents <= 0) {
+        $line = $this->line();
+        $price = $line[0] ?? null;
+        if ($price === null || $price->amount_cents <= 0 || ! $price->isOnSale()) {
             return null;
         }
 
@@ -43,7 +49,62 @@ class AccessPriceService
             'currency' => $price->currency,
             'interval' => $price->billing_interval,
             'intervalCount' => $price->interval_count,
+        ] + ($price->accessEnd() === null ? [] : ['accessUntil' => $price->access_until->toDateString()])
+          + (isset($line[1]) ? ['until' => $price->sold_until->toDateString(), 'next' => ['amountCents' => $line[1]->amount_cents]] : []);
+    }
+
+    /**
+     * Ce que l'administrateur a réglé : le prix normal et les étapes encore à venir. Null tant qu'aucun prix n'est fixé.
+     *
+     * @return array{planId: int, name: string, amountCents: int, interval: string, accessUntil: ?string, ended: bool, steps: list<array{amountCents: int, until: string}>}|null
+     */
+    public function schedule(): ?array
+    {
+        $line = $this->line();
+        $normal = end($line);
+        if ($normal === false || $normal->amount_cents <= 0) {
+            return null;
+        }
+        $plan = $this->plan();
+
+        return [
+            'planId' => $plan->id,
+            'name' => $plan->name,
+            'amountCents' => $normal->amount_cents,
+            'interval' => $normal->billing_interval,
+            'accessUntil' => $normal->access_until?->toDateString(),
+            'ended' => ! $normal->isOnSale(),
+            'steps' => array_map(fn (PlanPrice $s) => ['amountCents' => $s->amount_cents, 'until' => $s->sold_until->toDateString()], array_slice($line, 0, -1)),
         ];
+    }
+
+    /** @return list<PlanPrice> les étapes qui se vendent encore, dans l'ordre, puis le prix normal */
+    private function line(): array
+    {
+        $version = $this->plan()?->currentVersion;
+        if ($version?->activePrice === null) {
+            return [];
+        }
+        $steps = $version->prices->where('status', PlanPrice::STATUS_STEP)->filter->isOnSale()->sortBy('sold_until')->values()->all();
+
+        return [...$steps, $version->activePrice];
+    }
+
+    /**
+     * L'offre vendue en ligne : l'offre publique de l'élève et SON prix. Null tant qu'aucun prix n'est fixé.
+     *
+     * @return array{key: string, name: string, description: ?string, price: PlanPrice}|null
+     */
+    public function offer(): ?array
+    {
+        $plan = $this->plan();
+        $price = $this->line()[0] ?? null;
+        $sold = $price !== null && (isset(self::INTERVALS[$price->billing_interval]) ? $price->interval_count === 1 : $price->accessEnd() !== null);
+        if (! $sold || $price->amount_cents <= 0 || ! $price->isOnSale()) {
+            return null;
+        }
+
+        return ['key' => $plan->slug, 'name' => $plan->name, 'description' => $plan->description, 'price' => $price];
     }
 
     /** Les élèves dont l'abonnement court encore : ils gardent leur offre jusqu'à son terme. */
@@ -59,14 +120,17 @@ class AccessPriceService
     }
 
     /**
-     * Le tarif du fournisseur encaisse-t-il le montant affiché ? Le montant débité vient du tarif du FOURNISSEUR
-     * (config/billing.php), pas d'ici : tant que les deux diffèrent, CheckoutService refuse de vendre.
+     * Une offre de config/billing.php (tarif fixé à la main chez le fournisseur) encaisse-t-elle le montant affiché ?
+     * Sinon CheckoutService refuse de la vendre. L'offre de l'administration, elle, crée son tarif : voir offer().
      *
      * @param  array<string, mixed>|null  $offer  l'offre de config/billing.php
      */
     public function matches(?array $offer): bool
     {
         $price = $this->current();
+        if ($price === null && $this->schedule() !== null) {
+            return false; // l'accès vendu jusqu'à une date est terminé : rien d'autre ne se vend à sa place
+        }
 
         return $price === null || $offer === null || (
             (int) ($offer['amount_cents'] ?? 0) === $price['amountCents']
@@ -76,49 +140,98 @@ class AccessPriceService
     }
 
     /**
-     * @throws DomainException montant ou périodicité refusés, offre retirée, version en préparation
+     * @param  string  $interval  `month`, `year`, ou `one_time` : un paiement, l'accès jusqu'au `$accessUntil` (inclus)
+     * @param  list<array{amountCents: int, until: string}>  $steps  les prix d'avant, du premier au dernier, chacun jusqu'à son dernier jour (inclus)
+     * @param  string|null  $name  le nom que lit l'acheteur sur la page de paiement ; null le laisse
+     *
+     * @throws DomainException montant, périodicité ou dates refusés, offre retirée, version en préparation
      */
-    public function set(User $admin, int $amountCents, string $interval): void
+    public function set(User $admin, int $amountCents, string $interval, ?string $accessUntil = null, array $steps = [], ?string $name = null): void
     {
-        if (! isset(self::INTERVALS[$interval])) {
+        $once = $interval === PlanPrice::INTERVAL_ONE_TIME;
+        if (! $once && ! isset(self::INTERVALS[$interval])) {
             throw new DomainException('Périodicité inconnue.');
         }
-        if ($amountCents < 100 || $amountCents > 100_000) {
-            throw new DomainException('Le prix est compris entre 1 € et 1 000 €.');
-        }
+        $accessUntil = $once ? $accessUntil : null;
+        $steps = array_map(fn (array $s) => ['amountCents' => (int) $s['amountCents'], 'until' => $s['until']], array_values($steps));
+        $this->check($amountCents, $once, $accessUntil, $steps);
 
-        $now = $this->current();
-        if ($now !== null && $now['amountCents'] === $amountCents && $now['interval'] === $interval && $now['intervalCount'] === 1) {
-            return;
-        }
+        DB::transaction(function () use ($admin, $amountCents, $interval, $accessUntil, $steps, $name) {
+            $now = $this->schedule();
+            $same = $now !== null && [$now['amountCents'], $now['interval'], $now['accessUntil'], $now['steps']] === [$amountCents, $interval, $accessUntil, $steps]
+                && $this->plan()->currentVersion->activePrice->interval_count === 1;
+            if (! $same) {
+                $this->publish($admin, $amountCents, $interval, $accessUntil, $steps);
+            }
+            $plan = $this->plan();
+            if (filled($name) && $plan->name !== trim($name)) {
+                $this->plans->update($admin, $plan, ['name' => trim($name)]);
+            }
+        });
+    }
 
+    /** @param  list<array{amountCents: int, until: string}>  $steps */
+    private function check(int $amountCents, bool $once, ?string $accessUntil, array $steps): void
+    {
+        foreach ([$amountCents, ...array_column($steps, 'amountCents')] as $cents) {
+            if ($cents < 100 || $cents > 100_000) {
+                throw new DomainException('Le prix est compris entre 1 € et 1 000 €.');
+            }
+        }
+        $today = Carbon::now((string) config('app.school_timezone', 'Europe/Paris'))->toDateString();
+        if ($once && ($accessUntil === null || $accessUntil <= $today)) {
+            throw new DomainException('Choisissez une date de fin d’accès à venir.');
+        }
+        foreach ($steps as $i => $step) {
+            if ($step['until'] < $today || ($i > 0 && $step['until'] <= $steps[$i - 1]['until'])) {
+                throw new DomainException('Chaque prix de départ se termine après le précédent, et pas avant aujourd’hui.');
+            }
+            if ($accessUntil !== null && $step['until'] >= $accessUntil) {
+                throw new DomainException('Un prix de départ se termine avant la fin de l’accès.');
+            }
+            if ($step['amountCents'] >= ($steps[$i + 1]['amountCents'] ?? $amountCents)) {
+                throw new DomainException('Chaque prix est plus élevé que celui d’avant.');
+            }
+        }
+    }
+
+    /** @param  list<array{amountCents: int, until: string}>  $steps */
+    private function publish(User $admin, int $amountCents, string $interval, ?string $accessUntil, array $steps): void
+    {
         $price = [
             'amountCents' => $amountCents, 'currency' => 'EUR', 'billingInterval' => $interval,
-            'intervalCount' => 1, 'durationDays' => self::INTERVALS[$interval],
+            'intervalCount' => 1, 'durationDays' => self::INTERVALS[$interval] ?? null,
         ];
+        $plan = $this->plan();
+        $version = $plan === null
+            ? $this->create($admin, $price)
+            : $this->plans->updateVersion($admin, $this->plans->createVersion($admin, $plan, 'Nouveau prix de l’accès complet.'), null, $price);
 
-        DB::transaction(function () use ($admin, $price) {
-            $plan = $this->plan();
-            if ($plan === null) {
-                $this->create($admin, $price);
-
-                return;
-            }
-            $version = $this->plans->createVersion($admin, $plan, 'Nouveau prix de l’accès complet.');
-            $this->plans->publishVersion($admin, $this->plans->updateVersion($admin, $version, null, $price));
-        });
+        $version->prices()->where('status', PlanPrice::STATUS_STEP)->delete();
+        $version->prices()->where('status', PlanPrice::STATUS_ACTIVE)->first()->update(['access_until' => $accessUntil]);
+        foreach ($steps as $step) {
+            $version->prices()->create([
+                'currency' => 'EUR', 'amount_cents' => $step['amountCents'], 'billing_interval' => $interval, 'interval_count' => 1,
+                'duration_days' => self::INTERVALS[$interval] ?? null, 'status' => PlanPrice::STATUS_STEP,
+                'access_until' => $accessUntil, 'sold_until' => $step['until'],
+            ]);
+        }
+        $this->plans->publishVersion($admin, $version);
+        if ($plan === null) {
+            $this->plans->changeStatus($admin, $version->plan->fresh(), Plan::STATUS_ACTIVE);
+        }
     }
 
     /** L'offre élève que le public voit : la première, active et publique. */
     private function plan(): ?Plan
     {
         return Plan::query()->ofType(Plan::TYPE_STUDENT)->public()->where('is_default', false)
-            ->with('currentVersion.activePrice')
+            ->with(['currentVersion.activePrice', 'currentVersion.prices'])
             ->orderBy('display_order')->orderBy('id')->first();
     }
 
     /** @param  array<string, mixed>  $price */
-    private function create(User $admin, array $price): void
+    private function create(User $admin, array $price): PlanVersion
     {
         if (Plan::where('slug', self::SLUG)->exists()) {
             throw new DomainException('L’offre « Élève — accès complet » existe mais n’est pas publique : réactivez-la dans « Offres ».');
@@ -132,7 +245,7 @@ class AccessPriceService
             'allowsRequests' => true,
             'price' => $price,
         ]);
-        $this->plans->publishVersion($admin, $plan->versions()->where('status', PlanVersion::STATUS_DRAFT)->firstOrFail());
-        $this->plans->changeStatus($admin, $plan->fresh(), Plan::STATUS_ACTIVE);
+
+        return $plan->versions()->where('status', PlanVersion::STATUS_DRAFT)->firstOrFail();
     }
 }

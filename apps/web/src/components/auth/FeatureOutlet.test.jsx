@@ -91,7 +91,6 @@ describe('App.jsx — every hidden address has its gate', () => {
     ['classes/:id/defi/affichage', 'FeatureOutlet', 'dailyChallenge', ['/enseignant']],
     ['offres/defi-quotidien', 'FeatureOutlet', 'dailyChallenge', ['/admin']],
     ['activation', 'PaidOutlet', null, ['/espace']],
-    ['offre', 'PaidOutlet', null, ['/enseignant']],
   ])('%s → %s %s', (path, gate, feature, homes) => {
     const places = placesOf(path);
     expect(places, path).toHaveLength(homes.length);

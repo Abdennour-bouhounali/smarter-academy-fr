@@ -4,6 +4,7 @@ namespace App\Domain\Billing;
 
 use App\Domain\Access\PaidAccessSwitch;
 use App\Domain\Admin\ActivityLogger;
+use App\Domain\Plans\AccessPriceService;
 use App\Domain\Plans\PlanEntitlementResolver;
 use App\Models\PlatformSetting;
 use App\Models\User;
@@ -98,10 +99,18 @@ class PaymentGate implements PaidAccessSwitch
             if ($active->isEmpty()) {
                 $missing[] = 'billing.plans';
             }
-            foreach ($active as $key => $plan) {
+            // Un prix fixé dans l'administration suffit : son tarif Stripe se crée tout seul (CheckoutService).
+            $priced = app(AccessPriceService::class)->offer() !== null;
+            foreach ($priced ? [] : $active as $key => $plan) {
                 if (blank($plan['price_id'] ?? null)) {
                     $missing[] = 'STRIPE_PRICE_'.strtoupper((string) $key);
                 }
+            }
+            // Une clé d'un mode et l'étiquette de l'autre : on croirait encaisser pour de vrai, ou l'inverse.
+            $live = (bool) preg_match('/^[sr]k_live_/', (string) config('services.stripe.secret'));
+            $test = (bool) preg_match('/^[sr]k_test_/', (string) config('services.stripe.secret'));
+            if (($live && config('billing.mode') !== 'live') || ($test && config('billing.mode') === 'live')) {
+                $missing[] = 'BILLING_MODE';
             }
         }
 

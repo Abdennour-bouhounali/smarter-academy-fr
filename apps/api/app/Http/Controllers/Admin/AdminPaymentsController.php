@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Domain\Billing\PaymentGate;
 use App\Domain\Billing\PlanCatalog;
+use App\Domain\Billing\Stripe\StripeConnectionCheck;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -31,6 +32,12 @@ class AdminPaymentsController extends Controller
         $this->gate->update($request->user(), ['open' => (bool) $validated['open']]);
 
         return response()->json(['success' => true, 'payments' => $this->state()]);
+    }
+
+    /** Demande à Stripe s'il est prêt (StripeConnectionCheck) : lecture seule, sur un clic de l'administrateur. */
+    public function check(StripeConnectionCheck $check): JsonResponse
+    {
+        return response()->json(['success' => true, 'check' => $check->run(url('/api/v1/webhooks/stripe'))]);
     }
 
     /** @return array<string, mixed> */

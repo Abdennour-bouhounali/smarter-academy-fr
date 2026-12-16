@@ -24,29 +24,3 @@ export function quoteSeats(tiers = [], seats) {
   const unit = Number(tier.pricePerStudentCents ?? 0);
   return { seats: n, tier, unitPriceCents: unit, totalCents: unit * n, currency: tier.currency || 'EUR', free: unit === 0 };
 }
-
-/** Le plus grand nombre que la grille couvre (null = sans borne). */
-export function maxCoveredSeats(tiers = []) {
-  const active = tiers.filter((t) => t.isActive !== false);
-  if (active.length === 0) return 0;
-  if (active.some((t) => t.maxStudents === null || t.maxStudents === undefined)) return null;
-  return Math.max(...active.map((t) => t.maxStudents));
-}
-
-/**
- * Le premier nombre qui vaut la peine d'être demandé : au-delà de ce que le
- * gratuit accorde déjà (freeSeats), et couvert par la grille.
- */
-export function firstRequestableSeats(tiers = [], freeSeats) {
-  const floor = Number.isInteger(freeSeats) ? freeSeats + 1 : 1;
-  const active = tiers.filter((t) => t.isActive !== false);
-  const min = active.length ? Math.min(...active.map((t) => t.minStudents)) : 1;
-  return Math.max(floor, min);
-}
-
-/** « 6–20 » ou « 101+ » pour un palier. */
-export function tierLabel(tier) {
-  if (!tier) return '';
-  if (tier.label) return tier.label;
-  return tier.maxStudents === null || tier.maxStudents === undefined ? `${tier.minStudents}+` : `${tier.minStudents}–${tier.maxStudents}`;
-}

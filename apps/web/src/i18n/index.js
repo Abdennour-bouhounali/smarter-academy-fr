@@ -80,9 +80,11 @@ const ON_DEMAND_NAMESPACES = {
   compass: () => import('./locales/fr/compass.json'),
   // « Brevet blanc » : la copie d'entraînement sur plusieurs chapitres (/espace/brevet-blanc, features/brevet/).
   brevet: () => import('./locales/fr/brevet.json'),
-  // « Codes associations » : l'écran de l'administrateur, la fiche imprimable et « J'ai un code » du parent
+  // « Codes de groupe » : l'écran de l'administrateur, la fiche imprimable et « J'ai un code » du parent
   // (features/access/association/, chacun lot paresseux sous <Suspense>).
   association: () => import('./locales/fr/association.json'),
+  // « Abonnement » : le paiement en ligne, pour l'élève et pour le parent (features/billing/).
+  billing: () => import('./locales/fr/billing.json'),
   // « Pour les parents » : la première page publique écrite pour le parent (/parents). Lu seulement par
   // pages/ParentsLanding.jsx, lot paresseux demandé avec son texte (App.jsx).
   parents: () => import('./locales/fr/parents.json'),

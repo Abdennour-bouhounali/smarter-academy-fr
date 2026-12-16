@@ -21,6 +21,9 @@ use Illuminate\Support\Carbon;
  *        OUI → sa version d'offre (immuable), et sa CAPACITÉ ACHETÉE
  *              (student_seat_limit) qui l'emporte sur students_total.max
  *        NON → la version courante de l'offre PAR DÉFAUT du type
+ *              (un professeur sans aucune offre : la classe est GRATUITE et
+ *              complète — propriétaire, 2026-12-16 ; seule une offre créée par
+ *              l'administration peut poser une limite)
  *     puis  → les dérogations actives de ce compte, clé par clé
  *     =     → les valeurs effectives
  *
@@ -58,13 +61,10 @@ class PlanEntitlementResolver
      * Le paiement en ligne FERMÉ (PaymentGate) : aucune offre n'enferme un compte — chaque limite levée, chaque
      * fonctionnalité ouverte, aucune classe scolaire exclue. Appliqué à la LECTURE, jamais écrit : rouvrir rend les
      * valeurs de l'offre telles quelles. L'interrupteur n'est consulté que si la valeur restreint quelque chose.
-     *
-     * `students.covered` garde sa vraie valeur : l'accès des élèves est déjà ouvert par EntitlementService, et la
-     * forcer ferait passer l'interrupteur pour une vraie couverture par l'enseignant.
      */
     private function liftsWhenClosed(string $key, mixed $value): bool
     {
-        if ($key === EntitlementKeys::STUDENTS_COVERED || ! EntitlementKeys::exists($key) || $value === self::fullValue($key)) {
+        if (! EntitlementKeys::exists($key) || $value === self::fullValue($key)) {
             return false;
         }
 
@@ -245,6 +245,9 @@ class PlanEntitlementResolver
     public function defaultValue(string $type, string $key): mixed
     {
         $default = Plan::ofType($type)->where('is_default', true)->orderBy('id')->first();
+        if ($default === null && $type === Plan::TYPE_TEACHER) {
+            return self::fullValue($key);
+        }
         $map = $default?->currentVersion?->entitlementMap() ?? [];
 
         return array_key_exists($key, $map) ? $map[$key] : EntitlementKeys::defaultOf($key);
@@ -273,7 +276,7 @@ class PlanEntitlementResolver
         $values = [];
         $sources = [];
         foreach (EntitlementKeys::all() as $key => $meta) {
-            $values[$key] = $meta['default'];
+            $values[$key] = $version === null && $user->isTeacher() ? self::fullValue($key) : $meta['default'];
             $sources[$key] = ['source' => 'default', 'overrideId' => null];
         }
 

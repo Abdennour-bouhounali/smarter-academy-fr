@@ -112,7 +112,7 @@
   },
   "freePremium": {
     "title": "Une leçon complète, gratuite.",
-    "body": "Le reste du programme s’ouvre avec un code d’activation.",
+    "body": "Le reste du programme s’ouvre avec l’abonnement.",
     "cta": "Je m’inscris"
   },
   "shots": {
@@ -267,7 +267,7 @@
       },
       "activation": {
         "q": "Comment ouvrir le reste des leçons ?",
-        "a": "Avec un code d’activation : il se saisit dans l’espace de l’élève, et toutes les leçons s’ouvrent aussitôt."
+        "a": "Avec l’abonnement, payé en ligne par carte depuis l’espace de l’élève ou celui du parent. L’accès s’ouvre dès que le paiement est confirmé. Le renouvellement s’arrête en ligne à tout moment : l’accès reste ouvert jusqu’au bout de la période payée."
       },
       "noCard": {
         "q": "Faut-il une carte bancaire pour créer un compte ?",
@@ -275,7 +275,7 @@
       },
       "premiumVisible": {
         "q": "Pourquoi certaines leçons sont-elles fermées ?",
-        "a": "Elles restent visibles dans le sommaire pour que l’élève sache ce qui l’attend. Elles s’ouvrent toutes avec un code d’activation."
+        "a": "Elles restent visibles dans le sommaire pour que l’élève sache ce qui l’attend. Elles s’ouvrent toutes avec l’abonnement."
       },
       "levels": {
         "q": "Quels niveaux sont couverts ?",
@@ -434,7 +434,7 @@
     "subjectLabel": "C’est à propos de",
     "subjects": {
       "general": "Une question",
-      "pricing": "Tarifs et code d’activation",
+      "pricing": "Tarifs et abonnement",
       "technical": "Un problème",
       "other": "Autre chose"
     },
@@ -453,9 +453,11 @@
   "price": {
     "per": {
       "month": "par mois",
-      "year": "par an"
+      "year": "par an",
+      "one_time": "en une fois, jusqu’au {{date}}"
     },
-    "title": "L’accès complet, à un seul prix.",
-    "body": "Créer un compte est gratuit et ne demande aucune carte bancaire. L’accès complet ouvre tout ce qui est payant, jusqu’à la fin de votre abonnement."
+    "next": "Jusqu’au {{date}} inclus, puis {{price}}",
+    "title": "L’accès complet.",
+    "body": "Créer un compte est gratuit et ne demande aucune carte bancaire. L’accès complet ouvre tout ce qui est payant, jusqu’à la fin de la période payée."
   }
 }

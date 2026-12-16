@@ -1,12 +1,12 @@
 {
   "line": {
     "title": "J’ai un code",
-    "hint": "Le code d’une association"
+    "hint": "Donné par une association, une école ou un autre parent"
   },
   "redeem": {
     "meta": "J’ai un code",
-    "title": "Le code de l’association",
-    "subtitle": "Tapez le code que l’association vous a donné.",
+    "title": "Votre code",
+    "subtitle": "Tapez le code qu’une association, une école ou un autre parent vous a donné.",
     "codeLabel": "Le code",
     "codeHint": "Majuscules, minuscules ou espaces : peu importe.",
     "continue": "Continuer",
@@ -20,25 +20,25 @@
     "noChildButton": "Ajouter mon enfant",
     "back": "Retour",
     "doneTitle": "C’est fait",
-    "doneText": "Offert par {{association}} jusqu’au {{date}}.",
+    "doneText": "{{association}} : accès ouvert jusqu’au {{date}}.",
     "doneChild": "{{name}} a maintenant accès à tout Smarter Academy.",
-    "coveredTitle": "Déjà offert",
-    "coveredText": "{{name}} a déjà un accès offert par {{association}} jusqu’au {{date}}. Aucune place n’a été prise.",
+    "coveredTitle": "Déjà ouvert",
+    "coveredText": "{{name}} a déjà un accès jusqu’au {{date}} ({{association}}). Aucune place n’a été prise.",
     "doneButton": "Retour au compte",
     "errors": {
-      "invalid": "Ce code ne fonctionne pas. Vérifiez chaque caractère, ou redemandez-le à l’association.",
-      "full": "Il n’y a plus de place sur ce code. Dites-le à l’association.",
-      "expired": "Ce code a expiré. Dites-le à l’association.",
+      "invalid": "Ce code ne fonctionne pas. Vérifiez chaque caractère, ou redemandez-le à la personne qui vous l’a donné.",
+      "full": "Il n’y a plus de place sur ce code. Dites-le à la personne qui vous l’a donné.",
+      "expired": "Ce code a expiré. Dites-le à la personne qui vous l’a donné.",
       "guardian_pending": "Le compte de votre enfant attend encore votre accord.",
       "rate": "Trop d’essais d’un coup. Réessayez dans une minute.",
       "generic": "Le code n’a pas pu être vérifié. Réessayez dans un instant."
     }
   },
   "admin": {
-    "meta": "Codes associations",
+    "meta": "Codes de groupe",
     "eyebrow": "Accès",
-    "title": "Codes associations",
-    "subtitle": "Un code par association d’aide aux devoirs : chaque enfant inscrit par sa famille prend une place et reçoit l’accès complet jusqu’à la date choisie.",
+    "title": "Codes de groupe",
+    "subtitle": "Un code, plusieurs places : chaque élève qui le saisit prend une place et reçoit l’accès complet jusqu’à la date choisie. Créez ici celui d’une association ; ceux qu’une école ou un parent achète s’ajoutent tout seuls.",
     "newTitle": "Nouveau code",
     "name": "Nom de l’association",
     "seats": "Places",
@@ -48,9 +48,9 @@
     "create": "Créer le code",
     "creating": "Création…",
     "listTitle": "Les codes",
-    "empty": "Aucun code d’association pour l’instant.",
+    "empty": "Aucun code de groupe pour l’instant.",
     "col": {
-      "association": "Association",
+      "association": "Groupe",
       "seats": "Places",
       "redeemUntil": "Saisie jusqu’au",
       "accessUntil": "Accès jusqu’au",

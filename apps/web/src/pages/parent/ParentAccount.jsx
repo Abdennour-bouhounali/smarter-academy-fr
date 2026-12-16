@@ -1,7 +1,8 @@
-import { useContext, useState } from 'react';
+import { Suspense, useContext, useState } from 'react';
 import { Link, useNavigate, useOutletContext } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AuthContext } from '../../context/AuthContext';
+import { usePayments } from '../../context/PaymentsContext';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta';
 import { updateChild } from '../../services/familyService';
 import { gradeName } from '../../features/family/gradeName';
@@ -19,6 +20,17 @@ function Line({ to, title, hint }) {
       </span>
       <span aria-hidden="true" className="text-slate-400">›</span>
     </Link>
+  );
+}
+
+function SubscriptionLine() {
+  const { t } = useTranslation('billing');
+  const { paymentsOpen } = usePayments();
+  return (
+    <>
+      <Line to="/parent/abonnement" title={t('line')} hint={t(paymentsOpen ? 'lineHint' : 'lineHintFree')} />
+      {paymentsOpen && <Line to="/parent/groupe" title={t('group.parent.page')} hint={t('group.parent.line')} />}
+    </>
   );
 }
 
@@ -92,6 +104,7 @@ export default function ParentAccount() {
       <section className="rounded-2xl border border-[#E1E4F2] bg-white px-3">
         <Line to="/parent/enfant" title={t('space.account.addChild')} />
         <Line to="/parent/lier" title={t('space.account.linkChild')} hint={t('space.account.linkChildHint')} />
+        <Suspense fallback={null}><SubscriptionLine /></Suspense>
         <AssociationCodeLine />
         <Line to="/parent/protection" title={t('space.account.guide')} />
       </section>

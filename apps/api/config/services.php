@@ -46,7 +46,7 @@ return [
          * c'est celui qu'un environnement déjà déployé peut porter. Aucun nom
          * n'est renommé : les deux sont lus, un seul suffit.
          */
-        'secret' => env('STRIPE_SECRET', env('STRIPE_SECRET_KEY')),
+        'secret' => env('STRIPE_SECRET') ?: env('STRIPE_SECRET_KEY'),
         'webhook_secret' => env('STRIPE_WEBHOOK_SECRET'),
         // Tolérance d'horodatage d'une signature, en secondes. Borne le rejeu
         // d'un corps signé intercepté.
@@ -59,7 +59,6 @@ return [
             'channel' => env('SLACK_BOT_USER_DEFAULT_CHANNEL'),
         ],
     ],
-
 
     /*
     |--------------------------------------------------------------------------

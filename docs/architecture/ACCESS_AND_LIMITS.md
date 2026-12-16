@@ -48,7 +48,6 @@ tier is **not** stored: it is `EntitlementService::decide($user, 'premium')`:
 | premium | student with a running subscription entitlement | `subscription_entitlement` |
 | premium | student with an activation code | `activation_code` |
 | premium | student with an admin override | `admin_override` |
-| premium | student covered by their teacher's plan (Model B) | `teacher_subscription` |
 | premium | **every teacher account** | `teacher_role` |
 | premium | **every admin account** (since 2026-10-05: the admin is a content reviewer) | `admin_role` |
 | free | everyone else | `premium_required` |
@@ -98,18 +97,83 @@ and teachers included), `paid` = premium only, `free` = both tiers. Changing the
 modes, `lessons.tier`; its exercises follow it unless `practice_exercises.tier` says otherwise. While payments are closed
 (`PaymentGate`), `paid` locks nobody: the choices are kept and take effect when payments open. `closed` applies at once.
 
+### The four offers (2026-12-16)
+
+Owner: « the teacher always has free account, redesign the offre pages so it will be only for student, groupe of students
+(like school), parrinage, groupe of parrent ». One admin page, « Offres » (`/admin/offres?offre=`, `pages/admin/offers/`),
+with the payment switch at its top. A teacher has no offer: his page « Ma formule » is gone (the API's teacher plans are
+still there, used by no page).
+
+| Offer | What the admin sets | Who buys, where | What it gives |
+|---|---|---|---|
+| Élève | a period and its prices (below) | the student `/espace/abonnement`, a parent `/parent/abonnement` | the full access of one student |
+| Groupe d'élèves | open or closed; « from N students, P % off » | a school director, `/etablissement/places` | ONE code for N students |
+| Groupe de parents | the same, its own lines | a parent, `/parent/groupe` | ONE code for N children |
+| Parrainage | open or closed; a reduction for each family | nobody: the parent's link (`PARENT_SPACE.md`) | a reduction on the invited family's first payment, then one for the family that invited |
+
+- The last three are closed until the admin opens them, and are not sold while payments are closed.
+- **A group is paid once** and follows the student's price of the moment (its starting price included). The access ends on
+  the offer's own date, or one period after the purchase. Its code is an association code (« Codes d'association » below)
+  born from the payment, once (`GroupOfferService::fulfil`, `association_codes.payment_reference`).
+- **A referral reward is never cash.** The referrer's is taken off his running subscription's next invoice (Stripe's
+  customer balance), else kept for his next purchase (`ReferralRewardService`, `family_referrals`).
+- The manual school licence (`SCHOOL_ADMIN_SPACE.md` §5bis) still exists beside the school's offer.
+- Settings: `Domain/Plans/OfferSettings` (`platform_settings`, key `offers`). Tests: `OffersTest`, `offerDraft.test.js`,
+  `groupQuote.test.js`.
+
 ### The price of the full access (2026-12-16)
 
-`Domain/Plans/AccessPriceService` — one amount and one period (month or year), the first active public pupil plan
-(`student-premium`, created with the first price). `GET /billing/status` carries it as `price` **while payments are
+`Domain/Plans/AccessPriceService` — the first active public pupil plan (`student-premium`, created with the first price), its period and its prices.
+The period is a month, a year (both renewed by Stripe), or ONE payment until a date (`one_time` + `access_until`: « until
+June 2027 », open to the end of that day in Paris, never renewed; after it nothing is sold). `GET /billing/status` carries it as `price` **while payments are
 open**; the visitors' home page and `/parents` write it, and « 0 € » while payments are closed.
+
+**Starting prices** (owner: « a price for a period like a week then the price rise to another price »): up to five, each
+until its last day included, then the normal price (`plan_prices`, status `step`, `sold_until`). The change happens by
+itself at midnight in Paris; the pages announce it (`until`, `next`). Whoever subscribed at a starting price keeps it at
+each renewal.
+
 
 - **Who has paid keeps what he bought until his end date.** A new price publishes a new plan VERSION; a subscription
   keeps its version and its `ends_at`, and the access is read from its entitlement, never from a price. A lesson or a
   game that becomes paid, a price that changes, a plan archived, payments closed and opened again: none touches him
   (`AccessPriceTest`). Only `closed` does, and its confirmation says so.
-- **Nobody pays another price than the one he read.** The amount debited is the PROVIDER's (`config/billing.php`, the
-  Stripe price). While it is not the displayed price, `CheckoutService` refuses to sell and the screen says it.
+- **Nobody pays another price than the one he read.** The amount debited is the PROVIDER's. The admin's price makes its
+  own Stripe price at the first sale (`StripePaymentProvider`, found again by its lookup key, e.g.
+  `student-premium-year-3500-eur`); nothing is copied by hand, and `STRIPE_PRICE_ANNUAL` only serves while no price is
+  set. If Stripe's amount is not the displayed one, `CheckoutService` refuses to sell.
+
+### A class is free; its students pay (2026-12-16)
+
+Owner: « the teacher open a class for free , send link to join for free , the student join th class for fre , but to see
+the paid lessons no he must pay ». A teacher opens classes and welcomes students without limit and without paying
+(`PlanEntitlementResolver`: a teacher with no plan is limited by nothing; only a plan the administrator creates can set a
+limit). Being in a class opens NO paid lesson: the student, or a parent, has their own subscription. The one exception is
+a SCHOOL that bought a licence (`school_licence`): it paid for its students. Test: `ClassroomAccessIsPersonalTest`.
+
+### Paying online (2026-12-16)
+
+France sells **online only, by Stripe** (owner). An activation code stays a gift or an arrangement, behind « J'ai un
+code ». Every locked panel leads to `/espace/abonnement`.
+
+| Who | Page | API |
+|---|---|---|
+| the student | `/espace/abonnement` | `POST /billing/checkout`, `GET` and changes on `/billing/subscription`, `POST /billing/portal` |
+| a parent or a director, for a group | `/parent/groupe`, `/etablissement/places` | `group-offer` (§8) |
+| a linked parent, for one child | `/parent/abonnement` | `/parent/children/{id}/billing` (`checkout`, `portal`, `cancel`, `resume`) |
+
+- **Only Stripe's signed webhook opens an access.** The return address (`?statut=succes`) only makes the page wait.
+- **The subscription belongs to the student; the card belongs to the payer** (`subscriptions.payer_id`). What a parent
+  pays, neither the student nor another parent can stop. What a student pays, a linked parent may manage.
+- Stopping the renewal keeps the access until the paid end date; it can be resumed until then.
+- A webhook that failed is processed again when Stripe resends it; a processed one never counts twice.
+- Deleting an account, or withdrawing a parent's consent, stops the renewal at Stripe first. If Stripe does not answer,
+  nothing is deleted.
+- The admin's « Vérifier avec Stripe » (`GET /admin/payments/check`) asks Stripe whether the account can charge, the
+  webhook is right and the customer portal is saved. It reads only.
+
+Code: `Domain/Billing`, `features/billing/`. Tests: `StripeOnlinePaymentTest`, `OffersTest` (the real adapter on a fake network).
+NOT run against the real Stripe yet.
 
 ## 4. What counts as one unit
 
@@ -192,7 +256,11 @@ into 404/422.
 | POST | `/admin/access-policies/mode` | `can:admin` | `{keys[], mode: free\|paid\|closed}` — all or nothing, at most 100 keys; logs only the rows that change; `{features}` |
 | GET | `/admin/access-lessons?grade=` | `can:admin` | the published lessons of a grade by chapter, with their tier and the count of their exercises per tier |
 | PATCH | `/admin/content/lesson/{id}/exercises-tier` | `can:admin` | `{tier: free\|premium\|null}` for the whole bank; `null` = like the lesson |
-| GET / PATCH | `/admin/access-price` | `can:admin` | `{price, paymentsOpen, subscribers, matchesProvider}`; `PATCH {amountCents, interval: month\|year}`, 1 to 1 000 euros |
+| GET | `/admin/offers` | `can:admin` | the four offers, their figures, `paymentsOpen` |
+| PUT | `/admin/offers/student` | `can:admin` | `{name?, amountCents, interval: month\|year\|one_time, accessUntil?, steps: [{amountCents, until}]}`, 1 to 1 000 euros |
+| PUT | `/admin/offers/school`, `/admin/offers/parents` | `can:admin` | `{open, tiers: [{min, percent}]}` |
+| PUT | `/admin/offers/referral` | `can:admin` | `{open, friendCents, referrerCents}` |
+| GET / POST | `/parent/group-offer`, `/school/group-offer` (`/checkout`) | a parent / a director | the offer and the codes already bought / `{seats}` → Stripe's address |
 | GET | `/admin/access-usage` | `can:admin` | this month, per tier: `document_generation` / `notebook_copy` totals and distinct users; works created per tool per tier |
 | GET | `/admin/users/{id}/feature-usage` | `can:admin` | one student/teacher: tier + reason, used / limit / remaining per quota, locked tools, works per tool (all time); 404 for an admin account |
 
@@ -244,7 +312,7 @@ follows the « beyond the programme stays one click away » split of
 | Notebook window | new-note counter while the limit is finite; a refused save shows the panel; the text stays in the window and in the local draft |
 | « Mon cahier » | counter of new notes in the header |
 | A page closed to him (`components/access/FeatureGate.jsx`, a parent route of `App.jsx`) | games, puzzles, « Ma boussole », « Contrôle demain », « Brevet blanc »: `FeatureLockedPanel … page` says why, with a way back; the page is not mounted |
-| Admin `/admin/offres/acces` (« Accès et prix », under Offres; `?onglet=`) | Leçons (by chapter; the lesson, its exercises), Jeux, Atelier (the collège's tools only), Énigmes, Autres espaces: Gratuit / Payant / Fermé per line, per list; Limites (the notebook and works editors, this month's usage); Prix. **Confirmation** before « Fermé », always, and before « Payant » when it takes something away now (`confirmFor`); for a limit, `isRestrictive`. A banner says when payments are closed |
+| Admin `/admin/offres/acces` (« Gratuit ou payant », under Offres; `?onglet=`) | Leçons (by chapter; the lesson, its exercises), Jeux, Atelier (the collège's tools only), Énigmes, Autres espaces: Gratuit / Payant / Fermé per line, per list; Limites (the notebook and works editors, this month's usage). **Confirmation** before « Fermé », always, and before « Payant » when it takes something away now (`confirmFor`); for a limit, `isRestrictive`. A banner says when payments are closed |
 | Student / teacher detail pages | `FeatureUsagePanel`: tier + reason, used / limit / remaining, locked tools, works per tool |
 
 Strings: student-facing in `access.json` (`feature.*`, eager — the panel is
@@ -312,7 +380,7 @@ open those tools in the admin screen before running them.
 ## Codes d'association (2026-12-13, not validated by the owner)
 
 An association code (`association_codes`, `App\Domain\Access\Association`) is ONE code shared by a homework-help
-association: a name, N seats, a deadline to enter it, an access offered until a date (default 2027-06-29). The admin
+association, or bought by a school or a parent for a group (« The four offers » above; `buyer_id`, `audience`): a name, N seats, a deadline to enter it, an access offered until a date (default 2027-06-29). The admin
 creates it, follows it, stops it and prints its A5 slip (`/admin/codes-association`). The parent enters it in « Compte ›
 J'ai un code » (`/parent/code-association`, `POST /parent/association-codes/redeem`) for ONE linked child; a student may
 enter it on his card page (`/activation-codes/redeem` tries an association code when the card is unknown). Each entry

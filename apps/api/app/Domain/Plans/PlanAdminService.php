@@ -557,7 +557,7 @@ class PlanAdminService
         }
         foreach ($from->prices as $price) {
             PlanPrice::create(['plan_version_id' => $to->id] + $price->only([
-                'currency', 'amount_cents', 'billing_interval', 'interval_count', 'duration_days', 'trial_days', 'status',
+                'currency', 'amount_cents', 'billing_interval', 'interval_count', 'duration_days', 'trial_days', 'status', 'access_until', 'sold_until',
             ]));
         }
         foreach ($from->pricingTiers()->get() as $tier) {

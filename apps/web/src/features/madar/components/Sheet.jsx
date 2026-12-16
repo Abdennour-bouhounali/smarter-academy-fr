@@ -11,14 +11,16 @@ import FullKey from './FullKey';
 export default function Sheet({ labelledBy, onEscape, children, tone = 'default', wide = false, side = false, ...rest }) {
   const reduce = useReducedMotion();
   const ref = useRef(null);
+  // Read when a key is pressed; as a dependency, a new `onEscape` at each render would move the focus again.
+  const escape = useRef(onEscape);
+  escape.current = onEscape;
   useEffect(() => {
     const first = ref.current?.querySelector('[data-autofocus]') ?? ref.current?.querySelector('button');
     first?.focus();
-    if (!onEscape) return undefined;
-    const onKey = (e) => { if (e.key === 'Escape') onEscape(); };
+    const onKey = (e) => { if (e.key === 'Escape') escape.current?.(); };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [onEscape]);
+  }, []);
 
   return (
     <div className="mg mg-veil" style={side ? { justifyContent: 'flex-end', paddingRight: 64 } : undefined}>

@@ -47,7 +47,7 @@ class BillingCheckoutController extends Controller
         return response()->json([
             'success' => true,
             // Paiement fermé : rien n'est proposé, donc rien n'est chiffré (PaymentGate). Même forme de réponse.
-            'plans' => $this->gate->isOpen() ? $this->plans->publicList() : [],
+            'plans' => $this->checkout->offers(),
             // « Cet élève peut-il souscrire ? » — de quoi afficher un bouton
             // ou un état, sans que le client ait à le déduire lui-même.
             'status' => $this->checkout->statusFor($request->user()),

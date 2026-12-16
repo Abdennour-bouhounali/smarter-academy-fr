@@ -251,18 +251,6 @@ export const PAGE_TOURS = [
     ],
   },
   {
-    key: 'teacher.plan',
-    role: 'teacher',
-    path: '/enseignant/offre',
-    commercial: true,
-    steps: [
-      { id: 'current', target: '[data-current-plan]' },
-      { id: 'howto', target: '[data-tour="plan.howto"]' },
-      { id: 'seats', target: '[data-seat-plan]' },
-      { id: 'code', target: '[data-activation-code]' },
-    ],
-  },
-  {
     key: 'teacher.profile',
     role: 'teacher',
     path: '/enseignant/profil',

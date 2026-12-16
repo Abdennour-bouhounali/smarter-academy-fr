@@ -14,19 +14,13 @@ use Illuminate\Database\Seeder;
  * Les OFFRES INITIALES — des valeurs de départ configurables, jamais des
  * règles.
  *
- * L'offre enseignant se vend PAR SIÈGES ÉLÈVES, pas par classes :
+ * La CLASSE est gratuite (propriétaire, 2026-12-16) : le professeur l'ouvre,
+ * envoie son lien, les élèves la rejoignent, sans limite et sans payer. Pour
+ * les leçons payantes, chaque élève a son propre abonnement ; le professeur
+ * ne paie rien et ne couvre personne. Aucune offre professeur ne se vend.
  *
- *   teacher-free    l'offre par défaut, effective sans ligne — N sièges
- *                   (students_total.max, ici 5), classes ILLIMITÉES ;
- *   teacher-seats   l'offre payante : l'enseignant choisit combien d'élèves
- *                   il veut encadrer, la GRILLE (plan_pricing_tiers) donne
- *                   le prix par élève du palier, le total en découle. Les
- *                   classes restent illimitées ; les élèves de ses classes
- *                   sont couverts par son offre (students.covered).
- *
- * La grille ci-dessous n'est qu'un point de départ : l'administration la
- * modifie depuis le panneau, en publiant une nouvelle version ; les
- * abonnements existants gardent la leur et leur capacité achetée.
+ *   teacher-free      l'offre par défaut du professeur, effective sans ligne ;
+ *   student-premium   l'accès complet de l'élève.
  *
  * IDEMPOTENT et NON DESTRUCTIF : une offre dont le slug existe déjà n'est
  * pas touchée. Aucun abonnement n'est créé ici. Les montants sont en
@@ -36,9 +30,8 @@ use Illuminate\Database\Seeder;
  * fermé par défaut — PaymentGate). Seul le prix de l'élève est connu : celui
  * de config/billing.php (35 € par an). Tout autre montant payant vaut
  * PRICE_TO_BE_DECIDED_BY_OWNER (0) ; une formule à 0 ne se demande pas et ne
- * s'achète pas (SubscriptionRequestService, PlanCatalog::purchasable). Les
- * gratuités de structure (la formule gratuite du professeur, ses 5 premiers
- * élèves) valent FREE.
+ * s'achète pas (SubscriptionRequestService, PlanCatalog::purchasable). La
+ * formule gratuite du professeur vaut FREE.
  */
 class PlanSeeder extends Seeder
 {
@@ -48,41 +41,13 @@ class PlanSeeder extends Seeder
     /** Une gratuité voulue par la structure de l'offre, pas un prix en attente. */
     public const FREE = 0;
 
-    /** Les fonctionnalités de l'offre enseignant payante. */
-    private const PAID_TEACHER_FEATURES = [
-        K::CLASSROOMS_MAX => null,
-        K::STUDENTS_PER_CLASSROOM_MAX => null,
-        K::LESSONS_VISIBILITY => true,
-        K::LESSONS_BULK_ACTIONS => true,
-        K::PROGRESS_CLASS => true,
-        K::PROGRESS_STUDENT => true,
-        K::ANALYTICS_ADVANCED => true,
-        K::REPORTS_EXPORT => true,
-        K::STUDENTS_COVERED => true,
-        K::CONTENT_ALLOWED_GRADES => ['3e'],
-    ];
-
-    /**
-     * La grille de départ : [min, max (null = sans borne), prix par élève en
-     * centimes d'euro]. Les paliers sont gardés ; leurs prix attendent le
-     * propriétaire.
-     */
-    private const INITIAL_TIERS = [
-        [1, 5, self::FREE],
-        [6, 20, self::PRICE_TO_BE_DECIDED_BY_OWNER],
-        [21, 30, self::PRICE_TO_BE_DECIDED_BY_OWNER],
-        [31, 50, self::PRICE_TO_BE_DECIDED_BY_OWNER],
-        [51, 100, self::PRICE_TO_BE_DECIDED_BY_OWNER],
-        [101, null, self::PRICE_TO_BE_DECIDED_BY_OWNER],
-    ];
-
     public function run(): void
     {
         $this->seed('teacher-free', [
             // Les NOMS et descriptions sont ce que le professeur et l'élève lisent
             // dans leur espace ; l'administration les modifie depuis le panneau.
             'name' => 'Professeur — gratuit',
-            'description' => 'Jusqu’à 5 élèves et autant de classes que vous voulez. La formule de départ de tout compte professeur.',
+            'description' => 'Autant de classes et d’élèves que vous voulez. Chaque élève a son propre abonnement pour les leçons payantes.',
             'type' => Plan::TYPE_TEACHER,
             'status' => Plan::STATUS_ACTIVE,
             'display_order' => 0,
@@ -90,32 +55,17 @@ class PlanSeeder extends Seeder
             'is_default' => true,
             'allows_requests' => false,
         ], [
-            K::STUDENTS_TOTAL_MAX => 5,
+            K::STUDENTS_TOTAL_MAX => null,
             K::CLASSROOMS_MAX => null,
             K::STUDENTS_PER_CLASSROOM_MAX => null,
             K::LESSONS_VISIBILITY => true,
-            K::LESSONS_BULK_ACTIONS => false,
+            K::LESSONS_BULK_ACTIONS => true,
             K::PROGRESS_CLASS => true,
             K::PROGRESS_STUDENT => true,
-            K::ANALYTICS_ADVANCED => false,
-            K::REPORTS_EXPORT => false,
-            K::STUDENTS_COVERED => false,
+            K::ANALYTICS_ADVANCED => true,
+            K::REPORTS_EXPORT => true,
             K::CONTENT_ALLOWED_GRADES => ['3e'],
         ], ['amount_cents' => self::FREE, 'billing_interval' => PlanPrice::INTERVAL_ONE_TIME, 'duration_days' => null]);
-
-        $this->seed('teacher-seats', [
-            'name' => 'Professeur — selon le nombre d’élèves',
-            'description' => 'Choisissez le nombre d’élèves que vous suivez ; plus il est grand, plus le prix par élève baisse. Les classes sont illimitées, et vos élèves ont accès à tout le contenu grâce à votre formule.',
-            'type' => Plan::TYPE_TEACHER,
-            'status' => Plan::STATUS_ACTIVE,
-            'display_order' => 1,
-            'is_public' => true,
-            'is_default' => false,
-            'allows_requests' => true,
-        ], self::PAID_TEACHER_FEATURES,
-            // Le prix se lit dans la grille (par élève) ; la ligne de prix n'est que le support de l'intervalle.
-            ['amount_cents' => self::FREE, 'billing_interval' => PlanPrice::INTERVAL_YEAR, 'duration_days' => 365],
-            self::INITIAL_TIERS);
 
         // L'offre ÉLÈVE payante : ce à quoi l'administration lie un lot de
         // codes ou une activation directe. Le gratuit élève reste une règle

@@ -33,6 +33,8 @@ class WebhookProcessor
     public function __construct(
         private WebhookEventRecorder $recorder,
         private ProviderSubscriptionAdapter $adapter,
+        private GroupOfferService $groups,
+        private ReferralRewardService $referrals,
     ) {}
 
     /** Le résultat, pour que le contrôleur choisisse son code HTTP. */
@@ -66,7 +68,13 @@ class WebhookProcessor
         // ── 3. L'enregistrement EST le verrou ────────────────────────────
         ['event' => $event, 'isNew' => $isNew] = $this->recorder->record($translated, $rawPayload);
 
-        if (! $isNew) {
+        // Une re-livraison d'un évènement dont le traitement a ÉCHOUÉ est la seconde chance que notre 500 a demandée :
+        // la traiter comme un doublon perdrait un paiement pour toujours. Un évènement resté « reçu » plus d'une
+        // minute est celui d'un processus mort en route : même chose. Toutes les écritures sont rejouables sans effet double.
+        $unfinished = $event->status === ProviderEvent::STATUS_FAILED
+            || ($event->status === ProviderEvent::STATUS_PENDING && $event->received_at?->lt(now()->subMinute()));
+
+        if (! $isNew && ! $unfinished) {
             // Déjà vu. On répond succès : le fournisseur a fait son travail,
             // et lui renvoyer une erreur le ferait réessayer indéfiniment.
             return ['outcome' => self::OUTCOME_DUPLICATE, 'event' => $event, 'reason' => 'already_processed'];
@@ -110,6 +118,12 @@ class WebhookProcessor
                 if ($translated->payment !== null) {
                     $payment = $this->adapter->recordPayment($translated->payment);
                     $outcome['subscriptionId'] ??= $payment?->subscription_id;
+                }
+
+                // Les places d'un groupe, puis la réduction du parrain : chacun ne fait son travail qu'une fois.
+                if ($translated->checkout !== null) {
+                    $this->groups->fulfil($translated->checkout);
+                    $this->referrals->settle($translated->checkout);
                 }
 
                 return $outcome;

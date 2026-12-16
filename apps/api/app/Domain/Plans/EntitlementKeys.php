@@ -60,9 +60,6 @@ final class EntitlementKeys
 
     public const REPORTS_EXPORT = 'reports.export';
 
-    /** Modèle B : les élèves des classes de ce professeur ont l'accès payant par lui. */
-    public const STUDENTS_COVERED = 'students.covered';
-
     public const CONTENT_ALLOWED_GRADES = 'content.allowed_grades';
 
     /**
@@ -80,7 +77,6 @@ final class EntitlementKeys
             self::PROGRESS_STUDENT => ['type' => self::TYPE_FEATURE, 'category' => 'features', 'default' => false, 'label' => 'Progression individuelle'],
             self::ANALYTICS_ADVANCED => ['type' => self::TYPE_FEATURE, 'category' => 'features', 'default' => false, 'label' => 'Analyses avancées'],
             self::REPORTS_EXPORT => ['type' => self::TYPE_FEATURE, 'category' => 'features', 'default' => false, 'label' => 'Export des rapports'],
-            self::STUDENTS_COVERED => ['type' => self::TYPE_FEATURE, 'category' => 'features', 'default' => false, 'label' => 'Accès payant des élèves couvert par l\'enseignant'],
             self::CONTENT_ALLOWED_GRADES => ['type' => self::TYPE_LIST, 'category' => 'content', 'default' => [], 'label' => 'Classes scolaires autorisées'],
         ];
     }

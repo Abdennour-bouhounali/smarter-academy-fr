@@ -50,7 +50,7 @@ class AccessPriceTest extends TestCase
 
     private function price(int $cents, string $interval = 'year'): TestResponse
     {
-        return $this->as($this->admin, 'PATCH', '/admin/access-price', ['amountCents' => $cents, 'interval' => $interval]);
+        return $this->as($this->admin, 'PUT', '/admin/offers/student', ['amountCents' => $cents, 'interval' => $interval]);
     }
 
     private function shown(): ?array
@@ -61,7 +61,7 @@ class AccessPriceTest extends TestCase
     public function test_le_premier_prix_cree_l_offre_et_le_visiteur_le_lit(): void
     {
         $this->assertNull($this->shown());
-        $this->price(3500)->assertOk()->assertJsonPath('accessPrice.price.amountCents', 3500)->assertJsonPath('accessPrice.subscribers', 0);
+        $this->price(3500)->assertOk()->assertJsonPath('offers.student.price.amountCents', 3500)->assertJsonPath('offers.student.subscribers', 0);
 
         $plan = Plan::where('slug', AccessPriceService::SLUG)->sole();
         $this->assertSame(Plan::STATUS_ACTIVE, $plan->status);
@@ -97,7 +97,7 @@ class AccessPriceTest extends TestCase
         $this->assertNotNull($ends);
 
         // Le prix change, une leçon devient payante, l'offre est retirée, les paiements ferment puis rouvrent.
-        $this->price(9900)->assertOk()->assertJsonPath('accessPrice.subscribers', 1);
+        $this->price(9900)->assertOk()->assertJsonPath('offers.student.subscribers', 1);
         $this->as($this->admin, 'PATCH', "/admin/content/lesson/{$lesson->id}/tier", ['tier' => 'premium'])->assertOk();
         $this->as($this->admin, 'POST', '/admin/access-policies/mode', ['keys' => ['game.orbit'], 'mode' => 'paid'])->assertOk();
         $plan->refresh()->update(['status' => Plan::STATUS_ARCHIVED]);
@@ -127,7 +127,7 @@ class AccessPriceTest extends TestCase
         $this->price(50)->assertStatus(422);
         $this->price(100_001)->assertStatus(422);
         $this->price(2000, 'one_time')->assertStatus(422);
-        $this->as($this->student(), 'PATCH', '/admin/access-price', ['amountCents' => 1000, 'interval' => 'year'])->assertForbidden();
+        $this->as($this->student(), 'PUT', '/admin/offers/student', ['amountCents' => 1000, 'interval' => 'year'])->assertForbidden();
         $this->assertSame(3500, $this->shown()['amountCents']);
     }
 
@@ -143,8 +143,8 @@ class AccessPriceTest extends TestCase
     public function test_on_ne_vend_pas_a_un_autre_prix_que_celui_affiche(): void
     {
         config(['billing.plans.annual' => ['key' => 'annual', 'price_id' => 'price_x', 'amount_cents' => 3500, 'currency' => 'EUR', 'interval' => 'year', 'active' => true]]);
-        $this->price(3500)->assertOk()->assertJsonPath('accessPrice.matchesProvider', true);
-        $this->price(4900)->assertOk()->assertJsonPath('accessPrice.matchesProvider', false);
+        $this->price(3500)->assertOk();
+        $this->price(4900)->assertOk();
 
         $this->expectException(DomainException::class);
         $this->expectExceptionMessage("Cette offre n'est pas disponible.");

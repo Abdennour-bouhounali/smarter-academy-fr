@@ -4,11 +4,12 @@ import { AuthContext } from '../../../context/AuthContext';
 import { fetchReferral } from './referralService';
 import { shareText } from './shareActions';
 import { displayUrl } from './cardModel';
+import { formatEur } from '../../../utils/money';
 
 /**
  * « Inviter une famille » (dans « Compte ») : son lien personnel, UN bouton « Partager », le message tout prêt, et
- * « n famille(s) vous ont rejoint » seulement quand il y en a. Rien sur les familles venues (vie privée), aucun montant
- * ni aucune promesse : la récompense n'est pas décidée.
+ * « n famille(s) vous ont rejoint » seulement quand il y en a. Rien sur les familles venues (vie privée). Les montants sont
+ * ceux que l'administrateur a réglés (« Offres » › « Parrainage ») ; parrainage fermé, aucun n'est promis.
  */
 export default function InviteFamily() {
   const { t } = useTranslation('family');
@@ -29,6 +30,8 @@ export default function InviteFamily() {
   // Sans lien (serveur injoignable), le bloc se tait : il n'a rien à offrir.
   if (!referral?.url) return null;
   const message = t('share.invite.message', { url: referral.url });
+  const { reward } = referral;
+  const gifts = reward?.open ? ['friend', 'referrer'].filter((who) => reward[`${who}Cents`] > 0) : [];
 
   const share = async () => {
     setStatus(await shareText(message));
@@ -38,6 +41,11 @@ export default function InviteFamily() {
     <section className="rounded-2xl border border-[#E1E4F2] bg-white p-4" data-invite-family>
       <h2 className="text-[10.5px] font-extrabold uppercase tracking-[0.09em] text-slate-500">{t('share.invite.title')}</h2>
       <p className="mt-1.5 text-[14.5px]">{t('share.invite.lead')}</p>
+      {gifts.length > 0 && (
+        <ul className="mt-2 space-y-1 text-[14px] font-semibold text-emerald-800" data-invite-reward>
+          {gifts.map((who) => <li key={who}>{t(`share.invite.reward.${who}`, { amount: formatEur(reward[`${who}Cents`]) })}</li>)}
+        </ul>
+      )}
       <p className="mt-2.5 select-all rounded-xl bg-[#F1F0FD] px-3 py-2.5 text-[13.5px] font-semibold text-[#0B2A6F]" data-invite-link>
         {/* the line breaks before « ?parrain= », never inside the code */}
         {displayUrl(referral.url).split('?').map((part, i) => (i === 0 ? part : <span key={i}><wbr />?{part}</span>))}
@@ -62,6 +70,11 @@ export default function InviteFamily() {
       {referral.count > 0 && (
         <p className="mt-2.5 text-center text-[13.5px] text-slate-600" data-invite-count={referral.count}>
           {t('share.invite.joined', { count: referral.count })}
+        </p>
+      )}
+      {reward?.waitingCents > 0 && (
+        <p className="mt-1 text-center text-[13.5px] font-semibold text-emerald-800" data-invite-waiting={reward.waitingCents}>
+          {t('share.invite.reward.waiting', { amount: formatEur(reward.waitingCents) })}
         </p>
       )}
     </section>

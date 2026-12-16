@@ -103,7 +103,7 @@ export default function JoinClassLink() {
       //   — le compte : un compte neuf reçoit le niveau de la classe, et la
       //     garde « choisis ton niveau » de l'espace élève l'arrêterait sinon ;
       //   — le contexte d'étude : la classe, son professeur, le bandeau d'accueil ;
-      //   — l'accès : la couverture par la formule du professeur (« Accès complet »).
+      //   — l'accès : la licence de son établissement, s'il en a une.
       // Aussi quand l'élève était « déjà membre » : la vérification d'adresse a
       // pu rejoindre côté serveur après que ces lectures ont été faites.
       await Promise.all([

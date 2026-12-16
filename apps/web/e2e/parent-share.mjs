@@ -104,7 +104,7 @@ async function open(browser, { scenario = 'progress', count = 2, signedIn = true
     }
     if (path === '/auth/sign-in-link') return json(route, { success: true });
     if (path === '/parent/children') return json(route, { success: true, children: [{ id: 5, firstName: 'Lina', grade: '3e', weeklyEmail: true, guardian: true }] });
-    if (path === '/parent/referral') return json(route, { success: true, code: 'Q4WJ8NTR', url: 'https://smarter-academy.fr/parents?parrain=Q4WJ8NTR', count, rewardCents: null });
+    if (path === '/parent/referral') return json(route, { success: true, code: 'Q4WJ8NTR', url: 'https://smarter-academy.fr/parents?parrain=Q4WJ8NTR', count, reward: { open: false, friendCents: 0, referrerCents: 0, paid: 0, waitingCents: 0 } });
     if (path.startsWith('/parent/children/5/report')) return json(route, { success: true, report: { time: { activeDays: 3, studySeconds: 5400 }, mastered: { count: 2 } } });
     if (path === '/parent/children/5/readiness')
       return json(route, {

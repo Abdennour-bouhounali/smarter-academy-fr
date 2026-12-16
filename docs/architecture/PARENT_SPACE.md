@@ -435,7 +435,7 @@ children a select at the top chooses the one followed, kept on the device):
 |---|---|---|---|
 | « Aujourd'hui » | `/parent` | `pages/parent/ParentToday.jsx` | ONE sentence (no work / n days / « avance bien » from 3 days), the week, the road (one stone per chapter), the ONE next point. **No button.** Without a child: one button « Créer l'accès de mon enfant » |
 | « Chapitres » | `/parent/chapitres`, `/parent/chapitres/:unitCode` | `ParentChapters.jsx`, `ParentChapter.jsx` | grouped by what needs attention (à travailler, presque, prêts, pas assez de travail); « pas encore vus en classe » and « bientôt » are folded; a chapter says what the child can do and what is left, three lines each then « et n autres points » |
-| « Compte » | `/parent/compte` | `ParentAccount.jsx` | one line per thing: the child (code, data, withdraw, delete), the weekly email switch, add a child, link by code (`/parent/lier`, `ParentLinkChild.jsx`), the device guide, sign out |
+| « Compte » | `/parent/compte` | `ParentAccount.jsx` | one line per thing: the child (code, data, withdraw, delete), the weekly email switch, add a child, the subscription (`/parent/abonnement`, `features/billing/ParentSubscription.jsx`: pay online for a child, manage the card and the renewal — ACCESS_AND_LIMITS.md « Paying online »), « Payer à plusieurs » while payments are open (`/parent/groupe`, `ParentGroup.jsx`), link by code (`/parent/lier`, `ParentLinkChild.jsx`), the device guide, sign out |
 
 The week tables (`/parent/enfants/:id`) stay behind a quiet link. No red and no « faible » anywhere
 (`features/family/readiness.js`, held by its test). `GET …/readiness/{unitCode}` (parent and child) gives one chapter:
@@ -510,8 +510,8 @@ down is amber, always listed, and says it is part of his plan. No score, no rank
   `/parents?parrain=CODE`. The code travels with her sign-up — the form and Google (`AuthController::register`,
   `GoogleAuthController`, field `parrain`) or the e-mailed link (`sign_in_links.referral_code`) — and the arrival is
   recorded once (`family_referrals`) only when the account is BORN there; never herself, an unknown code is ignored and
-  blocks nothing. `GET /parent/referral` → `{ code, url, count, rewardCents }`: nothing about the families. The reward
-  is NOT decided (`family.referral.reward_cents`, empty): no amount is shown. « Compte › Inviter une famille »: the
+  blocks nothing. `GET /parent/referral` → `{ code, url, count, reward }`: nothing about the families. The two
+  reductions are the admin's (« Offres › Parrainage », ACCESS_AND_LIMITS.md « The four offers »); while it is closed no amount is shown. « Compte › Inviter une famille »: the
   link, a ready message, ONE button « Partager ».
 - **The result card** (`/parent/carte`, opened by a quiet line at the bottom of « Chapitres », only when a chapter is
   ready or almost): an SVG 1080×1350 with the first name ALONE, « Avant → Aujourd'hui » when the count went up, else

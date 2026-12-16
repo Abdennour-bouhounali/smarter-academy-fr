@@ -73,6 +73,8 @@ interface PaymentProvider
      * @param  string  $clientReferenceId  l'identifiant de l'élève, posé par nous
      * @param  string|null  $customerId  un client déjà connu, pour éviter un doublon
      * @param  string|null  $idempotencyKey  pour qu'un double clic ne crée qu'une session
+     * @param  int  $discountCents  une réduction sur le PREMIER paiement seulement (le parrainage)
+     * @param  array<string, string>  $metadata  relu dans le webhook signé
      *
      * @throws \App\Domain\Billing\CheckoutFailedException si le fournisseur refuse.
      */
@@ -84,7 +86,19 @@ interface PaymentProvider
         ?string $customerId = null,
         ?string $customerEmail = null,
         ?string $idempotencyKey = null,
+        ?string $payerReferenceId = null,
+        int $discountCents = 0,
+        array $metadata = [],
     ): CheckoutSession;
+
+    /**
+     * Le tarif du fournisseur pour CE montant et CETTE périodicité : celui qui existe déjà sous cette clé, sinon un
+     * neuf. C'est ce qui fait que l'administrateur règle un seul prix, chez nous : le fournisseur suit. Un ancien
+     * tarif n'est jamais modifié ni fermé, les abonnements qu'il facture continuent au même prix.
+     *
+     * @throws CheckoutFailedException
+     */
+    public function ensurePrice(string $lookupKey, int $amountCents, string $currency, string $interval, string $productName): string;
 
     /**
      * Ouvre le PORTAIL CLIENT hébergé par le fournisseur.

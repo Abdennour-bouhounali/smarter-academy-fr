@@ -23,6 +23,10 @@ import { X } from 'lucide-react';
 export default function Modal({ open, onClose, title, children, footer, size = 'md', closeLabel }) {
   const panelRef = useRef(null);
   const previouslyFocused = useRef(null);
+  // The latest `onClose`, read when a key is pressed. It must NOT be a dependency of the effect below: a page passes a
+  // new function at each render, so each letter typed in a field re-ran the effect, which took the focus back.
+  const close = useRef(onClose);
+  close.current = onClose;
 
   useEffect(() => {
     if (!open) return undefined;
@@ -31,7 +35,7 @@ export default function Modal({ open, onClose, title, children, footer, size = '
     panelRef.current?.focus();
 
     const onKeyDown = (event) => {
-      if (event.key === 'Escape') onClose?.();
+      if (event.key === 'Escape') close.current?.();
     };
     document.addEventListener('keydown', onKeyDown);
 
@@ -44,7 +48,7 @@ export default function Modal({ open, onClose, title, children, footer, size = '
       document.body.style.overflow = previousOverflow;
       previouslyFocused.current?.focus?.();
     };
-  }, [open, onClose]);
+  }, [open]);
 
   if (!open) return null;
 

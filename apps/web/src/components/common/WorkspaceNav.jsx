@@ -133,7 +133,7 @@ function AccountMenu({ account, identity, links, access, onLogout, placement, ex
             </Link>
           ))}
           {access === 'invite' && (
-            <Link to="/espace/activation" role="menuitem" className={`${row} !text-[#8a5a00]`} data-access-invite>
+            <Link to="/espace/abonnement" role="menuitem" className={`${row} !text-[#8a5a00]`} data-access-invite>
               <Crown size={16} aria-hidden="true" />
               {t('activation')}
             </Link>

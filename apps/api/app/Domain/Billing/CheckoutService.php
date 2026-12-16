@@ -5,9 +5,11 @@ namespace App\Domain\Billing;
 use App\Domain\Access\AccessTier;
 use App\Domain\Access\EntitlementService;
 use App\Domain\Plans\AccessPriceService;
+use App\Models\PlanPrice;
 use App\Models\Subscription;
 use App\Models\User;
 use DomainException;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Log;
 
 /**
@@ -39,11 +41,13 @@ class CheckoutService
         private EntitlementService $entitlements,
         private PaymentGate $gate,
         private AccessPriceService $price,
+        private ReferralRewardService $referrals,
     ) {}
 
     /**
      * Ouvre une session de paiement pour CET élève et CETTE offre.
      *
+     * @param  User|null  $payer  qui paie : un parent pour son enfant (le contrôleur a vérifié le lien), ou l'élève lui-même
      * @return array{url: string, sessionId: string, plan: string}
      *
      * @throws DomainException si l'offre n'existe pas, n'est pas achetable, ou
@@ -51,8 +55,10 @@ class CheckoutService
      * @throws CheckoutFailedException si le fournisseur refuse.
      * @throws PaymentsClosedException si le paiement en ligne est fermé.
      */
-    public function start(User $user, string $planKey): array
+    public function start(User $user, string $planKey, ?User $payer = null): array
     {
+        $payer ??= $user;
+
         // ── 0. La plateforme vend-elle ? ─────────────────────────────────
         // Refusé ICI, côté serveur : cacher un bouton n'a jamais protégé rien.
         $this->gate->assertOpen();
@@ -60,7 +66,9 @@ class CheckoutService
         // ── 1. L'offre existe-t-elle, et est-elle vendable ? ─────────────
         // Le catalogue est l'autorité. Une clé inconnue est refusée sans
         // même être journalisée telle quelle : c'est une entrée cliente.
-        if (! $this->plans->purchasable($planKey)) {
+        $offer = $this->price->offer();
+        $managed = $offer !== null && $offer['key'] === $planKey;
+        if (! $managed && ! $this->plans->purchasable($planKey)) {
             throw new DomainException("Cette offre n'est pas disponible.");
         }
 
@@ -68,7 +76,7 @@ class CheckoutService
 
         // Le prix affiché aux visiteurs est celui de l'administration ; le montant débité est celui du fournisseur.
         // Tant qu'ils diffèrent, on ne vend pas : personne ne paie un autre prix que celui qu'il a lu.
-        if (! $this->price->matches($plan)) {
+        if (! $managed && ! $this->price->matches($plan)) {
             Log::error('Paiement refusé : le tarif du fournisseur n’est pas le prix affiché.', ['plan' => $planKey]);
 
             throw new DomainException("Cette offre n'est pas disponible.");
@@ -83,26 +91,45 @@ class CheckoutService
         // sinon chaque paiement fabriquerait un client de plus, et
         // l'historique de facturation d'un même élève se disperserait entre
         // plusieurs fiches.
-        $customerId = $this->existingCustomerId($user);
+        $customerId = $this->existingCustomerId($user, $payer);
+        $discount = $managed ? $this->referrals->discountFor($payer, $offer['price']->amount_cents) : ['cents' => 0, 'rewards' => []];
+        $metadata = $discount['rewards'] === [] ? [] : ['rewards' => implode(',', $discount['rewards'])];
+        $successUrl = config($payer->isParent() ? 'billing.return_urls.parent_success' : 'billing.return_urls.success');
+        $cancelUrl = config($payer->isParent() ? 'billing.return_urls.parent_cancel' : 'billing.return_urls.cancel');
 
         try {
+            $end = $managed ? $offer['price']->accessEnd() : null;
+            if ($end !== null) {
+                $session = $this->payOnce($provider, $user, $payer, $offer, $end, $discount['cents'], $metadata, $customerId, $successUrl, $cancelUrl);
+
+                return ['url' => $session->url, 'sessionId' => $session->id, 'plan' => $planKey];
+            }
+
+            // L'offre de l'administration : son tarif chez le fournisseur est retrouvé ou créé ici, puis retenu sur la
+            // version, pour que le webhook reconnaisse l'offre et que chacun garde le prix auquel il s'est abonné.
+            $priceId = $managed ? $this->providerPrice($provider, $offer) : $plan['price_id'];
+
             $session = $provider->createCheckoutSession(
                 // Le tarif vient du CATALOGUE. Jamais de la requête.
-                priceId: $plan['price_id'],
+                priceId: $priceId,
                 // Le pont vers le compte local : c'est NOTRE serveur qui pose
                 // cette valeur, et c'est ce qui la rend digne de confiance
                 // quand le webhook la relira (voir ProviderSubscriptionAdapter).
                 clientReferenceId: (string) $user->id,
-                successUrl: config('billing.return_urls.success'),
-                cancelUrl: config('billing.return_urls.cancel'),
+                successUrl: $successUrl,
+                cancelUrl: $cancelUrl,
                 customerId: $customerId,
                 // Évite à l'élève de ressaisir son adresse. Non autoritaire :
                 // l'identité vient de `clientReferenceId`.
-                customerEmail: $customerId === null ? $user->email : null,
+                // Jamais un identifiant d'établissement : ce n'est pas une boîte aux lettres, le reçu se perdrait.
+                customerEmail: $customerId === null ? $payer->routeNotificationForMail() : null,
                 // Un double clic ne doit pas produire deux abonnements. La
                 // clé est stable pour un même élève et une même offre sur une
                 // courte fenêtre — voir idempotencyKeyFor().
-                idempotencyKey: $this->idempotencyKeyFor($user, $planKey),
+                idempotencyKey: $this->idempotencyKeyFor($user, $planKey, $payer, $priceId.'|'.$discount['cents'].'|'.implode(',', $discount['rewards']), $customerId),
+                payerReferenceId: (string) $payer->id,
+                discountCents: $discount['cents'],
+                metadata: $metadata,
             );
         } catch (CheckoutFailedException $e) {
             // Le message du fournisseur reste dans le journal, jamais dans la
@@ -190,10 +217,14 @@ class CheckoutService
      * aucune table de clients n'est introduite. L'association existe déjà,
      * il suffit de la relire.
      */
-    private function existingCustomerId(User $user): ?string
+    private function existingCustomerId(User $user, User $payer): ?string
     {
         return $user->subscriptions()
             ->whereNotNull('provider_customer_id')
+            // Le client du fournisseur porte la carte et les factures de celui qui a payé : jamais celles d'un autre.
+            ->where(fn ($q) => $payer->is($user)
+                ? $q->whereNull('payer_id')->orWhere('payer_id', $user->id)
+                : $q->where('payer_id', $payer->id))
             ->orderByDesc('id')
             ->value('provider_customer_id');
     }
@@ -215,11 +246,96 @@ class CheckoutService
      * client réutilise la session d'un autre : deux élèves ne partagent
      * jamais une clé.
      */
-    private function idempotencyKeyFor(User $user, string $planKey): string
+    private function idempotencyKeyFor(User $user, string $planKey, User $payer, string $priceId, ?string $customerId): string
     {
         $window = (int) floor(time() / 600);
 
-        return 'checkout_'.hash('sha256', "{$user->id}|{$planKey}|{$window}");
+        // Tout ce qui change la session change la clé : le fournisseur refuse une même clé avec d'autres paramètres
+        // (un prix modifié, un parent qui paie à la place de l'élève dans les dix minutes).
+        return 'checkout_'.hash('sha256', "{$user->id}|{$planKey}|{$payer->id}|{$priceId}|{$customerId}|{$window}");
+    }
+
+    /**
+     * L'accès vendu en UNE fois jusqu'à une date. La fin et la ligne de prix voyagent dans la session, écrites ici : le
+     * webhook signé les rend, et l'élève garde cette date même si l'administration change l'offre entre-temps.
+     *
+     * @param  array{key: string, name: string, price: PlanPrice}  $offer
+     * @param  array<string, string>  $metadata
+     */
+    private function payOnce(PaymentProvider $provider, User $user, User $payer, array $offer, Carbon $end, int $discountCents, array $metadata, ?string $customerId, string $successUrl, string $cancelUrl): CheckoutSession
+    {
+        if (! $provider instanceof OneOffPayments) {
+            throw new CheckoutFailedException('Ce fournisseur n’encaisse pas un paiement unique.');
+        }
+        $price = $offer['price'];
+        // Aucun tarif n'existe chez le fournisseur pour un paiement unique : la ligne se désigne elle-même.
+        $reference = "once_{$price->id}";
+        if ($price->provider_price_id !== $reference) {
+            $price->update(['provider_price_id' => $reference]);
+        }
+
+        return $provider->createPaymentSession(
+            productName: $offer['name'].', jusqu’au '.$price->access_until->locale('fr')->isoFormat('D MMMM YYYY'),
+            unitCents: $price->amount_cents,
+            currency: $price->currency,
+            quantity: 1,
+            clientReferenceId: (string) $user->id,
+            successUrl: $successUrl,
+            cancelUrl: $cancelUrl,
+            metadata: $metadata + [
+                'kind' => CompletedCheckout::KIND_ACCESS, 'payer_id' => (string) $payer->id,
+                'price' => $reference, 'access_end' => (string) $end->timestamp,
+            ],
+            customerId: $customerId,
+            customerEmail: $customerId === null ? $payer->routeNotificationForMail() : null,
+            idempotencyKey: $this->idempotencyKeyFor($user, $offer['key'], $payer, "{$reference}|{$offer['name']}|{$discountCents}|".($metadata['rewards'] ?? ''), $customerId),
+            discountCents: $discountCents,
+        );
+    }
+
+    /** @param  array{key: string, name: string, price: PlanPrice}  $offer */
+    private function providerPrice(PaymentProvider $provider, array $offer): string
+    {
+        $price = $offer['price'];
+        $id = $provider->ensurePrice(
+            "{$offer['key']}-{$price->billing_interval}-{$price->amount_cents}-".strtolower($price->currency),
+            $price->amount_cents,
+            $price->currency,
+            $price->billing_interval,
+            $offer['name'],
+        );
+        if ($price->provider_price_id !== $id) {
+            $price->update(['provider_price_id' => $id]);
+        }
+
+        return $id;
+    }
+
+    /**
+     * Les offres montrées à qui veut payer : celle de l'administration dès qu'un prix est fixé, sinon le catalogue de
+     * config/billing.php. Jamais un identifiant du fournisseur.
+     *
+     * @param  User|null  $payer  qui paierait : sa réduction de parrainage est déjà comptée (`discountCents`)
+     * @return array<int, array<string, mixed>>
+     */
+    public function offers(?User $payer = null): array
+    {
+        if (! $this->gate->isOpen()) {
+            return [];
+        }
+        $offer = $this->price->offer();
+        if ($offer === null) {
+            return $this->price->schedule() === null ? $this->plans->publicList() : [];
+        }
+
+        return [[
+            'key' => $offer['key'],
+            'name' => $offer['name'],
+            'description' => $offer['description'],
+            'purchasable' => true,
+            'discountCents' => $payer === null ? 0 : $this->referrals->discountFor($payer, $offer['price']->amount_cents)['cents'],
+            ...$this->price->current(),
+        ]];
     }
 
     /**

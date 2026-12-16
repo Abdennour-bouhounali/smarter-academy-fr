@@ -3,11 +3,14 @@
 namespace App\Domain\Family;
 
 use App\Domain\Admin\UserDeletionService;
+use App\Domain\Billing\CheckoutFailedException;
+use App\Domain\Billing\SubscriptionManager;
 use App\Domain\Identity\LegalConsent;
 use App\Models\ParentalConsent;
 use App\Models\ParentLink;
 use App\Models\User;
 use App\Notifications\ParentalConsentRequestNotification;
+use DomainException;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -30,7 +33,7 @@ use Throwable;
  */
 class ParentalConsentService
 {
-    public function __construct(private UserDeletionService $deletion) {}
+    public function __construct(private UserDeletionService $deletion, private SubscriptionManager $subscriptions) {}
 
     /**
      * Ouvre une demande et envoie le courriel. Une demande déjà ouverte pour cet élève est fermée : un seul lien vit.
@@ -153,6 +156,13 @@ class ParentalConsentService
         $consent = $this->guardianConsent($parent, $student)
             ?? throw new FamilyException(FamilyException::NOT_GUARDIAN, 'Seul le parent qui a donné son accord peut le retirer.', 403);
 
+        // Le compte se ferme : sa carte n'est plus débitée au renouvellement.
+        try {
+            $this->subscriptions->stopRenewals($student);
+        } catch (CheckoutFailedException) {
+            throw new FamilyException('payment_unavailable', 'Le service de paiement ne répond pas : l’abonnement n’a pas pu être arrêté. Réessayez dans quelques instants.', 503);
+        }
+
         DB::transaction(function () use ($consent, $parent, $student) {
             $consent->update(['status' => ParentalConsent::STATUS_WITHDRAWN, 'withdrawn_at' => Carbon::now()]);
             ParentLink::where('parent_id', $parent->id)->where('student_id', $student->id)
@@ -168,7 +178,11 @@ class ParentalConsentService
         if ($this->guardianConsent($parent, $student) === null) {
             throw new FamilyException(FamilyException::NOT_GUARDIAN, 'Seul le parent qui a donné son accord peut supprimer ce compte.', 403);
         }
-        $this->deletion->erase($student, 'deleted_by_guardian');
+        try {
+            $this->deletion->erase($student, 'deleted_by_guardian');
+        } catch (DomainException $e) {
+            throw new FamilyException('payment_unavailable', $e->getMessage(), 503);
+        }
     }
 
     /**

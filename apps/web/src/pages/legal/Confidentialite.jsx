@@ -68,8 +68,8 @@ export default function ConfidentialitePage() {
             l’enfant a écrit.
           </li>
           <li>
-            Nous comptons le temps passé dans chaque leçon et chaque jeu, sur nos seules pages, pour les améliorer. Aucune
-            publicité, aucune revente, aucun outil extérieur de mesure d’audience.
+            Nous comptons le temps passé dans chaque leçon et chaque jeu, sur nos seules pages, pour les améliorer.
+            Aucune publicité, aucune revente, aucun outil extérieur de mesure d’audience.
           </li>
           <li>
             Le parent peut télécharger les données de son enfant et supprimer son compte depuis son espace. Pour tout le
@@ -181,8 +181,9 @@ export default function ConfidentialitePage() {
         </LegalList>
         <LegalParagraph>
           Tout cela sert à lui proposer la bonne leçon et le bon exercice, et à montrer sa progression — à lui, à son
-          parent, à son professeur. Son temps de travail sert aussi à améliorer les leçons et les jeux. Rien n’est utilisé pour de la publicité ni vendu. Aucune décision ayant
-          un effet juridique n’est prise automatiquement à partir de ces résultats.
+          parent, à son professeur. Son temps de travail sert aussi à améliorer les leçons et les jeux. Rien n’est
+          utilisé pour de la publicité ni vendu. Aucune décision ayant un effet juridique n’est prise automatiquement à
+          partir de ces résultats.
         </LegalParagraph>
 
         <LegalSubheading>Pour prouver ce qui a été accepté</LegalSubheading>
@@ -339,10 +340,10 @@ export default function ConfidentialitePage() {
       <LegalSection id="temps" number="6" title="Le temps de travail">
         <LegalParagraph>
           Pendant que l’élève est connecté, la page compte trois temps : <strong>actif</strong> (la page est visible et
-          il a fait un geste depuis moins d’une minute et demie), <strong>inactif</strong> (la page est visible, sans geste),{' '}
-          <strong>ailleurs</strong> (la page est cachée ou la fenêtre quittée), et combien de fois il l’a quittée. Ces
-          compteurs sont envoyés au serveur toutes les quelques minutes, par type d’activité (leçon, exercices, labo,
-          jeu…) et par jour. Le serveur refuse un temps plus long que le temps réellement écoulé.
+          il a fait un geste depuis moins d’une minute et demie), <strong>inactif</strong> (la page est visible, sans
+          geste), <strong>ailleurs</strong> (la page est cachée ou la fenêtre quittée), et combien de fois il l’a
+          quittée. Ces compteurs sont envoyés au serveur toutes les quelques minutes, par type d’activité (leçon,
+          exercices, labo, jeu…) et par jour. Le serveur refuse un temps plus long que le temps réellement écoulé.
         </LegalParagraph>
         <LegalParagraph>
           Pour le temps actif, nous gardons aussi <strong>l’endroit</strong> : quelle leçon et quelle étape, quel jeu,
@@ -359,9 +360,9 @@ export default function ConfidentialitePage() {
       <LegalSection id="cookies" number="7" title="Cookies, stockage du navigateur, services extérieurs">
         <LegalList>
           <li>
-            <strong>Aucun cookie publicitaire, aucun traceur, aucun outil extérieur de mesure d’audience.</strong> Aucune
-            bannière de consentement n’est donc affichée. Le temps compté par la plateforme elle-même est décrit à
-            l’article 6.
+            <strong>Aucun cookie publicitaire, aucun traceur, aucun outil extérieur de mesure d’audience.</strong>{' '}
+            Aucune bannière de consentement n’est donc affichée. Le temps compté par la plateforme elle-même est décrit
+            à l’article 6.
           </li>
           <li>
             La connexion tient par un jeton gardé dans le <em>stockage local</em> du navigateur, pas dans un cookie. Ce
@@ -402,8 +403,12 @@ export default function ConfidentialitePage() {
             <LegalTodo>le cadre des transferts hors de l’Union européenne liés à Google</LegalTodo>
           </li>
           <li>
-            <strong>Paiement</strong> : le paiement en ligne est <strong>fermé</strong>. Aucune donnée de paiement n’est
-            collectée aujourd’hui.
+            <strong>Paiement</strong> : Stripe Payments Europe, Limited (Irlande), seulement quand un achat est fait. Nous
+            lui transmettons l’adresse e-mail de l’acheteur, le numéro interne du compte et ce qui est acheté. La carte
+            se saisit chez Stripe : nous ne la voyons pas et ne la gardons pas. Nous gardons le montant, la date, l’état
+            du paiement et le numéro de client chez Stripe, pour ouvrir l’accès et répondre à une demande. Stripe traite
+            aussi des données pour son propre compte, notamment contre la fraude : voir sa politique sur
+            stripe.com/fr/privacy.
           </li>
         </LegalList>
         <LegalParagraph>Nous ne vendons et ne cédons aucune donnée.</LegalParagraph>
@@ -423,6 +428,10 @@ export default function ConfidentialitePage() {
             Un compte supprimé emporte tout ce qui lui appartient : progression, réponses, temps de travail, boussoles,
             plan, liens et accords, fichiers. Notre journal ne garde que son numéro interne et la raison de la
             suppression.
+          </li>
+          <li>
+            Les justificatifs de paiement, conservés chez Stripe, restent dix ans, comme la loi l’impose pour les pièces
+            comptables, même si le compte est supprimé.
           </li>
         </LegalList>
         <LegalParagraph>

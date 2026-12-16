@@ -28,14 +28,13 @@ class PlanEntitlementResolverTest extends TestCase
         return app(PlanEntitlementResolver::class);
     }
 
-    public function test_sans_offre_par_defaut_tout_est_au_plus_restrictif(): void
+    /** Propriétaire, 2026-12-16 : la classe est gratuite. Sans aucune offre, un professeur n'est donc limité en rien. */
+    public function test_sans_offre_par_defaut_la_classe_est_gratuite_et_complete(): void
     {
         $teacher = $this->teacher();
-        // La capacité commerciale ferme (0 siège) ; les limites techniques
-        // sont sans valeur = illimitées (les classes ne sont pas l'unité de vente).
-        $this->assertSame(0, $this->resolver()->limit($teacher, K::STUDENTS_TOTAL_MAX));
+        $this->assertNull($this->resolver()->limit($teacher, K::STUDENTS_TOTAL_MAX));
         $this->assertNull($this->resolver()->limit($teacher, K::CLASSROOMS_MAX));
-        $this->assertFalse($this->resolver()->allows($teacher, K::LESSONS_VISIBILITY));
+        $this->assertTrue($this->resolver()->allows($teacher, K::LESSONS_VISIBILITY));
         $this->assertSame('none', $this->resolver()->summaryFor($teacher)['plan']['status']);
     }
 

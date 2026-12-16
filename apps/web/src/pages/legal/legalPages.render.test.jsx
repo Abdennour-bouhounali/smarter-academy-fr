@@ -59,10 +59,11 @@ describe('la politique de confidentialité', () => {
     expect(said).toMatch(/Pour l’arrêter.{0,40}votre espace parent, puis « Compte »/);
   });
 
-  it('nomme les polices de Google, et ne promet aucun paiement', () => {
+  it('nomme les polices de Google et Stripe, et dit que la carte ne passe jamais par nous', () => {
     expect(said).toContain('Google Fonts');
-    expect(said).toMatch(/le paiement en ligne est fermé/i);
-    expect(said).not.toMatch(/Stripe|€|Premium/);
+    expect(said).toContain('Stripe Payments Europe');
+    expect(said).toContain('nous ne la voyons pas et ne la gardons pas');
+    expect(said).not.toMatch(/€|Premium/);
   });
 
   it('ne répète aucune phrase que le code a rendue fausse', () => {
@@ -88,10 +89,12 @@ describe('la politique de confidentialité', () => {
 describe('les conditions générales d’utilisation', () => {
   const said = text(render(CGU));
 
-  it('décrivent l’accord du parent et le paiement fermé, sans prix', () => {
+  it('décrivent l’accord du parent et les conditions de vente, sans recopier un prix', () => {
     expect(said).toContain('Avant 15 ans');
-    expect(said).toContain('Le paiement en ligne est fermé');
-    expect(said).not.toMatch(/€|Stripe|Premium|abonnement|lycée/);
+    for (const term of ['Qui achète', 'Prix et durée', 'Arrêter le renouvellement', '14 jours à compter de l’achat', 'Stripe']) {
+      expect(said).toContain(term);
+    }
+    expect(said).not.toMatch(/€|Premium|lycée|À COMPLÉTER : les conditions/);
     expect(said).not.toMatch(/aucun recueil automatisé du consentement parental/i);
     expect(said).not.toMatch(/réinitialisation autonome du mot de passe n’est pas/i);
   });

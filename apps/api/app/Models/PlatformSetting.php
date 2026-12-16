@@ -17,6 +17,9 @@ class PlatformSetting extends Model
 
     public const PAYMENTS_KEY = 'payments';
 
+    /** Le groupe d'élèves, le groupe de parents et le parrainage (OfferSettings). */
+    public const OFFERS_KEY = 'offers';
+
     public const MANAGED_ACCOUNTS_KEY = 'managed_accounts';
 
     protected $fillable = ['key', 'values', 'updated_by'];

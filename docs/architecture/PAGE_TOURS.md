@@ -157,7 +157,6 @@ i18n/locales/fr/tour.json   all tour text — ON-DEMAND namespace `tour`        
 | `teacher.classes` | `/enseignant/classes` | new class · class card |
 | `teacher.class` | `/enseignant/classes/:id` | join access · tab bar · « Les élèves » · « Les savoir-faire » · « Les leçons » tabs |
 | `teacher.reviews` | `/enseignant/corrections` | queue · class filter · an answer · send |
-| `teacher.plan` | `/enseignant/offre` | current plan · how-to · seats · activation code |
 | `teacher.profile` | `/enseignant/profil` | name |
 | `teacher.unit` | same path as `student.unit` | objectives · lesson card · « Les étapes » chips (`[data-lesson-modules]`) · « La fiche du professeur et le mode classe » (`[data-teacher-lesson-actions]`) |
 

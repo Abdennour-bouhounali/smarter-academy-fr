@@ -2,6 +2,8 @@
 
 namespace App\Domain\Admin;
 
+use App\Domain\Billing\CheckoutFailedException;
+use App\Domain\Billing\SubscriptionManager;
 use App\Models\User;
 use DomainException;
 use Illuminate\Support\Facades\DB;
@@ -39,7 +41,7 @@ class UserDeletionService
     /** Le disque privé où vivent tous les fichiers d'utilisateur. */
     private const DISK = 'local';
 
-    public function __construct(private ActivityLogger $log) {}
+    public function __construct(private ActivityLogger $log, private SubscriptionManager $subscriptions) {}
 
     /**
      * Ce que la suppression emportera — pour l'avertissement, AVANT le geste.
@@ -91,6 +93,7 @@ class UserDeletionService
             throw new DomainException('L\'adresse e-mail saisie ne correspond pas à ce compte.');
         }
 
+        $this->stopRenewals($target);
         $files = $this->filesOf($target);
         $role = $target->role;
         $targetId = $target->id;
@@ -124,6 +127,7 @@ class UserDeletionService
         if ($target->isAdmin()) {
             throw new DomainException('Un compte administrateur ne se supprime pas ici.');
         }
+        $this->stopRenewals($target);
         $files = $this->filesOf($target);
         $targetId = $target->id;
         $email = $target->email;
@@ -139,6 +143,18 @@ class UserDeletionService
         Log::info('user erased', ['id' => $targetId, 'reason' => $reason]);
 
         return $this->deleteFiles($files, $targetId);
+    }
+
+    /** Avant d'effacer un compte : plus aucun prélèvement en son nom. Un échec arrête tout, rien n'est encore effacé. */
+    private function stopRenewals(User $target): void
+    {
+        try {
+            $this->subscriptions->stopRenewals($target);
+        } catch (CheckoutFailedException $e) {
+            Log::error('user deletion: abonnement non arrêté', ['id' => $target->id, 'error' => $e->getMessage()]);
+
+            throw new DomainException('Le service de paiement ne répond pas : l’abonnement de ce compte n’a pas pu être arrêté, rien n’a été supprimé. Réessayez dans quelques instants.');
+        }
     }
 
     private function deletable(User $admin, int $id): User

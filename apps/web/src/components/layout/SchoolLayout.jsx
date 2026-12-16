@@ -1,9 +1,10 @@
 import { Suspense, useContext } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { BarChart3, FileText, GraduationCap, LayoutDashboard, LogOut, School, Settings, Users } from 'lucide-react';
+import { BarChart3, CreditCard, FileText, GraduationCap, LayoutDashboard, LogOut, School, Settings, Users } from 'lucide-react';
 import ScrollToTop from '../common/ScrollToTop';
 import { AuthContext } from '../../context/AuthContext';
+import { usePayments } from '../../context/PaymentsContext';
 import { getDisplayName } from '../../utils/userDisplay';
 
 const LINKS = [
@@ -13,6 +14,7 @@ const LINKS = [
   { to: '/etablissement/eleves', end: false, icon: Users, key: 'nav.students' },
   { to: '/etablissement/savoir-faire', end: false, icon: BarChart3, key: 'nav.learning' },
   { to: '/etablissement/rapports', end: false, icon: FileText, key: 'nav.reports' },
+  { to: '/etablissement/places', end: false, icon: CreditCard, key: 'nav.seats', paid: true },
   { to: '/etablissement/reglages', end: false, icon: Settings, key: 'nav.settings' },
 ];
 
@@ -28,6 +30,7 @@ const LINKS = [
 export default function SchoolLayout() {
   const { t } = useTranslation('idara');
   const { user, logout } = useContext(AuthContext);
+  const { paymentsOpen } = usePayments();
   const navigate = useNavigate();
 
   const handleLogout = async () => {
@@ -39,8 +42,8 @@ export default function SchoolLayout() {
     <div className="min-h-screen bg-[#FAFAFA]">
       <ScrollToTop />
       <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur print:hidden">
-        {/* Huit entrées : libellés à partir de xl (1280 px), icônes seules en
-            dessous (tablette 1024 px) avec le libellé en infobulle et en nom
+        {/* Huit entrées (sept tant que le paiement est fermé) : libellés à partir de xl (1280 px), icônes seules en
+            dessous (tablette 1024 px) et les deux à partir de 2xl, avec le libellé en infobulle et en nom
             accessible ; le nom du directeur et « Se déconnecter » écrits à partir de 2xl. */}
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-6">
           <Link to="/etablissement" className="flex flex-shrink-0 items-center gap-3">
@@ -48,7 +51,7 @@ export default function SchoolLayout() {
             <span className="font-space text-sm font-bold text-nav-accent">{t('nav.spaceName')}</span>
           </Link>
           <nav className="flex min-w-0 flex-1 items-center gap-1" aria-label={t('nav.spaceName')}>
-            {LINKS.map(({ to, end, icon: Icon, key }) => (
+            {LINKS.filter((link) => !link.paid || paymentsOpen).map(({ to, end, icon: Icon, key }) => (
               <NavLink
                 key={to}
                 to={to}
@@ -61,7 +64,7 @@ export default function SchoolLayout() {
                   }`
                 }
               >
-                <Icon size={16} aria-hidden="true" />
+                <Icon size={16} aria-hidden="true" className="flex-shrink-0 xl:hidden 2xl:block" />
                 <span className="hidden xl:inline">{t(key)}</span>
               </NavLink>
             ))}

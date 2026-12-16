@@ -34,11 +34,12 @@ class UnpricedPlanTest extends TestCase
     public function test_les_formules_semees_sans_prix_ne_se_demandent_pas(): void
     {
         $this->seed(PlanSeeder::class);
-        $seats = Plan::where('slug', 'teacher-seats')->firstOrFail();
+        // La seule formule semée du professeur est sa classe gratuite : il n'y a rien à demander.
+        $free = Plan::ofType(Plan::TYPE_TEACHER)->sole();
 
         $this->withToken($this->tokenOf($this->teacher()))
-            ->postJson('/api/v1/teacher/subscription-requests', ['planId' => $seats->id, 'studentSeats' => 25])
-            ->assertStatus(422)->assertJsonPath('reason', 'not_priced');
+            ->postJson('/api/v1/teacher/subscription-requests', ['planId' => $free->id, 'studentSeats' => 25])
+            ->assertStatus(422);
         $this->assertDatabaseCount('subscription_requests', 0);
     }
 

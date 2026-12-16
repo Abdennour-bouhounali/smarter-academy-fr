@@ -1,0 +1,123 @@
+{
+  "title": "Abonnement",
+  "loading": "Lecture de l’abonnement…",
+  "retry": "Réessayer",
+  "errors": {
+    "load": "L’abonnement ne s’affiche pas pour l’instant.",
+    "action": "La demande n’est pas passée. Rien n’a changé.",
+    "provider": "Le service de paiement ne répond pas. Rien n’a été débité."
+  },
+  "per": {
+    "month": "par mois",
+    "year": "par an",
+    "one_time": "en une fois"
+  },
+  "offer": {
+    "student": {
+      "title": "L’accès complet",
+      "lead": "Toutes les leçons, tous les exercices, les jeux et l’atelier."
+    },
+    "parent": {
+      "title": "L’accès complet de {{name}}",
+      "lead": "Toutes les leçons, tous les exercices, les jeux et l’atelier."
+    },
+    "renews": {
+      "month": "Renouvelé chaque mois à {{price}}. Vous arrêtez quand vous voulez, ici même, et l’accès reste ouvert jusqu’au bout du mois payé.",
+      "year": "Renouvelé chaque année à {{price}}. Vous arrêtez quand vous voulez, ici même, et l’accès reste ouvert jusqu’au bout de l’année payée.",
+      "one_time": "Un seul paiement. L’accès est ouvert jusqu’au {{date}}, et rien d’autre ne sera débité."
+    },
+    "adult": "C’est un adulte qui paie. Appelle ton parent : il peut payer ici, ou depuis son propre espace.",
+    "agree": {
+      "student": "Je suis le parent de l’élève, ou j’ai 18 ans ou plus. J’accepte les",
+      "parent": "J’accepte les"
+    },
+    "terms": "conditions d’utilisation",
+    "agreeFirst": "Cochez la case pour continuer.",
+    "pay": "Payer {{price}}",
+    "paying": "Ouverture de la page de paiement…",
+    "secure": "Le paiement se fait sur la page sécurisée de Stripe. Smarter Academy ne voit jamais le numéro de la carte.",
+    "next": "Jusqu’au {{date}} inclus, puis {{price}}.",
+    "discount": "Parrainage : {{amount}} de moins, soit {{price}} aujourd’hui."
+  },
+  "cancelled": "Le paiement n’a pas été terminé. Rien n’a été débité.",
+  "waiting": {
+    "title": "Paiement en cours de confirmation",
+    "body": "L’accès s’ouvre dès que la banque confirme, en général en quelques secondes.",
+    "slowTitle": "La confirmation prend plus de temps que d’habitude",
+    "slowBody": "Inutile de payer une seconde fois : l’accès s’ouvrira tout seul dès la confirmation. Si rien n’a changé demain, écrivez-nous.",
+    "check": "Vérifier maintenant",
+    "contact": "Nous écrire"
+  },
+  "subscribed": {
+    "student": {
+      "title": "Ton accès complet est ouvert"
+    },
+    "parent": {
+      "title": "L’accès complet de {{name}} est ouvert"
+    },
+    "price": "{{price}} {{per}}",
+    "renewsOn": "Prochain paiement le {{date}}.",
+    "endsOn": "Il ne sera pas renouvelé : l’accès reste ouvert jusqu’au {{date}}, et rien d’autre ne sera débité.",
+    "failed": "Le dernier paiement n’est pas passé. Mettez la carte à jour pour garder l’accès.",
+    "byOther": {
+      "student": "C’est ton parent qui s’occupe de l’abonnement.",
+      "parent": "C’est la personne qui paie l’abonnement qui peut le modifier."
+    },
+    "portal": "Carte et reçus",
+    "stop": "Arrêter le renouvellement",
+    "resume": "Reprendre le renouvellement",
+    "confirmStop": "Arrêter le renouvellement ? L’accès reste ouvert jusqu’au {{date}}.",
+    "confirmYes": "Oui, arrêter",
+    "confirmNo": "Non, garder",
+    "go": "Aller à mes leçons",
+    "onceUntil": "Payé en une fois : l’accès est ouvert jusqu’au {{date}}, et rien d’autre ne sera débité."
+  },
+  "covered": {
+    "title": "L’accès complet est déjà ouvert",
+    "until": "Il est ouvert jusqu’au {{date}}. Il n’y a rien à payer.",
+    "noEnd": "Il n’y a rien à payer."
+  },
+  "free": {
+    "title": "Tout est gratuit en ce moment",
+    "body": "Toutes les leçons sont ouvertes et il n’y a rien à payer."
+  },
+  "none": {
+    "title": "Aucun abonnement n’est en vente",
+    "body": "Il n’y a rien à payer pour l’instant."
+  },
+  "code": "J’ai un code",
+  "line": "Abonnement",
+  "lineHint": "Payer, changer la carte, arrêter",
+  "lineHintFree": "Rien à payer en ce moment",
+  "noChild": "Ajoutez d’abord un enfant : l’abonnement est à son nom.",
+  "group": {
+    "parent": {
+      "page": "Payer à plusieurs",
+      "line": "Un prix plus bas pour plusieurs enfants",
+      "title": "L’accès complet pour plusieurs enfants",
+      "lead": "Vos enfants, ou ceux d’autres familles : vous payez une fois et vous recevez un code à partager.",
+      "codeHelp": "Chaque parent le saisit dans son espace : « Compte », puis « J’ai un code ». C’est le même code pour tous.",
+      "message": "Voici notre code Smarter Academy : {{code}}. Il ouvre l’accès complet de votre enfant jusqu’au {{date}}. Dans votre espace parent : « Compte », puis « J’ai un code »."
+    },
+    "school": {
+      "page": "Places pour vos élèves",
+      "title": "L’accès complet de vos élèves",
+      "lead": "Vous payez une fois et vous recevez un code à donner aux élèves.",
+      "codeHelp": "Chaque élève le saisit dans son espace : « Moi », « Abonnement », puis « J’ai un code ». C’est le même code pour tous.",
+      "message": "Voici le code Smarter Academy de notre établissement : {{code}}. Il ouvre ton accès complet jusqu’au {{date}}. Dans ton espace : « Moi », « Abonnement », puis « J’ai un code »."
+    },
+    "codeTitle": "Votre code pour {{seats}} élèves",
+    "used": "{{used}} places utilisées sur {{seats}}. Accès ouvert jusqu’au {{date}}.",
+    "copy": "Copier le message",
+    "copied": "Message copié",
+    "seats": "Nombre d’élèves",
+    "less": "Un élève de moins",
+    "more": "Un élève de plus",
+    "each": "{{price}} par élève au lieu de {{full}}",
+    "range": "Cette offre va de {{min}} à {{max}} élèves.",
+    "tier": "À partir de {{min}} élèves : {{price}} par élève",
+    "once": "Un seul paiement. L’accès est ouvert jusqu’au {{date}}, et rien ne se renouvelle.",
+    "waiting": "Votre code arrive dès que la banque confirme, en général en quelques secondes.",
+    "closed": "Cette offre n’est pas ouverte pour l’instant."
+  }
+}

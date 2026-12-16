@@ -66,6 +66,7 @@ class ProviderSubscriptionAdapter
         'incomplete_expired' => Subscription::STATUS_EXPIRED,
         'trialing' => Subscription::STATUS_ACTIVE,
         'active' => Subscription::STATUS_ACTIVE,
+        ProviderSubscriptionState::PAID_ONCE => Subscription::STATUS_ACTIVE,
         'past_due' => Subscription::STATUS_ACTIVE,
         // Le fournisseur a épuisé ses relances : la période due est consommée.
         'unpaid' => Subscription::STATUS_EXPIRED,
@@ -368,6 +369,7 @@ class ProviderSubscriptionAdapter
             occurredAt: $state->occurredAt,
             deleted: $state->deleted,
             clientReferenceId: $state->clientReferenceId,
+            payerReferenceId: $state->payerReferenceId,
         );
     }
 
@@ -449,6 +451,19 @@ class ProviderSubscriptionAdapter
         // déjà en base, et écrire une valeur inventée serait pire.
         if ($planKey !== null) {
             $attributes['plan'] = $planKey;
+        }
+
+        // La VERSION de l'offre, d'après le tarif facturé : sans elle, un abonné garderait les limites du gratuit dans
+        // les jeux et les outils (PlanEntitlementResolver). Un prix changé depuis ne déplace personne.
+        $version = $this->plans->versionIdForPriceId($state->providerPriceId, $existing?->plan_version_id);
+        if ($version !== null) {
+            $attributes['plan_version_id'] = $version;
+            $attributes['acquisition_source'] = Subscription::SOURCE_PROVIDER;
+        }
+
+        if ($state->payerReferenceId !== null && ctype_digit($state->payerReferenceId)
+            && User::whereKey((int) $state->payerReferenceId)->exists()) {
+            $attributes['payer_id'] = (int) $state->payerReferenceId;
         }
 
         return $attributes;

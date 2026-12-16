@@ -30,7 +30,7 @@ export default function PremiumLessonLocked({ title, crumbs = null }) {
           {t('lockedHint')}
         </p>
         <Link
-          to="/espace/activation"
+          to="/espace/abonnement"
           className="inline-flex items-center gap-1 rounded-xl bg-violet-600 px-5 py-2.5 font-inter text-sm font-bold text-white transition-colors hover:bg-violet-700"
         >
           {t('lockedCta')}

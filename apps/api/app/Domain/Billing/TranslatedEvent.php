@@ -38,6 +38,9 @@ final class TranslatedEvent
 
         /** L'objet visé chez le fournisseur, pour le diagnostic. */
         public readonly ?string $providerObjectId = null,
+
+        /** Une page de paiement payée, avec ce que notre serveur y avait écrit. */
+        public readonly ?CompletedCheckout $checkout = null,
     ) {}
 
     /**
@@ -48,6 +51,6 @@ final class TranslatedEvent
      */
     public function isActionable(): bool
     {
-        return $this->subscription !== null || $this->payment !== null;
+        return $this->subscription !== null || $this->payment !== null || $this->checkout !== null;
     }
 }

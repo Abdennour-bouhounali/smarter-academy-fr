@@ -33,17 +33,10 @@ final class AccessDecision
     public const VIA_ADMIN_OVERRIDE = 'admin_override';
 
     /**
-     * L'accès vient de l'OFFRE DE L'ENSEIGNANT (modèle B) : l'élève est
-     * membre actif d'une classe dont l'enseignant couvre ses élèves.
-     * Évalué dynamiquement, jamais une ligne — voir TeacherCoverage.
-     */
-    public const VIA_TEACHER_SUBSCRIPTION = 'teacher_subscription';
-
-    /**
      * L'accès vient de la LICENCE DE L'ÉTABLISSEMENT (modèle C, 2026-10-26) :
      * l'élève est membre actif d'une classe active d'un établissement dont la
-     * licence court. Évalué dynamiquement — voir School\SchoolCoverage. Passe
-     * AVANT l'offre de l'enseignant : c'est l'établissement qui paie.
+     * licence court. Évalué dynamiquement — voir School\SchoolCoverage :
+     * c'est l'établissement qui paie.
      */
     public const VIA_SCHOOL_LICENCE = 'school_licence';
 

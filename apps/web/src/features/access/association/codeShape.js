@@ -13,10 +13,3 @@ export function shapeCode(raw) {
 
 /** Douze symboles : le code est complet. */
 export const isCompleteCode = (shaped) => shaped.replace(/-/g, '').length === 12;
-
-/** Une date AAAA-MM-JJ du serveur, en toutes lettres (« 29 juin 2027 »), sans glisser d'un jour selon le fuseau. */
-export function longDate(isoDay) {
-  if (!isoDay) return '';
-  const [y, m, d] = isoDay.slice(0, 10).split('-').map(Number);
-  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-}

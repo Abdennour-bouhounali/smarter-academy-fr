@@ -55,7 +55,7 @@ export const studentDoors = [
     icon: UserRound,
     path: '/espace/progression',
     hub: '/espace/moi',
-    match: ['/espace/activation'],
+    match: ['/espace/abonnement', '/espace/activation'],
     pages: [
       { labelKey: 'progression', path: '/espace/progression' },
       { labelKey: 'notebook', path: '/espace/cahier' },

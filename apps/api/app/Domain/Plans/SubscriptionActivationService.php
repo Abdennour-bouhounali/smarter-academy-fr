@@ -433,6 +433,10 @@ class SubscriptionActivationService
 
     private function defaultEnd(PlanVersion $version, Carbon $now): ?Carbon
     {
+        $end = $version->activePrice?->accessEnd();
+        if ($end !== null) {
+            return $end;
+        }
         $days = $version->activePrice?->durationDays();
 
         return $days === null ? null : $now->copy()->addDays($days);

@@ -10,7 +10,6 @@ import { fetchAccessPolicies, fetchAccessUsage } from '../../../services/admin/a
 import { AdminPage, AdminSection, ErrorBox, Loading } from '../adminUi';
 import AccessFeatures from './AccessFeatures';
 import AccessLessons from './AccessLessons';
-import AccessPrice from './AccessPrice';
 import { QuotaEditor, UsageSection } from './QuotaPanels';
 
 /** `?onglet=` : l'adresse garde l'onglet. Le labo des énigmes n'a d'onglet que s'il est dans ce site. */
@@ -21,12 +20,11 @@ const TABS = [
   ...(isFeatureOn('thinkingLab') ? [['enigmes', 'puzzles']] : []),
   ['espaces', 'spaces'],
   ['limites', 'limits'],
-  ['prix', 'price'],
 ];
 
 /**
- * « Accès et prix » — ce qui est gratuit, payant ou fermé dans la plateforme, les limites comptées et le prix de
- * l'accès complet, réglés ICI sans déploiement (docs/architecture/ACCESS_AND_LIMITS.md). Le serveur valide, journalise
+ * « Gratuit ou payant » — ce qui est gratuit, payant ou fermé dans la plateforme et les limites comptées (le prix, lui,
+ * est dans « Offres »), réglés ICI sans déploiement (docs/architecture/ACCESS_AND_LIMITS.md). Le serveur valide, journalise
  * et refuse ; cette page montre ce qu'il a gardé. Une leçon suit son palier (`lessons.tier`), tout le reste une ligne de
  * `feature_access_policies`.
  */
@@ -41,7 +39,7 @@ export default function AccessLimits() {
     <AdminPage title={t('access.title')} subtitle={t('access.subtitle')}>
       {loaded && !paymentsOpen && (
         <p className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 font-inter text-sm text-amber-900" data-access-payments-closed>
-          {t('access.paymentsClosed')} <Link to="/admin/reglages" className="font-semibold underline">{t('access.paymentsClosedLink')}</Link>
+          {t('access.paymentsClosed')} <Link to="/admin/offres" className="font-semibold underline">{t('access.paymentsClosedLink')}</Link>
         </p>
       )}
       <nav className="mb-5 flex flex-wrap gap-1 border-b border-slate-200" aria-label={t('access.title')}>
@@ -59,8 +57,7 @@ export default function AccessLimits() {
         ))}
       </nav>
       {tab === 'lessons' && <AccessLessons />}
-      {tab === 'price' && <AccessPrice />}
-      {tab !== 'lessons' && tab !== 'price' && <Policies tab={tab} />}
+      {tab !== 'lessons' && <Policies tab={tab} />}
     </AdminPage>
   );
 }

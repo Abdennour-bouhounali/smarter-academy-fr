@@ -3,6 +3,7 @@
 namespace App\Domain\Billing;
 
 use App\Domain\Access\EntitlementService;
+use App\Models\PlanPrice;
 use App\Models\Subscription;
 use App\Models\User;
 use DomainException;
@@ -54,6 +55,8 @@ class SubscriptionManager
             ->whereIn('status', [Subscription::STATUS_ACTIVE, Subscription::STATUS_CANCELLED, Subscription::STATUS_PENDING])
             ->whereNotNull('provider')
             ->whereNotNull('external_reference')
+            // Un accès payé une fois n'a rien à résilier chez le fournisseur.
+            ->where(fn ($q) => $q->whereNull('provider_status')->orWhere('provider_status', '!=', ProviderSubscriptionState::PAID_ONCE))
             ->orderByDesc('id')
             ->first();
     }
@@ -97,13 +100,20 @@ class SubscriptionManager
      *
      * @return array<string, mixed>
      */
-    public function state(User $user): array
+    public function state(User $user, ?User $actor = null): array
     {
+        $actor ??= $user;
         $access = $this->entitlements->summarize($user);
         $subscription = $this->displayable($user);
         $manageable = $this->manageable($user);
 
         $plan = $subscription !== null ? $this->plans->find($subscription->plan) : null;
+        // Le prix que CET abonné paie : celui de son tarif, pas celui que l'administration a fixé depuis.
+        $paid = $subscription?->provider_price_id === null
+            ? null
+            : PlanPrice::where('provider_price_id', $subscription->provider_price_id)->orderByDesc('id')->first();
+        // Qui regarde peut-il agir ? Sinon la page montre l'état, sans bouton.
+        $mine = $manageable !== null && $this->mayManage($manageable, $actor);
 
         return [
             // L'autorité sur l'accès reste le droit, pas l'abonnement : une
@@ -118,19 +128,25 @@ class SubscriptionManager
                 'status' => $subscription->status,
                 'plan' => $subscription->plan,
                 'planName' => $plan['name'] ?? null,
-                'amountCents' => $plan['amount_cents'] ?? null,
-                'currency' => $plan['currency'] ?? null,
-                'interval' => $plan['interval'] ?? null,
+                'amountCents' => $paid?->amount_cents ?? $plan['amount_cents'] ?? null,
+                'currency' => $paid?->currency ?? $plan['currency'] ?? null,
+                'interval' => $paid?->billing_interval ?? $plan['interval'] ?? null,
                 'startedAt' => optional($subscription->started_at)->toIso8601String(),
                 'endsAt' => optional($subscription->ends_at)->toIso8601String(),
                 'currentPeriodEnd' => optional($subscription->current_period_end)->toIso8601String(),
                 'cancelAtPeriodEnd' => (bool) $subscription->cancel_at_period_end,
+                // Payé une fois, jusqu'à une date : la page ne parle ni de renouvellement ni d'arrêt.
+                'paidOnce' => $subscription->provider_status === ProviderSubscriptionState::PAID_ONCE,
+                // Le renouvellement n'est pas passé : le fournisseur réessaie, l'accès tient pendant ce temps.
+                'paymentFailed' => $subscription->provider_status === 'past_due',
             ],
 
             // Ce que l'interface a le droit de PROPOSER. Calculé ici pour que
             // le bouton et la règle serveur ne puissent pas diverger — un
             // bouton affiché à tort produit une erreur incompréhensible.
-            'canManage' => $manageable !== null && $manageable->provider_customer_id !== null,
+            'canManage' => $mine && $manageable->provider_customer_id !== null,
+            // Un abonnement en ligne que quelqu'un d'autre paie : « ton parent s'en occupe ».
+            'managedByOther' => $manageable !== null && ! $mine,
             // Résiliable / reprenable se jugent sur « la période court-elle
             // encore ? », pas sur le mot `status`. Un abonnement dont la
             // résiliation est programmée porte localement le statut
@@ -138,10 +154,10 @@ class SubscriptionManager
             // restant parfaitement actif jusqu'à son terme — s'en remettre au
             // statut cacherait le bouton « Continuer » à ceux qui en ont
             // précisément besoin.
-            'canCancel' => $manageable !== null
+            'canCancel' => $mine
                 && $this->runningNow($manageable)
                 && ! $manageable->cancel_at_period_end,
-            'canResume' => $manageable !== null
+            'canResume' => $mine
                 && $this->runningNow($manageable)
                 && (bool) $manageable->cancel_at_period_end,
         ];
@@ -157,17 +173,18 @@ class SubscriptionManager
      * @throws DomainException si l'élève n'a aucun abonnement pilotable.
      * @throws CheckoutFailedException si le fournisseur refuse.
      */
-    public function openPortal(User $user): string
+    public function openPortal(User $user, ?User $actor = null): string
     {
-        $subscription = $this->manageable($user);
+        $actor ??= $user;
+        $subscription = $this->requireManageable($user, $actor);
 
-        if ($subscription === null || $subscription->provider_customer_id === null) {
+        if ($subscription->provider_customer_id === null) {
             throw new DomainException("Aucun abonnement à gérer pour ce compte.");
         }
 
         $session = $this->providers->get($subscription->provider)->createPortalSession(
             $subscription->provider_customer_id,
-            config('billing.return_urls.portal'),
+            config($actor->isParent() ? 'billing.return_urls.parent_portal' : 'billing.return_urls.portal'),
         );
 
         Log::info('Portail de facturation ouvert.', [
@@ -193,9 +210,10 @@ class SubscriptionManager
      * @throws DomainException si rien n'est résiliable.
      * @throws CheckoutFailedException si le fournisseur refuse.
      */
-    public function cancel(User $user): array
+    public function cancel(User $user, ?User $actor = null): array
     {
-        $subscription = $this->requireManageable($user);
+        $actor ??= $user;
+        $subscription = $this->requireManageable($user, $actor);
 
         if (! $this->runningNow($subscription)) {
             throw new DomainException("Cet abonnement n'est plus actif.");
@@ -205,7 +223,7 @@ class SubscriptionManager
         // idempotente pour l'élève — un double clic ou un rafraîchissement
         // rend le même état au lieu d'une erreur.
         if ($subscription->cancel_at_period_end) {
-            return $this->state($user);
+            return $this->state($user, $actor);
         }
 
         $state = $this->providers->get($subscription->provider)
@@ -218,7 +236,7 @@ class SubscriptionManager
             'subscription_id' => $subscription->id,
         ]);
 
-        return $this->state($user->fresh());
+        return $this->state($user->fresh(), $actor);
     }
 
     /**
@@ -229,16 +247,17 @@ class SubscriptionManager
      * @throws DomainException si aucune résiliation n'est en cours.
      * @throws CheckoutFailedException si le fournisseur refuse.
      */
-    public function resume(User $user): array
+    public function resume(User $user, ?User $actor = null): array
     {
-        $subscription = $this->requireManageable($user);
+        $actor ??= $user;
+        $subscription = $this->requireManageable($user, $actor);
 
         if (! $this->runningNow($subscription)) {
             throw new DomainException("Cet abonnement n'est plus actif.");
         }
 
         if (! $subscription->cancel_at_period_end) {
-            return $this->state($user);
+            return $this->state($user, $actor);
         }
 
         $state = $this->providers->get($subscription->provider)
@@ -251,7 +270,7 @@ class SubscriptionManager
             'subscription_id' => $subscription->id,
         ]);
 
-        return $this->state($user->fresh());
+        return $this->state($user->fresh(), $actor);
     }
 
     /**
@@ -273,14 +292,49 @@ class SubscriptionManager
     }
 
     /**
+     * Le compte qui paie gère son abonnement. Un parent gère aussi celui que son enfant a pris lui-même (le lien est
+     * déjà vérifié par le contrôleur) ; un élève ne touche pas à celui que paie son parent, ni un parent à celui de
+     * l'autre : le portail montre la carte et les factures de celui qui paie.
+     */
+    private function mayManage(Subscription $subscription, User $actor): bool
+    {
+        $payer = $subscription->payer_id ?? $subscription->user_id;
+
+        return $actor->id === $payer || ($actor->isParent() && $payer === $subscription->user_id);
+    }
+
+    /**
+     * Un compte se ferme : plus aucun prélèvement ne doit partir, ni pour lui ni pour celui dont il paie l'abonnement.
+     * Les jours payés restent acquis. Un fournisseur muet fait ÉCHOUER la fermeture : un compte effacé dont la carte
+     * serait encore débitée ne laisserait plus personne pour l'arrêter.
+     *
+     * @throws CheckoutFailedException
+     */
+    public function stopRenewals(User $user): void
+    {
+        Subscription::query()
+            ->where(fn ($q) => $q->where('user_id', $user->id)->orWhere('payer_id', $user->id))
+            ->whereNotNull('provider')->whereNotNull('external_reference')
+            ->where('cancel_at_period_end', false)
+            ->where(fn ($q) => $q->whereNull('provider_status')->orWhere('provider_status', '!=', ProviderSubscriptionState::PAID_ONCE))
+            ->whereIn('status', [Subscription::STATUS_ACTIVE, Subscription::STATUS_PENDING])
+            ->get()
+            ->filter(fn (Subscription $s) => $this->providers->has($s->provider))
+            ->each(fn (Subscription $s) => $this->reflectIntent($s, $this->providers->get($s->provider)->cancelAtPeriodEnd($s->external_reference)));
+    }
+
+    /**
      * @throws DomainException
      */
-    private function requireManageable(User $user): Subscription
+    private function requireManageable(User $user, User $actor): Subscription
     {
         $subscription = $this->manageable($user);
 
         if ($subscription === null) {
             throw new DomainException("Aucun abonnement à gérer pour ce compte.");
+        }
+        if (! $this->mayManage($subscription, $actor)) {
+            throw new DomainException("Cet abonnement est géré par la personne qui le paie.");
         }
 
         return $subscription;

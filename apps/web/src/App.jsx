@@ -78,7 +78,7 @@ const AdminTeacherList = lazy(() => import('./pages/admin/teachers/TeacherList')
 const AdminTeacherDetail = lazy(() => import('./pages/admin/teachers/TeacherDetail'));
 const AdminClassroomList = lazy(() => import('./pages/admin/classrooms/ClassroomList'));
 const AdminClassroomDetail = lazy(() => import('./pages/admin/classrooms/ClassroomDetail'));
-const AdminPlanList = lazy(() => import('./pages/admin/plans/PlanList'));
+const AdminOffers = lazy(() => import('./pages/admin/offers/Offers'));
 const AdminPlanEditor = lazy(() => import('./pages/admin/plans/PlanEditor'));
 const AdminAccessLimits = lazy(() => import('./pages/admin/access/AccessLimits'));
 const AdminSubscriptionRequests = lazy(() => import('./pages/admin/requests/SubscriptionRequests'));
@@ -97,7 +97,6 @@ const TeacherClassGroupCreate = lazy(() => import('./pages/teacher/ClassGroupCre
 const TeacherClassGroupDetail = lazy(() => import('./pages/teacher/ClassGroupDetail'));
 const TeacherStudentProgress = lazy(() => import('./pages/teacher/StudentProgressPage'));
 const TeacherStudentNotebook = lazy(() => import('./pages/teacher/StudentNotebookPage'));
-const TeacherSubscription = lazy(() => import('./pages/teacher/SubscriptionPage'));
 const TeacherProfile = lazy(() => import('./pages/teacher/TeacherProfile'));
 const TeacherLessonMemo = lazy(() => import('./pages/teacher/LessonMemoPage'));
 const TeacherReviews = lazy(() => import('./pages/teacher/TeacherReviewsPage'));
@@ -113,6 +112,11 @@ const ParentLinkChild = lazy(() => import('./pages/parent/ParentLinkChild'));
 const ParentChildReport = lazy(() => import('./pages/parent/ParentChildReport'));
 const ParentQuestions = lazy(() => import('./pages/parent/ParentQuestions'));
 const ParentCard = lazy(() => import('./pages/parent/ParentCard'));
+const ParentGroup = lazy(() => import('./pages/parent/ParentGroup'));
+const SchoolSeats = lazy(() => import('./pages/school/SchoolSeats'));
+const ParentSubscription = lazy(() => import('./features/billing/ParentSubscription'));
+// L'abonnement en ligne de l'élève (features/billing/) : payer, changer la carte, arrêter.
+const StudentSubscription = lazy(() => import('./features/billing/StudentSubscription'));
 const DeviceGuidePage = lazy(() => import('./pages/parent/DeviceGuidePage'));
 const StudentParentView = lazy(() => import('./pages/student/ParentView'));
 // « lien parent » : la page PUBLIQUE du parent, sans compte (owner, 2026-10-23).
@@ -123,7 +127,7 @@ const ParentSignIn = lazy(() => import('./pages/parent/ParentSignIn'));
 const ConsentPage = lazy(() => import('./pages/parent/ConsentPage'));
 const AddChild = lazy(() => import('./pages/parent/AddChild'));
 const ChildAccount = lazy(() => import('./pages/parent/ChildAccount'));
-// « Codes associations » : l'écran de l'administrateur et « J'ai un code » du parent (features/access/association/).
+// « Codes de groupe » : l'écran de l'administrateur et « J'ai un code » du parent (features/access/association/).
 const AdminAssociationCodes = lazy(() => import('./features/access/association/AdminAssociationCodes'));
 const RedeemAssociationCode = lazy(() => import('./features/access/association/RedeemAssociationCode'));
 // « Espace établissement » : le directeur d'un établissement (SCHOOL_ADMIN_SPACE.md).
@@ -378,7 +382,7 @@ function AppRoutes() {
             <Route path="classes/:id" element={<AdminClassroomDetail />} />
             <Route path="etablissements" element={<AdminSchoolList />} />
             <Route path="etablissements/:id" element={<AdminSchoolDetail />} />
-            <Route path="offres" element={<AdminPlanList />} />
+            <Route path="offres" element={<AdminOffers />} />
             <Route path="offres/demandes" element={<AdminSubscriptionRequests />} />
             <Route path="offres/abonnements" element={<AdminSubscriptions />} />
             <Route path="offres/acces" element={<AdminAccessLimits />} />
@@ -444,6 +448,9 @@ function AppRoutes() {
           <Route path="profil" element={<Profil />} />
           {/* « Ce que voit ton parent » : le rapport que lit le parent, lu par l'élève lui-même. */}
           <Route path="profil/parent" element={<StudentParentView />} />
+          {/* L'abonnement en ligne. Hors de PaidOutlet : qui a payé doit pouvoir arrêter même quand la vente est fermée ;
+              la page dit alors « tout est gratuit » aux autres. */}
+          <Route path="abonnement" element={<StudentSubscription />} />
           {/* The activation code: pointless while payments are closed (everyone has full access) — the server still
               accepts a code. */}
           <Route element={<PaidOutlet home="/espace" />}>
@@ -551,9 +558,6 @@ function AppRoutes() {
           {/* « Réponses à corriger » : photos de copie et démonstrations des élèves en
               « Correction du professeur » (AnswerReviewService, 2026-10-06). */}
           <Route path="corrections" element={<TeacherReviews />} />
-          <Route element={<PaidOutlet home="/enseignant" />}>
-            <Route path="offre" element={<TeacherSubscription />} />
-          </Route>
           <Route path="profil" element={<TeacherProfile />} />
           <Route path="etablissement" element={<TeacherSchoolPage />} />
           {/* L'ENSEIGNANT APPREND COMME UN ÉLÈVE — mêmes pages, même
@@ -650,6 +654,9 @@ function AppRoutes() {
           {/* La carte de résultat que le parent peut envoyer : jamais publiée par la plateforme. */}
           <Route path="carte" element={<ParentCard />} />
           <Route path="protection" element={<DeviceGuidePage />} />
+          <Route path="abonnement" element={<ParentSubscription />} />
+          {/* Un parent paie pour plusieurs enfants et partage un code. Hors de PaidOutlet : un code acheté se relit toujours. */}
+          <Route path="groupe" element={<ParentGroup />} />
         </Route>
       </Route>
 
@@ -668,6 +675,7 @@ function AppRoutes() {
           <Route path="savoir-faire" element={<SchoolLearningMap />} />
           <Route path="rapports" element={<SchoolReports />} />
           <Route path="rapports/:reportId" element={<SchoolReport />} />
+          <Route path="places" element={<SchoolSeats />} />
           <Route path="reglages" element={<SchoolSettings />} />
         </Route>
       </Route>

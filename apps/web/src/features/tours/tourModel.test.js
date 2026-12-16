@@ -111,7 +111,7 @@ describe('availableTour', () => {
   });
   it('a whole tour of a feature that is off, or of a commercial page while payments are closed, does not exist', () => {
     expect(availableTour({ ...tour, feature: 'dailyChallenge' }, { isFeatureOn: on([]), paymentsOpen: true })).toBeNull();
-    const plan = { key: 'teacher.plan', commercial: true, steps: [{ id: 'current', target: 'x.a' }] };
+    const plan = { key: 'some.offer', commercial: true, steps: [{ id: 'current', target: 'x.a' }] };
     expect(availableTour(plan, { isFeatureOn: on([]), paymentsOpen: false })).toBeNull();
     expect(availableTour(plan, { isFeatureOn: on([]), paymentsOpen: true })).toBe(plan);
   });
@@ -120,11 +120,10 @@ describe('availableTour', () => {
     expect(availableTour(only, { isFeatureOn: on([]), paymentsOpen: false })).toBeNull();
     expect(availableTour(null, { isFeatureOn: on([]), paymentsOpen: false })).toBeNull();
   });
-  it('the real registry: no daily-challenge step and no plan tour while they are off', () => {
+  it('the real registry: no daily-challenge step nor tour while it is off', () => {
     const closed = { isFeatureOn: on([]), paymentsOpen: false };
     const home = availableTour(PAGE_TOURS.find((t) => t.key === 'student.home'), closed);
     expect(home.steps.map((s) => s.id)).not.toContain('challenge');
-    expect(availableTour(PAGE_TOURS.find((t) => t.key === 'teacher.plan'), closed)).toBeNull();
     expect(availableTour(PAGE_TOURS.find((t) => t.key === 'student.challenge'), closed)).toBeNull();
   });
 });

@@ -164,6 +164,20 @@ class PlanCatalog
         return $price?->version?->plan?->slug;
     }
 
+    /**
+     * La version d'offre qu'un tarif du fournisseur facture. Deux versions peuvent porter le même tarif (un prix remis
+     * comme avant) : celle que l'abonnement a déjà est gardée, sinon la plus récente.
+     */
+    public function versionIdForPriceId(?string $priceId, ?int $current = null): ?int
+    {
+        if ($priceId === null || $priceId === '') {
+            return null;
+        }
+        $versions = PlanPrice::where('provider_price_id', $priceId)->orderByDesc('id')->pluck('plan_version_id');
+
+        return $versions->contains($current) ? $current : $versions->first();
+    }
+
     /** Le mode de facturation — `test` ou `live`. */
     public function mode(): string
     {

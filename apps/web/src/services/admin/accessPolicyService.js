@@ -26,12 +26,3 @@ export function setAccessMode(token, keys, mode) {
 export function fetchAccessLessons(token, grade) {
   return call(`/admin/access-lessons${query({ grade })}`, get(token), 'Impossible de charger les leçons.');
 }
-
-/** Le prix de l'accès complet, celui des pages des visiteurs : `{ price, paymentsOpen, subscribers, matchesProvider }`. */
-export function fetchAccessPrice(token) {
-  return call('/admin/access-price', get(token), 'Impossible de lire le prix.').then((d) => d.accessPrice);
-}
-
-export function updateAccessPrice(token, amountCents, interval) {
-  return call('/admin/access-price', send('PATCH', token, { amountCents, interval }), 'Impossible de changer le prix.').then((d) => d.accessPrice);
-}

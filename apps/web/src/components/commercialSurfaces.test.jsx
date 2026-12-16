@@ -82,14 +82,14 @@ const SURFACES = [
   [
     'the « activate full access » button on a refusal',
     () => <FeatureLockedPanel reason="quota_exceeded" quota={{ used: 10, limit: 10, remaining: 0 }} resource="documents" />,
-    'href="/espace/activation"',
+    'href="/espace/abonnement"',
   ],
   ['the « raise this limit » sentence on a refusal', () => <FeatureLockedPanel reason="quota_exceeded" quota={{ used: 10, limit: 10, remaining: 0 }} />, ta('feature.quota_exceeded.bodyPremium')],
   ['the FAQ about the activation code', () => <FAQ />, tm('faq.items.activation.q')],
   ['the FAQ about the locked lessons', () => <FAQ />, tm('faq.items.premiumVisible.q')],
   ['the FAQ about paying cash', () => <FAQ />, tm('faq.items.noCard.q')],
   ['the contact form’s « prices » subject', () => <Contact />, tm('contact.subjects.pricing')],
-  ['the profile’s plan card and its code link', () => <Profil />, 'href="/espace/activation"', { url: '/espace/profil' }],
+  ['the profile’s plan card and its code link', () => <Profil />, 'href="/espace/abonnement"', { url: '/espace/profil' }],
   ['the profile’s « free account » plan', () => <Profil />, ts('profile.planFree'), { url: '/espace/profil' }],
   [
     'the teacher home’s « seats full, see your plan » line',
@@ -98,15 +98,6 @@ const SURFACES = [
       return <TeacherHome />;
     },
     'data-seats-full',
-    { user: TEACHER },
-  ],
-  [
-    'the teacher home’s pending plan request',
-    () => {
-      resource.data = { entitlements: ENT_FULL, classrooms: [] };
-      return <TeacherHome />;
-    },
-    'Formule X',
     { user: TEACHER },
   ],
   [
@@ -177,9 +168,10 @@ describe('payments closed: nothing sells, nothing locks — open: everything as 
     expect(render(<FeatureLockedPanel reason="premium_required" />, { paymentsOpen: true })).toContain(ta('feature.premium_required.title'));
   });
 
-  it('the teacher’s « my plan » menu entry exists only while open', () => {
-    expect(visibleLinks(teacherAccountLinks, { paymentsOpen: false }).map((l) => l.path)).not.toContain('/enseignant/offre');
-    expect(visibleLinks(teacherAccountLinks, { paymentsOpen: true }).map((l) => l.path)).toContain('/enseignant/offre');
+  it('the teacher has no offer, open or closed: his account is free', () => {
+    for (const paymentsOpen of [false, true]) {
+      expect(visibleLinks(teacherAccountLinks, { paymentsOpen }).map((l) => l.path)).toEqual(['/enseignant/profil', '/enseignant/etablissement']);
+    }
   });
 
   // Two pages draw these only with data the test cannot give without a DOM (a built lesson, a fetched overview):

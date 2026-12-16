@@ -6,7 +6,8 @@ import { useDocumentMeta } from '../../../hooks/useDocumentMeta';
 import { fetchChildren } from '../../../services/familyService';
 import ParentDoor, { DoorButton, DoorCard } from '../../family/ParentDoor';
 import { redeemAssociationCode } from './associationService';
-import { isCompleteCode, longDate, shapeCode } from './codeShape';
+import { longDay as longDate } from '../../../utils/longDay';
+import { isCompleteCode, shapeCode } from './codeShape';
 
 /** Un mot calme, jamais rouge (parents : pas de rouge) — l'ambre dit « à voir avec l'association ». */
 function Notice({ children }) {

@@ -65,7 +65,6 @@ describe('tour registry contract', () => {
     const byKey = Object.fromEntries(PAGE_TOURS.map((tour) => [tour.key, tour]));
     expect(byKey['student.challenge'].feature).toBe('dailyChallenge');
     expect(byKey['student.home'].steps.find((s) => s.id === 'challenge').feature).toBe('dailyChallenge');
-    expect(byKey['teacher.plan'].commercial).toBe(true);
   });
 
   it('every hook a step targets is set somewhere in the code', () => {

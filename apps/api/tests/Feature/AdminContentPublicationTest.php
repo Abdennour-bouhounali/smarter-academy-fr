@@ -61,6 +61,18 @@ class AdminContentPublicationTest extends TestCase
         return $this->actingAs($this->admin, 'sanctum');
     }
 
+    public function test_une_lecon_archivee_n_est_listee_que_sur_demande(): void
+    {
+        $codes = fn (string $query) => collect($this->asAdmin()->getJson('/api/v1/admin/content/lessons?scope=all'.$query)->assertOk()->json('lessons.data'))->pluck('code')->all();
+
+        $this->assertSame(['fractions'], $codes(''));
+
+        $this->lesson->update(['publication_status' => Lesson::PUB_ARCHIVED]);
+        // « Tout sélectionner » sur un chapitre ne doit jamais republier une leçon retirée.
+        $this->assertSame([], $codes(''));
+        $this->assertSame(['fractions'], $codes('&status=archived'));
+    }
+
     public function test_l_admin_publie_masque_et_archive_une_lecon(): void
     {
         $this->asAdmin()

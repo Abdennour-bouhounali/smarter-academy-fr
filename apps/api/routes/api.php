@@ -3,7 +3,6 @@
 use App\Http\Controllers\AccessController;
 use App\Http\Controllers\ActivationCodeController;
 use App\Http\Controllers\Admin\AdminAccessPolicyController;
-use App\Http\Controllers\Admin\AdminAccessPriceController;
 use App\Http\Controllers\Admin\AdminAccountController;
 use App\Http\Controllers\Admin\AdminActivationCodeController;
 use App\Http\Controllers\Admin\AdminAssociationCodeController;
@@ -20,6 +19,7 @@ use App\Http\Controllers\Admin\AdminEntitlementController;
 use App\Http\Controllers\Admin\AdminHealthController;
 use App\Http\Controllers\Admin\AdminManagedAccountsController;
 use App\Http\Controllers\Admin\AdminManualSubscriptionController;
+use App\Http\Controllers\Admin\AdminOfferController;
 use App\Http\Controllers\Admin\AdminMasteryReplayController;
 use App\Http\Controllers\Admin\AdminPaymentsController;
 use App\Http\Controllers\Admin\AdminPlanController;
@@ -48,6 +48,7 @@ use App\Http\Controllers\DailyChallengeController;
 use App\Http\Controllers\DiagnosticController;
 use App\Http\Controllers\EmailVerificationController;
 use App\Http\Controllers\Family\ParentalConsentController;
+use App\Http\Controllers\Family\ParentBillingController;
 use App\Http\Controllers\Family\ParentController;
 use App\Http\Controllers\Family\ParentAssociationCodeController;
 use App\Http\Controllers\Family\ParentLinkController;
@@ -57,6 +58,7 @@ use App\Http\Controllers\Family\StudentFamilyController;
 use App\Http\Controllers\FeatureAccessController;
 use App\Http\Controllers\GameEvidenceController;
 use App\Http\Controllers\GoogleAuthController;
+use App\Http\Controllers\GroupOfferController;
 use App\Http\Controllers\LearningEvidenceController;
 use App\Http\Controllers\LearningPointExplanationController;
 use App\Http\Controllers\LearningProfileController;
@@ -606,9 +608,18 @@ Route::prefix('v1')->group(function () {
             Route::get('/children/{studentId}/data', [ParentController::class, 'exportData'])->whereNumber('studentId')->middleware('throttle:10,1');
             Route::post('/children/{studentId}/withdraw-consent', [ParentController::class, 'withdrawConsent'])->whereNumber('studentId');
             Route::delete('/children/{studentId}/account', [ParentController::class, 'eraseChild'])->whereNumber('studentId');
+            // L'abonnement de son enfant, payé en ligne (ParentBillingController) : les mêmes débits que l'élève.
+            Route::get('/children/{studentId}/billing', [ParentBillingController::class, 'show'])->whereNumber('studentId');
+            Route::post('/children/{studentId}/billing/checkout', [ParentBillingController::class, 'checkout'])->whereNumber('studentId')->middleware('throttle:10,1');
+            Route::post('/children/{studentId}/billing/portal', [ParentBillingController::class, 'portal'])->whereNumber('studentId')->middleware('throttle:10,1');
+            Route::post('/children/{studentId}/billing/cancel', [ParentBillingController::class, 'cancel'])->whereNumber('studentId')->middleware('throttle:10,1');
+            Route::post('/children/{studentId}/billing/resume', [ParentBillingController::class, 'resume'])->whereNumber('studentId')->middleware('throttle:10,1');
             // « J'ai un code » : le code d'une association offre l'accès complet à UN enfant (deux compteurs à part).
             Route::post('/association-codes/redeem', [ParentAssociationCodeController::class, 'redeem'])
                 ->middleware(['throttle:5,1,association-redeem', 'throttle:20,60,association-redeem-hour']);
+            // Un groupe de parents : un paiement, N places, un code à partager.
+            Route::get('/group-offer', [GroupOfferController::class, 'show']);
+            Route::post('/group-offer/checkout', [GroupOfferController::class, 'checkout'])->middleware('throttle:10,1');
             // « Inviter une famille » : son code, son lien, combien de familles l'ont rejointe (ReferralService).
             Route::get('/referral', [ParentReferralController::class, 'show'])->middleware('throttle:30,1,get-parent-referral');
         });
@@ -775,6 +786,9 @@ Route::prefix('v1')->group(function () {
         ->prefix('school')
         ->group(function () {
             Route::get('/overview', [SchoolHomeController::class, 'overview']);
+            // Les places achetées en ligne pour ses élèves (GroupOfferController).
+            Route::get('/group-offer', [GroupOfferController::class, 'show']);
+            Route::post('/group-offer/checkout', [GroupOfferController::class, 'checkout'])->middleware('throttle:10,1');
 
             // Phase 3 — la structure : trimestres, enseignants, classes, élèves.
             Route::get('/terms', [SchoolStructureController::class, 'terms']);
@@ -934,9 +948,13 @@ Route::prefix('v1')->group(function () {
             // `/payments/switch` et non `/payments` : `GET /admin/payments` est déjà la liste des paiements reçus.
             Route::get('/payments/switch', [AdminPaymentsController::class, 'show']);
             Route::patch('/payments/switch', [AdminPaymentsController::class, 'update']);
+            Route::get('/payments/check', [AdminPaymentsController::class, 'check'])->middleware('throttle:10,1');
             // Le prix de l'accès complet, celui que lisent les pages des visiteurs (AccessPriceService).
-            Route::get('/access-price', [AdminAccessPriceController::class, 'show']);
-            Route::patch('/access-price', [AdminAccessPriceController::class, 'update']);
+            Route::get('/offers', [AdminOfferController::class, 'show']);
+            Route::put('/offers/student', [AdminOfferController::class, 'updateStudent']);
+            Route::put('/offers/referral', [AdminOfferController::class, 'updateReferral']);
+            Route::put('/offers/school', [AdminOfferController::class, 'updateGroup'])->defaults('audience', 'school');
+            Route::put('/offers/parents', [AdminOfferController::class, 'updateGroup'])->defaults('audience', 'parents');
 
             Route::get('/students', [AdminStudentController::class, 'index']);
             // Un compte élève créé par l'administrateur ; le mot de passe rendu une fois.

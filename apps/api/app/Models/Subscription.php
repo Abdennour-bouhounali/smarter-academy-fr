@@ -81,6 +81,7 @@ class Subscription extends Model
 
     protected $fillable = [
         'user_id',
+        'payer_id',
         'plan',
         'plan_version_id',
         // La CAPACITÉ achetée et son prix, figés à l'activation (voir la

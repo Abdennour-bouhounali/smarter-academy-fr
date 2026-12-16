@@ -47,6 +47,5 @@ export const teacherDoors = [
 /** The account, not the work: reached from his picture, never from a door. */
 export const teacherAccountLinks = [
   { labelKey: 'doors.account', path: '/enseignant/profil' },
-  { labelKey: 'myPlan', path: '/enseignant/offre', paid: true },
   { labelKey: 'mySchool', path: '/enseignant/etablissement' },
 ];

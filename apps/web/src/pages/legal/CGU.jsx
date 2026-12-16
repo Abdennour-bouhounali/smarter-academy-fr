@@ -12,7 +12,7 @@ import LegalPage, {
  * CONDITIONS GÉNÉRALES D'UTILISATION.
  *
  * Ce texte décrit le service TEL QU'IL EST. Toute clause qui décrirait une
- * fonctionnalité inexistante (offre mensuelle, période d'essai, quota,
+ * fonctionnalité inexistante (période d'essai, quota,
  * suppression en libre-service) serait un engagement invérifiable : elle n'a
  * pas sa place ici.
  *
@@ -23,7 +23,7 @@ import LegalPage, {
  */
 
 const EMAIL = 'contact@smarter-academy.fr';
-const UPDATED_AT = '13 décembre 2026';
+const UPDATED_AT = '16 décembre 2026';
 
 function Mail() {
   return (
@@ -177,16 +177,54 @@ export default function CGUPage() {
         <LegalParagraph>
           La création d’un compte est gratuite et <strong>ne demande aucune carte bancaire</strong>.
         </LegalParagraph>
-        <LegalCallout tone="blue" title="Le paiement en ligne est fermé">
-          <p>
-            Aujourd’hui, aucune offre payante n’est vendue sur la plateforme et aucun contenu n’est réservé à une offre
-            payante. Les conditions d’une offre payante (prix, paiement, résiliation, droit de rétractation) seront
-            ajoutées aux présentes CGU, dans une nouvelle version, avant toute vente.
-          </p>
-          <p>
-            <LegalTodo>les conditions de l’offre payante, le jour où le paiement ouvre</LegalTodo>
-          </p>
-        </LegalCallout>
+        <LegalParagraph>
+          Certains contenus sont payants. Tant que le paiement en ligne est fermé, rien n’est vendu et il n’y a rien à
+          payer. Quand il est ouvert, les conditions ci-dessous s’appliquent à chaque achat.
+        </LegalParagraph>
+        <LegalSubheading>Qui achète</LegalSubheading>
+        <LegalParagraph>
+          L’achat est réservé à une personne majeure : le parent de l’élève, l’élève s’il a 18 ans ou plus, ou le
+          représentant d’un établissement. Le parent peut payer depuis son propre espace.
+        </LegalParagraph>
+        <LegalSubheading>Prix et durée</LegalSubheading>
+        <LegalParagraph>
+          Le prix, en euros, et la durée sont affichés avant le paiement ; c’est ce prix qui est débité. Selon l’offre,
+          l’accès est vendu :
+        </LegalParagraph>
+        <LegalList>
+          <li>
+            <strong>par abonnement</strong>, au mois ou à l’année : il se renouvelle à chaque échéance, au prix du
+            premier paiement hors réduction de parrainage, jusqu’à ce que vous l’arrêtiez ;
+          </li>
+          <li>
+            <strong>en une seule fois</strong>, jusqu’à une date affichée : rien ne se renouvelle ;
+          </li>
+          <li>
+            <strong>pour un groupe</strong>, en une seule fois : l’acheteur reçoit un code à partager, valable pour le
+            nombre d’élèves payé et jusqu’à la date affichée.
+          </li>
+        </LegalList>
+        <LegalParagraph>
+          Un changement de prix ne touche pas un accès déjà payé. Une réduction de parrainage s’applique à un paiement ;
+          elle n’est jamais versée en argent.
+        </LegalParagraph>
+        <LegalSubheading>Paiement</LegalSubheading>
+        <LegalParagraph>
+          Le paiement se fait par carte bancaire, sur la page sécurisée de notre prestataire Stripe. Nous ne recevons
+          jamais le numéro de la carte. L’accès s’ouvre dès que Stripe nous confirme le paiement.
+        </LegalParagraph>
+        <LegalSubheading>Arrêter le renouvellement</LegalSubheading>
+        <LegalParagraph>
+          Celui qui paie arrête le renouvellement quand il veut, en ligne et sans frais, sur la page « Abonnement » de
+          son espace. L’accès reste ouvert jusqu’à la fin de la période payée, et rien d’autre n’est débité.
+        </LegalParagraph>
+        <LegalSubheading>Droit de rétractation : 14 jours</LegalSubheading>
+        <LegalParagraph>
+          Le consommateur dispose de <strong>14 jours à compter de l’achat</strong> pour changer d’avis, sans donner de
+          raison, même si l’accès a déjà été utilisé. Il suffit de nous l’écrire à <Mail />, par exemple : « Je me
+          rétracte de mon achat du 3 janvier, pour le compte de Lina ». Nous remboursons la totalité du paiement sur la
+          carte utilisée, au plus tard 14 jours après votre message, et l’accès payant se ferme.
+        </LegalParagraph>
         <LegalParagraph>
           Le contrôle de l’accès aux contenus est effectué par le serveur : un contenu qui ne vous est pas ouvert est
           refusé, et non simplement masqué.

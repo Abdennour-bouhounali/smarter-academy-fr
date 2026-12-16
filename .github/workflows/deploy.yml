@@ -596,6 +596,11 @@ jobs:
 
           php artisan smarter:import-curriculum --from-json="$sync/curriculum-export.json"
           php artisan smarter:import-content-registry --from-json="$sync/content-registry-export.json"
+          # The owner's decision (2026-12-16: « do not archive them delete them totally », live database included): the
+          # lessons NAMED in this file go for good, with the results attached to them. The command refuses a code the
+          # catalogue still declares, and does nothing for one already gone. The backup above was taken first.
+          php artisan smarter:prune-retired-learning-points --from-json="$sync/curriculum-export.json" --force \
+            $(sed 's/^/--delete-lesson=/' database/deleted-lessons.txt)
           php artisan smarter:prune-retired-learning-points --from-json="$sync/curriculum-export.json"
 
           php artisan smarter:lesson-inventory --tiers-only | LC_ALL=C sort -k1,1 > "$after"

@@ -31,7 +31,6 @@ trait CommercialFixtures
             K::LESSONS_BULK_ACTIONS => false,
             K::PROGRESS_CLASS => true,
             K::PROGRESS_STUDENT => true,
-            K::STUDENTS_COVERED => false,
             K::CONTENT_ALLOWED_GRADES => ['3e'],
         ], $entitlements))->create(['slug' => 'teacher-free', 'name' => 'Gratuit']);
     }
@@ -48,7 +47,6 @@ trait CommercialFixtures
             K::PROGRESS_CLASS => true,
             K::PROGRESS_STUDENT => true,
             K::ANALYTICS_ADVANCED => true,
-            K::STUDENTS_COVERED => true,
             K::CONTENT_ALLOWED_GRADES => ['3e'],
         ], $entitlements), ['amount_cents' => 1500000, 'duration_days' => 365])
             ->create(array_merge(['slug' => 'teacher-pro', 'name' => 'Pro'], $attributes));
@@ -84,7 +82,6 @@ trait CommercialFixtures
             K::LESSONS_BULK_ACTIONS => true,
             K::PROGRESS_CLASS => true,
             K::PROGRESS_STUDENT => true,
-            K::STUDENTS_COVERED => true,
             K::CONTENT_ALLOWED_GRADES => ['3e'],
         ], $entitlements), ['amount_cents' => 0, 'duration_days' => 365], $tiers ?? self::SEAT_TIERS)
             ->create(array_merge(['slug' => 'teacher-seats', 'name' => 'Par élève'], $attributes));

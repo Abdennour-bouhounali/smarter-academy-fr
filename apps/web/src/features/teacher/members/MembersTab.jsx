@@ -96,14 +96,6 @@ export default function MembersTab({ classGroup, entitlements, onChanged, onInvi
           {seatsFull
             ? t('students.seatsFull')
             : t('students.seatsHint', { current: seats.current, limit: seats.maximum ?? '∞' })}
-          {seatsFull && (
-            <>
-              {' '}
-              <Link to="/enseignant/offre" className="font-semibold text-nav-accent hover:underline">
-                {t('subscription.title')}
-              </Link>
-            </>
-          )}
         </p>
       )}
       {all.length > 0 && (

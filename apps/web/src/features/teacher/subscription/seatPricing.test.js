@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { applicableTier, quoteSeats, maxCoveredSeats, firstRequestableSeats, tierLabel } from './seatPricing';
+import { applicableTier, quoteSeats } from './seatPricing';
 
 const tiers = [
   { minStudents: 1, maxStudents: 5, pricePerStudentCents: 0, currency: 'EUR', isActive: true },
@@ -30,21 +30,5 @@ describe('seatPricing (aperçu client, jamais l’autorité)', () => {
   it('un palier inactif ne compte pas ; un nombre hors grille ne se chiffre pas', () => {
     const bounded = tiers.slice(0, 3).concat([{ ...tiers[3], isActive: false }]);
     expect(quoteSeats(bounded, 31)).toBeNull();
-    expect(maxCoveredSeats(bounded)).toBe(30);
-    expect(maxCoveredSeats(tiers)).toBeNull();
-    expect(maxCoveredSeats([])).toBe(0);
-  });
-
-  it('le premier nombre demandable dépasse le gratuit', () => {
-    expect(firstRequestableSeats(tiers, 5)).toBe(6);
-    expect(firstRequestableSeats(tiers, null)).toBe(1);
-    expect(firstRequestableSeats(tiers.slice(1), 5)).toBe(6);
-    expect(firstRequestableSeats(tiers.slice(2), 5)).toBe(21);
-  });
-
-  it('nomme les paliers', () => {
-    expect(tierLabel(tiers[1])).toBe('6–20');
-    expect(tierLabel(tiers[3])).toBe('31+');
-    expect(tierLabel({ label: '6–20' })).toBe('6–20');
   });
 });

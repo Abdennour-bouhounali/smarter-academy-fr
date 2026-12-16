@@ -9,7 +9,8 @@
 > books`; its pages and the five `nav.books*` labels of `admin.json`, the one exemption of `noArabic.test.js`). Online
 > payment: a Stripe path exists in the API (`Domain/Billing/CheckoutService`, webhooks) behind `PaymentGate`, CLOSED by
 > default (`config/billing.php › payments.open`, overridden by the admin's `PATCH /admin/payments/switch`,
-> `components/admin/PaymentsSwitchCard.jsx`); Annexe A7's « no online payment » table is the Algerian rule, kept as
+> `components/admin/PaymentsSwitchCard.jsx`, which also asks Stripe whether it is ready: « Vérifier avec Stripe »,
+> ACCESS_AND_LIMITS.md « Paying online »); Annexe A7's « no online payment » table is the Algerian rule, kept as
 > the rule that applies while payments are closed (see the note there). Accounts created FOR a student by a school
 > or a teacher (roster import, login cards): CLOSED by default behind `ManagedAccountsGate`, the admin's card
 > « Comptes créés par un établissement ou un professeur » (A12).
@@ -127,7 +128,7 @@ One list, `apps/web/src/data/adminNavigation.js › adminSpaces`, makes three wa
 | Usage | overview, lessons, games and activities, rhythm, looks (`USAGE_TRACKING.md`), learning, accounts |
 | Contenu | lessons, exercises, success per lesson, learning points, reports; the daily challenge when it is on |
 | Personnes | students, teachers, classes, schools, messages received |
-| Offres | plans, requests, subscriptions, access and price (free / paid / closed per lesson, game, tool, puzzle, space; `ACCESS_AND_LIMITS.md`), activation codes, batches, association codes |
+| Offres | the four offers and the payment switch, requests, subscriptions, « Gratuit ou payant » (free / paid / closed per lesson, game, tool, puzzle, space), activation codes, batches, group codes; `ACCESS_AND_LIMITS.md` « The four offers » |
 | Livres | orders, catalogue, messages, managers — shown only while the feature `books` is on |
 | Technique | registry coherence, activity log |
 | Réglages | the platform's switches and notifications (`/admin/reglages`), his account, security |
@@ -301,6 +302,8 @@ Visibility changes must be backend-enforced.
 
 > **Implemented (2026-09-25) — `/admin/contenu/lecons`.** Filters: search,
 > grade, unit (`?unit=<code>`), publication, tier.
+> An archived lesson is listed only when the publication filter asks for it (2026-12-16): mixed with the others, « select
+> all » on a chapter had republished deleted lessons.
 > The unit options are read from the database by the API
 > (`GET /admin/content/lessons` → `units[]`: only units that carry at least one
 > lesson, active grades only), never listed in the UI — today that is the one
@@ -1473,17 +1476,10 @@ chaîne libre pour qu'ils restent additifs, mais rien ne les connaît aujourd'hu
 
 **Une cinquième raison d'accès, sans ligne (2026-10-26) :** `school_licence` — un élève
 membre actif d'une classe active d'un établissement dont la licence court est premium
-*par son établissement* (`Domain\School\SchoolCoverage`, évalué à chaque requête, AVANT
-`teacher_subscription`) ; contrat : `SCHOOL_ADMIN_SPACE.md` §5bis.
+*par son établissement* (`Domain\School\SchoolCoverage`, évalué à chaque requête) ; contrat : `SCHOOL_ADMIN_SPACE.md` §5bis.
 
-**Une quatrième raison d'accès, sans ligne (2026-09-22) :** `teacher_subscription`.
-Un élève membre actif d'une classe dont l'enseignant a un abonnement en
-cours portant le droit `students.covered` est premium *par son enseignant*.
-C'est évalué à chaque requête (`Domain\Plans\TeacherCoverage`, mémo vidé avec
-les autres), après `activation_code` dans l'ordre des raisons, et rien n'est
-écrit dans `entitlements` : suspendre l'abonnement de l'enseignant ferme la
-couverture à la requête suivante. Contrat complet dans
-[`TEACHER_CLASSROOM_ARCHITECTURE.md`](./TEACHER_CLASSROOM_ARCHITECTURE.md) §6.
+**`teacher_subscription` n'existe plus (propriétaire, 2026-12-16) :** un professeur ne couvre plus ses élèves ; la classe
+est gratuite et chaque élève paie pour les leçons payantes (ACCESS_AND_LIMITS.md « A class is free »).
 
 **Et une cinquième, par le rôle :** `teacher_role`. Un compte ENSEIGNANT actif
 lit tout le contenu publié, gratuit ou payant — il prépare ses cours, il ne les
@@ -1515,7 +1511,7 @@ créerait un risque d'élève enfermé dehors parce qu'une migration a oublié d
 lui fabriquer son droit.
 
 > **Les fonctionnalités (outils de l'atelier, Mon cahier, travaux) ont leur
-> propre réglage par palier** — écran « Accès et prix »
+> propre réglage par palier** — écran « Gratuit ou payant »
 > (`/admin/offres/acces`), table `feature_access_policies`, journal
 > `access_policy.updated`. Le palier de l'UTILISATEUR y est celui
 > d'`EntitlementService` décrit ici. Contrat : [`ACCESS_AND_LIMITS.md`](./ACCESS_AND_LIMITS.md).
@@ -1832,8 +1828,9 @@ qui fait autorité ; cette annexe ne dit que ce que le panneau en montre.
 > faux ; l'administrateur le surcharge par `PATCH /admin/payments/switch`, carte `PaymentsSwitchCard`). Fermé, aucun chemin
 > ne commence un paiement (403 `payments_closed`) et les autorités d'accès répondent « accès complet » (motif
 > `payments_closed`). Le tableau ci-dessous est la règle de l'activation manuelle et des codes, qui reste vraie ; sa
-> première ligne (« aucun paiement en ligne ») ne l'est plus quand le paiement est ouvert. Le parcours Stripe n'a été
-> parcouru par aucune marche navigateur [NOT CHECKED 2026-11-22].
+> première ligne (« aucun paiement en ligne ») ne l'est plus quand le paiement est ouvert. Depuis le 2026-12-16, la France
+> vend EN LIGNE par Stripe : l'élève ou son parent paie depuis son espace (ACCESS_AND_LIMITS.md « Paying online »). Parcouru au
+> navigateur avec un faux réseau Stripe ; jamais encore avec le vrai Stripe.
 
 ```text
 aucun paiement en ligne, pour personne     ni tunnel, ni carte, ni fournisseur, ni webhook, ni « payer »
@@ -1843,7 +1840,7 @@ vente individuelle                          l'argent est reçu HORS plateforme, 
                                             · envoie UN code d'activation unique lié à l'offre
 vente en nombre (école, classe)             un lot de X codes lié à une version d'offre (et à une capacité) = X activations
 demande d'offre                             facultative, ne donne JAMAIS l'accès ; pending → fulfilled | rejected | cancelled
-unité de vente enseignant (2026-09-22)      le SIÈGE ÉLÈVE : l'enseignant choisit combien d'élèves distincts il encadre,
+unité de vente enseignant (plus semée depuis le 2026-12-16 : la classe est gratuite)      le SIÈGE ÉLÈVE : l'enseignant choisit combien d'élèves distincts il encadre,
                                             la grille de la version (plan_pricing_tiers) donne le prix par élève, total = N × prix ;
                                             les classes sont illimitées et n'entrent dans aucun prix
 ```
@@ -1862,14 +1859,14 @@ commerciales enseignant/élève ne vivent qu'en base. Le web lit `/billing/statu
 
 | Navigation | Page | Sert à |
 |---|---|---|
-| Enseignants | `/admin/enseignants`, `/admin/enseignants/{id}` | compte, **capacité élèves** (encadrés / capacité, restants, classes illimitées, sièges achetés, palier et prix à l'activation), offre courante, **Activer une offre** (avec le nombre d'élèves), **Envoyer un code d'activation** (avec sa capacité), demande (sièges, palier, total calculé), abonnement + historique, droits (valeur · utilisation · source, dérogations), classes, activité |
+| Enseignants | `/admin/enseignants`, `/admin/enseignants/{id}` | compte, **capacité élèves** (encadrés / capacité, restants, classes illimitées, sièges achetés, palier et prix à l'activation), droits (valeur · utilisation · source, dérogations), classes, activité |
 | Élèves | `/admin/eleves`, `/admin/eleves/{id}` | **la liste** (depuis 2026-10-24) : colonne « Activer une formule » — un menu des offres élève activables (actives ou masquées, jamais l'offre par défaut), confirmé, sans date ni note (l'offre garde sa durée ; `PlanActivateControl`) — et le même geste **en lot** : cases à cocher (seulement s'il existe une offre activable) + `BulkActionBar`, une action « Activer « <formule> » » par offre (`bulkPlanActions.jsx`). Pas de route groupée : le lot rappelle `POST /admin/students/{id}/subscriptions` élève par élève, séquentiellement, et nomme chaque refus avec le motif du serveur ; chaque ligne prend le statut réellement renvoyé. **La fiche** : le même bloc commercial (`CommercialPanel`, rôle-agnostique) sous la fiche apprentissage — le chemin complet (date de fin, note, code) |
 | Classes | `/admin/classes`, `/admin/classes/{id}` | lecture seule : enseignant, effectif, leçons masquées, dernière activité |
-| Offres | `/admin/offres`, `/admin/offres/{id}` | éditeur : informations · demandes autorisées · versions (nouvelle, publier, gel) · capacité élèves · **grille de prix par élève** (paliers min/max/prix/devise/actif/ordre, erreurs listées avant l'enregistrement, aperçu « pour N élèves » local + vérification serveur) · durée activée · fonctionnalités · contenu · limites techniques · abonnés (sièges) |
+| Offres | `/admin/offres?offre=`, `/admin/offres/{id}` | les quatre offres : élève, groupe d'élèves, groupe de parents, parrainage (`ACCESS_AND_LIMITS.md` « The four offers ») ; « Durée, niveaux et contenu » ouvre l'éditeur de la formule de l'élève : informations · demandes autorisées · versions (nouvelle, publier, gel) · capacité élèves · **grille de prix par élève** (paliers min/max/prix/devise/actif/ordre, erreurs listées avant l'enregistrement, aperçu « pour N élèves » local + vérification serveur) · durée activée · fonctionnalités · contenu · limites techniques · abonnés (sièges) |
 | Offres › Demandes | `/admin/offres/demandes` | la file `subscription_requests` avec sièges demandés et total calculé par le serveur ; « Activer » ouvre la fiche du compte, « Refuser » exige un motif |
 | Offres › Abonnements | `/admin/offres/abonnements` | offre, version, source (`acquisition_source`), accordé par ; Suspendre / Reprendre / Annuler / Prolonger / Changer d'offre |
 | Offres › Défi du jour | `/admin/offres/defi-quotidien` | (link hidden while `features.dailyChallenge` is off) the daily challenge's scale and defaults (closed key list, validated server-side, journaled `daily_challenge.config_updated`; every challenge freezes its configuration). Contract: `DAILY_CHALLENGE.md` §12 |
-| Offres › Accès et prix | `/admin/offres/acces?onglet=` | Leçons (par chapitre, et leurs exercices), Jeux, Atelier, Énigmes, Autres espaces : « Gratuit » / « Payant » / « Fermé » par ligne ou par liste ; Limites (le cahier et les travaux, consommation du mois) ; Prix de l'accès complet. La fiche élève / enseignant montre utilisé / limite / restant (`FeatureUsagePanel`). Contrat : `ACCESS_AND_LIMITS.md` |
+| Offres › Gratuit ou payant | `/admin/offres/acces?onglet=` | Leçons (par chapitre, et leurs exercices), Jeux, Atelier, Énigmes, Autres espaces : « Gratuit » / « Payant » / « Fermé » par ligne ou par liste ; Limites (le cahier et les travaux, consommation du mois). La fiche élève / enseignant montre utilisé / limite / restant (`FeatureUsagePanel`). Contrat : `ACCESS_AND_LIMITS.md` |
 | Accès › Codes | `/admin/codes-activation` | le formulaire de lot gagne « Offre » (obligatoire pour une offre enseignant, facultatif pour un lot élève) et « Élèves par code » pour une offre par sièges ; les listes montrent l'offre et la capacité |
 
 Le tableau de bord compte enseignants, classes et demandes en attente ; une

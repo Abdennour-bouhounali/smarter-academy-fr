@@ -26,6 +26,16 @@ export function fetchPaymentsSwitch(token) {
   return switchCall(get(token), 'Impossible de lire l’état du paiement.');
 }
 
+/**
+ * Asks Stripe itself whether it is ready (GET /admin/payments/check, read only).
+ * @returns {Promise<{ checks: { id: string, ok: boolean, reason: ?string }[], webhookUrl: string, events: string[], lastEventAt: ?string }>}
+ */
+export async function checkPayments(token) {
+  const { ok, status, data } = await apiRequest('/admin/payments/check', get(token));
+  if (!ok) throw new ApiError(data?.message || '', classifyStatus(status), status);
+  return data.check;
+}
+
 /** @returns {Promise<PaymentsSwitch>} */
 export function updatePaymentsSwitch(token, open) {
   return switchCall(send('PATCH', token, { open }), 'Impossible de changer l’état du paiement.');

@@ -166,7 +166,7 @@ try {
     await page.waitForSelector('[data-association-form]', { timeout: 20000 });
     await shot(page, '01-admin-empty');
     check(/Aucun code d’association/.test(await text(page)), 'the empty list says so');
-    check((await page.locator('a[href="/admin/codes-association"]').count()) > 0, 'the admin menu has « Codes associations »');
+    check((await page.locator('a[href="/admin/codes-association"]').count()) > 0, 'the admin menu has « Codes de groupe »');
 
     await page.fill('[data-field="name"]', 'Coup de pouce Belleville');
     await page.fill('[data-field="seats"]', '25');

@@ -91,7 +91,7 @@ const LessonRow = forwardRef(function LessonRow({ lesson, onClick, eyebrow = nul
     return (
       <motion.div ref={ref} {...MOTION}>
         <Link
-          to="/espace/activation"
+          to="/espace/abonnement"
           className={`${ROW} border-nav-line bg-white hover:shadow-sm`}
           data-lesson-row={lesson.id}
         >

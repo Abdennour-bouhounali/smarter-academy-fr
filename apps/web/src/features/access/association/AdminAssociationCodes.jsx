@@ -7,7 +7,7 @@ import { useAdminResource } from '../../../hooks/useAdminResource';
 import { useDocumentMeta } from '../../../hooks/useDocumentMeta';
 import { AuthContext } from '../../../context/AuthContext';
 import { AssociationSlip, PrintSlip } from './AssociationSlip';
-import { longDate } from './codeShape';
+import { longDay as longDate } from '../../../utils/longDay';
 import { createAssociationCode, fetchAssociationCode, fetchAssociationCodes, stopAssociationCode } from './associationService';
 
 const STATE_TONE = {

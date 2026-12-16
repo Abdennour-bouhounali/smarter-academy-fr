@@ -477,8 +477,16 @@ class FakeStripeReader implements PaymentProvider
         ?string $customerId = null,
         ?string $customerEmail = null,
         ?string $idempotencyKey = null,
+        ?string $payerReferenceId = null,
+        int $discountCents = 0,
+        array $metadata = [],
     ): CheckoutSession {
         throw new CheckoutFailedException('Non utilisé par ce test.');
+    }
+
+    public function ensurePrice(string $lookupKey, int $amountCents, string $currency, string $interval, string $productName): string
+    {
+        return 'price_'.$lookupKey;
     }
 
     public function createPortalSession(string $customerId, string $returnUrl): PortalSession

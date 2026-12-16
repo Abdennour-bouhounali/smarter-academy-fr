@@ -513,6 +513,9 @@ class FakePaymentProvider implements PaymentProvider
         ?string $customerId = null,
         ?string $customerEmail = null,
         ?string $idempotencyKey = null,
+        ?string $payerReferenceId = null,
+        int $discountCents = 0,
+        array $metadata = [],
     ): CheckoutSession {
         throw new CheckoutFailedException('Ce fournisseur d\'essai n\'encaisse pas.');
     }
@@ -520,6 +523,11 @@ class FakePaymentProvider implements PaymentProvider
     // Phase 7 : ce fournisseur n'éprouve que les webhooks. Refuser est le
     // comportement honnête — rendre un état fabriqué laisserait croire qu'une
     // opération a eu lieu chez un fournisseur qui n'existe pas.
+
+    public function ensurePrice(string $lookupKey, int $amountCents, string $currency, string $interval, string $productName): string
+    {
+        return 'price_'.$lookupKey;
+    }
 
     public function createPortalSession(string $customerId, string $returnUrl): PortalSession
     {

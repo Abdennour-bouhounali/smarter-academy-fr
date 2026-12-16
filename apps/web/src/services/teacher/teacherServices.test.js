@@ -36,10 +36,4 @@ describe('services enseignant', () => {
     expect(client).toContain('apiMessage(messageKey, data, status)');
     expect(client).not.toMatch(/data\?\.message \|\|/);
   });
-
-  it('« mon offre » ne connaît aucun paiement', () => {
-    const source = read('./subscriptionService.js');
-    expect(source).not.toMatch(/checkout|billing|stripe/i);
-    expect(source).toContain("'/me/subscription-requests'");
-  });
 });

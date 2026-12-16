@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Domain\Family\ReferralService;
+use App\Domain\Plans\OfferSettings;
 use App\Models\FamilyReferral;
 use App\Models\User;
 use App\Notifications\SignInLinkNotification;
@@ -86,7 +87,7 @@ class ParentReferralTest extends TestCase
 
         $first = $this->as($claire, 'GET', '/parent/referral')->assertOk()
             ->assertJsonPath('count', 0)
-            ->assertJsonPath('rewardCents', null);
+            ->assertJsonPath('reward.open', false)->assertJsonPath('reward.referrerCents', 0);
         $code = $first->json('code');
         $this->assertMatchesRegularExpression('/^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{8}$/', $code);
         $this->assertSame("https://exemple.test/parents?parrain={$code}", $first->json('url'));
@@ -115,7 +116,7 @@ class ParentReferralTest extends TestCase
         $this->assertSame('joined', $referral->state);
 
         $response = $this->as($claire, 'GET', '/parent/referral')->assertOk()->assertJsonPath('count', 1);
-        $this->assertSame(['success', 'code', 'url', 'count', 'rewardCents'], array_keys($response->json()));
+        $this->assertSame(['success', 'code', 'url', 'count', 'reward'], array_keys($response->json()));
         $this->assertStringNotContainsString('sami', $response->getContent());
 
         // Le même parent qui revient par un autre lien n'est pas compté deux fois.
@@ -154,8 +155,9 @@ class ParentReferralTest extends TestCase
     public function test_the_reward_is_shown_only_when_the_owner_sets_it(): void
     {
         $claire = $this->parent();
-        config(['family.referral.reward_cents' => 1000]);
-        $this->as($claire, 'GET', '/parent/referral')->assertJsonPath('rewardCents', 1000);
+        $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+        app(OfferSettings::class)->setReferral($admin, true, 500, 1000);
+        $this->as($claire, 'GET', '/parent/referral')->assertJsonPath('reward.referrerCents', 1000)->assertJsonPath('reward.friendCents', 500);
     }
 
     public function test_a_parent_who_registers_with_the_form_is_recorded_once_for_her_referrer(): void

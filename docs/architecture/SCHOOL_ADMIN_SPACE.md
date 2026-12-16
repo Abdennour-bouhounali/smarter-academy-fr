@@ -170,11 +170,11 @@ licence cancels the active one (renewal, change of seats); fewer seats than the
 school's current students is refused (`seats_below_usage`) — a licence never
 removes a student.
 
-- **Access** — `School\SchoolCoverage`, evaluated DYNAMICALLY like
-  `TeacherCoverage` (no entitlement row): a student is covered when they are an
+- **Access** — `School\SchoolCoverage`, evaluated DYNAMICALLY
+  (no entitlement row): a student is covered when they are an
   active member of an active class of a school whose licence runs. In
   `EntitlementService::decide()` the order is **own subscription / activation
-  code / admin override → `school_licence` → `teacher_subscription`**
+  code / admin override → `school_licence`**
   (`AccessDecision::VIA_SCHOOL_LICENCE`): the school pays, so the school is the
   reason. `summarize()` adds `schoolCoverageActive` (`usePremiumStatus().viaSchool`),
   and the licence's end joins the access end date. Covering a student needs no
@@ -213,6 +213,7 @@ Lazy routes, `SchoolLayout`, namespace `idara` on demand. Shared look and helper
 /etablissement/classes        Classes           members vs « Suivis par l’établissement », create for a teacher, reassign  built
 /etablissement/professeurs    Professeurs       join link (copy, renew), each teacher with TeacherFacts, detach     built
 /etablissement/eleves         Élèves            consented students per class, roster import, transfer, login cards built
+/etablissement/places         Places            buy places online, the code for the students (ACCESS_AND_LIMITS.md « The four offers »); in the menu while payments are open   built
 /etablissement/reglages       Réglages          the three trimestres                                                built
 /etablissement/eleves/:id     Fiche de l’élève  the parent's « La progression en détail » (ProgressDetail audience="school")  built (phase 4)
 /etablissement/savoir-faire   Savoir-faire      each savoir-faire of a grade, class by class, as counts             built (phase 4)

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { AuthContext } from '../../context/AuthContext';
 import { usePayments } from '../../context/PaymentsContext';
 import { useAdminResource } from '../../hooks/useAdminResource';
-import { fetchPaymentsSwitch, updatePaymentsSwitch } from '../../services/admin/paymentsSwitchService';
+import { checkPayments, fetchPaymentsSwitch, updatePaymentsSwitch } from '../../services/admin/paymentsSwitchService';
 import { AdminCard, btnPrimary, btnSecondary, formatDate } from '../../pages/admin/adminUi';
 import Switch from './ui/Switch';
 
@@ -21,15 +21,51 @@ export async function changePayments(token, open) {
   }
 }
 
-function Missing({ names }) {
+/** What is missing, each with what to do about it; the setting's own name beside it, never its value. */
+function Missing({ t, names }) {
   return (
-    <ul className="mt-1 flex flex-wrap gap-1.5" data-payments-missing>
+    <ul className="mt-1 space-y-1" data-payments-missing>
       {names.map((name) => (
-        <li key={name} dir="ltr" className="rounded-md bg-slate-100 px-2 py-0.5 font-mono-jetbrains text-[11px] text-slate-700">
-          {name}
+        <li key={name} className="text-slate-700">
+          {t(`payments.missingHelp.${name.replace('.', '_')}`, { defaultValue: '' })}{' '}
+          <span dir="ltr" className="rounded-md bg-slate-100 px-1.5 py-0.5 font-mono-jetbrains text-[11px]">{name}</span>
         </li>
       ))}
     </ul>
+  );
+}
+
+/** What Stripe itself answers: can it take money, does it call us, can a subscriber manage his card. */
+function StripeCheck({ t, check, onCheck }) {
+  const { busy = false, error = false, result = null } = check ?? {};
+  const webhookWrong = result?.checks.some((c) => c.id === 'webhook' && ['not_found', 'disabled', 'events_missing'].includes(c.reason));
+  return (
+    <div className="space-y-2 border-t border-slate-100 pt-3 font-inter text-xs text-slate-600" data-payments-check>
+      <button type="button" className={btnSecondary} disabled={busy} onClick={onCheck}>{t(busy ? 'payments.check.busy' : 'payments.check.button')}</button>
+      {error && <p role="alert" className="text-rose-600">{t('payments.check.error')}</p>}
+      {result && (
+        <>
+          <ul className="space-y-1.5">
+            {result.checks.map((c) => (
+              <li key={c.id} className="flex gap-2" data-check={c.id} data-check-ok={c.ok ? 'yes' : 'no'}>
+                <span aria-hidden="true" className={`font-bold ${c.ok ? 'text-emerald-600' : 'text-amber-700'}`}>{c.ok ? '✓' : '!'}</span>
+                <span>
+                  <span className="font-semibold text-slate-800">{t(`payments.check.${c.id}`)}</span>
+                  {!c.ok && <span className="block text-amber-800">{t(`payments.check.reason.${c.reason}`)}</span>}
+                </span>
+              </li>
+            ))}
+          </ul>
+          {webhookWrong && (
+            <div className="space-y-1 rounded-lg bg-slate-50 p-2">
+              <p>{t('payments.check.address')} <span className="break-all font-mono-jetbrains text-[11px] text-slate-800">{result.webhookUrl}</span></p>
+              <p>{t('payments.check.events')} <span className="font-mono-jetbrains text-[11px] text-slate-800">{result.events.join(', ')}</span></p>
+            </div>
+          )}
+          <p>{result.lastEventAt ? t('payments.check.lastEvent', { date: formatDate(result.lastEventAt, { withTime: true }) }) : t('payments.check.noEvent')}</p>
+        </>
+      )}
+    </div>
   );
 }
 
@@ -37,7 +73,7 @@ function Missing({ names }) {
  * The card, without state: what the server said (`payments`), the switch, and — once the switch is pressed — ONE
  * sentence saying what the change does, to confirm or cancel. Nothing is sent before the confirmation.
  */
-export function PaymentsSwitchView({ t, payments, loading, pending, saving, error, refusal, onAsk, onConfirm, onCancel }) {
+export function PaymentsSwitchView({ t, payments, loading, pending, saving, error, refusal, onAsk, onConfirm, onCancel, check = null, onCheck = null }) {
   const open = Boolean(payments?.open);
   const by = payments?.lastChange?.by?.name;
   const at = payments?.lastChange?.at;
@@ -73,7 +109,7 @@ export function PaymentsSwitchView({ t, payments, loading, pending, saving, erro
               <dt className="sr-only">{t('payments.configuration')}</dt>
               <dd className={payments.configured ? 'text-emerald-700' : 'text-amber-800'}>
                 {payments.configured ? t('payments.configured') : t('payments.notConfigured')}
-                {!payments.configured && <Missing names={payments.missing ?? []} />}
+                {!payments.configured && <Missing t={t} names={payments.missing ?? []} />}
               </dd>
             </div>
             <div data-payments-last-change>
@@ -87,6 +123,8 @@ export function PaymentsSwitchView({ t, payments, loading, pending, saving, erro
               </dd>
             </div>
           </dl>
+
+          {payments.provider === 'stripe' && onCheck && <StripeCheck t={t} check={check} onCheck={onCheck} />}
 
           {pending !== null && (
             <div className="rounded-xl border border-amber-200 bg-amber-50 p-3" role="alertdialog" aria-label={t('payments.switchLabel')} data-payments-confirm={pending ? 'open' : 'close'}>
@@ -105,7 +143,7 @@ export function PaymentsSwitchView({ t, payments, loading, pending, saving, erro
           {refusal && (
             <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-3 font-inter text-xs text-rose-800" data-payments-refusal>
               {t('payments.refusedNotConfigured')}
-              <Missing names={refusal.missing} />
+              <Missing t={t} names={refusal.missing} />
             </div>
           )}
 
@@ -129,6 +167,16 @@ export default function PaymentsSwitchCard() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(null);
   const [refusal, setRefusal] = useState(null);
+  const [check, setCheck] = useState(null);
+
+  const onCheck = async () => {
+    setCheck({ busy: true });
+    try {
+      setCheck({ result: await checkPayments(token) });
+    } catch {
+      setCheck({ error: true });
+    }
+  };
 
   const onAsk = (next) => {
     setError(null);
@@ -166,6 +214,8 @@ export default function PaymentsSwitchCard() {
       onAsk={onAsk}
       onConfirm={onConfirm}
       onCancel={() => setPending(null)}
+      check={check}
+      onCheck={onCheck}
     />
   );
 }

@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
 
 /**
  * Le prix INFORMATIF d'une version d'offre, et la durée qu'une activation
@@ -26,7 +27,10 @@ class PlanPrice extends Model
 
     public const STATUS_INACTIVE = 'inactive';
 
-    public const STATUSES = [self::STATUS_ACTIVE, self::STATUS_INACTIVE];
+    /** Une ÉTAPE : le prix vendu jusqu'à `sold_until`, avant l'étape suivante puis le prix `active`. */
+    public const STATUS_STEP = 'step';
+
+    public const STATUSES = [self::STATUS_ACTIVE, self::STATUS_INACTIVE, self::STATUS_STEP];
 
     protected $fillable = [
         'plan_version_id',
@@ -38,6 +42,8 @@ class PlanPrice extends Model
         'trial_days',
         'status',
         'provider_price_id',
+        'access_until',
+        'sold_until',
     ];
 
     protected $attributes = [
@@ -56,6 +62,8 @@ class PlanPrice extends Model
             'interval_count' => 'integer',
             'duration_days' => 'integer',
             'trial_days' => 'integer',
+            'access_until' => 'date',
+            'sold_until' => 'date',
         ];
     }
 
@@ -70,6 +78,9 @@ class PlanPrice extends Model
      */
     public function durationDays(): ?int
     {
+        if ($this->access_until !== null && $this->billing_interval === self::INTERVAL_ONE_TIME) {
+            return max(0, (int) ceil(Carbon::now()->diffInDays(self::endOf($this->access_until), false)));
+        }
         if ($this->duration_days !== null) {
             return $this->duration_days;
         }
@@ -79,5 +90,26 @@ class PlanPrice extends Model
             self::INTERVAL_YEAR => 365 * max(1, $this->interval_count),
             default => null,
         };
+    }
+
+    /** La fin de l'accès que ce prix vend à une date fixe : le dernier jour est ouvert en entier. Null : une durée. */
+    public function accessEnd(): ?Carbon
+    {
+        return $this->access_until !== null && $this->billing_interval === self::INTERVAL_ONE_TIME ? self::endOf($this->access_until) : null;
+    }
+
+    /** Ce prix se vend-il encore ? Ni une étape passée, ni un accès dont la date est derrière nous. */
+    public function isOnSale(): bool
+    {
+        $last = $this->status === self::STATUS_STEP ? $this->sold_until : $this->access_until;
+
+        return $last === null || self::endOf($last)->isFuture();
+    }
+
+    /** La dernière seconde d'un jour, heure de Paris, rendue dans le fuseau de l'application. */
+    public static function endOf(Carbon $day): Carbon
+    {
+        return Carbon::parse($day->toDateString(), (string) config('app.school_timezone', 'Europe/Paris'))
+            ->endOfDay()->startOfSecond()->setTimezone(config('app.timezone'));
     }
 }

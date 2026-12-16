@@ -23,7 +23,7 @@ namespace App\Domain\Billing;
  * Un déploiement de production qui hériterait de cette variable ne
  * l'obtiendrait pas.
  */
-class SandboxPaymentProvider implements PaymentProvider
+class SandboxPaymentProvider implements OneOffPayments, PaymentProvider
 {
     public const NAME = 'sandbox';
 
@@ -65,6 +65,9 @@ class SandboxPaymentProvider implements PaymentProvider
         ?string $customerId = null,
         ?string $customerEmail = null,
         ?string $idempotencyKey = null,
+        ?string $payerReferenceId = null,
+        int $discountCents = 0,
+        array $metadata = [],
     ): CheckoutSession {
         return new CheckoutSession(
             id: 'cs_sandbox_'.substr(hash('sha256', $clientReferenceId.$priceId), 0, 16),
@@ -110,5 +113,36 @@ class SandboxPaymentProvider implements PaymentProvider
     public function fetchSubscription(string $providerSubscriptionId): ?ProviderSubscriptionState
     {
         return null;
+    }
+
+    public function ensurePrice(string $lookupKey, int $amountCents, string $currency, string $interval, string $productName): string
+    {
+        return 'price_sandbox_'.substr(hash('sha256', "{$lookupKey}|{$amountCents}|{$currency}|{$interval}"), 0, 16);
+    }
+
+    public function createPaymentSession(
+        string $productName,
+        int $unitCents,
+        string $currency,
+        int $quantity,
+        string $clientReferenceId,
+        string $successUrl,
+        string $cancelUrl,
+        array $metadata,
+        ?string $customerId = null,
+        ?string $customerEmail = null,
+        ?string $idempotencyKey = null,
+        int $discountCents = 0,
+    ): CheckoutSession {
+        return new CheckoutSession(
+            id: 'cs_sandbox_'.substr(hash('sha256', $clientReferenceId.$productName.$quantity), 0, 16),
+            url: $cancelUrl,
+            customerId: $customerId,
+        );
+    }
+
+    public function creditCustomer(string $customerId, int $amountCents, string $currency, string $reason, string $idempotencyKey): void
+    {
+        throw new CheckoutFailedException('Le bac à sable ne crédite personne.');
     }
 }

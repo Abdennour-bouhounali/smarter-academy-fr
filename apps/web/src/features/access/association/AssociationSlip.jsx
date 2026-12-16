@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
-import { longDate } from './codeShape';
+import { longDay as longDate } from '../../../utils/longDay';
 
 /**
  * La FICHE de l'association, format A5, dessinée en DOM : le code en grand, trois gestes, aucun prix. Elle se lit à
