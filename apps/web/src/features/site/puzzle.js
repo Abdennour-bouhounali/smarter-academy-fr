@@ -251,6 +251,9 @@ export function createPuzzle(el, { play = false, filled = 0, onWin = () => {}, w
       g.addEventListener('pointerdown', (e) => {
         if (st[i]) return;
         e.preventDefault();
+        // on top FIRST, held AFTER: an element that is moved in the page lets go of the pointer, and the piece froze as
+        // soon as it passed under Zéro or the mouse went faster than it
+        pcs.append(g);
         g.setPointerCapture(e.pointerId);
         s = toU(e);
         moved = 0;
@@ -258,7 +261,6 @@ export function createPuzzle(el, { play = false, filled = 0, onWin = () => {}, w
         drag = i;
         g.classList.add('drag');
         g.classList.remove('call');
-        pcs.append(g);
       });
       g.addEventListener('pointermove', (e) => {
         if (!s) return;
@@ -287,6 +289,7 @@ export function createPuzzle(el, { play = false, filled = 0, onWin = () => {}, w
       };
       g.addEventListener('pointerup', up);
       g.addEventListener('pointercancel', up);
+      g.addEventListener('lostpointercapture', up); // whatever takes the pointer away, the piece never stays in the air
       g.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();

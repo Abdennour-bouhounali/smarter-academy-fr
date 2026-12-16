@@ -286,7 +286,7 @@
   min-height: min(800px, calc(100vh - 64px));
 }
 .vs .hero h1 {
-  font-size: clamp(54px, 7.6vw, 118px);
+  font-size: clamp(54px, 7.6vw, 108px); /* « Les maths, » on one line in its column, which stops growing at 1240px */
 }
 .vs .hero h1 span {
   display: block;
@@ -419,6 +419,10 @@
   15% {
     opacity: 0.85;
   }
+}
+.vs .pz .zero,
+.vs .pz .say {
+  pointer-events: none;
 }
 .vs .pz .zero {
   position: absolute;
