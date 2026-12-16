@@ -36,6 +36,7 @@ class AdminOfferController extends Controller
             'steps' => 'array|max:5',
             'steps.*.amountCents' => 'required|integer',
             'steps.*.until' => 'required|date_format:Y-m-d',
+            'steps.*.places' => 'nullable|integer|min:1|max:100000',
         ]);
 
         return $this->answer(fn () => $this->price->set(

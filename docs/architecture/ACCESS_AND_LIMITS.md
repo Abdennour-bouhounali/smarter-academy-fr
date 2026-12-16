@@ -131,7 +131,10 @@ open**; the visitors' home page and `/parents` write it, and « 0 € » while p
 **Starting prices** (owner: « a price for a period like a week then the price rise to another price »): up to five, each
 until its last day included, then the normal price (`plan_prices`, status `step`, `sold_until`). The change happens by
 itself at midnight in Paris; the pages announce it (`until`, `next`). Whoever subscribed at a starting price keeps it at
-each renewal.
+each renewal. A starting price can also be kept for the first N students (`plan_prices.places`, owner 2026-12-17: « les 100
+premiers élèves 9.99 »): the date or the last place ends it, whichever comes first. A place is a student who PAID that
+amount, in any version of the plan, so correcting the offer never resets the count. A payment page already opened keeps
+its price, so a few sales may pass N. A group's purchase follows the price of the moment and takes no place.
 
 
 - **Who has paid keeps what he bought until his end date.** A new price publishes a new plan VERSION; a subscription

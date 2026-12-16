@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { CheckCircle2, Clock, CreditCard, Gift, ShieldCheck } from 'lucide-react';
 import { cancelRenewal, fetchBilling, openPortal, resumeRenewal, startCheckout } from '../../services/billingService';
+import EuroPrice from '../../components/common/EuroPrice';
 import { formatEur } from '../../utils/money';
 import { longDay } from '../../utils/longDay';
 import { LOCALE } from '../../locale';
@@ -126,10 +127,10 @@ export default function SubscriptionPanel({ who, token, childId = null, name = '
           </div>
           <div data-billing-price={offer.amountCents}>
             <p className="flex items-baseline gap-2">
-              <span className="font-space text-4xl font-bold">{formatEur(offer.amountCents)}</span>
+              <span className="font-space text-4xl font-bold"><EuroPrice cents={offer.amountCents} /></span>
               <span className="text-slate-600">{t(`per.${offer.interval}`)}</span>
             </p>
-            {offer.next && <p className="mt-1 text-slate-600" data-billing-next={offer.next.amountCents}>{t('offer.next', { date: longDay(offer.until), price: formatEur(offer.next.amountCents) })}</p>}
+            {offer.next && <p className="mt-1 text-slate-600" data-billing-next={offer.next.amountCents}>{t(offer.places ? 'offer.nextPlaces' : 'offer.next', { places: offer.places, date: longDay(offer.until), price: formatEur(offer.next.amountCents) })}</p>}
             {offer.discountCents > 0 && <p className="mt-1 font-bold text-emerald-700" data-billing-discount={offer.discountCents}>{t('offer.discount', { amount: formatEur(offer.discountCents), price: formatEur(toPay) })}</p>}
           </div>
           {who === 'student' && <p className="rounded-xl bg-[#EEF1FD] p-4 text-sm">{t('offer.adult')}</p>}

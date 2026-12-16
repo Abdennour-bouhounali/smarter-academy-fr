@@ -1936,13 +1936,18 @@
       "stepUntil": "€ jusqu’au",
       "stepDate": "Dernier jour du prix de départ {{n}}",
       "stepIncluded": "inclus",
+        "stepPlaces": "ou dès",
+        "stepNoLimit": "sans limite",
+        "stepPupils": "élèves",
+        "stepSold_one": "{{count}} déjà payé",
+        "stepSold_other": "{{count}} déjà payés",
       "stepRemove": "Retirer le prix de départ {{n}}",
       "amount": "Prix normal, en euros",
       "then": "€ ensuite : le prix normal",
       "always": "€ : le prix normal",
       "addStep": "Ajouter un prix de départ",
-      "stepsHint": "Le prix monte tout seul le lendemain de chaque date. Une famille garde le prix de son premier paiement à chaque renouvellement.",
-      "stepsHintOnce": "Le prix monte tout seul le lendemain de chaque date.",
+      "stepsHint": "Le prix monte tout seul le lendemain de chaque date, ou dès que le nombre d’élèves est atteint. Une famille garde le prix de son premier paiement à chaque renouvellement.",
+      "stepsHintOnce": "Le prix monte tout seul le lendemain de chaque date, ou dès que le nombre d’élèves est atteint.",
       "details": "Durée, niveaux et contenu",
       "subscribers_one": "{{count}} élève a un abonnement en cours : son prix et son accès ne changent pas.",
       "subscribers_other": "{{count}} élèves ont un abonnement en cours : leur prix et leur accès ne changent pas.",
@@ -1950,7 +1955,8 @@
       "errors": {
         "amount": "Écrivez chaque prix en euros, entre 1 et 1 000, par exemple 35 ou 4,90.",
         "accessUntil": "Choisissez le dernier jour de l’accès.",
-        "stepDate": "Choisissez le dernier jour de chaque prix de départ."
+        "stepDate": "Choisissez le dernier jour de chaque prix de départ.",
+          "places": "Écrivez le nombre d’élèves en chiffres, ou laissez la case vide."
       }
     },
     "school": {

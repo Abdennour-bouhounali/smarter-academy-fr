@@ -10,7 +10,7 @@ import { get, send } from './teacher/teacherClient';
  * `one_time` is paid once and open until `accessUntil`. `until` + `next`: this price ends that day, then the next one.
  * `discountCents`: taken off the first payment (an invited family, or one that invited).
  *
- * @typedef {{ key: string, name: string, amountCents: number, currency: string, interval: 'month'|'year'|'one_time', accessUntil?: string, until?: string, next?: { amountCents: number }, discountCents: number, purchasable: boolean }} Offer
+ * @typedef {{ key: string, name: string, amountCents: number, currency: string, interval: 'month'|'year'|'one_time', accessUntil?: string, until?: string, places?: number, next?: { amountCents: number }, discountCents: number, purchasable: boolean }} Offer
  */
 const child = (id) => `/parent/children/${encodeURIComponent(id)}/billing`;
 

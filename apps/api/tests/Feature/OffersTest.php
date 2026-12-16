@@ -168,6 +168,42 @@ class OffersTest extends TestCase
         $this->assertSame(0, Plan::count());
     }
 
+    public function test_un_prix_de_depart_s_arrete_au_dernier_des_n_premiers_eleves(): void
+    {
+        $launch = fn (int $places) => ['amountCents' => 3999, 'interval' => 'one_time', 'accessUntil' => '2027-06-30', 'steps' => [['amountCents' => 999, 'until' => '2027-01-15', 'places' => $places]]];
+        $this->offer($launch(0))->assertStatus(422);
+        $this->offer($launch(2))->assertOk()->assertJsonPath('offers.student.schedule.steps.0.sold', 0);
+        $this->assertSame([999, '2027-01-15', 3999, 2], [$this->shown()['amountCents'], $this->shown()['until'], $this->shown()['next']['amountCents'], $this->shown()['places']]);
+
+        $buy = function (string $id, int $cents): void {
+            $this->as($this->student(), 'POST', '/billing/checkout', ['plan' => 'student-premium'])->assertCreated();
+            $this->assertSame($cents, $this->stripe->sent('post', '/v1/checkout/sessions')['line_items'][0]['price_data']['unit_amount']);
+            $this->assertSame($cents, $this->shown()['amountCents'], 'ouvrir la page de paiement ne prend pas de place');
+            $this->completed([], $id)->assertOk();
+        };
+        $buy('1', 999);
+        // Corriger l'offre garde le compte des places ; l'enregistrer telle quelle n'écrit rien.
+        $this->offer($launch(3))->assertOk()->assertJsonPath('offers.student.schedule.steps.0.sold', 1);
+        $this->offer($launch(2))->assertOk();
+        $versions = Plan::sole()->versions()->count();
+        $this->offer($launch(2))->assertOk();
+        $this->assertSame($versions, Plan::sole()->versions()->count());
+
+        $buy('2', 999);
+        $this->assertSame(['amountCents' => 3999, 'currency' => 'EUR', 'interval' => 'one_time', 'intervalCount' => 1, 'accessUntil' => '2027-06-30'], $this->shown());
+        $buy('3', 3999);
+        $this->assertSame(3, Subscription::where('ends_at', '2027-06-30 21:59:59')->count());
+    }
+
+    public function test_un_prix_de_depart_limite_en_places_s_arrete_aussi_a_sa_date(): void
+    {
+        $this->offer(['amountCents' => 3999, 'interval' => 'one_time', 'accessUntil' => '2027-06-30', 'steps' => [['amountCents' => 999, 'until' => '2027-01-15', 'places' => 100]]])->assertOk();
+        Carbon::setTestNow('2027-01-15 22:59:00'); // 23 h 59 à Paris
+        $this->assertSame(999, $this->shown()['amountCents']);
+        Carbon::setTestNow('2027-01-15 23:01:00');
+        $this->assertSame(3999, $this->shown()['amountCents']);
+    }
+
     // ── L'accès jusqu'à une date, payé une fois ──────────────────────────
 
     public function test_un_acces_jusqu_a_une_date_se_paie_une_fois_et_s_arrete_ce_soir_la(): void

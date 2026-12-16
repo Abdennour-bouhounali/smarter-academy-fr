@@ -63,6 +63,12 @@ export default function StudentOfferForm({ offer, onSaved }) {
                 <span>{t('offers.student.stepUntil')}</span>
                 <input type="date" className={`${input} !w-44`} value={step.until} onChange={(e) => setStep(i, { until: e.target.value })} aria-label={t('offers.student.stepDate', { n: i + 1 })} />
                 <span className="text-slate-500">{t('offers.student.stepIncluded')}</span>
+                <label className="flex items-center gap-3">
+                  <span>{t('offers.student.stepPlaces')}</span>
+                  <input className={`${input} !w-24 text-end`} inputMode="numeric" value={step.places} onChange={(e) => setStep(i, { places: e.target.value })} placeholder={t('offers.student.stepNoLimit')} data-offer-places />
+                  <span>{t('offers.student.stepPupils')}</span>
+                </label>
+                {step.sold > 0 && <span className="font-semibold text-slate-900">{t('offers.student.stepSold', { count: step.sold })}</span>}
                 <button type="button" className={`${btnGhost} ms-auto`} onClick={() => set({ steps: draft.steps.filter((_, k) => k !== i) })} aria-label={t('offers.student.stepRemove', { n: i + 1 })}>
                   <Trash2 size={16} aria-hidden="true" />
                 </button>

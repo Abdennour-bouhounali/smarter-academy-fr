@@ -18,7 +18,7 @@ const render = (props) =>
       <ParentsLandingView registrationOpen paymentsOpen={false} founder={EMPTY} {...props} />
     </MemoryRouter>,
   );
-const text = (html) => html.replace(/<[^>]+>/g, ' ').replace(/[ \t\r\n]+/g, ' '); // no-break spaces kept: they are checked
+const text = (html) => html.replace(/<span data-price-cents[^>]*>([^<]*)<\/span>/g, '$1').replace(/<[^>]+>/g, ' ').replace(/[ \t\r\n]+/g, ' '); // no-break spaces kept: they are checked
 const NBSP = ' ';
 
 beforeAll(() => i18n.loadNamespaces('parents'));

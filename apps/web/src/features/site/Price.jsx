@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import EuroPrice from '../../components/common/EuroPrice';
 import { formatEur } from '../../utils/money';
 import { longDay } from '../../utils/longDay';
 
@@ -14,9 +15,9 @@ export default function Price({ paymentsOpen, price, children }) {
   return (
     <div className={`wrap zeroeuro${paymentsOpen ? ' zeroeuro--paid' : ''}`} data-site-price={paymentsOpen ? price.amountCents : 0}>
       <p className="n">
-        {formatEur(paymentsOpen ? price.amountCents : 0)}
+        <EuroPrice cents={paymentsOpen ? price.amountCents : 0} />
         {paymentsOpen && <small>{t(`price.per.${price.interval}`, { date: longDay(price.accessUntil) })}</small>}
-        {paymentsOpen && price.next && <small data-site-price-next={price.next.amountCents}>{t('price.next', { date: longDay(price.until), price: formatEur(price.next.amountCents) })}</small>}
+        {paymentsOpen && price.next && <small data-site-price-next={price.next.amountCents}>{t(price.places ? 'price.nextPlaces' : 'price.next', { places: price.places, date: longDay(price.until), price: formatEur(price.next.amountCents) })}</small>}
       </p>
       <div>{children}</div>
     </div>

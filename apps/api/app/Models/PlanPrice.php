@@ -27,7 +27,7 @@ class PlanPrice extends Model
 
     public const STATUS_INACTIVE = 'inactive';
 
-    /** Une ÉTAPE : le prix vendu jusqu'à `sold_until`, avant l'étape suivante puis le prix `active`. */
+    /** Une ÉTAPE : le prix vendu jusqu'à `sold_until` (ou à `places` élèves, s'il y en a), avant l'étape suivante puis le prix `active`. */
     public const STATUS_STEP = 'step';
 
     public const STATUSES = [self::STATUS_ACTIVE, self::STATUS_INACTIVE, self::STATUS_STEP];
@@ -44,6 +44,7 @@ class PlanPrice extends Model
         'provider_price_id',
         'access_until',
         'sold_until',
+        'places',
     ];
 
     protected $attributes = [
@@ -64,6 +65,7 @@ class PlanPrice extends Model
             'trial_days' => 'integer',
             'access_until' => 'date',
             'sold_until' => 'date',
+            'places' => 'integer',
         ];
     }
 

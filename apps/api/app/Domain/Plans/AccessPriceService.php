@@ -14,7 +14,8 @@ use Illuminate\Support\Facades\DB;
 /**
  * LE PRIX de l'accès complet de l'élève, réglé par l'administration et lu par les pages des visiteurs
  * (GET /billing/status) : par mois, par an, ou en une fois jusqu'à une date. Avant le prix normal, des ÉTAPES facultatives
- * (19 € jusqu'au 23, puis 29 €…) : le jour choisit le prix, aucune tâche ne passe. Qui s'est abonné à une étape garde
+ * (19 € jusqu'au 23, puis 29 €…) : le jour choisit le prix, aucune tâche ne passe. Une étape peut aussi se limiter à N
+ * élèves : le premier des deux, la date ou la dernière place, la termine. Qui s'est abonné à une étape garde
  * son prix à chaque renouvellement.
  *
  * Changer le prix PUBLIE une nouvelle version de l'offre : un abonnement garde la version sous laquelle il a été pris et
@@ -32,9 +33,9 @@ class AccessPriceService
      * Le prix public en cours, ou null tant qu'aucun n'est fixé (une offre à 0 attend son prix : PlanSeeder).
      *
      * `accessUntil` : l'accès s'achète en une fois, jusqu'à ce jour. `until` et `next` : le dernier jour de ce prix et
-     * celui qui suit.
+     * celui qui suit. `places` : ce prix est réservé aux N premiers élèves.
      *
-     * @return array{amountCents: int, currency: string, interval: string, intervalCount: int, accessUntil?: string, until?: string, next?: array{amountCents: int}}|null
+     * @return array{amountCents: int, currency: string, interval: string, intervalCount: int, accessUntil?: string, until?: string, next?: array{amountCents: int}, places?: int}|null
      */
     public function current(): ?array
     {
@@ -50,13 +51,14 @@ class AccessPriceService
             'interval' => $price->billing_interval,
             'intervalCount' => $price->interval_count,
         ] + ($price->accessEnd() === null ? [] : ['accessUntil' => $price->access_until->toDateString()])
-          + (isset($line[1]) ? ['until' => $price->sold_until->toDateString(), 'next' => ['amountCents' => $line[1]->amount_cents]] : []);
+          + (isset($line[1]) ? ['until' => $price->sold_until->toDateString(), 'next' => ['amountCents' => $line[1]->amount_cents]] : [])
+          + ($price->status === PlanPrice::STATUS_STEP && $price->places !== null ? ['places' => $price->places] : []);
     }
 
     /**
      * Ce que l'administrateur a réglé : le prix normal et les étapes encore à venir. Null tant qu'aucun prix n'est fixé.
      *
-     * @return array{planId: int, name: string, amountCents: int, interval: string, accessUntil: ?string, ended: bool, steps: list<array{amountCents: int, until: string}>}|null
+     * @return array{planId: int, name: string, amountCents: int, interval: string, accessUntil: ?string, ended: bool, steps: list<array{amountCents: int, until: string, places: ?int, sold: int}>}|null
      */
     public function schedule(): ?array
     {
@@ -74,7 +76,7 @@ class AccessPriceService
             'interval' => $normal->billing_interval,
             'accessUntil' => $normal->access_until?->toDateString(),
             'ended' => ! $normal->isOnSale(),
-            'steps' => array_map(fn (PlanPrice $s) => ['amountCents' => $s->amount_cents, 'until' => $s->sold_until->toDateString()], array_slice($line, 0, -1)),
+            'steps' => array_map(fn (PlanPrice $s) => $this->step($s) + ['sold' => $this->sold($s)], array_slice($line, 0, -1)),
         ];
     }
 
@@ -85,9 +87,29 @@ class AccessPriceService
         if ($version?->activePrice === null) {
             return [];
         }
-        $steps = $version->prices->where('status', PlanPrice::STATUS_STEP)->filter->isOnSale()->sortBy('sold_until')->values()->all();
+        $steps = $version->prices->where('status', PlanPrice::STATUS_STEP)
+            ->filter(fn (PlanPrice $s) => $s->isOnSale() && ($s->places === null || $this->sold($s) < $s->places))->sortBy('sold_until')->values()->all();
 
         return [...$steps, $version->activePrice];
+    }
+
+    /** @return array{amountCents: int, until: string, places: ?int} */
+    private function step(PlanPrice $step): array
+    {
+        return ['amountCents' => $step->amount_cents, 'until' => $step->sold_until->toDateString(), 'places' => $step->places];
+    }
+
+    /**
+     * Les élèves qui ont payé ce prix de départ. Toutes les versions comptent : corriger l'offre ne remet pas le compteur
+     * à zéro. Une page de paiement ouverte n'est pas une place prise.
+     */
+    private function sold(PlanPrice $step): int
+    {
+        $references = PlanPrice::query()->where('status', PlanPrice::STATUS_STEP)->where('amount_cents', $step->amount_cents)
+            ->whereIn('plan_version_id', PlanVersion::where('plan_id', $step->version->plan_id)->select('id'))
+            ->whereNotNull('provider_price_id')->select('provider_price_id');
+
+        return Subscription::query()->whereIn('provider_price_id', $references)->distinct()->count('user_id');
     }
 
     /**
@@ -141,7 +163,7 @@ class AccessPriceService
 
     /**
      * @param  string  $interval  `month`, `year`, ou `one_time` : un paiement, l'accès jusqu'au `$accessUntil` (inclus)
-     * @param  list<array{amountCents: int, until: string}>  $steps  les prix d'avant, du premier au dernier, chacun jusqu'à son dernier jour (inclus)
+     * @param  list<array{amountCents: int, until: string, places?: ?int}>  $steps  les prix d'avant, du premier au dernier, chacun jusqu'à son dernier jour (inclus) ou sa dernière place
      * @param  string|null  $name  le nom que lit l'acheteur sur la page de paiement ; null le laisse
      *
      * @throws DomainException montant, périodicité ou dates refusés, offre retirée, version en préparation
@@ -153,12 +175,13 @@ class AccessPriceService
             throw new DomainException('Périodicité inconnue.');
         }
         $accessUntil = $once ? $accessUntil : null;
-        $steps = array_map(fn (array $s) => ['amountCents' => (int) $s['amountCents'], 'until' => $s['until']], array_values($steps));
+        $steps = array_map(fn (array $s) => ['amountCents' => (int) $s['amountCents'], 'until' => $s['until'], 'places' => isset($s['places']) ? (int) $s['places'] : null], array_values($steps));
         $this->check($amountCents, $once, $accessUntil, $steps);
 
         DB::transaction(function () use ($admin, $amountCents, $interval, $accessUntil, $steps, $name) {
             $now = $this->schedule();
-            $same = $now !== null && [$now['amountCents'], $now['interval'], $now['accessUntil'], $now['steps']] === [$amountCents, $interval, $accessUntil, $steps]
+            $running = array_map(fn (PlanPrice $s) => $this->step($s), array_slice($this->line(), 0, -1));
+            $same = $now !== null && [$now['amountCents'], $now['interval'], $now['accessUntil'], $running] === [$amountCents, $interval, $accessUntil, $steps]
                 && $this->plan()->currentVersion->activePrice->interval_count === 1;
             if (! $same) {
                 $this->publish($admin, $amountCents, $interval, $accessUntil, $steps);
@@ -170,7 +193,7 @@ class AccessPriceService
         });
     }
 
-    /** @param  list<array{amountCents: int, until: string}>  $steps */
+    /** @param  list<array{amountCents: int, until: string, places: ?int}>  $steps */
     private function check(int $amountCents, bool $once, ?string $accessUntil, array $steps): void
     {
         foreach ([$amountCents, ...array_column($steps, 'amountCents')] as $cents) {
@@ -195,7 +218,7 @@ class AccessPriceService
         }
     }
 
-    /** @param  list<array{amountCents: int, until: string}>  $steps */
+    /** @param  list<array{amountCents: int, until: string, places: ?int}>  $steps */
     private function publish(User $admin, int $amountCents, string $interval, ?string $accessUntil, array $steps): void
     {
         $price = [
@@ -213,7 +236,7 @@ class AccessPriceService
             $version->prices()->create([
                 'currency' => 'EUR', 'amount_cents' => $step['amountCents'], 'billing_interval' => $interval, 'interval_count' => 1,
                 'duration_days' => self::INTERVALS[$interval] ?? null, 'status' => PlanPrice::STATUS_STEP,
-                'access_until' => $accessUntil, 'sold_until' => $step['until'],
+                'access_until' => $accessUntil, 'sold_until' => $step['until'], 'places' => $step['places'],
             ]);
         }
         $this->plans->publishVersion($admin, $version);
