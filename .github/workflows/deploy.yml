@@ -125,6 +125,8 @@ jobs:
           # Long-term caching of the hashed files; without it the server sends
           # « no-store » and every visit re-downloads the app (BUNDLE_BOUNDARIES.md §8).
           test -f apps/web/dist/assets/.htaccess
+          # The same for the sounds, whose addresses carry a version (SOUND.md §10).
+          test -f apps/web/dist/sounds/.htaccess
 
       # ─────────────────────────── Build the backend ─────────────────────────
       # 8.4, the version the Algerian server serves.
@@ -305,6 +307,13 @@ jobs:
           REMOTE_PATH: ${{ secrets.HOSTINGER_PATH }}
         run: |
           set -euo pipefail
+          # The sounds FIRST: the browser keeps a sound for a year under its versioned
+          # address (SOUND.md §10). Were the new pages online before the new clips, a
+          # student could keep an OLD clip under the NEW address.
+          rsync -rlptz --human-readable \
+            -e "ssh -i ~/.ssh/deploy_key -p $SSH_PORT" \
+            apps/web/dist/sounds/ \
+            "$SSH_USER@$SSH_HOST:$REMOTE_PATH/sounds/"
           rsync -rlptz --human-readable \
             --exclude '/api' \
             --exclude '/api/***' \

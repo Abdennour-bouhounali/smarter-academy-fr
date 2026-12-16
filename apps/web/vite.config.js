@@ -8,6 +8,7 @@ import { spawnSync } from 'node:child_process';
 import { isFeatureOn } from './src/config/features.js';
 import sharePages from './vite-plugin-share-pages.js';
 import publicPages from './vite-plugin-public-pages.js';
+import soundVersions from './vite-plugin-sound-versions.js';
 
 /**
  * Le contenu de pratique vit HORS de apps/web (content/practice, lu aussi par Laravel) : Vite ne le surveillait pas.
@@ -190,6 +191,7 @@ export default defineConfig({
     gradeSummary(),
     siteProgramme(),
     logoFilm(),
+    soundVersions(),
     sharePages({
       cards: JSON.parse(readFileSync(new URL('./src/features/books/shareCards.json', import.meta.url), 'utf8')),
       storeOpen: isFeatureOn('books'),

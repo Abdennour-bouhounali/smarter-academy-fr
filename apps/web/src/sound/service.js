@@ -11,6 +11,8 @@
  *                         the others wait and come back where they were (the hub's loop under a lesson, a game). `track`
  *                         'lesson' | null (null = silence: the brevet blanc sitting)
  *   say(url, { place })   Zéro outside lessons: one clip at a time, the music lowered under it; resolves at its end
+ *   prepareVoice(urls, { place })   the clips `say` will play are downloaded now, together; resolves when the first can play
+ *   holdMusic(ms)         the music's file is not asked for yet (Zéro's first clip goes first) → its release; `ms` at most
  *   duck(on)              the music lowered while a voice speaks (a lesson's voice tells it through its claim's level)
  *   lowerMusic(on)        the music in the background while a lesson LOADS (sound/loadingRide.js) — whatever claim is on
  *                         top, so a lesson that claims its music before its world is built is lowered too
@@ -22,15 +24,9 @@
 import { getCurrentUserId } from '../utils/authUserId';
 import { scopedStorage, storage } from '../utils/storage';
 import * as P from './prefs';
+import { soundFile, soundUrl } from './soundUrl';
 
-const BASE = () => {
-  try {
-    return import.meta.env?.BASE_URL ?? '/';
-  } catch {
-    return '/';
-  }
-};
-export const soundUrl = (path) => `${BASE()}sounds/${path}.mp3`;
+export { soundFile, soundUrl };
 
 /**
  * The music (music/SOURCES.md): ONE track, « Quiet Study Groove », in the student's space AND in the lessons and games
@@ -228,9 +224,25 @@ function tick() {
     fader = null;
   }
 }
+/**
+ * THE VOICE GOES FIRST (docs/architecture/SOUND.md §10): the music's file (2 MB) is not asked for while a page downloads
+ * Zéro's first clip. A track already loaded goes on playing. Returns the release; `ms` at most, whatever happens.
+ */
+const MUSIC_HOLD = 2500;
+let holds = new Set();
+export function holdMusic(ms = MUSIC_HOLD) {
+  const hold = {};
+  holds.add(hold);
+  const release = () => {
+    clearTimeout(timer);
+    if (holds.delete(hold)) updateMusic();
+  };
+  const timer = setTimeout(release, ms);
+  return release;
+}
 function updateMusic() {
   const c = topClaim();
-  if (c?.track) player(c.track);
+  if (c?.track && !holds.size) player(c.track);
   if (!fader && typeof setInterval !== 'undefined') fader = setInterval(tick, 60);
   tick();
 }
@@ -274,6 +286,21 @@ export function lowerMusic(on) {
 let voiceMedia = null;
 let voicePlace = null;
 let voiceDone = null;
+let prepared = new Map(); // url → its <audio>, loading before it is said
+export function prepareVoice(urls, { place = null } = {}) {
+  prepared = new Map();
+  if (!P.voiceIn(soundPrefs(), place)) return Promise.resolve();
+  urls.forEach((url) => {
+    const m = makeMedia(url);
+    if (m) prepared.set(url, m);
+  });
+  const first = prepared.get(urls[0]);
+  if (!first?.addEventListener) return Promise.resolve();
+  return new Promise((ok) => {
+    first.addEventListener('canplaythrough', () => ok(), { once: true });
+    first.addEventListener('error', () => ok(), { once: true });
+  });
+}
 export function stopVoice() {
   if (voiceMedia) {
     try {
@@ -308,7 +335,8 @@ export function say(urls, { place = null } = {}) {
         d?.();
         return;
       }
-      const m = makeMedia(list[i]);
+      const m = prepared.get(list[i]) ?? makeMedia(list[i]);
+      prepared.delete(list[i]);
       if (!m) return next(list.length);
       m.loop = false;
       m.volume = 1;
@@ -381,6 +409,8 @@ export function __reset() {
   gestured = false;
   waiting.clear();
   voiceMedia = null;
+  prepared = new Map();
+  holds = new Set();
   clearInterval(fader);
   fader = null;
 }

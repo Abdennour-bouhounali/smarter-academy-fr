@@ -6,13 +6,13 @@
  * On the days the home opens on the plan's board he says « Salut ! » and nothing more (founder, 2026-12-15: « just the
  * salut … no name »).
  */
-import { hasGesture, say, soundUrl, stopVoice, whenGesture } from './service';
+import { hasGesture, holdMusic, prepareVoice, say, soundFile, soundUrl, stopVoice, whenGesture } from './service';
 
 const DIR = 'hub/voice';
 let manifest = null;
 /** The clips that exist (a lesson made available after the last generation has no title clip: it is skipped). */
 const clips = () =>
-  (manifest ??= fetch(soundUrl(`${DIR}/manifest`).replace(/\.mp3$/, '.json'))
+  (manifest ??= fetch(soundFile(`${DIR}/manifest.json`))
     .then((r) => (r.ok ? r.json() : {}))
     .catch(() => ({}))
     .then((m) => new Set(Object.keys(m ?? {}))));
@@ -55,14 +55,19 @@ export function sayToday(facts) {
   if (said.has(key)) return () => {};
   let live = true;
   let cancel = () => {};
-  const speak = async () => {
-    const have = await clips();
-    if (!live || said.has(key)) return;
-    said.add(key);
+  const sentence = clips().then((have) => {
     // no title clip: the poster's tag is not said either (« Ta leçon en cours : » would hang)
     const title = parts.find((id) => id.startsWith('l-'));
     const kept = title && !have.has(title) ? parts.filter((id) => id !== 'current' && id !== 'next') : parts;
-    const urls = kept.filter((id) => have.has(id)).map((id) => soundUrl(`${DIR}/${id}`));
+    return kept.filter((id) => have.has(id)).map((id) => soundUrl(`${DIR}/${id}`));
+  });
+  // downloaded while the opening film plays and he has not touched the page yet, all its clips together
+  const musicMayLoad = holdMusic();
+  sentence.then((urls) => (live ? prepareVoice(urls, { place: 'today' }) : null)).then(musicMayLoad);
+  const speak = async () => {
+    const urls = await sentence;
+    if (!live || said.has(key)) return;
+    said.add(key);
     const played = await say(urls, { place: 'today' });
     if (played || !urls.length) return;
     said.delete(key);
@@ -76,6 +81,7 @@ export function sayToday(facts) {
   }, 700);
   return () => {
     live = false;
+    musicMayLoad();
     clearTimeout(timer);
     cancel();
     stopVoice();

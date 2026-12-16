@@ -150,3 +150,27 @@ and fifteen sentences of Zéro (`voice/`). Nothing before the visitor's first to
   `sources.test.js` (every file has its SOURCES line; every voice clip is in its manifest).
 - Walk: `E2E_BASE=http://localhost:<port> E2E_SIZE=1366x768 node apps/web/e2e/sound.mjs <outDir>` — what the service
   does, read from `window.__sound`; it hears nothing.
+
+## 10. How the sounds reach the student (2026-12-16)
+
+Measured on the live site that day: 0.2–0.3 s per clip on an open connection, 0.6–1.2 s on a new one, and the server
+closes an idle connection after about a minute. Every clip was asked for at the moment it was said, and no sound had a
+`Cache-Control`. Since then:
+
+- **The voice is downloaded ahead.** kit2d `voicePlan.js › stageLines(story, stage, lines)` lists what Zéro may say in a
+  stage (the lines whose `screen` is a text of that part of the story, and the kit's own); `world2d.js` gives it to
+  `V.warm(ids)` at the title card, when a stage opens, and during the ride that leads to it. Four clips at a time
+  (`WARM_AT_ONCE`), low priority; a new stage drops what the last one had not begun; nothing while « Voix » is off. No lesson declares anything.
+  A line the plan misses is loaded when it is said, as before. « Aujourd'hui » does the same with `prepareVoice(urls)`.
+- **The browser keeps a sound for a year** (`public/sounds/.htaccess`), because its address carries the version of its
+  folder: `sounds/fx/press.mp3?v=…` (`virtual:sound-versions`, `vite-plugin-sound-versions.js`, computed at build from the
+  files). **An address is built by `soundUrl` / `soundFile` (`src/sound/soundUrl.js`), never by hand**: one without a
+  version would keep an old clip for a year. One clip recorded again renews its whole folder. The dev server has no versions and no cache.
+  The deploy sends `sounds/` BEFORE the pages, so a new address never meets an old file.
+- **The music leaves the line to the voice**: its file (2 MB) is not asked for while `holdMusic()` holds — the student's
+  space opening, a world's first clip —, 2.5 s at most. A music already loaded goes on.
+
+Not covered: the worlds outside kit2d (3D, tunable), the thinking lab's voices (gated route), « La méthode » and the free
+chapters, whose clips are still asked for when said (they have the cache).
+
+Checks: `src/sound/soundUrl.test.js`, `kit2d/voiceWarm.test.js`.

@@ -3,7 +3,7 @@
  * claimed while it is on screen.
  */
 import { useEffect, useRef, useSyncExternalStore } from 'react';
-import { claimMusic, setSoundPrefs, soundPrefs, subscribeSound } from './service';
+import { claimMusic, holdMusic, setSoundPrefs, soundPrefs, subscribeSound } from './service';
 
 /** His choices, re-read whenever any key changes them; `set(patch)` changes them for every page. */
 export function useSoundPrefs() {
@@ -19,6 +19,8 @@ export function useMusic(owner, { track = 'lesson', place = null, level = 1, on 
   const claim = useRef(null);
   useEffect(() => {
     if (!on) return undefined;
+    // the student's space opens: Zéro's « Salut ! » may be downloading, the music's file waits a moment (service.js)
+    if (base) holdMusic();
     claim.current = claimMusic(owner, { track, place, level, base });
     return () => {
       claim.current?.release();

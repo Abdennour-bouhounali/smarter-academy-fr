@@ -38,13 +38,12 @@ import {
   hasGesture,
   preload,
   soundPrefs,
+  soundUrl as urlOf,
   voiceBus,
 } from '../../../../sound/service';
 
-const BASE = () => import.meta.env?.BASE_URL ?? '/';
-
 /** The URL of a sound of a world's folder. */
-export const soundUrl = (folder, name) => `${BASE()}sounds/${folder}/${name}.mp3`;
+export const soundUrl = (folder, name) => urlOf(`${folder}/${name}`);
 
 export const MUSIC_LEVELS = { road: 0.48, place: 0.2, duck: 0.1, talking: 0.05 };
 

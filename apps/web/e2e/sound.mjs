@@ -21,7 +21,7 @@ await w.run(async () => {
     const heard = new Set();
     for (let t = 0; t < ms; t += 150) {
       const v = (await report())?.voice;
-      if (v) heard.add(v.src.split('/').pop());
+      if (v) heard.add(v.src.split('/').pop().split('?')[0]);
       await page.waitForTimeout(150);
     }
     return [...heard];

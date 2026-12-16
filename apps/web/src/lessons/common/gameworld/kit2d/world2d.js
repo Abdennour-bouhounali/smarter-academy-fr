@@ -63,7 +63,14 @@
  */
 import { numbersOf } from '../vault/rules';
 import { tex } from '../slabYard/engine/tex';
-import { report as soundReport, setSoundPrefs, soundPrefs } from '../../../../sound/service';
+import {
+  holdMusic,
+  report as soundReport,
+  setSoundPrefs,
+  soundFile,
+  soundPrefs,
+  soundUrl,
+} from '../../../../sound/service';
 import { createAudio } from './audio';
 import { createConsole, estimate, placeShell, reasonsBox } from './console';
 import { copyOver, createCopy } from './copy';
@@ -102,6 +109,7 @@ import { trackOf } from './tracks';
 import { CAR_TINTS, ROAD_ART } from './city';
 import { cityHtml, createCity, hourAt, riderHtml } from './city2d';
 import { createVoice } from './voice';
+import { stageLines } from './voicePlan';
 
 const H = 768;
 const BOX = 1366;
@@ -337,11 +345,11 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
     ...(spec.sfx?.({ tone, play, powder: A.powder }) ?? {}),
   };
   const LINES = X.voice?.lines ?? {};
-  const voiceDir = `${import.meta.env?.BASE_URL ?? '/'}sounds/${spec.sounds ?? spec.id}/voice/${X.voice?.dir}/`;
+  const voiceDir = `${spec.sounds ?? spec.id}/voice/${X.voice?.dir}/`;
   const V = createVoice({
     lines: LINES,
-    clipUrl: (id) => `${voiceDir}${id}.mp3`,
-    timingsUrl: X.voice ? `${voiceDir}timings.json` : null,
+    clipUrl: (id) => soundUrl(`${voiceDir}${id}`),
+    timingsUrl: X.voice ? soundFile(`${voiceDir}timings.json`) : null,
     audio: A,
     root: () => root,
     later,
@@ -351,6 +359,17 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
     onPaint: () => card.paintVoice(),
   });
   const { voice, afterVoice } = V;
+  /** The clips of these stages are downloaded ahead (voicePlan.js), unless he has turned the voice off. */
+  let warmed = ['intro'];
+  const warmStages = (...stages) => {
+    const ids = stages.filter(Boolean).flatMap((id) => stageLines(X, id, LINES));
+    if (!ids.length) return Promise.resolve(); // a scene with no line of its own: what was begun goes on
+    warmed = stages;
+    return S.voice ? V.warm([...new Set(ids)]) : Promise.resolve();
+  };
+  // the music's file leaves the line to his first sentence
+  const musicMayLoad = holdMusic();
+  warmStages('intro').then(musicMayLoad);
   const sceneAfterVoice = (fn, min) => rec.afterVoice(fn, min);
 
   // ───────────────────────── the frame ─────────────────────────
@@ -714,8 +733,10 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
     $(`[data-${P}-voice]`).onclick = () => {
       S.voice = !S.voice;
       toggle(`[data-${P}-voice]`, S.voice);
-      if (S.voice) voice.again();
-      else voice.stop();
+      if (S.voice) {
+        warmStages(...warmed);
+        voice.again();
+      } else voice.stop();
     };
   $(`[data-${P}-full]`).onclick = () => {
     try {
@@ -794,6 +815,8 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
     M.close();
     scene = next;
     hereId = next.id;
+    if (next.id === 'intro') warmStages('intro', left()?.id);
+    else if (!next.lanes) warmStages(next.id); // a ride downloads the stage it leads to (`rideScene`)
     opts.onScene?.(next.id);
     const r = ROUTE.find((x) => x.id === next.place || x.id === next.id);
     $(`[data-${P}-map-here]`).textContent = r ? r.name : '';
@@ -1147,6 +1170,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
    */
   const rideScene = (toId) => {
     const fromId = SEGMENTS[Math.max(0, SEGMENTS.indexOf(toId) - 1)];
+    warmStages(toId);
     return kitRide(
       {
         P,

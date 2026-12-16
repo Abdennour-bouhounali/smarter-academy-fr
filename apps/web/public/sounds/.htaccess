@@ -1,0 +1,10 @@
+# Long-term caching of the sounds (docs/architecture/SOUND.md §10).
+#
+# Every address the app asks for carries the version of its folder (?v=1a2b3c4d,
+# src/sound/soundUrl.js): a clip recorded again gets a NEW address, so a browser
+# may keep these files for a year. Without this rule the server sent no
+# Cache-Control at all and each deploy, which renews the files' dates, made
+# every student download the same clips again.
+<IfModule mod_headers.c>
+  Header set Cache-Control "public, max-age=31536000, immutable"
+</IfModule>

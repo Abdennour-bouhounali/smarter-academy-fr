@@ -21,6 +21,9 @@
  *   V.voice.heard   the lines said to their END;  V.cuts  the lines cut by the lesson (a walk fails on one)
  *   V.afterVoice(fn, min)   `fn` once he is silent (paused counts) and not before `min` ms; 25 s at most — the next
  *                           step ALWAYS waits for the end of the sentence, never a timer that cuts it
+ *   V.warm(ids)             these clips are downloaded NOW, in order, a few at a time, instead of when they are said
+ *                           (`voicePlan.js`: a stage's lines); a new call drops what the last one had not begun.
+ *                           Resolves when the FIRST one is there, or has failed
  *   V.touch()               his gesture: a line cut right after one is HIS choice, never a fault
  *   V.follow                the words lit as said (`<prefix>-w.is-now`): `begin(id)`, `clear()`, `now`, `shown`, `unread`
  *   V.report().stale        the STALE clips (`clipStale`, never played: their mp3 may speak an old wording — owner,
@@ -94,6 +97,8 @@ export const clipStale = (line, t, loaded) =>
 
 /** An automatic reading starts once its card or question has appeared (cards fade in over 0.3 s). */
 export const LEAD = 450;
+/** The clips downloaded ahead at the same time: the lesson's own files keep room on the line. */
+export const WARM_AT_ONCE = 4;
 
 export function createVoice({
   lines = {},
@@ -118,19 +123,54 @@ export function createVoice({
   );
   const clips = {};
   const missing = new Set();
-  const clipOf = (a, id) =>
-    (clips[id] ??= fetch(clipUrl(id))
+  // the files downloaded and not decoded yet: no audio context is needed, so they travel before his first gesture
+  const files = {};
+  const fileOf = (id, init) =>
+    (files[id] ??= fetch(clipUrl(id), init)
       // a clip not made yet: the dev server answers with its HTML page — refused before it is decoded
       .then((r) =>
         r.ok && !/html/.test(r.headers.get('content-type') ?? '')
           ? r.arrayBuffer()
           : Promise.reject(new Error(`voice ${id}: ${r.status}`)),
       )
-      .then(A.decode(a))
+      .catch((err) => {
+        delete files[id]; // a later play may try again
+        throw err;
+      }));
+  const clipOf = (a, id) =>
+    (clips[id] ??= fileOf(id)
+      .then((data) => {
+        delete files[id]; // decoding empties it
+        return A.decode(a)(data);
+      })
       .catch((err) => {
         delete clips[id]; // a later play may try again
         throw err;
       }));
+  let queue = [];
+  let travelling = 0;
+  const pump = () => {
+    while (travelling < WARM_AT_ONCE && queue.length) {
+      const id = queue.shift();
+      if (clips[id] || files[id]) continue;
+      travelling += 1;
+      fileOf(id, { priority: 'low' })
+        .catch(() => {}) // not judged here: the play will ask again, and say what is missing
+        .then(() => {
+          travelling -= 1;
+          pump();
+        });
+    }
+  };
+  const warm = (ids) => {
+    queue = ids.filter((id) => lines[id] && !missing.has(id));
+    const first = queue[0];
+    pump();
+    return Promise.resolve(first && (clips[first] ?? files[first])).then(
+      () => {},
+      () => {},
+    );
+  };
   let talkT = 0;
   /** While he speaks the music drops very low, and comes back 0.6 s after he stops. */
   const talk = (on) => {
@@ -417,6 +457,7 @@ export function createVoice({
     byScreen,
     lines,
     times: () => TIMES,
+    warm,
     touch: () => {
       lastInput = performance.now();
     },
@@ -447,6 +488,7 @@ export function createVoice({
     }),
     dispose() {
       clearTimeout(talkT);
+      queue = [];
       voice.halt();
     },
   };
