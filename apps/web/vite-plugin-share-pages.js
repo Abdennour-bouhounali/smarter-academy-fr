@@ -35,6 +35,9 @@ export function renderSharePage(html, card) {
   return out.replace('</head>', `  <link rel="canonical" href="${url}" />\n</head>`);
 }
 
+/** La librairie est FERMÉE (config/features.js › books) : ses pages restent servies, mais hors des moteurs de recherche. */
+export const closedStore = (html) => setMeta(html, 'robots', 'noindex');
+
 const escapeHtml = (value) => String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 /** Le slug d'une carte de LIVRE (`/books/<slug>`), sinon null. */
@@ -146,7 +149,7 @@ export function shareRewriteRules(cards) {
  * partage. Un nouveau livre = une entrée dans src/features/books/shareCards.json
  * (+ sa carte dans public/og/, voir scripts/og-card.py) — docs/architecture/BOOKS_STORE.md §6bis.
  */
-export default function sharePages({ cards }) {
+export default function sharePages({ cards, storeOpen }) {
   let outDir = 'dist';
   let projectRoot = process.cwd();
   let publicDir = null;
@@ -188,7 +191,8 @@ export default function sharePages({ cards }) {
     async closeBundle() {
       // resolve, pas join : l'outDir peut être absolu (scripts/analyze-entry-bundle.mjs construit dans /tmp).
       const root = resolve(projectRoot, outDir);
-      const base = baseHtml ?? readFileSync(join(root, 'index.html'), 'utf8');
+      const shell = baseHtml ?? readFileSync(join(root, 'index.html'), 'utf8');
+      const base = storeOpen ? shell : closedStore(shell);
       let renderHero = null;
       for (const card of cards) {
         const file = join(root, shareFileOf(card.path));

@@ -232,7 +232,8 @@ le marqueur `# @share-pages` par UNE règle explicite par page
 (`RewriteRule ^books/smart-protocol/?$ share/books/smart-protocol.html [L]`, avec ou sans « / » final).
 Les pages PUBLIQUES du site suivent le même principe avec leur propre plugin et leur propre marqueur
 (`vite-plugin-public-pages.js`, `# @public-pages`, VISITOR_SITE.md §2 et §4), qui écrit aussi `sitemap.xml` (2026-12-16) ;
-les livres, fermés en France, n'y sont pas.
+les livres, fermés en France, n'y sont pas, et tant que `features.books` est faux leurs pages portent `noindex`
+(propriétaire, 2026-12-16) : ouvrir la librairie les rend indexables d'elle-même.
 Le plugin ne relit JAMAIS `dist/` comme source (depuis le 2026-10-29) : le modèle est `public/.htaccess`, le résultat
 est écrit dans `dist/.htaccess`, et l'`index.html` de base est pris dans le lot du build (`writeBundle`). Un `dist/`
 laissé par un autre build — deux builds lancés en même temps dans le même arbre — ne fait plus échouer `npm run build`.

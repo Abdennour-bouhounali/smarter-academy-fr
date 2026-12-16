@@ -48,7 +48,7 @@ return [
      * puisse pas diverger.
      */
     'publisher' => [
-        'name' => 'Abdennour Abdennour',
+        'name' => 'Abdennour BOUHOUNALI',
         'legal_form' => 'Entrepreneur individuel',
         'siren' => '937795003',
         'ape' => '85.59B',

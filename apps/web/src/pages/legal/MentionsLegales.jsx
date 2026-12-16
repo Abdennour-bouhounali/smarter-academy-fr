@@ -23,8 +23,12 @@ export default function MentionsLegalesPage() {
           Le site Smarter Academy, accessible à l’adresse smarter-academy.fr, est édité par :
         </LegalParagraph>
         <div className="glass-card p-6 sm:p-7">
-          <p className="font-space font-bold text-slate-900 text-lg mb-3">Abdennour Abdennour</p>
+          <p className="font-space font-bold text-slate-900 text-lg mb-3">Abdennour BOUHOUNALI</p>
           <dl className="font-inter text-slate-600 text-base leading-relaxed space-y-1.5">
+            <div className="flex flex-wrap gap-x-2">
+              <dt className="text-slate-600">Nom de marque :</dt>
+              <dd>Smarter Academy</dd>
+            </div>
             <div className="flex flex-wrap gap-x-2">
               <dt className="text-slate-600">Forme juridique :</dt>
               <dd>Entrepreneur individuel</dd>
@@ -63,7 +67,7 @@ export default function MentionsLegalesPage() {
 
       <LegalSection id="publication" title="Directeur de la publication">
         <LegalParagraph>
-          Le directeur de la publication est Abdennour Abdennour, éditeur du site. Toute demande relative au contenu
+          Le directeur de la publication est Abdennour BOUHOUNALI, éditeur du site. Toute demande relative au contenu
           publié peut lui être adressée à{' '}
           <a href={`mailto:${EMAIL}`} className="text-blue-600 hover:text-blue-700 underline underline-offset-2">
             {EMAIL}

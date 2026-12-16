@@ -1,5 +1,6 @@
+import { readFileSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
-import { renderSharePage, renderBookPage, replaceRoot, shareRewriteRules, shareFileOf } from './vite-plugin-share-pages.js';
+import { closedStore, renderSharePage, renderBookPage, replaceRoot, shareRewriteRules, shareFileOf } from './vite-plugin-share-pages.js';
 import cards from './src/features/books/shareCards.json';
 
 const BASE = `<html><head><title>Accueil</title>
@@ -33,6 +34,15 @@ describe('renderSharePage', () => {
   it('échappe les guillemets d’un titre', () => {
     const out = renderSharePage(BASE, { path: '/books/x', title: 'Le "livre"', description: 'd', image: '/og/x.png' });
     expect(out).toContain('content="Le &quot;livre&quot;"');
+  });
+});
+
+describe('librairie fermée', () => {
+  it('ses pages restent hors des moteurs de recherche ; ouverte, rien ne change', () => {
+    const index = readFileSync(new URL('./index.html', import.meta.url), 'utf8');
+    const card = cards[0];
+    expect(renderSharePage(closedStore(index), card)).toMatch(/name="robots"\s+content="noindex"/);
+    expect(renderSharePage(index, card)).toMatch(/name="robots"\s+content="index, follow"/);
   });
 });
 

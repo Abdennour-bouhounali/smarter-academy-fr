@@ -108,7 +108,7 @@ export default function ConfidentialitePage() {
 
       <LegalSection id="responsable" number="1" title="Qui est responsable">
         <LegalParagraph>
-          Le responsable du traitement est <strong>Abdennour Abdennour</strong>, entrepreneur individuel (SIREN
+          Le responsable du traitement est <strong>Abdennour BOUHOUNALI</strong>, entrepreneur individuel (SIREN
           937795003), 54 rue des Roseaux, 31400 Toulouse, France. Contact : <Mail />. Les mentions complètes sont sur la
           page <A to="/mentions-legales">mentions légales</A>.
         </LegalParagraph>
@@ -479,7 +479,7 @@ export default function ConfidentialitePage() {
       <LegalSection id="contact" number="13" title="Contact">
         <LegalParagraph>
           <Mail />, ou le <A to="/contact">formulaire de contact</A> (votre message est gardé pour y répondre).
-          Courrier : Abdennour Abdennour, 54 rue des Roseaux, 31400 Toulouse, France. Voir aussi les{' '}
+          Courrier : Abdennour BOUHOUNALI, 54 rue des Roseaux, 31400 Toulouse, France. Voir aussi les{' '}
           <A to="/cgu">conditions générales d’utilisation</A> et les <A to="/mentions-legales">mentions légales</A>.
         </LegalParagraph>
       </LegalSection>

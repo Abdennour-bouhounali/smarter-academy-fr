@@ -5,6 +5,7 @@ import autoprefixer from 'autoprefixer';
 import { fileURLToPath } from 'node:url';
 import { readFileSync, readdirSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
+import { isFeatureOn } from './src/config/features.js';
 import sharePages from './vite-plugin-share-pages.js';
 import publicPages from './vite-plugin-public-pages.js';
 
@@ -191,6 +192,7 @@ export default defineConfig({
     logoFilm(),
     sharePages({
       cards: JSON.parse(readFileSync(new URL('./src/features/books/shareCards.json', import.meta.url), 'utf8')),
+      storeOpen: isFeatureOn('books'),
     }),
     // Les pages visiteur en HTML, les règles du serveur, le sitemap, la page 404 : VISITOR_SITE.md §2.
     publicPages(),

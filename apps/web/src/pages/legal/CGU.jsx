@@ -51,7 +51,7 @@ export default function CGUPage() {
       <LegalSection id="objet" number="1" title="Objet">
         <LegalParagraph>
           Les présentes conditions générales d’utilisation (les « CGU ») régissent l’accès et l’utilisation de la
-          plateforme Smarter Academy, accessible à l’adresse smarter-academy.fr, éditée par Abdennour Abdennour,
+          plateforme Smarter Academy, accessible à l’adresse smarter-academy.fr, éditée par Abdennour BOUHOUNALI,
           entrepreneur individuel (voir les <A to="/mentions-legales">mentions légales</A>).
         </LegalParagraph>
         <LegalParagraph>
@@ -338,7 +338,7 @@ export default function CGUPage() {
           <li>
             Formulaire : <A to="/contact">page contact</A>
           </li>
-          <li>Courrier : Abdennour Abdennour, 54 rue des Roseaux, 31400 Toulouse, France</li>
+          <li>Courrier : Abdennour BOUHOUNALI, 54 rue des Roseaux, 31400 Toulouse, France</li>
         </LegalList>
         <LegalParagraph>
           Voir également la <A to="/confidentialite">politique de confidentialité</A> et les{' '}
