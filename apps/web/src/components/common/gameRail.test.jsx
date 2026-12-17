@@ -7,7 +7,7 @@ import { studentDoors } from '../../data/studentNavigation';
 const draw = (lit, props = {}) =>
   renderToString(
     <MemoryRouter>
-      <GameRail doors={studentDoors} lit={lit} identity={{ initials: 'LM' }} {...props}>
+      <GameRail doors={studentDoors} lit={lit} {...props}>
         <button type="button">outil</button>
       </GameRail>
     </MemoryRouter>,
@@ -28,19 +28,21 @@ describe('the student’s rail as a part of the game (owner, 2026-12-09)', () =>
     expect(html.match(/data-door=/g)).toHaveLength(studentDoors.length);
   });
 
-  it('lights the stop the student is in and puts Zéro there; no stop lit, no Zéro', () => {
+  it('lights the one stop the student is in; a page behind no door lights none', () => {
     const html = draw('train');
     expect(html.match(/aria-current="page"/g)).toHaveLength(1);
     expect(html).toMatch(/aria-current="page"[^>]*data-door="train"/);
-    expect(html).toContain('--gr-at:2');
-    expect(html).toContain('gr-zero');
-    expect(draw(null)).not.toContain('gr-zero');
+    expect(html.match(/gr-on/g)).toHaveLength(1);
+    expect(draw(null)).not.toMatch(/aria-current|gr-on/);
   });
 
-  it('« Moi » carries the student’s letter, a chip is pinned only where one is given', () => {
-    expect(draw('me')).toMatch(/gr-pic gr-plain[^>]*>L</);
-    expect(draw('me')).not.toContain('<em>');
+  it('a chip is pinned only where one is given, and says aloud more than it shows', () => {
+    expect(draw('me')).not.toContain('<em');
     expect(draw('me', { chips: { lessons: '3e' } })).toContain('<em>3e</em>');
+    const html = draw('me', { chips: { me: { show: 'Niv. 2', say: 'Niveau 2', tone: 'gold' } } });
+    expect(html).toContain('class="gr-gold"');
+    expect(html).toContain('<span aria-hidden="true">Niv. 2</span>');
+    expect(html).toContain('<span class="sr-only">Niveau 2</span>');
   });
 
   it('draws nothing the app does not know: no level, no stars, no lives', () => {

@@ -5,11 +5,12 @@
  * `docs/reports/mockups/accueil-jeu.html`); this component fills what the shell leaves of the window, scales that stage
  * to fit and centres it — the scene draws past the stage (`hubArt › bands`), so no band is ever empty. Nothing scrolls.
  */
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import './hub.css';
 import MathLabel from '../../lessons/common/components/MathLabel';
 import { hubDefs, zb } from './hubArt';
 import { titleSize } from './hubData';
+import { useStageFit } from './useStageFit';
 
 const STAGE_W = 1366;
 const STAGE_H = 732;
@@ -92,30 +93,7 @@ const IRIS = { accueil: [350, 300], lecon: [683, 440] };
  */
 export default function HubStage({ screen, launching = false, after = null, iris, children, ...rest }) {
   const box = useRef(null);
-  const [fit, setFit] = useState({ s: 1, x: 0, y: 0, h: STAGE_H });
-  useLayoutEffect(() => {
-    const el = box.current;
-    if (!el) return undefined;
-    const measure = () => {
-      // the hub takes the window from where the shell put it (under the door tabs, when the page has some) to the bottom
-      const top = el.getBoundingClientRect().top + window.scrollY;
-      const h = Math.max(360, window.innerHeight - top);
-      // beside the game rail the hub starts under it (hub.css): the stage keeps to what the rail leaves
-      const rail = Math.max(0, -parseFloat(window.getComputedStyle(el).marginLeft) || 0);
-      const w = (el.clientWidth || STAGE_W) - rail;
-      const s = Math.min(w / STAGE_W, h / STAGE_H);
-      const next = { s, x: rail + (w - STAGE_W * s) / 2, y: (h - STAGE_H * s) / 2, h };
-      setFit((was) => (was.s === next.s && was.x === next.x && was.y === next.y && was.h === next.h ? was : next));
-    };
-    measure();
-    const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(measure) : null;
-    observer?.observe(el);
-    window.addEventListener('resize', measure);
-    return () => {
-      observer?.disconnect();
-      window.removeEventListener('resize', measure);
-    };
-  }, []);
+  const fit = useStageFit(box, STAGE_W, STAGE_H);
 
   // a launch takes the window: the game rail rides off (gameRail.css)
   useEffect(() => {

@@ -151,29 +151,6 @@ export function Departures({ sessions, today, test }) {
   });
 }
 
-/** « Cette semaine » on « Aujourd'hui »: the three sessions as pills. */
-export function WeekPills({ sessions, today, test, style, ...rest }) {
-  return (
-    <div className="pl-strip pl-weekrow hb-pop" style={style} data-plan-weekrow {...rest}>
-      <b>{T.thisWeek}</b>
-      {sessions.map((s) => {
-        const d = departure(s, today, test);
-        return (
-          <span key={s.date} className={`pl-pill${d.tone ? ` pl-${d.tone}` : ''}`} data-plan-pill={d.tone || 'planned'}>
-            <span className="pl-pt">
-              {d.day}
-              <em>{d.chip}</em>
-            </span>
-            <span className="pl-pn" title={s.unit?.title}>
-              {s.unit?.title}
-            </span>
-          </span>
-        );
-      })}
-    </div>
-  );
-}
-
 const PERIOD_FILL = { catch_up: '#ffe7a8', follow: '#cfdafc', revise: '#c4eed5' };
 
 /** « D'ici le brevet »: the months to the exam, the three periods, « Tu es ici », the flag. */

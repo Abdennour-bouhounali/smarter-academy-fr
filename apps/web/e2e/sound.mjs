@@ -35,7 +35,9 @@ await w.run(async () => {
   w.expect(r?.prefs.fx && r?.prefs.music && r?.prefs.voice, `defaults: effects, music, voice on (${JSON.stringify(r?.prefs)})`);
   await page.mouse.click(700, 120); // a neutral spot of the scene
   const heard = await voiceHeard(9000);
-  w.expect(heard.includes('hello.mp3') && heard.some((f) => f.startsWith('l-')), `Zéro speaks on « Aujourd'hui » (${heard.join(' ')})`);
+  // on the plan's board he says « Salut ! » and nothing more (founder, 2026-12-15; sound/hubVoice.js)
+  w.expect((await page.locator('[data-home-board]').count()) === 1, 'the home opens on the plan');
+  w.expect(heard.join() === 'hello.mp3', `Zéro speaks on « Aujourd'hui » (${heard.join(' ')})`);
   w.expect(!heard.some((f) => /name|prenom/.test(f)), 'no clip of a name');
   r = await report();
   w.expect(r.top?.track === 'lesson' && r.tracks.lesson?.playing, `the first click starts Quiet Study Groove (${JSON.stringify(r.top)} ${JSON.stringify(r.tracks)})`);

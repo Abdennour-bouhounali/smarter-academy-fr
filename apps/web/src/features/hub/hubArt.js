@@ -1,6 +1,7 @@
 /**
  * THE HUB'S DRAWINGS (owner, 2026-12-09; the validated mockup: docs/reports/mockups/accueil-jeu.html) — Zéro on his
- * cargo bike, the lesson's street at its first hour, the island of a class, the garland of a chapter, the depot's door.
+ * cargo bike, the lesson's street at its first hour, the islands of the classes, the medals — for the pages BEHIND
+ * the doors; the six first screens are drawn by `portArt.js` (2026-12-17).
  * PURE: every function returns an SVG string drawn in code (never an image), in the colours of the lesson's title screen
  * (kit2d/city.js › EVENING[0]). Classes are prefixed `hb-` like hub.css, which animates them.
  */
@@ -44,12 +45,6 @@ function shopRow(seed,base,w=1366){const r=rng(seed);let x=0,o='',k=0;
     if(k%3===1)o+=`<rect x="${x+sw-9}" y="${base-52}" width="6" height="52" fill="#c9a58a"/><circle cx="${x+sw-6}" cy="${base-70}" r="26" fill="#bfe3cc"/><circle cx="${x+sw+8}" cy="${base-56}" r="17" fill="#cdebd7"/>`;
     x+=sw;k++}
   return o}
-export function lessonPoster(w=560,h=266,seed=7){const b=h*.8;
-  return `<rect width="${w}" height="${h}" fill="url(#hb-g-dusk)"/><circle cx="${w*.72}" cy="${h*.4}" r="${h*.36}" fill="#fff3c4" opacity=".45"/><circle cx="${w*.72}" cy="${h*.4}" r="${h*.21}" fill="#fff3c4"/>
-  <g opacity=".75">${skyline(w,b,h*.25,h*.62,seed,'#c3cdf0','#fff7d6')}</g>${skyline(w,b,h*.14,h*.42,seed+3,'#dfe3f5','#ffe9a8')}
-  <g transform="translate(0,${b}) scale(.5) translate(0,-600)">${shopRow(seed+24,600,w*2)}</g>
-  <rect y="${b}" width="${w}" height="${h*.05}" fill="#eceff8"/><rect y="${b+h*.05}" width="${w}" height="${h}" fill="#c9cfe0"/><rect y="${b+h*.04}" width="${w}" height="3" fill="#9aa3c0"/>
-  ${[.1,.36,.62,.9].map(f=>`<g transform="translate(${w*f},${b})"><rect x="-2" y="-58" width="4" height="58" fill="#8e98cf"/><circle cx="0" cy="-62" r="20" fill="#fff3c4" opacity=".45"/><circle class="hb-bulb" cx="0" cy="-62" r="7" fill="#fff7d6"/></g>`).join('')}`}
 export function streetScene(seedA,seedB,sunX,sunY,sunR){
   let lamps='';for(let x=90;x<1366;x+=250)lamps+=`<g transform="translate(${x},628)"><rect x="-3" y="-128" width="6" height="128" fill="#8e98cf"/><path d="M0-128q0-18 26-18" fill="none" stroke="#8e98cf" stroke-width="6"/><circle cx="28" cy="-140" r="26" fill="#fff3c4" opacity=".45"/><circle class="hb-bulb" cx="28" cy="-142" r="9" fill="#fff7d6"/></g>`;
   return `<rect width="1366" height="732" fill="url(#hb-g-dusk)"/>
@@ -144,37 +139,8 @@ export const ico = (k) => {
 };
 
 /* ---------- the home: hills, the village far away, the road Zéro arrives by ---------- */
-export function homeScene() {
-  let rays = '';
-  for (let a = 0; a < 360; a += 30) rays += `<path d="M1185 150l-11-104h22z" fill="#ffe9a8" opacity=".5" transform="rotate(${a} 1185 150)"/>`;
-  let fl = '';
-  const r = rng(5);
-  for (let k = 0; k < 14; k++) {
-    const x = 650 + r() * 200;
-    const y = 548 + r() * 46;
-    const c = ['#fff', '#ffd25e', '#ff8fb1'][k % 3];
-    fl += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="4.5" fill="${c}" stroke="${INK}" stroke-width="1.4"/>`;
-  }
-  const tree = (x, y, s) => `<g transform="translate(${x},${y}) scale(${s})"><rect x="-4" y="-6" width="8" height="26" fill="#c9a58a"/><circle cy="-22" r="24" fill="#6fcf97"/><circle cx="-8" cy="-28" r="9" fill="#8fdcb0"/></g>`;
-  return `
-  <defs><linearGradient id="hb-g-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd9ff"/><stop offset=".5" stop-color="#ffe3d3"/><stop offset=".72" stop-color="#fff1e0"/></linearGradient>
-  <linearGradient id="hb-g-road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3e7f6"/><stop offset="1" stop-color="#c9cfe0"/></linearGradient></defs>
-  <rect width="1366" height="732" fill="url(#hb-g-sky)"/>
-  <g><g class="hb-sunrays">${rays}</g><circle cx="1185" cy="150" r="96" fill="#fff3c4" opacity=".55"/><circle cx="1185" cy="150" r="64" fill="#fff3c4" stroke="#fff" stroke-width="7"/></g>
-  <g><g class="hb-drift">${cloud(760, 120, 1.25)}${cloud(1010, 250, 0.8, 0.9)}</g><g class="hb-drift hb-b">${cloud(380, 86, 0.9, 0.92)}${cloud(1280, 300, 0.7, 0.85)}</g></g>
-  <path d="M0 440Q170 350 360 410T720 392T1060 404T1366 372V732H0Z" fill="#d8f0e1"/>
-  <g transform="translate(662,400)"><rect x="0" y="-36" width="22" height="40" fill="#fbe1d8"/><rect x="24" y="-56" width="20" height="60" fill="#fbeed2"/><rect x="46" y="-30" width="26" height="34" fill="#ecdff5"/><rect x="76" y="-92" width="9" height="96" fill="#c3cdf0"/><rect x="66" y="-102" width="29" height="12" rx="6" fill="#c3cdf0"/><rect x="90" y="-48" width="22" height="52" fill="#dfeee6"/><rect x="114" y="-32" width="24" height="36" fill="#dde5fb"/>
-    <g fill="#ffe9a8"><rect x="5" y="-28" width="4" height="6"/><rect x="29" y="-46" width="4" height="6"/><rect x="36" y="-32" width="4" height="6"/><rect x="52" y="-22" width="4" height="6"/><rect x="95" y="-38" width="4" height="6"/><rect x="120" y="-24" width="4" height="6"/></g></g>
-  <g><path d="M0 486Q220 410 470 462T900 446T1366 436V732H0Z" fill="#c4e9d2"/>${tree(690, 470, 0.8)}${tree(1310, 440, 1)}${tree(40, 470, 1.1)}${tree(826, 452, 0.6)}</g>
-  <path d="M0 560Q300 492 640 534T1366 506V732H0Z" fill="#addfc0"/>
-  <path d="M0 640Q340 590 700 640T1366 610V732H0Z" fill="#9ad5b0" opacity=".6"/>
-  <path d="M748 732C790 650 900 610 872 556C850 512 764 484 728 452L744 450C800 476 960 500 1044 552C1136 606 1290 606 1366 646V732Z" fill="url(#hb-g-road)"/>
-  <path d="M1040 732C1040 668 1010 610 962 566C910 520 790 482 738 452" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="30 26" opacity=".85"/>
-  ${fl}`;
-}
 
 /* ---------- the map of a class: an island, a road that passes by every chapter ---------- */
-const ISLAND = 'M40 130C16 60 150 44 330 66C560 32 850 42 1010 62C1090 66 1120 126 1196 146C1290 160 1340 196 1342 246C1352 330 1338 420 1296 474C1226 506 1140 486 1108 526C1086 586 1104 700 1024 716C760 742 300 738 90 718C8 702 20 562 30 442C10 322 52 204 40 130Z';
 /** A smooth road (Catmull-Rom) through `pts`. */
 function roadPath(pts) {
   let d = `M${pts[0]}`;
@@ -187,33 +153,6 @@ function roadPath(pts) {
   }
   return d;
 }
-export function mapScene(road, trees = []) {
-  let waves = '';
-  const r = rng(11);
-  for (let k = 0; k < 16; k++) {
-    const x = 1090 + r() * 260;
-    const y = 500 + r() * 220;
-    waves += `<path class="hb-wave" style="animation-delay:-${(r() * 5).toFixed(1)}s" d="M${x | 0} ${y | 0}q9-9 18 0t18 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/>`;
-  }
-  const tree = (x, y, s = 1) => `<g transform="translate(${x},${y}) scale(${s})"><rect x="-3" y="-4" width="6" height="16" fill="#c9a58a"/><circle cy="-14" r="15" fill="#6fcf97"/><circle cx="-5" cy="-18" r="6" fill="#8fdcb0"/></g>`;
-  const d = roadPath(road);
-  return `<defs><linearGradient id="hb-g-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3d1fd"/><stop offset="1" stop-color="#aebdf3"/></linearGradient></defs>
-  <rect width="1366" height="732" fill="url(#hb-g-sea)"/>${waves}
-  <path d="${ISLAND}" fill="#8796dc" opacity=".45" transform="translate(0,16)"/>
-  <path d="${ISLAND}" fill="#fff1e0"/><path d="${ISLAND}" fill="#cfeedb" transform="translate(20.5,11) scale(.97)"/>
-  <g fill="#def5e7"><ellipse cx="300" cy="300" rx="190" ry="70"/><ellipse cx="900" cy="250" rx="220" ry="60"/><ellipse cx="620" cy="500" rx="260" ry="60"/><ellipse cx="1130" cy="420" rx="130" ry="50"/></g>
-  ${trees.map((a) => tree(...a)).join('')}
-  <path d="${d}" fill="none" stroke="#aab3d6" stroke-width="34" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#e6e9f7" stroke-width="26" stroke-linecap="round"/>
-  <path d="${d}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="14 14" opacity=".9"/>
-  <g class="hb-drift">${cloud(1240, 560, 1.1)}${cloud(1320, 590, 0.9, 0.95)}${cloud(1180, 596, 0.7, 0.9)}</g>`;
-}
-/** The ring of progress around a place (`frac` 0…1). */
-export function placeRing(frac) {
-  const circ = 2 * Math.PI * 60;
-  return `<svg class="hb-ring" viewBox="0 0 132 132"><circle cx="66" cy="66" r="60" fill="none" stroke="${CREAM}" stroke-width="8"/><circle cx="66" cy="66" r="60" fill="none" stroke="#ffd25e" stroke-width="8" stroke-linecap="round" stroke-dasharray="${circ * frac} ${circ}" transform="rotate(-90 66 66)"/><circle cx="66" cy="66" r="64.5" fill="none" stroke="${INK}" stroke-width="2"/></svg>`;
-}
-export const fogSvg = () => `<svg class="hb-fog" viewBox="-80 -50 160 80">${cloud(-20, 10, 0.9, 0.96)}${cloud(34, -4, 0.6, 0.94)}</svg>`;
-export const boatSign = () => `<svg viewBox="0 0 60 60"><path d="M30 40V6L50 34Z" fill="#ffffff" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/><path d="M26 40V14L12 34Z" fill="#ffd25e" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/><path d="M6 40H54L46 54H14Z" fill="#e86fa3" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/></svg>`;
 
 /* ---------- the other classes: four islands on one sea ---------- */
 const BLOB = 'M30 118C18 78 72 48 132 56C192 38 272 68 278 112C286 152 222 170 150 168C88 172 38 158 30 118Z';
@@ -252,43 +191,6 @@ export const zeroBoat = () => `<svg viewBox="0 0 120 130" style="overflow:visibl
   <path d="M8 92H112L96 120H24Z" fill="#e86fa3" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><path d="M14 102H106" stroke="${CREAM}" stroke-width="4"/>
   <path d="M-6 124q9-8 18 0t18 0t18 0t18 0t18 0t18 0t18 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>`;
 
-/* ---------- a chapter: its lessons hang from a garland over the lesson's street ---------- */
-/**
- * The garland's wire through the hooks `hooks` ([x, y] of each level's cord), and its bulbs — lit up to `litX`.
- * The wire is a chain of quadratic sags; the bulbs are placed every 40 px ALONG it (sampled, no DOM needed).
- */
-export function garland(hooks, litX) {
-  const A = [[-30, hooks[0][1] - 40], ...hooks, [1400, hooks[hooks.length - 1][1] - 30]];
-  let d = `M${A[0]}`;
-  const pts = [];
-  for (let k = 1; k < A.length; k++) {
-    const a = A[k - 1];
-    const b = A[k];
-    const c = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 44];
-    d += `Q${c[0]} ${c[1]} ${b[0]} ${b[1]}`;
-    for (let t = 0; t <= 1; t += 0.01) {
-      const u = 1 - t;
-      pts.push([u * u * a[0] + 2 * u * t * c[0] + t * t * b[0], u * u * a[1] + 2 * u * t * c[1] + t * t * b[1]]);
-    }
-  }
-  const cols = ['#ffd25e', '#19a3a8', '#e86fa3', '#7a6ff0'];
-  let bl = '';
-  let run = 16;
-  let n = 0;
-  for (let k = 1; k < pts.length; k++) {
-    run += Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]);
-    if (run < 40) continue;
-    run = 0;
-    const [x, y] = pts[k];
-    const on = x <= litX + 4;
-    bl += `<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${x.toFixed(1)}" y2="${(y + 8).toFixed(1)}" stroke="${INK}" stroke-width="3"/>` +
-      (on ? `<circle cx="${x.toFixed(1)}" cy="${(y + 15).toFixed(1)}" r="17" fill="${cols[n % 4]}" opacity=".35"/>` : '') +
-      `<circle ${on ? 'class="hb-bulb"' : ''} style="animation-delay:-${(n % 5) * 0.3}s" cx="${x.toFixed(1)}" cy="${(y + 15).toFixed(1)}" r="8" fill="${on ? cols[n % 4] : '#fff'}" stroke="${INK}" stroke-width="2.5"/>`;
-    n += 1;
-  }
-  return `<path d="${d}" fill="none" stroke="${INK}" stroke-width="4"/>${bl}`;
-}
-
 /** The gradients the street scenes share — once per page (HubStage renders it). */
 export const hubDefs = () => `<linearGradient id="hb-g-dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd9ff"/><stop offset=".62" stop-color="#ffe3d3"/><stop offset="1" stop-color="#fff1e0"/></linearGradient><linearGradient id="hb-g-eveRoad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9cfe0"/><stop offset="1" stop-color="#b3bad0"/></linearGradient><linearGradient id="hb-g-cone" x1="0" x2="1"><stop offset="0" stop-color="#fff3c4" stop-opacity=".8"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></linearGradient>`;
 
@@ -299,7 +201,4 @@ const bands = (top, bottom, side = top, extra = '') =>
 /** The street's pavement and road, carried to the sides. */
 export const streetBands = () =>
   bands('#cfd9ff', '#b3bad0', 'url(#hb-g-dusk)', `<rect x="-700" y="628" width="2766" height="14" fill="#eceff8"/><rect x="-700" y="642" width="2766" height="90" fill="url(#hb-g-eveRoad)"/><rect x="-700" y="639" width="2766" height="5" fill="#9aa3c0"/>`);
-/** The home's meadow under the stage, and its road that goes on. */
-export const homeBands = () =>
-  bands('#cfd9ff', '#a1d9b7', '#cfd9ff', `<rect x="-700" y="560" width="2766" height="172" fill="#addfc0"/><path d="M748 731H1366V1340H700Z" fill="#c9cfe0"/><path d="M1040 732V1340" stroke="#fff" stroke-width="7" stroke-dasharray="30 26" opacity=".85"/>`);
 export const seaBands = (id = 'hb-g-sea') => bands('#c3d1fd', '#aebdf3', `url(#${id})`);

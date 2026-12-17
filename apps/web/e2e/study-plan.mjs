@@ -355,7 +355,7 @@ const noScroll = (page) =>
 const clipped = (page) =>
   page.evaluate(() => {
     const bad = [];
-    for (const el of document.querySelectorAll('.pl-board, .pl-strip, .pl-lesson, .pl-say, .pl-panel')) {
+    for (const el of document.querySelectorAll('.pl-board, .pl-strip, .pl-say, .pl-panel, .pt-words, .pt-words *, .pt-knob')) {
       const r = el.getBoundingClientRect();
       if (
         r.width &&
@@ -413,8 +413,8 @@ try {
       check((await page.locator('[data-home-plan-start]').count()) === 1, 'home session: ONE « Commencer »');
       check((await page.locator('[data-home-lesson]').count()) >= 1, 'home session: his lesson stays one tap away');
       check(
-        (await page.locator('[data-plan-pill]').count()) === 3,
-        'home session: « Cette semaine » has three departures',
+        (await page.locator('[data-home-session]').count()) === 3,
+        'home session: the week is three buoys',
       );
     }
     if (mode === 'missed') {
@@ -422,7 +422,7 @@ try {
     }
     if (mode === 'rest')
       check(
-        (await page.locator('.hb-play[data-home-lesson]').count()) === 1,
+        (await page.locator('.pt-go[data-home-lesson]').count()) === 1,
         'home rest: « Continuer » is the main button',
       );
     if (mode === 'notReady')

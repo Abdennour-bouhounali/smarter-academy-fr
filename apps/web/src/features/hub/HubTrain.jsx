@@ -1,222 +1,281 @@
 /**
- * « JE M'ENTRAÎNE » IS THE GYM OF ZÉRO'S BRAIN (owner, 2026-12-15: « each machine represents a space; it is a gym of the
- * brain of Zéro »; « le labo des énigmes has the same weight as the game space and the math lab »). Three machines of
- * one size — the treadmill before a game, the rack of maths tools, the climbing wall of the riddles —, each a link with
- * its placard: its name, the part of the brain it works, what the app knows of it. Zéro trains on the machine the
- * student points at (he jumps from one to the other) and that part of his brain lights on the wall. The coach's board is
- * the « Résumé du chapitre » of the chapter he played last (REVISION_PAGE.md §5); the daily challenge is the wall's
- * timer, « Bientôt » while its feature is off (`config/features.js`). A number that has not arrived is not shown.
+ * « JE M'ENTRAÎNE »: HOW MUCH TIME DO YOU HAVE? (founder, 2026-12-17: « Practice: A »; his words on the first version:
+ * « Practice: 1 ») — a slider of minutes and a wheel of equal slices, one per activity OPEN to him: the wheel turns to
+ * what fits the time, a slice too long for it goes pale; he may also turn the wheel, or touch a slice. The card says what
+ * the app knows of the activity at the pointer and opens it; so does a touch on the slice already there. « Résumé du
+ * chapitre » stays one tap away (REVISION_PAGE.md §5). Nothing closed is shown, no number is invented.
  */
-import { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import MathLabel from '../../lessons/common/components/MathLabel';
-import HubStage, { Scene, prefersLessMotion } from './HubStage';
-import { GYM, gymBar, gymBrain, gymMachine, gymScene, gymZero } from './gymArt';
-import './hubPages.css';
+import { fx } from '../../sound/service';
+import { prefersLessMotion } from './HubStage';
+import PortStage, { Draw, Icon } from './PortStage';
+import { activityIcon, slice, sliceAngle, wheelHub } from './portArt';
+import { useHat } from './useHat';
 
+const TIMES = [5, 10, 15, 20, 30, 45];
 const T = {
-  title: 'Je m’entraîne',
-  lead: 'Chaque machine muscle une partie du cerveau.',
-  soon: 'Bientôt',
-  muscle: 'Muscle :',
-  challenge: 'Défi du jour',
-  lives: (n) => `${n} vie${n > 1 ? 's' : ''}`,
-  gamesCount: (n) => `${n} jeu${n > 1 ? 'x' : ''}`,
-  best: (score) => `Ton record : ${score}`,
-  tools: (n) => `${n} outil${n > 1 ? 's' : ''}`,
-  whiteboard: 'Tableau blanc',
+  ask: 'Tu as combien de temps ?',
+  minutes: 'minutes',
+  slider: 'Temps disponible',
+  start: 'Commencer',
   summary: 'Résumé du chapitre',
+  about: (n) => `${n} minutes`,
 };
-// a machine: the space it opens, its colour, the part of the brain it works (words of the programme's competences)
-const MACHINE = {
-  games: { name: 'Espace jeux', c: '#c9427f', muscle: 'calculer' },
-  atelier: { name: 'L’atelier', c: '#1a8049', muscle: 'représenter' },
-  riddles: { name: 'Le labo des énigmes', c: '#6a5ee0', muscle: 'raisonner' },
-};
-const put = ([x, y]) => `translate(${x}px, ${y}px)`;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+/** An angle brought between −180 and 180. */
+const norm = (d) => ((((d + 180) % 360) + 360) % 360) - 180;
 
-/** Zéro on the machine `at`: when it changes he jumps there, then trains. `room` carries `data-fly` while he is in the air. */
-function GymZero({ at, room }) {
-  const body = useRef(null);
-  const from = useRef(null);
-  const poses = useMemo(() => gymZero(), []);
-  useLayoutEffect(() => {
-    const el = body.current;
-    const gym = room.current;
-    const to = GYM[at].feet;
-    const start = from.current;
-    el.style.transform = put(to);
-    from.current = to;
-    if (!gym || !start || start === to || typeof el.animate !== 'function' || prefersLessMotion()) return undefined;
-    gym.dataset.fly = to[0] < start[0] ? 'left' : 'right';
-    const top = [(start[0] + to[0]) / 2, Math.min(start[1], to[1]) - 74];
-    const jump = el.animate(
-      [
-        { transform: put(start), easing: 'cubic-bezier(.2,.5,.5,1)' },
-        { transform: put(top), easing: 'cubic-bezier(.5,0,.8,.5)' },
-        { transform: put(to) },
-      ],
-      { duration: 560 },
-    );
-    jump.onfinish = () => delete gym.dataset.fly;
-    return () => {
-      // pointed at another machine while he is in the air: the next jump starts from where he is
-      if (jump.playState === 'running') {
-        const now = new DOMMatrixReadOnly(getComputedStyle(el).transform);
-        from.current = [now.e, now.f];
-      }
-      jump.onfinish = null;
-      jump.cancel();
-      delete gym.dataset.fly;
-    };
-  }, [at, room]);
-  return (
-    <div className="hb-gz" ref={body} aria-hidden="true">
-      {Object.entries(poses).map(([pose, frames]) => (
-        <div key={pose} data-pose={pose}>
-          {frames.map((html, k) => (
-            <i key={k} style={{ '--k': k }} dangerouslySetInnerHTML={{ __html: html }} />
-          ))}
-        </div>
-      ))}
-    </div>
-  );
+/** The activity for that time: the longest that holds in it; the one at the pointer stays when it is one of those. */
+export function bestFor(activities, time, at) {
+  const fits = activities.filter((a) => a.minutes <= time);
+  const most = fits.length ? Math.max(...fits.map((a) => a.minutes)) : Math.min(...activities.map((a) => a.minutes));
+  if (activities[at]?.minutes === most) return at;
+  return activities.findIndex((a) => a.minutes === most);
 }
 
 /**
- * @param {{ to: string, hearts?: number, count?: number, best?: string }|null} games   the treadmill
- * @param {{ to: string, tools?: number, whiteboard?: boolean }|null} atelier           the rack
- * @param {{ id: 'challenge'|'riddles', to: string|null }[]} extras  the riddles and the daily challenge; `to: null` — not open yet
- * @param {{ to: string, title: string }|null} summary  the coach's board (absent: no chapter has a summary)
+ * @param {{ id: string, name: string, line: string, fact?: string, minutes: number, to: string }[]} activities  open to him
+ * @param {{ to: string, title: string }|null} summary  the chapter whose summary he may read (absent: none has one)
  */
-export default function HubTrain({ games, atelier, extras = [], summary = null }) {
-  const room = useRef(null);
-  const riddles = extras.find((extra) => extra.id === 'riddles');
-  const challenge = extras.find((extra) => extra.id === 'challenge');
-  const known = (...facts) => facts.filter(Boolean).join(' · ');
-  const machines = [
-    games && {
-      id: 'games',
-      to: games.to,
-      line: known(games.hearts != null && T.lives(games.hearts), games.count > 0 && T.gamesCount(games.count)) || 'Des maths en jouant',
-      small: games.best ? T.best(games.best) : 'Adaptés à ton niveau',
+export default function HubTrain({ activities, summary = null }) {
+  const [hat] = useHat();
+  const n = activities.length;
+  const first = Math.max(0, bestFor(activities, TIMES[2], 0));
+  const [time, setTime] = useState(2);
+  const [at, setAt] = useState(first);
+  const current = activities[at] ?? null;
+
+  /* ---------- the wheel: its angle lives in a ref, one loop writes it ---------- */
+  const wheel = useRef(null);
+  const turn = useRef(null);
+  const spin = useRef({ a: 180 - sliceAngle(first, n || 1), to: 180 - sliceAngle(first, n || 1), held: false });
+  useLayoutEffect(() => {
+    const calm = prefersLessMotion();
+    let before = performance.now();
+    let frame = 0;
+    let drawn = null;
+    const step = (t) => {
+      const m = spin.current;
+      const dt = Math.min(60, t - before);
+      before = t;
+      if (!m.held) m.a = calm || Math.abs(m.to - m.a) < 0.05 ? m.to : m.a + (m.to - m.a) * Math.min(1, dt / 130);
+      if (drawn !== m.a && turn.current) {
+        drawn = m.a;
+        turn.current.setAttribute('transform', `rotate(${m.a})`);
+        turn.current.querySelectorAll('[data-up]').forEach((el) => {
+          el.setAttribute('transform', `translate(${el.dataset.up}) rotate(${-m.a})`);
+        });
+      }
+      frame = requestAnimationFrame(step);
+    };
+    step(before);
+    return () => cancelAnimationFrame(frame);
+  }, []);
+  const turnTo = (k) => {
+    const m = spin.current;
+    m.to = m.a + norm(180 - sliceAngle(k, n) - m.a);
+  };
+  const sliceAt = (angle) => {
+    const k = Math.round(norm(180 - angle) / (360 / n));
+    return ((k % n) + n) % n;
+  };
+  const choose = (k) => {
+    if (k !== at) fx('card', { gain: 0.3 });
+    setAt(k);
+    // an activity longer than his time asks for more of it
+    const need = TIMES.findIndex((t) => t >= activities[k].minutes);
+    setTime((was) => Math.max(was, need === -1 ? TIMES.length - 1 : need));
+    turnTo(k);
+  };
+
+  const setT = (i) => {
+    const next = clamp(i, 0, TIMES.length - 1);
+    if (next === time) return;
+    fx('press', { gain: 0.25 });
+    setTime(next);
+    const k = bestFor(activities, TIMES[next], at);
+    setAt(k);
+    turnTo(k);
+  };
+
+  // the slider: held anywhere along the rail, or with the arrows
+  const rail = useRef(null);
+  const sliding = useRef(false);
+  const slideTo = (event) => {
+    const r = rail.current.getBoundingClientRect();
+    setT(Math.round(((event.clientX - r.left) / r.width) * (TIMES.length - 1)));
+  };
+  const slider = {
+    onPointerDown: (event) => {
+      sliding.current = true;
+      event.currentTarget.setPointerCapture(event.pointerId);
+      slideTo(event);
     },
-    atelier && {
-      id: 'atelier',
-      to: atelier.to,
-      line: known(atelier.tools > 0 && T.tools(atelier.tools), atelier.whiteboard && T.whiteboard) || 'Des outils libres',
-      small: '',
+    onPointerMove: (event) => sliding.current && slideTo(event),
+    onPointerUp: () => {
+      sliding.current = false;
     },
-    riddles && { id: 'riddles', to: riddles.to, line: 'Cherche sans te presser', small: '' },
-  ].filter(Boolean);
-  const idList = machines.map((machine) => machine.id).join();
-  const ids = idList.split(',');
-  const [pointed, setPointed] = useState(null);
-  const at = ids.includes(pointed) ? pointed : ids[0];
+    onPointerCancel: () => {
+      sliding.current = false;
+    },
+    onKeyDown: (event) => {
+      const way = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, Home: -9, End: 9 }[event.key];
+      if (!way) return;
+      event.preventDefault();
+      setT(time + way);
+    },
+  };
 
-  const scene = useMemo(() => gymScene(), []);
-  const brain = useMemo(() => gymBrain(idList.split(',')), [idList]);
-  const bar = useMemo(() => gymBar(), []);
-  const drawings = useMemo(() => Object.fromEntries(Object.keys(MACHINE).map((id) => [id, gymMachine(id)])), []);
+  // the wheel turned by hand: it stops on the slice it was thrown to; a click that ends a turn opens nothing
+  const grab = useRef(null);
+  const turned = useRef(false);
+  const angleOf = (event) => {
+    const r = wheel.current.getBoundingClientRect();
+    return (Math.atan2(event.clientY - r.top - r.height / 2, event.clientX - r.left - r.width / 2) * 180) / Math.PI;
+  };
+  const hand = {
+    onPointerDown: (event) => {
+      if (event.button > 0) return;
+      turned.current = false;
+      grab.current = { was: angleOf(event), sum: 0, v: 0 };
+    },
+    onPointerMove: (event) => {
+      const g = grab.current;
+      if (!g) return;
+      const angle = angleOf(event);
+      const d = norm(angle - g.was);
+      g.was = angle;
+      g.sum += d;
+      g.v = d;
+      if (!turned.current) {
+        if (Math.abs(g.sum) < 2) return;
+        turned.current = true;
+        wheel.current.setPointerCapture(event.pointerId);
+        spin.current.held = true;
+      }
+      const m = spin.current;
+      m.a += d;
+      m.to = m.a;
+      const k = sliceAt(m.a);
+      if (k !== at) {
+        fx('card', { gain: 0.3 });
+        setAt(k);
+      }
+    },
+    onPointerUp: () => {
+      const g = grab.current;
+      grab.current = null;
+      if (!g || !turned.current) return;
+      spin.current.held = false;
+      fx('place');
+      choose(sliceAt(spin.current.a + g.v * 7));
+    },
+    onClickCapture: (event) => {
+      if (!turned.current) return;
+      turned.current = false;
+      event.preventDefault();
+      event.stopPropagation();
+    },
+    onDragStart: (event) => event.preventDefault(),
+  };
+  hand.onPointerCancel = hand.onPointerUp;
 
-  const clock = (
-    <>
-      <svg viewBox="0 0 40 40" aria-hidden="true">
-        <path d="M15 4h10M20 4v5" stroke="var(--line)" strokeWidth="4" strokeLinecap="round" />
-        <circle cx="20" cy="23" r="14" fill="#fff" stroke="var(--line)" strokeWidth="4" />
-        <path d="M20 23V15M20 23l6 4" stroke="var(--line)" strokeWidth="3.5" strokeLinecap="round" />
-      </svg>
-      {T.challenge}
-    </>
-  );
+  // the picture of the card lands each time the activity changes
+  const icon = useRef(null);
+  useEffect(() => {
+    if (prefersLessMotion() || typeof icon.current?.animate !== 'function') return;
+    icon.current.animate([{ transform: 'scale(.6) rotate(-10deg)' }, { transform: 'none' }], {
+      duration: 300,
+      easing: 'cubic-bezier(.3,1.7,.5,1)',
+    });
+  }, [at]);
 
+  const share = time / (TIMES.length - 1);
   return (
-    <HubStage screen="entraine">
-      <Scene html={scene} />
-      <div className="hb-gym" data-at={at} ref={room}>
-        <svg className="hb-gym-brain" viewBox="0 0 1366 732" aria-hidden="true" dangerouslySetInnerHTML={{ __html: brain }} />
-
-        {machines.map((machine, k) => {
-          const look = MACHINE[machine.id];
-          const point = () => setPointed(machine.id);
-          const inner = (
-            <>
-              <svg className="hb-gym-a" viewBox="0 0 380 320" aria-hidden="true" dangerouslySetInnerHTML={{ __html: drawings[machine.id] }} />
-              <span className="hb-gym-p">
-                <span className="hb-gym-t">
-                  <b>{look.name}</b>
-                  <em>
-                    {T.muscle} {look.muscle}
-                  </em>
-                  <span className="hb-s3">
-                    {machine.line}
-                    {machine.small && <small className="hb-s1">{machine.small}</small>}
-                  </span>
-                </span>
-                {machine.to ? (
-                  <span className="hb-go" aria-hidden="true">
-                    ›
-                  </span>
-                ) : (
-                  <span className="hb-gym-soon">{T.soon}</span>
-                )}
-              </span>
-            </>
-          );
-          const props = {
-            className: 'hb-gym-m hb-pop',
-            style: { left: GYM[machine.id].left, top: GYM[machine.id].top, '--d': 120 + k * 110, '--c': look.c },
-            'data-hub-stand': machine.id,
-            onMouseEnter: point,
-            onFocus: point,
-          };
-          return machine.to ? (
-            <Link key={machine.id} to={machine.to} {...props}>
-              {inner}
-            </Link>
-          ) : (
-            <div key={machine.id} {...props} data-soon>
-              {inner}
+    <PortStage screen="entraine">
+      <section className="pt-time">
+        <h1>{T.ask}</h1>
+        <p className="pt-clock">
+          <output>{TIMES[time]}</output> {T.minutes}
+        </p>
+        <div
+          ref={rail}
+          className="pt-slider"
+          style={{ '--v': `${share * 100}%` }}
+          role="slider"
+          tabIndex={0}
+          aria-label={T.slider}
+          aria-valuemin={TIMES[0]}
+          aria-valuemax={TIMES[TIMES.length - 1]}
+          aria-valuenow={TIMES[time]}
+          aria-valuetext={T.about(TIMES[time])}
+          {...slider}
+        >
+          <i />
+          <u />
+          <b />
+          {TIMES.map((t, k) => (
+            <em key={t} style={{ left: `${(k / (TIMES.length - 1)) * 100}%` }}>
+              {t}
+            </em>
+          ))}
+        </div>
+        {current && (
+          <div className="pt-card pt-pick" aria-live="polite" data-hub-pick={current.id}>
+            <svg ref={icon} viewBox="-2 -2 68 68" aria-hidden="true" dangerouslySetInnerHTML={{ __html: activityIcon(current.id) }} />
+            <div>
+              <h2>{current.name}</h2>
+              <p>{current.fact ?? current.line}</p>
+              <p className="pt-mn">{T.about(current.minutes)}</p>
             </div>
-          );
-        })}
-
-        {machines.length > 0 && <GymZero at={at} room={room} />}
-        {atelier && (
-          <svg className="hb-gym-bar" style={{ left: GYM.atelier.left, top: GYM.atelier.top }} viewBox="0 0 380 320" aria-hidden="true" dangerouslySetInnerHTML={{ __html: bar }} />
-        )}
-      </div>
-
-      <div className="hb-hud">
-        <h1 className="hb-toon">{T.title}</h1>
-      </div>
-      <p className="hb-lead hb-pop" style={{ left: 36, '--d': 120 }}>
-        {T.lead}
-      </p>
-      {challenge &&
-        (challenge.to ? (
-          <Link to={challenge.to} className="hb-chip hb-gym-clock" data-hub-stand="challenge">
-            {clock}
-          </Link>
-        ) : (
-          <div className="hb-chip hb-gym-clock hb-s4" data-hub-stand="challenge" data-soon>
-            {clock}
-            <em>{T.soon}</em>
+            <Link className="pt-go" to={current.to} onClick={() => fx('open')} data-hub-start>
+              <Icon id="play" />
+              {T.start}
+            </Link>
           </div>
-        ))}
-      {summary && (
-        <Link to={summary.to} className="hb-gym-board hb-pop" style={{ '--d': 460 }} data-hub-stand="summary">
-          <span>
-            <small>{T.summary}</small>
-            <b>
+        )}
+        {summary && (
+          <p className="pt-under">
+            {T.summary} :{' '}
+            <Link className="pt-link" to={summary.to} data-hub-stand="summary">
               <MathLabel>{summary.title}</MathLabel>
-            </b>
-          </span>
-          <span className="hb-go" aria-hidden="true">
-            ›
-          </span>
-        </Link>
+            </Link>
+          </p>
+        )}
+      </section>
+      {n > 0 && (
+        <svg ref={wheel} className="pt-wheel" viewBox="-345 -345 690 690" {...hand}>
+          <g ref={turn}>
+            {activities.map((activity, k) => {
+              const art = slice(k, n, activity.id, activity.name);
+              return (
+                <Link
+                  key={activity.id}
+                  to={activity.to}
+                  className={`pt-slice${k === at ? ' pt-at' : ''}${activity.minutes > TIMES[time] ? ' pt-long' : ''}`}
+                  style={{ '--ox': `${art.out[0].toFixed(1)}px`, '--oy': `${art.out[1].toFixed(1)}px` }}
+                  aria-label={`${activity.name}, ${T.about(activity.minutes)}`}
+                  onClick={(event) => {
+                    if (k === at || event.metaKey || event.ctrlKey || event.shiftKey) {
+                      fx('open');
+                      return;
+                    }
+                    event.preventDefault();
+                    choose(k);
+                  }}
+                  data-hub-stand={activity.id}
+                >
+                  <Draw html={art.path} aria-hidden="true" />
+                  <Draw html={art.up} data-up={`${art.cx.toFixed(1)} ${art.cy.toFixed(1)}`} aria-hidden="true" />
+                </Link>
+              );
+            })}
+          </g>
+          <Draw className="pt-hub" html={wheelHub(hat)} aria-hidden="true" />
+        </svg>
       )}
-    </HubStage>
+    </PortStage>
   );
 }

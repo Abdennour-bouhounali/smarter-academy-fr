@@ -239,7 +239,7 @@ more.
 ## 2bis. Where a student lands (owner, 2026-11-26)
 
 - **The lesson's address is the STUDENT'S HOME of the lesson** (`features/lessonHome/LessonHome.jsx`, drawn by `LessonIndex`):
-  on the one screen size it is the hub screen « Le quartier » (`features/hub/HubLesson.jsx`, STUDENT_HUB.md §1quater) —
+  on the one screen size it is the console on a desk (since 2026-12-17) (`features/hub/HubLesson.jsx`, STUDENT_HUB.md §1quater) —
   « Jouer la leçon » in huge, and THREE doors since 2026-12-09 (owner): « Révision », « Mon labo », « Espace brevet »
   (each only where it exists), then « Ce que tu sauras faire ». « Résumé du chapitre » is on the chapter screen only.
 - **The world is one step further, at `?monde=1`** (`lessons/lessonEntry.js` says it, for the home, the loading screen and

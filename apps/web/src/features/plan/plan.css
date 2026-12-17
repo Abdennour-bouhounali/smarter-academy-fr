@@ -486,109 +486,8 @@
   font-family: inherit;
   font-weight: 800;
 }
-.hub .pl-weekrow {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.hub .pl-weekrow > b {
-  font-size: 18px;
-  font-weight: 800;
-  white-space: nowrap;
-  margin-right: 4px;
-}
-.hub .pl-pill {
-  flex: 1;
-  min-width: 0;
-  height: 66px;
-  padding: 7px 14px;
-  border-radius: 14px;
-  background: #f4f6ff;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 3px;
-}
-.hub .pl-pill .pl-pt {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 800;
-  font-size: 16px;
-  color: var(--line-d);
-}
-.hub .pl-pill .pl-pt em {
-  margin-left: auto;
-  font-style: normal;
-  font-size: 13.5px;
-  border-radius: 999px;
-  padding: 2px 10px;
-  background: #e6ebff;
-  white-space: nowrap;
-}
-.hub .pl-pill .pl-pn {
-  font-weight: 700;
-  font-size: 16px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.hub .pl-pill.pl-now {
-  background: #fff6d6;
-}
-.hub .pl-pill.pl-now em {
-  background: var(--sun);
-  color: var(--ink);
-}
-.hub .pl-pill.pl-done {
-  background: #e3f6ea;
-}
-.hub .pl-pill.pl-done em {
-  background: #2fbf71;
-  color: #fff;
-}
-.hub .pl-pill.pl-missed em {
-  background: #fff1cc;
-  color: #7a5200;
-}
-.hub .pl-pill.pl-ctrl .pl-pt {
-  color: #b0760a;
-}
 
 /* the small lesson card beside the week (« Aujourd'hui ») */
-.hub .pl-lesson {
-  position: absolute;
-  top: 598px;
-  height: 106px;
-  padding: 10px 18px;
-  border-radius: 22px;
-  background: #fff;
-  border: 3.5px solid var(--line);
-  box-shadow: 0 6px 0 var(--line);
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  z-index: 2;
-}
-.hub .pl-lesson .pl-lt {
-  min-width: 0;
-  flex: 1;
-}
-.hub .pl-lesson .pl-lt small {
-  display: block;
-  font-size: 14px;
-  font-weight: 800;
-  color: #5c6689;
-}
-.hub .pl-lesson .pl-lt b {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  font-size: 18px;
-  font-weight: 800;
-  line-height: 1.15;
-  overflow: hidden;
-}
 
 /* the session, a line of stations */
 .hub .pl-stations {
@@ -951,33 +850,18 @@
 }
 
 /* the small door to it on « Aujourd'hui », and on a board not ready yet */
-.hub .pl-evecard {
-  position: absolute;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  height: 46px;
-  padding: 0 16px;
-  border-radius: 14px;
-  background: #fff;
-  border: 3px solid #c9d2f2;
-  box-shadow: 0 4px 0 #c9d2f2;
-  font-weight: 800;
-  font-size: 16px;
-  color: var(--ink);
-  white-space: nowrap;
-  transition: transform 0.12s;
-}
-.hub .pl-evecard:hover {
-  transform: translateY(-3px);
-  border-color: var(--line);
-}
-.hub .pl-evecard em {
-  font-style: normal;
-  color: var(--line-d);
+
+/* after the test: the question in Zéro's bubble */
+
+@media (prefers-reduced-motion: reduce) {
+  .hub .pl-dep,
+  .hub .pl-go.pl-pulse,
+  .hub .pl-st.pl-cur i {
+    animation: none;
+  }
 }
 
+/* the light question after a test (TestFeeling.jsx), on « Ton plan » */
 /* after the test: the question in Zéro's bubble */
 .hub .pl-feel p {
   margin: 0 0 10px;
@@ -1008,12 +892,4 @@
 .hub .pl-feel-row svg {
   width: 26px;
   height: 26px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hub .pl-dep,
-  .hub .pl-go.pl-pulse,
-  .hub .pl-st.pl-cur i {
-    animation: none;
-  }
 }

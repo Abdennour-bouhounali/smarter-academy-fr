@@ -208,7 +208,7 @@ const noScroll = (page) =>
 const clipped = (page) =>
   page.evaluate(() => {
     const bad = [];
-    for (const el of document.querySelectorAll('.pl-board, .pl-say, .pl-evecard, .pl-lesson')) {
+    for (const el of document.querySelectorAll('.pl-board, .pl-say, .pt-words, .pt-knob')) {
       const r = el.getBoundingClientRect();
       if (
         r.width &&
@@ -278,7 +278,7 @@ try {
     !(await overlaps(page, '[data-home-eve]', '[data-home-board-state]')),
     'home: the small door is not on the board',
   );
-  check(!(await overlaps(page, '[data-home-eve]', '.hb-greet')), 'home: the small door is not on the greeting');
+  check(!(await overlaps(page, '[data-home-eve]', '.pt-hello')), 'home: the small door is not on the greeting');
 
   await page.click('[data-home-eve]');
   await page.waitForSelector('[data-eve-step="chapter"]', { timeout: 60000 });
@@ -414,6 +414,14 @@ try {
       'after: three answers (bien, moyen, pas terrible)',
     );
     await shot(p3, '11-home-feeling');
+    // « Ton plan » asks the same question, in its own look
+    await p3.goto(`${BASE}/espace/plan`);
+    await p3.waitForSelector('.pl-feel [data-plan-feel-answer]', { timeout: 60000 });
+    const drawn = await p3.$$eval('.pl-feel-row button', (els) => els.every((el) => parseFloat(getComputedStyle(el).borderTopWidth) > 1 && el.clientHeight > 30));
+    check(drawn, 'after: on the plan too, three drawn keys');
+    await shot(p3, '11b-plan-feeling');
+    await p3.goto(`${BASE}/espace`);
+    await p3.waitForSelector('[data-plan-feel]', { timeout: 60000 });
     await p3.click('[data-plan-feel-answer="medium"]');
     await p3.waitForFunction(() => !document.querySelector('[data-plan-feel]'));
     check(s3.feeling === 'medium', 'after: the answer is sent, the question leaves');

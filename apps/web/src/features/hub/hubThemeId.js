@@ -34,6 +34,3 @@ export function wearLook(body, id) {
     doc.head.appendChild(l);
   } else if (!want && link) link.remove();
 }
-
-/** True in the four looks that keep still (owner's mockups 0,20 B C D: no previews that slide by themselves). */
-export const calmLook = () => typeof document !== 'undefined' && !!document.body.dataset.hubTheme && document.body.dataset.hubTheme !== 'jeu';

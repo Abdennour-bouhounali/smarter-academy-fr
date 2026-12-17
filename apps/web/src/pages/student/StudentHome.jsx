@@ -155,14 +155,7 @@ export default function StudentHome() {
     const resume = continueCourse ?? firstLesson;
     return (
       <HubHome
-        name={user?.firstName || getDisplayName(user)}
         gradeId={gradeId}
-        gradeLabel={grade?.shortName || gradeId || ''}
-        classLine={
-          classroom
-            ? t('compassHome.classChip', { name: classroom.name, teacher: classroom.teacherName ?? '' })
-            : grade?.name || null
-        }
         resume={resume}
         mapTo="/espace/cours"
         refresh={tick}

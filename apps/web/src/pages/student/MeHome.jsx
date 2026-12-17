@@ -1,24 +1,22 @@
 import { useContext, useEffect, useMemo, useState } from 'react';
 import { Navigate } from 'react-router-dom';
-import { getUnitOfLesson } from '@smarter-academy/core';
 import { AuthContext } from '../../context/AuthContext';
 import { usePayments } from '../../context/PaymentsContext';
 import { useStudyContext } from '../../context/StudyContextContext';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta';
 import { studentDoors } from '../../data/studentNavigation';
 import { visibleDoors } from '../../data/doors';
-import { getFullName } from '../../utils/userDisplay';
-import { lessonPackFlags } from '../../lessons/registry';
 import { useProgressionData } from '../../features/progression/useProgressionData';
 import { fetchMyReport } from '../../services/familyService';
 import { fetchNotes } from '../../services/practiceService';
 import { splitDuration, weekdayOf } from '../../features/family/format';
 import HubMe from '../../features/hub/HubMe';
 import { useHubScreen } from '../../features/hub/HubStage';
-import { lessonIcon } from '../../features/hub/hubData';
+import { isFeatureOn } from '../../config/features';
+import { usePlan } from '../../features/plan/usePlan';
 import { useLabHome } from '../../features/thinkingLab/space/useLabHome';
 
-const DAYS = ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'];
+const DAYS = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
 const DOOR_OF = { '/espace/progression': 'progression', '/espace/cahier': 'cahier', '/espace/classe': 'classe', '/espace/profil': 'compte' };
 const plural = (n) => (n > 1 ? 's' : '');
 const today = () => new Date().toISOString().slice(0, 10);
@@ -43,7 +41,12 @@ function useWeek(token) {
         setWeek({
           activeDays: time.activeDays ?? 0,
           time: timeSpent(time.studySeconds),
-          days: time.days.map((day) => ({ label: DAYS[weekdayOf(day.date)], worked: day.studySeconds > 0, ahead: day.date >= now })),
+          days: time.days.map((day) => ({
+            date: day.date,
+            worked: day.studySeconds > 0,
+            time: timeSpent(day.studySeconds),
+            ahead: day.date >= now,
+          })),
         });
       })
       .catch(() => {});
@@ -70,7 +73,7 @@ function useNoteCounts(token) {
 }
 
 function MeScreen({ pages }) {
-  const { user, token } = useContext(AuthContext);
+  const { token } = useContext(AuthContext);
   const { studyContext } = useStudyContext();
   const { gradeLabel, activity, tree } = useProgressionData();
   const week = useWeek(token);
@@ -80,44 +83,46 @@ function MeScreen({ pages }) {
   const labCards = Array.isArray(labHome?.cards) ? labHome.cards.filter((card) => card && card.title) : null;
   const classroom = studyContext.mode === 'classroom' ? (studyContext.primary ?? studyContext.classrooms[0] ?? null) : null;
 
-  // a medal per lesson finished, the most recent first; then the lessons he is in, greyed until they are finished
-  const medals = useMemo(() => {
-    const started = activity.recentlyActive.map((row) => ({
-      icon: lessonIcon(row.lesson, lessonPackFlags(row.lesson.id).world, getUnitOfLesson(row.lesson.id)),
-      title: String(row.lesson.title ?? '').replace(/\$/g, ''),
-      done: row.progressPercent >= 100,
-    }));
-    return [...started.filter((m) => m.done), ...started.filter((m) => !m.done)];
-  }, [activity]);
+  // the days of his week, each with one sentence: what he did, or the session his plan keeps for it
+  const { plan } = usePlan(token, isFeatureOn('compass'));
+  const days = useMemo(() => {
+    const planned = new Map((plan?.week?.sessions ?? []).filter((x) => x.state !== 'done').map((x) => [x.date, x.unit?.title]));
+    return week?.days.map(({ date, worked, time, ahead }) => {
+      const name = DAYS[weekdayOf(date)];
+      const session = ahead && planned.has(date);
+      const state = worked ? 'worked' : session ? 'planned' : ahead ? 'ahead' : 'off';
+      const say = {
+        worked: time ? `${name} : ${time} de travail.` : `${name} : tu es venu travailler.`,
+        planned: `${name} : séance prévue${planned.get(date) ? `, ${planned.get(date)}` : ''}.`,
+        ahead: `${name} : rien de prévu.`,
+        off: `${name} : pas de séance.`,
+      }[state];
+      return { id: date, letter: name[0], name, state, say };
+    });
+  }, [week, plan]);
 
   const counts = tree.agg.counts;
   const tags = {
-    progression:
-      tree.lessonCount > 0
-        ? `${activity.completedCount} leçon${plural(activity.completedCount)} finie${plural(activity.completedCount)} sur ${tree.lessonCount}`
-        : null,
     cahier: notes
       ? `${notes.all} note${plural(notes.all)}${notes.review > 0 ? `, ${notes.review} à revoir` : ''}`
       : null,
-    classe: classroom ? classroom.name : 'Pas encore de classe',
-    compte: gradeLabel,
+    classe: classroom
+      ? classroom.teacherName
+        ? `${classroom.name}, avec ${classroom.teacherName}`
+        : classroom.name
+      : 'Pas encore de classe',
+    compte: gradeLabel ? `${gradeLabel}, ton lien parent, tes réglages` : null,
   };
 
   return (
     <HubMe
-      name={getFullName(user)}
-      classLine={
-        classroom ? (classroom.teacherName ? `${classroom.name}, avec ${classroom.teacherName}` : classroom.name) : gradeLabel
-      }
-      xp={activity.totalXp}
       counts={{
         done: activity.completedCount,
-        doing: activity.inProgressCount,
+        total: tree.lessonCount,
         mastered: counts.mastered,
         toWork: counts.reinforce + counts.gap,
       }}
-      medals={medals}
-      week={week}
+      week={week && { ...week, days }}
       cards={labCards}
       doors={pages.filter((page) => DOOR_OF[page.path]).map((page) => ({ id: DOOR_OF[page.path], to: page.path, tag: tags[DOOR_OF[page.path]] }))}
     />

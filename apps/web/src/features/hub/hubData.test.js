@@ -1,10 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { courseLevels } from '@smarter-academy/core';
 import {
-  chapterLayout,
-  lessonIcon,
-  lessonsOfUnit,
-  mapLayout,
   nextLessonIndex,
   plain,
   stepLine,
@@ -12,7 +8,6 @@ import {
   unitIcon,
   unitSummary,
   unitsOfGrade,
-  zeroBeside,
 } from './hubData';
 import { ico } from './hubArt';
 
@@ -27,68 +22,9 @@ describe('the hub reads the catalogue', () => {
       for (const unit of units) expect(ico(unitIcon(unit))).toMatch(/^<svg viewBox/);
     }
   });
-
-  it('gives a lesson its world’s medal, else its chapter’s', () => {
-    const unit = unitsOfGrade(grades.find((g) => g.id === '3e'))[0];
-    const lessons = lessonsOfUnit(unit);
-    expect(lessonIcon(lessons[0], 'ligne-express', unit)).toBe('express');
-    expect(ico(lessonIcon(lessons[0], 'a-world-with-no-picture', unit))).toMatch(/^<svg viewBox/);
-    expect(() => ico('nothing')).toThrow();
-  });
-});
-
-describe('the map of a class', () => {
-  it('holds every class of the catalogue on the stage, no place on another', () => {
-    for (const grade of grades) {
-      const n = unitsOfGrade(grade).length;
-      const { places, plate } = mapLayout(n);
-      expect(places).toHaveLength(n);
-      for (const p of places) {
-        expect(p.x - plate / 2).toBeGreaterThanOrEqual(0);
-        expect(p.x + plate / 2).toBeLessThanOrEqual(1366);
-        expect(p.y).toBeGreaterThan(120);
-        expect(p.y).toBeLessThan(640);
-      }
-      for (let a = 0; a < n; a++)
-        for (let b = a + 1; b < n; b++)
-          if (Math.abs(places[a].y - places[b].y) < 60) expect(Math.abs(places[a].x - places[b].x)).toBeGreaterThanOrEqual(plate);
-    }
-  });
-
-  it('keeps Zéro and his button on the stage, under the hud, wherever the chapter is', () => {
-    for (const place of mapLayout(16).places) {
-      const { button, zero } = zeroBeside(place);
-      expect(button.left).toBeGreaterThanOrEqual(-10);
-      expect(button.top).toBeGreaterThanOrEqual(70);
-      expect(zero.top).toBeGreaterThan(button.top);
-    }
-  });
 });
 
 describe('a chapter', () => {
-  it('hangs up to seven levels on one garland, more on two, plates never overlapping', () => {
-    for (let n = 1; n <= 12; n++) {
-      const { levels, rows, plate } = chapterLayout(n, 0);
-      expect(levels).toHaveLength(n);
-      expect(rows).toHaveLength(n > 7 ? 2 : 1);
-      const perRow = rows.map((hooks) => hooks.length);
-      expect(1366 / Math.max(...perRow)).toBeGreaterThan(plate);
-    }
-  });
-
-  it('in a calm look, the levels of a row are one size at one height, plates never overlapping (mockups 0,20 B C D)', () => {
-    for (let n = 1; n <= 12; n++) {
-      const { levels, rows, plate } = chapterLayout(n, 1, true);
-      for (const row of [0, 1]) {
-        const of = levels.filter((l) => l.row === row);
-        expect(new Set(of.map((l) => l.y)).size).toBeLessThanOrEqual(1);
-        expect(new Set(of.map((l) => l.r)).size).toBeLessThanOrEqual(1);
-      }
-      const perRow = rows.map((hooks) => hooks.length);
-      expect(1366 / Math.max(...perRow)).toBeGreaterThan(plate);
-    }
-  });
-
   it('summarises its lessons: dots, what is done, what is next', () => {
     const lessons = [{ kind: 'lesson' }, { kind: 'lesson' }, { kind: 'lesson' }, { kind: 'lesson' }];
     const states = [

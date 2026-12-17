@@ -208,7 +208,7 @@ the chapter screen, « Je m'entraîne ». The teacher keeps the tables, and they
 prints. Walk: `apps/web/e2e/chapter-summary.mjs`.
 
 **Since 2026-12-09 / 2026-12-10 the lesson's home has THREE doors** — « Révision », « Mon labo », « Espace brevet » —
-on the hub screen « Le quartier » (`docs/architecture/STUDENT_HUB.md` §1quater). « Fiche de connaissances » is DELETED
+on the hub screen drawn, since 2026-12-17, as a console on a desk, the same for every lesson (`docs/architecture/STUDENT_HUB.md` §1quater). « Fiche de connaissances » is DELETED
 (page, doors, `?outil=fiche`; the knowledge data and the teacher's board stay). The student's « Révision » is ONE mode,
 THE DECK (`features/revision/RevisionDeck.jsx`, REVISION_PAGE.md §4): a lesson writes its own `deck.js` beside its pack
 (with a `deck.test.js` that re-computes its numbers), else its deck is read from `revision.js`. Each of these pages

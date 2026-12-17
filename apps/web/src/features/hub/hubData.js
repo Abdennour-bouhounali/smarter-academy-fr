@@ -42,20 +42,6 @@ const THEME_ICON = {
 };
 export const unitIcon = (unit) => ownIcon(unit?.id) ?? THEME_ICON[unit?.themeId ?? unit?.chapterId] ?? 'city';
 
-// The medal of a lesson: its world's picture where one was drawn, else its chapter's.
-const WORLD_ICON = {
-  'ligne-express': 'express',
-  'party-road': 'party',
-  'panoramic-tower': 'tower',
-  'affiches-du-vernissage': 'posters',
-  'food-truck': 'truck',
-  'orchard-day': 'orchard',
-  'bd-festival': 'shop',
-  'nile-pyramids': 'pyramid',
-  'divisor-isles': 'gears',
-};
-export const lessonIcon = (lesson, worldId, unit) => WORLD_ICON[worldId] ?? unitIcon(unit);
-
 /* ---------- states ---------- */
 /**
  * The state of a chapter from the states of its lessons (`states[i].kind`: `soon` | `todo` | `now` | `done`).
@@ -76,88 +62,6 @@ export const nextLessonIndex = (states) => {
   const i = states.findIndex((s) => s && s.kind !== 'soon' && s.kind !== 'done');
   return i === -1 ? null : i;
 };
-
-/* ---------- the map: the places of a class along one road ---------- */
-const ROWS = [
-  { y: 164, from: 190, to: 1080 },
-  { y: 398, from: 1172, to: 372 },
-  { y: 604, from: 190, to: 1000 },
-];
-/**
- * Where the `n` chapters of a class stand on the island (three rows, the road snakes: right, left, right) and the road
- * through them. Up to 18 places; a row of six narrows its plates (`plate`, px).
- * @returns {{ places: {x:number,y:number}[], road: number[][], plate: number }}
- */
-export function mapLayout(n) {
-  const count = Math.max(0, Math.min(n, 18));
-  const base = Math.floor(count / 3);
-  const extra = count % 3;
-  const sizes = [0, 1, 2].map((r) => base + (r < extra ? 1 : 0));
-  const places = [];
-  const rows = sizes.map((size, r) => {
-    const { y, from, to } = ROWS[r];
-    const row = [];
-    for (let k = 0; k < size; k++) {
-      const t = size === 1 ? 0 : k / (size - 1);
-      const p = { x: Math.round(from + (to - from) * t), y: y + (k % 2 ? 10 : -8) };
-      row.push(p);
-      places.push(p);
-    }
-    return row;
-  });
-  const pt = (p) => [p.x, p.y];
-  const road = [[-40, 176], ...rows[0].map(pt)];
-  if (rows[1].length) road.push([1190, 172], [1284, 246], [1264, 330], ...rows[1].map(pt));
-  if (rows[2].length) road.push([230, 414], [92, 470], [70, 552], ...rows[2].map(pt));
-  const widest = Math.max(...sizes, 1);
-  return { places, road, plate: widest >= 6 ? 168 : 180 };
-}
-/**
- * Where Zéro waits beside the place of the chapter to continue, and his « Continuer » above him. On the first row the
- * button stays under the hud and Zéro steps down.
- */
-export function zeroBeside(place) {
-  const button = { left: place.x - 196, top: Math.max(72, place.y - 95) };
-  return { button, zero: { left: place.x - 176, top: Math.max(place.y - 60, button.top + 36) } };
-}
-/** A few trees between the rows, away from the road (the mockup's). */
-export const MAP_TREES = [
-  [285, 262], [560, 268, 0.8], [820, 270], [1090, 280], [1060, 478], [770, 486, 0.9], [500, 492],
-  [575, 686], [850, 690, 0.9], [60, 330, 0.9], [1300, 420, 0.8],
-];
-
-/* ---------- a chapter: its lessons hang from a garland ---------- */
-/**
- * Where the `n` levels of a chapter hang. Up to seven on one garland; more hang on two (the second lower, smaller).
- * `now` (an index or null) is drawn bigger. `calm` (the four calm looks, owner's mockups 0,20 B C D): every level of a
- * row the same size at the same height, on wider plates.
- * @returns {{ levels: {x:number,y:number,r:number,row:number,small:boolean}[], rows: number[][][], plate: number }}
- *   `rows`: for each garland, the hooks `[x, y]` of its cords.
- */
-export function chapterLayout(n, now = null, calm = false) {
-  const count = Math.max(1, Math.min(n, 14));
-  const two = count > 7;
-  const first = two ? Math.ceil(count / 2) : count;
-  const sizes = two ? [first, count - first] : [count];
-  const levels = [];
-  const rows = sizes.map((size, row) => {
-    const gap = 1366 / size;
-    const hooks = [];
-    for (let k = 0; k < size; k++) {
-      const i = levels.length;
-      const small = two || size > 5;
-      const r = i === now && !calm ? (small ? 56 : 84) : small ? 44 : 62;
-      const x = Math.round(gap * (k + 0.5));
-      const top = two ? (row === 0 ? 96 : 398) : 204;
-      const y = top + (k % 2 && !calm ? 14 : 0) + r + 28;
-      levels.push({ x, y, r, row, small });
-      hooks.push([x, y - r - 28]);
-    }
-    return hooks;
-  });
-  const widest = Math.max(...sizes);
-  return { levels, rows, plate: Math.min(calm ? 270 : 224, Math.floor(1366 / widest) - 22) };
-}
 
 /* ---------- the islands of the classes ---------- */
 // four berths on the sea (the mockup's); a class takes them in the order of the school years

@@ -18,7 +18,6 @@
 .hb-card h3{font-size:22px;line-height:1.15}
 .hb-card p{font-size:16px;line-height:1.32}
 .hb-mut{color:#5c6689;font-weight:500}
-.hb-lead{position:absolute;left:46px;top:76px;font-weight:700;font-size:19px;white-space:nowrap}
 .hb-tg{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px;border-radius:99px;border:2.5px solid var(--line);background:#eef2ff;
   font-weight:700;font-size:14.5px;white-space:nowrap;font-style:normal}
 .hb-tg svg{width:16px;height:16px}
@@ -38,84 +37,8 @@
 .hb-fld{height:40px;border-radius:12px;border:3px solid var(--line);background:#fff;padding:0 12px;font:inherit;font-weight:700;font-size:16px;color:var(--ink);outline:none}
 .hb-fld:focus{background:#f3f6ff;border-color:var(--line-d)}
 .hb-fld::placeholder{color:#5c6689;font-weight:500}
-
-/* ---------- 6. je m'entraîne: the gym of Zéro's brain (gymArt.js). `.hb-gym[data-at]` is the machine he trains on,
-   `[data-fly]` while he jumps to it: everything that moves with him starts when he lands ---------- */
-.hb-gym,.hb-gym-brain{position:absolute;left:0;top:0;width:1366px;height:732px;pointer-events:none}
-.hb-gym{z-index:1}
-.hb-gym-brain{overflow:visible}
-.hb-gym-m{position:absolute;width:380px;height:456px;display:block;pointer-events:auto}
-.hb-gym-a,.hb-gym-bar{position:absolute;left:0;top:0;width:380px;height:320px;overflow:visible}
-.hb-gym-bar{z-index:4;pointer-events:none}
-.hb-gym-p{position:absolute;left:14px;right:14px;top:334px;height:116px;display:flex;align-items:center;gap:10px;background:#fff;border:4px solid var(--line);border-radius:20px;
-  box-shadow:0 7px 0 var(--line);padding:8px 12px 8px 16px;transition:transform .18s cubic-bezier(.2,1.5,.4,1)}
-.hb-gym-m:hover .hb-gym-p,.hb-gym-m:focus-visible .hb-gym-p{transform:translateY(-5px)}
-.hb-gym-t{flex:1;min-width:0;display:block}
-.hb-gym-t b{display:block;font-size:25px;line-height:1.1;white-space:nowrap}
-.hb-gym-t em{display:inline-block;font-style:normal;font-weight:700;font-size:15px;line-height:1;color:#fff;background:var(--c);border-radius:999px;padding:5px 12px;margin:6px 0 5px -2px}
-.hb-gym-t>span{display:block;font-size:15.5px;font-weight:700;line-height:1.2;white-space:nowrap}
-.hb-gym-t small{font-size:14px;font-weight:500;color:#5c6689;margin-left:8px}
-.hb-gym-p .hb-go,.hb-gym-board .hb-go{flex:none;width:44px;height:44px;border-radius:50%;background:var(--line);color:#fff;border:3px solid var(--line-d);box-shadow:0 4px 0 var(--line-d);
-  display:grid;place-items:center;font-size:29px;line-height:1;padding-bottom:5px}
-.hb-gym-soon,.hb-gym-clock em{font-style:normal;font-weight:700;font-size:14px;background:var(--line);color:#fff;border-radius:999px;padding:3px 12px}
-.hb-gym-clock{position:absolute;left:36px;top:118px;z-index:3}
-/* the coach's board */
-.hb-gym-board{position:absolute;left:1016px;top:40px;width:316px;height:112px;display:flex;align-items:center;gap:12px;background:var(--sun);border:4px solid var(--line);border-radius:20px;
-  box-shadow:0 7px 0 var(--line);padding:10px 14px 10px 20px;z-index:3;transition:transform .15s}
-.hb-gym-board:hover,.hb-gym-board:focus-visible{transform:translateY(-4px)}
-.hb-gym-board>span:first-child{flex:1;min-width:0}
-.hb-gym-board small{display:block;font-size:15px;font-weight:700;color:#3d4766;margin-bottom:3px}
-.hb-gym-board b{font-size:21px;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-/* his brain: a part is pale, and takes its colour when its machine works */
-.hb-lobe-f{fill:#e8edfb;transition:fill .3s}
-.hb-wire{fill:none;stroke:#b9c6f2;stroke-width:5;stroke-linecap:round;stroke-dasharray:1 13}
-.hb-gym[data-at="games"] [data-lobe="games"] .hb-lobe-f,.hb-gym[data-at="atelier"] [data-lobe="atelier"] .hb-lobe-f,.hb-gym[data-at="riddles"] [data-lobe="riddles"] .hb-lobe-f{fill:var(--c)}
-.hb-lobe{transform-box:fill-box;transform-origin:50% 50%}
-.hb-gym[data-at="games"] [data-lobe="games"],.hb-gym[data-at="atelier"] [data-lobe="atelier"],.hb-gym[data-at="riddles"] [data-lobe="riddles"]{animation:hb-think 1.1s ease-in-out infinite alternate}
-@keyframes hb-think{to{transform:scale(1.07)}}
-.hb-gym[data-at="games"] [data-wire="games"],.hb-gym[data-at="atelier"] [data-wire="atelier"],.hb-gym[data-at="riddles"] [data-wire="riddles"]{stroke:#3b6cf6;stroke-width:6;animation:hb-current .5s linear infinite}
-@keyframes hb-current{to{stroke-dashoffset:-14}}
-/* Zéro: one attitude at a time, its drawings one after the other */
-.hb-gz{position:absolute;left:0;top:0;width:0;height:0;z-index:3}
-.hb-gz [data-pose]{position:absolute;left:-70px;top:-190px;width:150px;height:200px;display:none}
-.hb-gz i{position:absolute;inset:0;opacity:0}
-.hb-gz i:first-child{opacity:1}
-.hb-gz svg{display:block;width:150px;height:200px;overflow:visible}
-.hb-gym[data-at="games"]:not([data-fly]) [data-pose="games"],.hb-gym[data-at="atelier"]:not([data-fly]) [data-pose="atelier"],.hb-gym[data-at="riddles"]:not([data-fly]) [data-pose="riddles"],
-.hb-gym[data-fly] [data-pose="jump"]{display:block}
-.hb-gym[data-fly="left"] [data-pose="jump"]{transform:scaleX(-1)}
-/* on the treadmill */
-.hb-gz [data-pose="games"]{animation:hb-jog .26s ease-in-out infinite alternate}
-.hb-gz [data-pose="games"] i{animation:hb-f4 .52s step-end infinite;animation-delay:calc(var(--k)*.13s - .52s)}
-@keyframes hb-f4{0%{opacity:1}25%,100%{opacity:0}}
-@keyframes hb-jog{to{transform:translateY(-5px)}}
-.hb-gym[data-at="games"]:not([data-fly]) .hb-belt{animation:hb-belt .22s linear infinite}
-@keyframes hb-belt{to{stroke-dashoffset:34}}
-.hb-gym[data-at="games"]:not([data-fly]) .hb-stars{animation:hb-stars 3.2s linear infinite}
-@keyframes hb-stars{to{transform:translateX(-116px)}}
-.hb-gym[data-at="games"]:not([data-fly]) .hb-ship{animation:hb-ship 1.3s ease-in-out infinite alternate}
-@keyframes hb-ship{from{transform:translateY(-12px)}to{transform:translateY(14px)}}
-/* under the bar: the point of the curve goes with it */
-.hb-gz [data-pose="atelier"] i{animation:hb-f2 1.8s step-end infinite;animation-delay:calc(var(--k)*.9s - 1.8s)}
-@keyframes hb-f2{0%{opacity:1}50%,100%{opacity:0}}
-.hb-gym[data-at="atelier"]:not([data-fly]) .hb-bar{animation:hb-press 1.8s linear infinite}
-@keyframes hb-press{0%,48%{transform:none}52%,97%{transform:translateY(-94px)}100%{transform:none}}
-.hb-pt{offset-path:path('M108 74C146 74 150 34 190 34S234 74 276 40');offset-rotate:0deg;offset-distance:10%}
-.hb-gym[data-at="atelier"]:not([data-fly]) .hb-pt{animation:hb-pt 1.8s ease-in-out infinite alternate}
-@keyframes hb-pt{from{offset-distance:2%}to{offset-distance:98%}}
-/* on the wall: the route lights hold after hold, then the lamp */
-.hb-gz [data-pose="riddles"]{animation:hb-climb 1.6s ease-in-out infinite}
-.hb-gz [data-pose="riddles"] i{animation:hb-f2 1.6s step-end infinite;animation-delay:calc(var(--k)*.8s - 1.6s)}
-@keyframes hb-climb{50%{transform:translateY(-14px)}}
-.hb-bulb{fill:#f1effe}.hb-rays{opacity:0}
-.hb-hold{transform-box:fill-box;transform-origin:50% 50%}
-.hb-gym[data-at="riddles"]:not([data-fly]) .hb-hold{animation:hb-hold 3s ease-in-out infinite;animation-delay:calc(var(--n)*.38s - .38s)}
-@keyframes hb-hold{0%,18%,100%{transform:scale(1)}8%{transform:scale(1.45)}}
-.hb-gym[data-at="riddles"]:not([data-fly]) .hb-bulb{animation:hb-bulb 3s linear infinite}
-.hb-gym[data-at="riddles"]:not([data-fly]) .hb-rays{animation:hb-rays 3s linear infinite}
+.hb-bulb{fill:#f1effe}
 @keyframes hb-bulb{0%,48%,100%{fill:#f1effe}54%,94%{fill:#ffd25e}}
-@keyframes hb-rays{0%,48%,100%{opacity:0}54%,94%{opacity:1}}
-@media (prefers-reduced-motion:reduce){.hb-gym,.hb-gym *{animation:none!important}}
 
 /* ---------- 7. espace jeux ---------- */
 .hb-shelf{position:absolute;font-size:16px;font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:10px}
@@ -141,12 +64,6 @@
 .hb-ships button small{display:block;font-weight:500;font-size:13.5px;line-height:1.15;color:#5c6689}
 .hb-ships button.hb-sel{background:#fff3c4;border-color:var(--sun-d)}
 .hb-ships button.hb-lock svg{filter:grayscale(1) opacity(.45)}
-.hb-refuel .hb-pane{left:383px;top:118px;width:600px}
-.hb-refuel .hb-q{font-size:27px;font-weight:700;margin:16px 0 12px}
-.hb-refuel .hb-timer{height:12px;border-radius:99px;background:#dfe6ff;border:3px solid var(--line);overflow:hidden;margin-top:12px}
-.hb-refuel .hb-timer i{display:block;height:100%;background:var(--sun);animation:hb-drain 40s linear forwards}
-@keyframes hb-drain{from{width:100%}to{width:0}}
-.hb-refuel .hb-verdict{min-height:26px;font-weight:700;font-size:18px;margin-top:10px}
 
 /* ---------- 8. l'atelier ---------- */
 .hb-cyc{display:flex;align-items:center;gap:6px;font-weight:700;font-size:16px}
@@ -167,62 +84,6 @@
 .hb-work .hb-sb{margin-left:auto;height:34px;font-size:15px;padding:0 11px}
 .hb-z-atl{position:absolute;left:66px;top:480px;width:250px;z-index:2}
 .hb-b-atl{left:40px;top:408px;width:330px;font-size:18px;padding:10px 14px}
-
-/* ---------- 9. moi ---------- */
-.hb-pcard .hb-av{width:112px;height:112px;border-radius:50%;background:var(--coral);border:5px solid var(--line);display:grid;place-items:center;color:#fff;
-  font-weight:700;font-size:58px;box-shadow:0 0 0 6px #fff,0 0 0 9px var(--sun),0 8px 0 9px var(--line);flex:none}
-.hb-pcard .hb-top{display:flex;align-items:center;gap:26px;padding:8px 6px 0 12px}
-.hb-pcard h2{font-size:32px;line-height:1.1}
-.hb-xp{height:18px;border-radius:99px;background:#dfe6ff;border:3px solid var(--line);overflow:hidden;margin-top:6px}
-.hb-xp i{display:block;height:100%;width:60%;background:linear-gradient(90deg,var(--sun),var(--sun-d))}
-.hb-stats{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}
-.hb-stats div{background:#eef2ff;border:2.5px solid var(--line);border-radius:14px;padding:6px 12px;font-size:15px;line-height:1.2;font-weight:700}
-.hb-stats div b{display:block;font-size:27px;line-height:1.1}
-.hb-medals{display:flex;gap:14px;margin-top:8px}
-.hb-medals span{width:64px;text-align:center;display:block}
-.hb-medals svg.hb-m{width:60px;height:60px;border-radius:50%;border:3px solid var(--line);display:block;margin:0 auto}
-.hb-medals .hb-s{display:flex;justify-content:center;height:15px;margin-top:2px}
-.hb-medals .hb-s svg{width:15px;height:15px}
-.hb-medals .hb-off svg.hb-m{filter:grayscale(1) opacity(.4)}
-/* a door of the room (the accepted mockup's `.door`): it lived in hub.css with the lesson home's small doors, which
-   « Le quartier » replaced (2026-12-10) — « Moi » still opens its four pages through it */
-.hb-door{position:absolute;width:360px;height:146px;background:var(--cream);border:4px solid var(--line);border-radius:26px;
-  box-shadow:0 8px 0 var(--line);display:flex;align-items:center;gap:16px;padding:0 16px;z-index:2;color:var(--ink);
-  text-decoration:none;transition:transform .14s,box-shadow .14s}
-.hb-door:hover{transform:translate(-5px,-5px);box-shadow:5px 13px 0 var(--line)}
-.hb-door:active{transform:translate(0,5px);box-shadow:0 3px 0 var(--line)}
-.hb-door:focus-visible{outline:4px solid var(--line);outline-offset:4px}
-.hb-door .hb-mini{position:relative;width:86px;height:112px;flex:none;border-radius:43px 43px 8px 8px;border:4px solid var(--line);
-  overflow:hidden;background:radial-gradient(circle at 50% 60%,#fff,var(--c2))}
-.hb-door .hb-mini .hb-lf{position:absolute;inset:0;background:var(--c1);transform-origin:0 50%;transform:perspective(500px) rotateY(0deg);
-  transition:transform .4s cubic-bezier(.3,1.3,.5,1);display:grid;place-items:center;border-right:4px solid var(--line)}
-.hb-door .hb-mini .hb-lf svg{width:54px;height:54px}
-.hb-door:hover .hb-mini .hb-lf{transform:perspective(500px) rotateY(62deg)}
-.hb-door b{display:block;font-size:27px;line-height:1.1}
-.hb-door span.hb-t{display:block;font-size:18px;line-height:1.25;margin-top:5px;color:#5c6689}
-@media (prefers-reduced-motion:reduce){.hb-door,.hb-door .hb-mini .hb-lf{transition:none}.hb-door:hover .hb-mini .hb-lf{transform:none}}
-.hb-door.hb-q{height:168px;width:414px}
-.hb-door.hb-q b{font-size:26px}
-.hb-door.hb-q span.hb-t{font-size:17px}
-.hb-door.hb-q .hb-tg{margin-top:8px}
-.hb-z-moi{position:absolute;left:1010px;top:478px;width:270px;z-index:2}
-.hb-week{display:flex;gap:7px;margin-top:8px}
-.hb-week span{flex:1;text-align:center;font-size:13.5px;font-weight:700;color:#5c6689}
-.hb-week span i{display:block;height:34px;border-radius:12px;border:2.5px solid var(--line);background:#fff;margin-bottom:3px;position:relative}
-.hb-week span.hb-ok i{background:var(--leaf)}
-.hb-week span.hb-ok i::after{content:"";position:absolute;left:50%;top:50%;width:13px;height:7px;margin:-6px 0 0 -7px;border-left:4px solid #fff;border-bottom:4px solid #fff;transform:rotate(-45deg)}
-.hb-week span.hb-now i{border-style:dashed}
-.hb-b-moi{left:620px;top:548px;width:360px}
-/* « Mes cartes du mathématicien » (only while the lab is on): under the first column of doors, Zéro's bubble lower */
-.hb-labcards{left:486px;top:458px;width:494px;height:124px;padding:12px 16px;display:flex;flex-direction:column;gap:5px}
-.hb-labcards .hb-lc-top{display:flex;align-items:center;gap:10px}
-.hb-labcards h3{font-size:19px}
-.hb-labcards .hb-lc-last{font-size:14.5px;line-height:1.3;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hb-labcards .hb-lc-last.hb-mut{font-weight:500}
-.hb-labcards .hb-lc-go{align-self:flex-start;font-weight:700;font-size:15.5px;color:var(--line-d)}
-.hb-labcards .hb-lc-go:hover{text-decoration:underline}
-.hb-b-moi.hb-b-moi-lab{top:600px}
-
 /* ---------- 10. ma progression ---------- */
 .hb-stt{position:absolute;width:180px;height:98px;background:var(--cream);border:4px solid var(--line);border-radius:20px;box-shadow:0 6px 0 var(--line);
   padding:8px 12px;font-size:14.5px;line-height:1.18;font-weight:700}
@@ -272,10 +133,6 @@
 .hb-pl .hb-h .hb-pc{font-size:14.5px;width:44px;text-align:right}
 .hb-pl .hb-h .hb-dots{display:flex;gap:3px}
 .hb-pl .hb-h .hb-sb{height:32px;font-size:14.5px;padding:0 10px;width:98px}
-.hb-pl .hb-sk{display:none;padding:2px 12px 9px;font-size:15px;line-height:1.25;background:#f5f7ff;border-top:2.5px dashed #c3cdf0}
-.hb-pl.hb-open .hb-sk{display:block}
-.hb-pl .hb-sk div{display:flex;align-items:center;gap:8px;margin-top:6px}
-.hb-pl .hb-sk div em{margin-left:auto;font-style:normal;font-weight:700;font-size:13.5px;color:#5c6689}
 .hb-pl.hb-soon{opacity:.55}
 .hb-leg{display:grid;grid-template-columns:1fr 1fr;gap:5px 8px;font-size:14px;font-weight:700;margin-top:6px}
 .hb-leg span{display:flex;align-items:center;gap:6px}
@@ -353,14 +210,6 @@
 .hb-opt b{display:block;font-size:16.5px;color:var(--ink)}
 .hb-opt.hb-on{border-color:var(--line);background:#fff}
 .hb-qr{width:128px;height:128px;border:4px solid var(--line);border-radius:14px;flex:none;background:#fff}
-.hb-pview .hb-pane{left:283px;top:86px;width:800px}
-.hb-bars{display:flex;align-items:flex-end;gap:12px;height:128px;margin-top:10px;padding:0 6px;border-bottom:3px solid var(--line)}
-.hb-bars span{flex:1;text-align:center;font-size:14px;font-weight:700;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
-.hb-bars span i{display:block;background:var(--line);border-radius:8px 8px 0 0;margin-top:3px}
-.hb-bars span em{font-style:normal;color:#5c6689;font-weight:500;position:relative;top:24px;height:0}
-.hb-pv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:36px}
-.hb-pv div{background:#eef2ff;border-radius:12px;padding:7px 12px;font-size:15.5px;font-weight:700}
-.hb-pv div b{float:right}
 
 /* « Espace jeux »: a game the teacher closed stays on its shelf, greyed; the teacher's word lies over the shelves */
 .hb-gcard.hb-shut{cursor:default}

@@ -12,9 +12,9 @@ import { isFeatureOn } from '../../config/features';
 import { studentDoors } from '../../data/studentNavigation';
 import { visibleDoors } from '../../data/doors';
 import { useFeatureAccess } from '../../hooks/useFeatureAccess';
-import { isToolVisible } from '../../features/access/featureAccess';
+import { featureState, isToolVisible } from '../../features/access/featureAccess';
 import { MATH_LAB_TOOLS } from '../../features/mathlab/toolRegistry';
-import { LAB_SCOPES, commonTools, toolsForScope } from '../../features/mathlab/labScope';
+import { LAB_SCOPES, toolsForScope } from '../../features/mathlab/labScope';
 import { formatScore } from '../../features/madar/madarModel';
 import HubTrain from '../../features/hub/HubTrain';
 import { useHubScreen } from '../../features/hub/HubStage';
@@ -48,35 +48,84 @@ function TrainScreen({ pages }) {
   const { summary } = useFeatureAccess();
   const tools = MATH_LAB_TOOLS.filter((tool) => isToolVisible(summary, tool.id));
   const has = (path) => pages.some((page) => page.path === path);
+  const open = (key) => featureState(summary, key).enabled;
+  const nTools = toolsForScope(tools, LAB_SCOPES[0]).length;
+  const count = state?.games?.length ?? 0;
+  const activities = [
+    has('/espace/jeux') && {
+      id: 'games',
+      name: 'Espace jeux',
+      minutes: 5,
+      to: '/espace/jeux',
+      line: 'Calculer vite et juste.',
+      // what the server holds of his games; a number that has not arrived is not shown
+      fact: facts(
+        state?.hearts != null && `${state.hearts} vie${state.hearts > 1 ? 's' : ''}`,
+        count > 0 && `${count} jeu${count > 1 ? 'x' : ''}`,
+        state?.best > 0 && `ton record : ${formatScore(state.best)}`,
+      ),
+    },
+    isFeatureOn('dailyChallenge') && {
+      id: 'challenge',
+      name: 'Défi du jour',
+      minutes: 5,
+      to: '/espace/defi',
+      line: 'Le même défi pour toute ta classe.',
+    },
+    has('/espace/atelier') && {
+      id: 'atelier',
+      name: 'L’atelier',
+      minutes: 10,
+      to: '/espace/atelier',
+      line: 'Toucher les maths pour comprendre.',
+      fact: nTools > 0 ? `${nTools} outil${nTools > 1 ? 's' : ''} pour toucher les maths` : null,
+    },
+    isFeatureOn('compass') && {
+      id: 'compass',
+      name: 'Ma boussole',
+      minutes: 10,
+      to: '/espace/boussole',
+      line: 'Savoir quoi travailler en premier.',
+    },
+    isFeatureOn('thinkingLab') && {
+      id: 'riddles',
+      name: 'Labo des énigmes',
+      minutes: 15,
+      to: '/espace/enigmes',
+      line: 'Raisonner sans se presser.',
+    },
+    open('test_eve') && {
+      id: 'testEve',
+      name: 'Contrôle demain',
+      minutes: 15,
+      to: '/espace/controle',
+      line: 'Réviser un chapitre avant ton contrôle.',
+    },
+    open('brevet_blanc') && {
+      id: 'brevet',
+      name: 'Brevet blanc',
+      minutes: 45,
+      to: '/espace/brevet-blanc',
+      line: 'Un vrai sujet, noté comme le vrai.',
+    },
+  ].filter(Boolean);
   return (
     <HubTrain
-      games={
-        has('/espace/jeux')
-          ? {
-              to: '/espace/jeux',
-              hearts: state?.hearts,
-              count: state?.games?.length,
-              best: state?.best > 0 ? formatScore(state.best) : null,
-            }
-          : null
-      }
-      atelier={
-        has('/espace/atelier')
-          ? { to: '/espace/atelier', tools: toolsForScope(tools, LAB_SCOPES[0]).length, whiteboard: commonTools(tools).length > 0 }
-          : null
-      }
+      activities={activities}
       summary={chapter ? { to: unitSummaryPath(chapter.id), title: chapter.title } : null}
-      extras={[
-        { id: 'challenge', to: isFeatureOn('dailyChallenge') ? '/espace/defi' : null },
-        { id: 'riddles', to: isFeatureOn('thinkingLab') ? '/espace/enigmes' : null },
-      ]}
     />
   );
 }
 
+/** « 5 vies · 6 jeux », or nothing when no fact has come. */
+function facts(...known) {
+  const said = known.filter(Boolean);
+  return said.length ? said.join(' · ') : null;
+}
+
 /**
- * « Je m'entraîne » (`/espace/entrainement`) — the door's own game screen (owner, 2026-12-09; STUDENT_HUB.md): a stand
- * per page behind the door. It exists on a wide window only; a narrower one goes on to the door's first page, as its
+ * « Je m'entraîne » (`/espace/entrainement`) — the door's own game screen (owner, 2026-12-09; STUDENT_HUB.md): what fits
+ * the minutes he has. It exists on a wide window only; a narrower one goes on to the door's first page, as its
  * menus do.
  */
 export default function TrainHome() {

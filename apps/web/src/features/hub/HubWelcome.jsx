@@ -10,6 +10,7 @@
 import { useEffect, useState } from 'react';
 import { hasGesture, soundPrefs, whenGesture } from '../../sound/service';
 import { usePageTour } from '../tours/PageTourProvider';
+import { Icon } from './PortStage';
 
 const T = { hello: 'Bonjour !', enter: 'Entrer' };
 
@@ -37,12 +38,12 @@ export default function HubWelcome() {
   }, [state]);
   if (state === 'gone' || touring) return null;
   return (
-    <div className={`hb-welcome${state === 'leaving' ? ' hb-leaving' : ''}`} data-hub-welcome={state}>
-      <div className="hb-welcome-card" role="group" aria-label={T.hello}>
-        <p className="hb-toon">{T.hello}</p>
+    <div className={`pt-welcome${state === 'leaving' ? ' pt-leaving' : ''}`} data-hub-welcome={state}>
+      <div className="pt-card" role="group" aria-label={T.hello}>
+        <h2>{T.hello}</h2>
         {/* the click itself is the first gesture: the service hears it before this button does */}
-        <button type="button" className="hb-play" autoFocus>
-          <i />
+        <button type="button" className="pt-go" autoFocus>
+          <Icon id="play" />
           {T.enter}
         </button>
       </div>

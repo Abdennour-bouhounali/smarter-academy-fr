@@ -7,7 +7,6 @@
 import { ico, rng, skyline } from './hubArt';
 
 const INK = '#3b6cf6';
-const CREAM = '#ffffff';
 const ZINK = '#16203d';
 // a scene draws far past the stage (1366 x 732): the rail lies on it and a wide window shows no empty band
 const X0 = -700;
@@ -32,17 +31,9 @@ const P = {
   board: `<rect width="100" height="100" fill="#e6e3fd"/><rect x="16" y="22" width="68" height="46" rx="6" fill="#fff" stroke="${INK}" stroke-width="4"/><path d="M28 56l12-16 10 10 8-12 12 18" fill="none" stroke="#e86fa3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 68l-8 16M60 68l8 16" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`,
   tool: `<rect width="100" height="100" fill="#eef2ff"/><path d="M28 74L66 36" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><circle cx="70" cy="32" r="14" fill="#ffd25e" stroke="${INK}" stroke-width="4"/><circle cx="26" cy="76" r="7" fill="#fff" stroke="${INK}" stroke-width="4"/>`,
 };
-const SIGN = {
-  chart: `<svg viewBox="0 0 60 60"><path d="M8 54H54" stroke="${INK}" stroke-width="4" stroke-linecap="round"/><rect x="13" y="34" width="10" height="18" rx="2" fill="${CREAM}" stroke="${INK}" stroke-width="3.5"/><rect x="26" y="22" width="10" height="30" rx="2" fill="${CREAM}" stroke="${INK}" stroke-width="3.5"/><rect x="39" y="8" width="10" height="44" rx="2" fill="${CREAM}" stroke="${INK}" stroke-width="3.5"/></svg>`,
-  book: `<svg viewBox="0 0 60 60"><rect x="13" y="6" width="38" height="48" rx="5" fill="${CREAM}" stroke="${INK}" stroke-width="4"/><path d="M27 20H43M27 29H43M27 38H37" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/><path d="M8 16h10M8 30h10M8 44h10" stroke="${INK}" stroke-width="4.5" stroke-linecap="round"/></svg>`,
-  school: `<svg viewBox="0 0 60 60"><path d="M8 54V28L30 10L52 28V54Z" fill="${CREAM}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><rect x="24" y="38" width="12" height="16" fill="#ffd25e" stroke="${INK}" stroke-width="3.5"/><circle cx="30" cy="26" r="5" fill="none" stroke="${INK}" stroke-width="3.5"/></svg>`,
-  idc: `<svg viewBox="0 0 60 60"><rect x="6" y="12" width="48" height="36" rx="6" fill="${CREAM}" stroke="${INK}" stroke-width="4"/><circle cx="21" cy="26" r="6" fill="#ffd25e" stroke="${INK}" stroke-width="3"/><path d="M12 42q9-11 18 0" fill="none" stroke="${INK}" stroke-width="3.5"/><path d="M36 24H48M36 32H48M36 40H44" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/></svg>`,
-};
 
 /** A picture of these pages (viewBox 100); a name they do not own is asked of the hub's (`hubArt › ico`). */
 export const pageIco = (k) => (P[k] ? `<svg viewBox="0 0 100 100">${P[k]}</svg>` : ico(k));
-/** The sign of one of the four doors of « Moi » (viewBox 60). */
-export const pageSign = (k) => SIGN[k];
 
 /* ---------- scenes ---------- */
 const sky = (g) => `<rect x="${X0}" y="-600" width="${W}" height="1932" fill="url(#${g})"/>`;

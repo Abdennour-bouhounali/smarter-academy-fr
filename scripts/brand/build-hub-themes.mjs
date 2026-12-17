@@ -18,7 +18,7 @@ const WEB = new URL('../../apps/web/src/', import.meta.url);
 const OUT = new URL('features/hub/hubThemes.css', WEB);
 
 /* The brand blue of a frame, under the name each page gives it: `--line` (the hub), or a page's own copy with a
-   two-letter prefix — `--gr-` the bar, `--sk-` the skin, `--ml-` the lab, `--mg-` the games, `--gl-` the notebook. The
+   two-letter prefix — `--sk-` the skin, `--ml-` the lab, `--mg-` the games, `--gl-` the notebook. The
    same prefix names that page's ink and sun. */
 const LINE = /var\(--([a-z]{2}-)?line(-d)?(?:, ?#[0-9a-f]+)?\)/i;
 const inkOf = (prefix = '') => `var(--${prefix || ''}ink)`;
@@ -196,37 +196,16 @@ const scope = (theme, sel) =>
     .join(',');
 
 /* ---------- what a computed dress cannot reach ---------- */
-const PILLS = '.hb-btn,.hb-sb,.hb-chip,.hb-play,.hb-gcard .hb-go,.hb-grades button,.hb-tabs button,.hb-fch,.hb-mapcard .hb-go,.hb-find';
+const PILLS = '.hb-btn,.hb-sb,.hb-chip,.hb-gcard .hb-go,.hb-grades button,.hb-tabs button,.hb-fch';
 const GLASS = 'backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3)';
-/* What the four looks share beyond the dress (the owner's mockups 0,20, B, C, D; « not only 0.2, 0.2 b c d »): the bar's
-   plain line icons instead of pictures, no road and no Zéro on it, a white bar; the board without posts or capitals;
-   straight signs in a chapter (no cords, no swing); no fog on a chapter to come; no ropes and no rider in the lesson's
-   quarter (its previews keep still: hubThemeId.js › calmLook). One rule per line. */
+/* What the four looks share beyond the dress (the owner's mockups 0,20, B, C, D): the board without posts or capitals.
+   The student's bar and the six first pages wear the port (hub/port.css, founder, 2026-12-17): no look reaches them.
+   One rule per line. */
 const STRUCT = `
-.gr-rail .gr-road,.gr-rail .gr-zero,.gr-rail .gr-pic{display:none}
-.gr-rail{background:linear-gradient(90deg,#fff,rgba(255,255,255,.75))}
-body:has(.hub) .gr-rail{background:linear-gradient(90deg,#fff,rgba(255,255,255,.75))}
-body:has(.hub) .gr-rail::before{display:none}
-.gr-rail .gr-ico{position:absolute;left:20px;top:0;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2.5px solid var(--gr-line);box-shadow:0 4px 0 var(--gr-line);color:var(--gr-line);transition:transform .18s cubic-bezier(.2,1.6,.4,1)}
-.gr-rail .gr-stop:hover .gr-ico{transform:translateY(-3px)}
-.gr-rail .gr-stop.gr-on .gr-ico{background:var(--gr-sun)}
-.gr-rail .gr-stop b{left:50%;right:auto;transform:translateX(-50%);top:64px;padding:2px 8px;border-width:2px;border-radius:99px;font-size:11.5px;font-weight:800}
-.gr-rail .gr-stop em{right:4px;top:-6px;height:20px;border-width:2px;border-color:#e86fa3;font-size:10.5px;font-weight:800}
 .hub .pl-post{display:none}
 .hub .pl-top>svg{display:none}
 .hub .pl-ttl,.hub .pl-kick{display:inline-block;text-transform:lowercase;letter-spacing:0}
 .hub .pl-ttl::first-letter,.hub .pl-kick::first-letter{text-transform:uppercase}
-.hb-lvl{animation:none}
-.hb-lvl .hb-cord{display:none}
-.hb-lvl .hb-num,.hb-lvl .hb-ok,.hb-lvl .hb-glow{display:none}
-.hb-lvl .hb-lmed{border:0;box-shadow:0 0 0 6px #fff,0 10px 24px rgba(40,60,140,.22)}
-.hb-lvl:hover .hb-lmed{transform:translateY(-4px)}
-.hb-b-chap{width:auto;max-width:440px;padding:10px 20px;border-radius:999px}
-.hb-b-chap::after{display:none}
-.hb-place.hb-soon .hb-fog{display:none}
-.hb-place.hb-soon{opacity:.62}
-.hb-ropes{display:none}
-.hb-q-z{display:none}
 .cj-root,.tlp,.sa-workspace-main>.sa-page{font-family:'Nunito','Ubuntu','Segoe UI',system-ui,sans-serif}`;
 /* The lab's keys take their frame and shadow from two tokens (mathlab/gameLook.css § 1), never seen as a border. */
 const LAB = {
@@ -242,86 +221,20 @@ const KEY = {
   encre: '.gs-full,.gs-full:hover,.gs-full:active{border-color:#16203d;box-shadow:0 4px 0 #16203d;color:#16203d}',
   verre: `.gs-full,.gs-full:hover,.gs-full:active{border-color:rgba(255,255,255,.92);background:rgba(255,255,255,.8);${'backdrop-filter:blur(14px) saturate(1.3)'};box-shadow:0 1px 3px rgba(22,32,61,.08),0 6px 16px rgba(40,60,140,.2)}`,
 };
-/* « Je m'entraîne », the gym (features/hub/gymArt.js): simpler at each look (owner, 2026-12-15: « make the design simpler
-   progressively in the 0.2 … 0.2d »). `less(n)`: the pieces marked hb-s1 … hb-sn are away. One rule per line. */
-const less = (n) => `${Array.from({ length: n }, (_, k) => `.hb-s-entraine .hb-s${k + 1}`).join(',')}{display:none}`;
-const LIFT = 'filter:drop-shadow(0 1px 2px rgba(22,32,61,.1)) drop-shadow(0 6px 12px rgba(40,60,140,.2))';
-const SIMPLER = {
-  // the gym without its decor
-  adouci: less(1),
-  // no wires, no mats, no outlines: shapes and their shadow; a placard is a name, its muscle and one fact
-  doux: `${less(2)}
-.hb-gym-wall{fill:#eef2fe}
-.hb-gym-floor{fill:#e3eafc}
-.hb-gym-a [stroke="#3b6cf6"],.hb-gym-bar [stroke="#3b6cf6"],.hb-gym-brain [stroke="#3b6cf6"],.hb-skull [stroke="#16203d"]{stroke:#fff}
-.hb-gym-a .hb-belt{stroke:#9db4f8}
-.hb-gym-a,.hb-gym-bar,.hb-gym-brain{${LIFT}}`,
-  // a drawing in ink with one yellow: the part of the brain at work, the disc, the lamp
-  encre: `${less(3)}
-.hb-gym-wall,.hb-gym-floor{fill:#f5f7fd}
-.hb-gym-a [stroke="#3b6cf6"],.hb-gym-bar [stroke="#3b6cf6"],.hb-gym-brain [stroke="#3b6cf6"],.hb-gym-a [stroke="#e86fa3"],.hb-gym-a [stroke="#7a6ff0"],.hb-gym-a [stroke="#aebdf3"]{stroke:#16203d}
-.hb-gym-a [stroke="#f39cc1"]{stroke:#fff}
-.hb-gym-a [fill="#dfe0fd"],.hb-gym-a [fill="#c5ecd3"],.hb-gym-a [fill="#f4f2ff"],.hb-gym-a [fill="#bdb6fa"],.hb-gym-a [fill="#83d9a6"],.hb-gym-a [fill="#f39cc1"],.hb-gym-a [fill="#e86fa3"],.hb-gym-a [fill="#cdeeee"],.hb-gym-a [fill="#ff8fb1"],.hb-gym-bar [fill="#83d9a6"],.hb-gym-brain [fill="#19a3a8"]{fill:#fff}
-.hb-lobe-f{fill:#fff}
-.hb-gym .hb-lobe{--c:#ffd25e!important}
-.hb-gym-p{height:88px;top:340px}
-.hb-gym-t em{background:none;color:var(--ink);padding:0;margin:7px 0 0}`,
-  // the brain, three machines, three names: the machine he trains on is clear, the two others wait in the mist
-  verre: `${less(4)}
-.hb-gym-wall,.hb-gym-floor{fill:#e9eefc}
-.hb-lobes{transform:translate(683px,128px) scale(1.18)}
-.hb-gym-a [stroke="#3b6cf6"],.hb-gym-bar [stroke="#3b6cf6"],.hb-gym-brain [stroke="#3b6cf6"]{stroke:#fff}
-.hb-gym-a .hb-belt{stroke:#9db4f8}
-.hb-gym-a,.hb-gym-bar,.hb-gym-brain{${LIFT};transition:opacity .3s}
-.hb-gym:not([data-at="games"]) [data-hub-stand="games"] .hb-gym-a,.hb-gym:not([data-at="atelier"]) [data-hub-stand="atelier"] .hb-gym-a,.hb-gym:not([data-at="atelier"]) .hb-gym-bar,.hb-gym:not([data-at="riddles"]) [data-hub-stand="riddles"] .hb-gym-a{opacity:.5}
-.hb-gym-p{height:68px;top:346px;border-radius:999px;padding:6px 10px 6px 26px}
-.hb-gym-t em{display:none}`,
-};
 const EXTRA = {
   adouci: `${STRUCT}
-${SIMPLER.adouci}
-.hb-play{scale:.86}
-.hub .pl-board{border-width:2.5px;border-color:var(--line);box-shadow:0 5px 0 var(--line)}
-.gr-rail .gr-pic{border-width:2.5px}.gr-rail .gr-stop b,.gr-rail .gr-stop em{border-width:2px}`,
+.hub .pl-board{border-width:2.5px;border-color:var(--line);box-shadow:0 5px 0 var(--line)}`,
   doux: `${STRUCT}
-${SIMPLER.doux}
 ${PILLS}{border-radius:999px}
-.gr-rail .gr-ico{border:0;box-shadow:0 4px 14px rgba(40,60,140,.2)}
-.gr-rail .gr-stop.gr-on .gr-ico{background:#2f5fe8;color:#fff}
-.hb-btn,.hb-sb,.hb-play{border-color:transparent}
-.gr-rail .gr-pic,.gr-rail .gr-logo,.gr-rail .gr-tool{border-color:transparent;box-shadow:0 3px 12px rgba(40,60,140,.2)}
-.gr-rail .gr-stop b{border-color:transparent;background:transparent;color:var(--gr-ink)}
-.gr-rail .gr-stop.gr-on b{background:transparent;color:#2a50c8}
-.gr-rail .gr-stop.gr-on .gr-pic{box-shadow:0 0 0 4px #2f5fe8,0 6px 16px rgba(40,60,140,.3)}
-.gr-rail .gr-stop em{border-color:transparent;box-shadow:0 2px 6px rgba(40,60,140,.22)}
-.gr-rail .gr-road{border-color:transparent}
+.hb-btn,.hb-sb{border-color:transparent}
 .hub .pl-board{border-color:transparent;box-shadow:0 1px 3px rgba(22,32,61,.08),0 10px 28px rgba(40,60,140,.2)}
 .hub .pl-top{background:#fff;color:var(--ink);border-bottom:1.5px solid #e3e8f6}`,
-  encre: `${STRUCT}
-${SIMPLER.encre}
-.hb-play i{background:var(--ink)}
-.gr-rail .gr-stop.gr-on b{background:var(--gr-ink);color:#fff;border-color:var(--gr-ink)}
-.gr-rail .gr-ico{border-color:var(--gr-ink);box-shadow:0 4px 0 var(--gr-ink);color:var(--gr-ink)}
-.gr-rail .gr-stop em{border-color:var(--gr-ink)}
-.gr-rail .gr-stop.gr-on .gr-pic{box-shadow:0 0 0 4px var(--gr-sun),0 0 0 7px var(--gr-ink),0 7px 0 7px var(--gr-ink)}
-.gr-rail .gr-pic.gr-plain,.gr-rail .gr-tool{color:var(--gr-ink)}
-.gr-rail .gr-road{border-color:var(--gr-ink)}`,
+  encre: `${STRUCT}`,
   verre: `${STRUCT}
 ${PILLS}{border-radius:999px}
-.gr-rail .gr-ico{border:0;background:rgba(255,255,255,.9);box-shadow:0 3px 10px rgba(40,60,140,.16)}
-.gr-rail .gr-stop.gr-on .gr-ico{background:#2f5fe8;color:#fff}
-.hb-chip,.hb-bubble,.hb-panel,.hb-pane,.hb-card,.hb-mapcard,.hb-trail,.hb-slate,.hb-door,.hb-stt,.hb-find,.hb-gym-board,.hb-gym-p,.hb-gcard,.hb-q-bb,.hb-br-sheet,.hb-place .hb-plate,.hb-lvl .hb-lplate,.hb-isle .hb-iplate,.hb-legend,.hb-welcome-card{background:rgba(255,255,255,.74);${GLASS}}
-${SIMPLER.verre}
+.hb-chip,.hb-bubble,.hb-panel,.hb-pane,.hb-card,.hb-stt,.hb-gcard,.hb-br-sheet,.hb-isle .hb-iplate{background:rgba(255,255,255,.74);${GLASS}}
 .hb-btn:not(.hb-y),.hb-sb:not(.hb-y){background:rgba(255,255,255,.85);${GLASS}}
-.hb-btn,.hb-sb,.hb-play{border-color:transparent}
-.gr-rail{top:10px;bottom:10px;border-radius:0 30px 30px 0;background:rgba(255,255,255,.6);${GLASS};box-shadow:0 10px 30px rgba(40,60,140,.18);border:1.5px solid rgba(255,255,255,.92);border-left:0}
-body:has(.hub) .gr-rail{background:rgba(255,255,255,.55)}body:has(.hub) .gr-rail::before{display:none}
-.gr-rail .gr-pic,.gr-rail .gr-logo,.gr-rail .gr-tool{border-color:rgba(255,255,255,.95);box-shadow:0 3px 10px rgba(40,60,140,.18)}
-.gr-rail .gr-stop b{border-color:transparent;background:transparent}
-.gr-rail .gr-stop.gr-on b{background:transparent;color:#2a50c8}
-.gr-rail .gr-stop.gr-on .gr-pic{box-shadow:0 0 0 4px #2f5fe8,0 6px 16px rgba(40,60,140,.3)}
-.gr-rail .gr-stop em{border-color:rgba(255,255,255,.95);box-shadow:0 2px 6px rgba(40,60,140,.2)}
-.gr-rail .gr-road{border-color:transparent;background:rgba(230,233,247,.8)}
+.hb-btn,.hb-sb{border-color:transparent}
 .hub .pl-board{border-color:rgba(255,255,255,.92);background:rgba(255,255,255,.78);${GLASS};box-shadow:0 1px 3px rgba(22,32,61,.08),0 10px 28px rgba(40,60,140,.2)}
 .hub .pl-top{background:rgba(255,255,255,.5);color:var(--ink);border-bottom:1.5px solid rgba(255,255,255,.9)}`,
 };

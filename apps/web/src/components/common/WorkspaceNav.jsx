@@ -111,7 +111,7 @@ function AccountMenu({ account, identity, links, access, onLogout, placement, ex
             : `flex h-11 w-11 items-center justify-center rounded-full font-space text-sm font-bold text-white ${VOICE[account].avatar}`
         }
       >
-        {/* in the game rail the student's letter is already the « Moi » stop: this button is the account's gear */}
+        {/* in the student's rail « Moi » is already a stop: this button is the account's gear */}
         {game ? <Settings size={22} aria-hidden="true" /> : identity.initials}
       </button>
       {open && (
@@ -209,7 +209,7 @@ export default function WorkspaceNav({
   return (
     <>
       {look === 'game' ? (
-        <GameRail doors={doors} lit={lit} identity={identity} chips={chips}>
+        <GameRail doors={doors} lit={lit} chips={chips}>
           {tools?.('up', 'game')}
           <TourReplayButton className="gr-tool" iconSize={22} />
           {menu('rail', true)}
