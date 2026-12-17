@@ -51,7 +51,7 @@ export default function HintPanel({ hints, remaining, hintTypes = [], onRequest,
       data-hint-request
     >
       <span className="whitespace-nowrap">{t('practice.hint.reveal', { n: i + 1 })}</span>
-      {typeLabel(i) && <span className="whitespace-nowrap font-normal text-amber-700">· {typeLabel(i)}</span>}
+      {typeLabel(i) && <span className="whitespace-nowrap font-normal text-amber-700"><span data-sep>· </span>{typeLabel(i)}</span>}
     </button>
   );
 
@@ -72,7 +72,7 @@ export default function HintPanel({ hints, remaining, hintTypes = [], onRequest,
         <Lightbulb className="h-4 w-4" aria-hidden="true" />
         <span className="flex-1">
           {t('practice.hint.title')}
-          {hints.length === 0 && !disabled && <span className="font-semibold text-amber-800"> · {t('practice.hint.available', { count: total })}</span>}
+          {hints.length === 0 && !disabled && <span className="font-semibold text-amber-800"><span data-sep> · </span>{t('practice.hint.available', { count: total })}</span>}
         </span>
         <ChevronDown aria-hidden="true" className={`h-4 w-4 transition-transform motion-reduce:transition-none ${open ? 'rotate-180' : ''}`} />
       </button>
@@ -104,7 +104,7 @@ export default function HintPanel({ hints, remaining, hintTypes = [], onRequest,
                     role="status"
                   >
                     <span className="block text-xs font-bold text-amber-800">
-                      {t('practice.hint.n', { n: i + 1 })}{label ? ` · ${label}` : ''}
+                      {t('practice.hint.n', { n: i + 1 })}{label && <><span data-sep> · </span>{label}</>}
                     </span>
                     <RichText>{revealed.content}</RichText>
                   </motion.div>
@@ -113,7 +113,7 @@ export default function HintPanel({ hints, remaining, hintTypes = [], onRequest,
                 ) : (
                   <span className="inline-flex min-h-[28px] items-center gap-1.5 pt-0.5 text-xs text-slate-600">
                     <Lock className="h-3 w-3" aria-hidden="true" />
-                    {t('practice.hint.n', { n: i + 1 })}{label ? ` · ${label}` : ''}
+                    {t('practice.hint.n', { n: i + 1 })}{label && <><span data-sep> · </span>{label}</>}
                     <span className="sr-only"> — {t('practice.hint.locked', { n: i })}</span>
                   </span>
                 )}

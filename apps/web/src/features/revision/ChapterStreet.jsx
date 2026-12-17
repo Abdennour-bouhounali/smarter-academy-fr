@@ -1,14 +1,14 @@
 /**
  * « LA RUE DU CHAPITRE » — the student's « Résumé du chapitre » (owner, 2026-12-10: proposition C, « the title of the
- * lesson is more important » than its story's name; REVISION_PAGE.md §5). A hub screen beside the nav bar, the whole
- * screen only on his click, nothing scrolls. One shop per lesson in the chapter's order: its sign the lesson's TITLE
- * (the story small under it), its windows the lesson's ideas READ from its knowledge sheets, each bordered by what HIS
- * deck's trays say. A window opens in place: the rule, the example, the trap, the way to remember, the method to put
- * back in order, and the doors of ITS lesson. « Trouve les intrus » deals an idea of another lesson into each shop.
- * A lesson not written yet, or one he may not open, is a shop with its shutter down. Nothing is sent.
- * The pure part (layout, states, deals) is `street.js`.
+ * lesson is more important » than its story's name; REVISION_PAGE.md §5), drawn since 2026-12-17 as the quay of the
+ * chapter's own page (« Le port »). One house per lesson in the chapter's order, its shop window open: its sign the
+ * lesson's TITLE, its plates the lesson's ideas READ from its knowledge sheets, each marked by what HIS deck's trays say.
+ * A plate opens its sheet: the rule, the example, the trap, the way to remember, the method to put back in order, and the
+ * doors of ITS lesson. « Trouve les intrus » deals an idea of another lesson into each window. A lesson not written yet,
+ * or one he may not open, is a house with its shutter down. Nothing is sent.
+ * The pure part (layout, states, deals) is `street.js`, the drawings `streetArt.js`.
  */
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Maximize2, Minimize2, Printer, Volume2, VolumeX } from 'lucide-react';
 import { getLessonPath } from '@smarter-academy/core';
@@ -19,22 +19,25 @@ import { lessonPackFlags } from '../../lessons/registry';
 import { lessonHasTraining } from '../../lessons/common/gameworld/worldKinds';
 import { useContentAvailability } from '../../context/ContentAvailabilityContext';
 import { useGameFull } from '../../components/student/GameSpaceFrame';
-import HubStage, { Art, Scene, prefersLessMotion } from '../hub/HubStage';
-import { skyScene, zStand } from '../hub/doorArt';
+import PortStage, { Draw, Scene } from '../hub/PortStage';
+import { PortHead, Sheet } from '../hub/PortKit';
+import { cloud, harbour, lighthouse } from '../hub/portArt';
+import { useHat } from '../hub/useHat';
 import { examFacts } from '../hub/examFacts';
-import { titleSize } from '../hub/titleSize';
 import { useLessonState } from '../hub/useLessonState';
-import { useStoryNames } from '../hub/useStoryName';
 import { stepLine } from '../hub/hubData';
-import '../hub/hubDoors.css';
 import { revisionPath } from '../classSession/boardLessons';
 import { readDeck } from './deck';
 import { createDeckSound } from './deckSound';
 import { loadDeck } from './useDeck';
 import { useSoundPrefs } from '../../sound/useSound';
 import { hasSheets, loadChapterIdeas } from './unitSummary';
+import { useFitMath } from './useFitMath';
+import { rowing, shopArt } from './streetArt';
 import { useLabHome } from '../thinkingLab/space/useLabHome';
 import {
+  BUBBLE_W,
+  SHOP,
   STALL,
   chapterChallenges,
   dealIntruders,
@@ -52,23 +55,22 @@ import './chapterStreet.css';
 const NB = ' ';
 const L = {
   small: 'Résumé du chapitre',
-  back: 'Le chapitre',
   print: 'Imprimer la fiche',
   sound: 'Le son',
   full: 'Plein écran',
   leave: 'Quitter le plein écran',
-  today: (n) => `Aujourd’hui${NB}: ${n} idée${n > 1 ? 's' : ''} à revoir ›`,
+  today: (n) => `Aujourd’hui${NB}: ${n} idée${n > 1 ? 's' : ''} à revoir`,
   known: (n, of) => `Je sais${NB}: ${n} idée${n > 1 ? 's' : ''} sur ${of}`,
   soon: 'Bientôt',
   hidden: 'Masquée par ton professeur',
   closed: 'Fermée pour l’instant',
-  brevet: 'Brevet',
-  level: (n) => `niveau ${n}/5`,
+  level: (n) => `niveau ${n} sur 5`,
   notStarted: 'pas commencé',
+  brevetAt: (n) => `Brevet${NB}: ${n} sur 5`,
   finished: 'Finie',
   notPlayed: 'Pas encore jouée',
   state: { k: 'Je sais', a: 'À revoir', u: 'Pas encore vue' },
-  idea: (k, n) => `idée ${k} sur ${n}`,
+  idea: (k, n) => `Idée ${k} sur ${n}`,
   example: 'Exemple',
   trap: 'Attention',
   hook: 'Pour t’en souvenir',
@@ -76,7 +78,6 @@ const L = {
   method: 'La méthode, en désordre : remets-la',
   methodWrong: 'Pas encore : avant cette étape, il en manque une.',
   methodDone: 'La méthode est en ordre. Bravo !',
-  close: 'Fermer',
   doors: {
     cartes: 'Ses cartes',
     labo: 'Mon labo',
@@ -98,7 +99,7 @@ const L = {
     belongs: (hook) => `Elle est bien d’ici : « ${hook} ». Cherche une vitrine qui n’est pas de cette leçon.`,
     won: 'Tous les intrus sont trouvés. Bravo !',
   },
-  play: '▶ Jeu : trouve les intrus',
+  play: 'Trouve les intrus',
   replay: 'Rejouer',
   stop: 'Fin du jeu',
   count: (n, of) => `Intrus trouvés${NB}: ${n} sur ${of}`,
@@ -119,66 +120,23 @@ const L = {
 };
 const STALL_STATUS = Object.keys(L.stall.status);
 
-// each shop its colour and its tint, in the chapter's order (the hub's colours)
-const COLOURS = [
-  ['#3b6cf6', '#dde5fb'],
-  ['#19a3a8', '#cdeeee'],
-  ['#7a6ff0', '#e6e3fd'],
-  ['#e86fa3', '#fde4ee'],
-  ['#f2b84b', '#fff3c4'],
-  ['#2fbf71', '#dff5e6'],
-];
-const ZERO_W = 80;
-const ZERO_TOP = 520;
-
-/** A formula on ONE line: a formula wider than its box is set smaller; below `min` a window shows its title only. */
-function useFit(dep) {
-  const ref = useRef(null);
-  useLayoutEffect(() => {
-    const root = ref.current;
-    if (!root) return undefined;
-    const fit = () => {
-      // a sign's title: as big as its box holds, measured (a long title on a narrow sign takes three lines)
-      for (const node of root.querySelectorAll('[data-fit-box]')) {
-        let size = Number(node.dataset.fitBox);
-        node.style.fontSize = `${size}px`;
-        while (node.scrollHeight > node.clientHeight + 1 && size > 13) {
-          size -= 0.5;
-          node.style.fontSize = `${size}px`;
-        }
-      }
-      for (const node of root.querySelectorAll('[data-fit]')) {
-        node.style.fontSize = '';
-        node.classList.remove('hb-st-gone');
-        const base = parseFloat(getComputedStyle(node).fontSize);
-        const min = Number(node.dataset.fit) || 0;
-        const room = node.clientWidth;
-        const need = node.firstElementChild ? node.firstElementChild.offsetWidth : node.scrollWidth;
-        if (need <= room + 1) continue;
-        const size = base * (room / need);
-        node.style.fontSize = `${Math.max(min || base * 0.55, size).toFixed(1)}px`;
-        if (min && size < min) node.classList.add('hb-st-gone');
-      }
-    };
-    fit();
-    // KaTeX's fonts change the widths once they arrive
-    let alive = true;
-    document.fonts?.ready.then(() => alive && fit());
-    const late = [400, 1200].map((ms) => window.setTimeout(fit, ms));
-    return () => {
-      alive = false;
-      late.forEach((t) => window.clearTimeout(t));
-    };
-  }, [dep]);
-  return ref;
-}
-
+/** A title never starts a line with « : » or « ? ». */
+const glued = (title) =>
+  String(title)
+    .replace(/ ([:?!;»])/g, `${NB}$1`)
+    .replace(/« /g, `«${NB}`);
 const tex = (formula, small = false) => `$${small ? String(formula).replace(/\\dfrac/g, '\\tfrac') : formula}$`;
 
-/** A window's state badge: ✓ he knows it, ↺ to see again, empty not seen yet. */
-const Badge = ({ state }) => (
-  <i className={`hb-st-badge hb-st-${state}`}>{state === 'k' ? '✓' : state === 'a' ? '↺' : ''}</i>
-);
+const MARK = { k: 'M6 12.5 10.5 17 18 8', a: 'M17.5 9A6.5 6.5 0 1 0 18.5 13M18 4.5V9.5H13' };
+/** What his trays say of an idea: a tick, « he knows it »; a turning arrow, « to see again »; nothing, not seen yet. */
+const Badge = ({ state }) =>
+  MARK[state] ? (
+    <i className={`pt-st-badge pt-${state}`}>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d={MARK[state]} />
+      </svg>
+    </i>
+  ) : null;
 
 /** The method of an idea, dealt in a new order at each opening: he clicks its steps in order. */
 function Method({ steps, play }) {
@@ -199,10 +157,10 @@ function Method({ steps, play }) {
   };
   const over = done === steps.length;
   return (
-    <div className="hb-st-method" data-street-method={over ? 'done' : done}>
-      <span className="hb-st-lbl hb-st-lbl-m">{L.method}</span>
+    <div className="pt-st-method" data-street-method={over ? 'done' : done}>
+      <h3>{L.method}</h3>
       {placed.map((step, k) => (
-        <div key={k} className="hb-st-step hb-st-placed">
+        <div key={k} className="pt-st-step pt-placed">
           <b>{k + 1}</b>
           <span>
             <MathText>{step}</MathText>
@@ -213,7 +171,7 @@ function Method({ steps, play }) {
         <button
           type="button"
           key={o.index}
-          className={`hb-st-step${bad === o.index ? ' hb-st-bad' : ''}`}
+          className={`pt-st-step${bad === o.index ? ' pt-bad' : ''}`}
           onClick={() => pick(o.index)}
           data-method-step={o.index}
         >
@@ -224,7 +182,7 @@ function Method({ steps, play }) {
         </button>
       ))}
       <p
-        className={`hb-st-mline${over ? ' hb-st-yes' : bad !== null ? ' hb-st-no' : ''}`}
+        className={`pt-st-mline${over ? ' pt-yes' : bad !== null ? ' pt-no' : ''}`}
         aria-live="polite"
         key={`${done}:${bad}`}
       >
@@ -239,7 +197,7 @@ function Panel({ shop, k, play, onClose }) {
   const idea = shop.ideas[k];
   const state = shop.states[k];
   const steps = useMemo(() => methodSteps(idea.exam), [idea.exam]);
-  const fit = useFit(`${shop.id}:${k}`);
+  const fit = useFitMath(`${shop.id}:${k}`);
   const stop = stopOfIdea(
     shop.ideas.map((i) => i.id),
     shop.deck,
@@ -264,101 +222,86 @@ function Panel({ shop, k, play, onClose }) {
     base && { id: 'jeu', to: worldPath(base), hint: shop.line },
   ].filter(Boolean);
   return (
-    <div
-      className="hb-st-panel"
-      style={{ '--c': shop.colour }}
-      ref={fit}
-      role="dialog"
-      aria-modal="true"
+    <Sheet
+      open
+      onClose={onClose}
+      title={<MathLabel>{glued(idea.title)}</MathLabel>}
       data-street-panel={`${shop.id}:${k}`}
     >
-      <button
-        type="button"
-        className="hb-st-x"
-        onClick={onClose}
-        aria-label={L.close}
-        title={L.close}
-        data-street-close
-      >
-        ×
-      </button>
-      <div className="hb-st-top">
-        <div className="hb-st-band">
-          <i>{shop.number}</i>
-          <span className="hb-st-bt">
-            <MathLabel>{shop.title}</MathLabel>
+      <p className="pt-st-band">
+        <b>{shop.number}</b>
+        <span>
+          <MathLabel>{glued(shop.title)}</MathLabel>
+        </span>
+        <em>{L.idea(k + 1, shop.ideas.length)}</em>
+        <span className={`pt-chip${state === 'k' ? ' pt-h1' : state === 'a' ? ' pt-h3' : ''}`}>{L.state[state]}</span>
+      </p>
+      <div ref={fit} className="pt-st-sheet">
+        <div className="pt-st-f" data-fit="16">
+          <span>
+            <MathText>{tex(idea.rule)}</MathText>
           </span>
-          <span>· {L.idea(k + 1, shop.ideas.length)}</span>
-          <Badge state={state} />
-          <span>{L.state[state]}</span>
         </div>
-        <h3>
-          <MathLabel>{idea.title}</MathLabel>
-        </h3>
-        <div className="hb-st-f" data-fit>
-          <MathText>{tex(idea.rule)}</MathText>
-        </div>
-      </div>
-      <div className="hb-st-pl">
         {idea.example && (
-          <>
-            <span className="hb-st-lbl">{L.example}</span>
-            <div className="hb-st-ex" data-fit>
-              <MathText>{tex(idea.example)}</MathText>
+          <section>
+            <h3>{L.example}</h3>
+            <div className="pt-st-ex" data-fit="15">
+              <span>
+                <MathText>{tex(idea.example)}</MathText>
+              </span>
             </div>
-          </>
+          </section>
         )}
-        {idea.trap && (
-          <>
-            <span className="hb-st-lbl hb-st-lbl-p">{L.trap}</span>
-            <p>
-              <MathText>{idea.trap}</MathText>.
-            </p>
-          </>
-        )}
-        {idea.hook && (
-          <>
-            <span className="hb-st-lbl hb-st-lbl-h">{L.hook}</span>
-            <p>
-              « <MathText>{idea.hook}</MathText> »
-            </p>
-          </>
-        )}
-      </div>
-      <div className="hb-st-pr">
-        {steps ? (
-          <Method key={`${shop.id}:${k}`} steps={steps} play={play} />
-        ) : (
-          idea.exam && (
-            <div className="hb-st-method">
-              <span className="hb-st-lbl hb-st-lbl-m">{L.exam}</span>
-              <p className="hb-st-examline">
-                <MathText>{idea.exam}</MathText>
-              </p>
-            </div>
-          )
-        )}
-        <div className="hb-st-doors">
-          {doors.map((door) => (
-            <Link
-              key={door.id}
-              className={`hb-st-door${door.go ? ' hb-st-go' : ''}`}
-              to={door.to}
-              data-street-door={door.id}
-            >
-              {L.doors[door.id]}
-              <small>{door.hint}</small>
-            </Link>
-          ))}
+        <div className="pt-st-cols">
+          <div className="pt-st-say">
+            {idea.trap && (
+              <section className="pt-st-trap">
+                <h3>{L.trap}</h3>
+                <p>
+                  <MathText>{idea.trap}</MathText>.
+                </p>
+              </section>
+            )}
+            {idea.hook && (
+              <section>
+                <h3>{L.hook}</h3>
+                <p>
+                  «{NB}
+                  <MathText>{idea.hook}</MathText>
+                  {NB}»
+                </p>
+              </section>
+            )}
+          </div>
+          {steps ? (
+            <Method key={`${shop.id}:${k}`} steps={steps} play={play} />
+          ) : (
+            idea.exam && (
+              <div className="pt-st-method">
+                <h3>{L.exam}</h3>
+                <p>
+                  <MathText>{idea.exam}</MathText>
+                </p>
+              </div>
+            )
+          )}
         </div>
       </div>
-    </div>
+      <div className="pt-st-doors">
+        {doors.map((door) => (
+          <Link key={door.id} className={`pt-key${door.go ? ' pt-main' : ''}`} to={door.to} data-street-door={door.id}>
+            {L.doors[door.id]}
+            <small>{door.hint}</small>
+          </Link>
+        ))}
+      </div>
+    </Sheet>
   );
 }
 
 /**
- * « Le défi du chapitre » — a stall on the pavement, apart from the shops: the chapter's programme problem of « Le labo
- * des énigmes », its title, its tagline, its state in words; it opens the problem (a locked one is not a link).
+ * « Le défi du chapitre » — a raft on the water, apart from the shops: the chapter's programme problem of « Le labo
+ * des énigmes », its title, its state in words; it opens the problem (a locked one is not a link).
  */
 function ChallengeStall({ stall, side }) {
   const { challenge, others } = stall;
@@ -371,25 +314,23 @@ function ChallengeStall({ stall, side }) {
   };
   const inner = (
     <>
-      <span className="hb-st-kiosk-top">
+      <span className="pt-st-raft-top">
         <b>{L.stall.kicker}</b>
-        <span className={`hb-st-kiosk-st hb-st-ks-${status}`} data-street-challenge-status={status}>
+        {others > 0 && <small data-street-challenge-others={others}>{L.stall.others(others)}</small>}
+        <span
+          className={`pt-chip${status === 'solved' || status === 'learned' ? ' pt-h1' : ''}`}
+          data-street-challenge-status={status}
+        >
           {L.stall.status[status]}
         </span>
       </span>
-      <span className="hb-st-kiosk-row">
-        <span className="hb-st-kiosk-title" title={challenge.title}>
-          {challenge.title}
-        </span>
-        {others > 0 && <small data-street-challenge-others={others}>{L.stall.others(others)}</small>}
-      </span>
-      <span className="hb-st-kiosk-tag" title={challenge.tagline}>
-        {challenge.tagline}
+      <span className="pt-st-raft-name pt-one" title={`${challenge.title}. ${challenge.tagline}`}>
+        {challenge.title}
       </span>
     </>
   );
   const props = {
-    className: `hb-st-kiosk${status === 'locked' ? ' hb-st-kiosk-lock' : ''}`,
+    className: `pt-card pt-st-raft${status === 'locked' ? ' pt-locked' : ''}`,
     style,
     'data-street-challenge': challenge.id,
     'data-street-challenge-side': side,
@@ -408,12 +349,12 @@ function ChallengeStall({ stall, side }) {
  */
 export default function ChapterStreet({ unit }) {
   const [full, toggleFull] = useGameFull();
+  const [hat] = useHat();
   const stateOf = useLessonState();
   const { isLessonLocked } = useContentAvailability();
   // the street's lessons: the chapter's
   const lessons = useMemo(() => unit?.lessons ?? [], [unit]);
   const ids = useMemo(() => lessons.map((l) => l.id), [lessons]);
-  const stories = useStoryNames(ids);
   // the lab's problem of this chapter (null: lab off, loading, failed, or none — the street is then as it always was)
   const labHome = useLabHome();
   const stall = stallChallenge(chapterChallenges(labHome?.programme, unit));
@@ -470,9 +411,6 @@ export default function ChapterStreet({ unit }) {
       id: lesson.id,
       number: s.i + 1,
       title: lesson.title,
-      story: stories[lesson.id] ?? null,
-      colour: COLOURS[s.i % COLOURS.length][0],
-      tint: COLOURS[s.i % COLOURS.length][1],
       ideas,
       deck,
       states: ideaStates(
@@ -513,13 +451,6 @@ export default function ChapterStreet({ unit }) {
   const [open, setOpen] = useState(null); // [shopIndex, ideaIndex]
   const [game, setGame] = useState(null); // { deal, found: string[], said, bad }
   const close = useCallback(() => setOpen(null), []);
-  useEffect(() => {
-    const onKey = (event) => {
-      if (event.key === 'Escape') setOpen(null);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, []);
   const startGame = () => {
     const deal = dealIntruders(withIdeas.map((s) => ({ id: s.id, ideas: s.ideas })));
     if (!Object.keys(deal).length) return;
@@ -565,7 +496,7 @@ export default function ChapterStreet({ unit }) {
     }
   };
 
-  // Zéro walks to the shop he is looking at: the one opened, else the lesson he plays now, else the first to revise
+  // Zéro rows to the shop he is looking at: the one opened, else the lesson he plays now, else the first to revise
   const nowIndex = shops.findIndex((s) => s.kind === 'open' && s.st.kind === 'now');
   const target = open
     ? open[0]
@@ -578,22 +509,8 @@ export default function ChapterStreet({ unit }) {
             shops.findIndex((s) => s.kind === 'open'),
           );
   const targetShop = layout.shops[target] ?? layout.shops[0];
-  const zeroX = Math.round(targetShop.x + targetShop.w / 2 - ZERO_W / 2);
-  const [walk, setWalk] = useState({ x: zeroX, moving: false, left: false });
-  useEffect(() => {
-    if (zeroX === walk.x) return undefined;
-    if (prefersLessMotion()) {
-      setWalk({ x: zeroX, moving: false, left: zeroX < walk.x });
-      return undefined;
-    }
-    setWalk({ x: zeroX, moving: true, left: zeroX < walk.x });
-    const timer = window.setTimeout(() => setWalk((w) => ({ ...w, moving: false })), 900);
-    return () => window.clearTimeout(timer);
-  }, [zeroX]); // eslint-disable-line react-hooks/exhaustive-deps
-  const zeroArt = useMemo(() => zStand(walk.moving ? 'hb-walk' : won ? 'hb-cheer' : ''), [walk.moving, won]);
-
-  const scene = useMemo(() => skyScene(layout.ground), [layout.ground]);
-  const fit = useFit(
+  const zeroX = Math.round(targetShop.x + targetShop.w / 2);
+  const fit = useFitMath(
     `${ready}:${
       game
         ? Object.entries(game.deal)
@@ -612,120 +529,135 @@ export default function ChapterStreet({ unit }) {
       : toRevise.length
         ? L.say.revise(toRevise.length)
         : L.say.fresh;
-  // Zéro's bubble and the stall share the pavement: each keeps clear of the other (street.js › pavement)
-  const ground = pavement(walk.x, Boolean(stall));
-  const bubbleLeft = ground.bubble;
+  // Zéro's words and the stall share the water: each keeps clear of the other (street.js › pavement)
+  const ground = pavement(zeroX, Boolean(stall));
   const first = toRevise[0];
-  // the lesson's title is what the sign says first (owner, 2026-12-10): as big as two lines of the sign allow
+  const firstStop = first
+    ? stopOfIdea(
+        first.s.ideas.map((i) => i.id),
+        first.s.deck,
+        first.k,
+      )
+    : null;
 
   return (
-    <HubStage
+    <PortStage
       screen="rue"
       data-chapter-street={unit.id}
       data-street-ready={ready ? '1' : '0'}
       data-full={full ? '' : undefined}
     >
-      <Scene html={scene} />
-      <div className="hb-hud">
-        <Link className="hb-btn" to={unit.path} data-street-back>
-          ‹ {L.back}
-        </Link>
-        <div className="hb-st-h1">
-          <small>{L.small}</small>
-          <h1 className="hb-toon" style={{ fontSize: titleSize(unit.title, { max: 34, min: 22, width: 560 }) }}>
-            <MathLabel>{unit.title}</MathLabel>
-          </h1>
-        </div>
-        <span className="hb-sp" />
+      <Scene aria-hidden="true">
+        <Draw html={cloud(612, 84, 0.5) + harbour() + (layout.light ? lighthouse(null) : '')} />
+      </Scene>
+      <PortHead back={{ to: unit.path, label: <MathLabel>{unit.title}</MathLabel> }} title={L.small}>
         {game ? (
-          <span className="hb-chip" data-street-count>
-            {L.count(game.found.length, hosts)}
-          </span>
-        ) : first ? (
-          <Link
-            className="hb-chip hb-st-today"
-            to={`${revisionPath(first.s.id)}${(() => {
-              const stop = stopOfIdea(
-                first.s.ideas.map((i) => i.id),
-                first.s.deck,
-                first.k,
-              );
-              return stop ? `?arret=${stop}` : '';
-            })()}`}
-            data-street-today
-          >
-            {L.today(toRevise.length)}
-          </Link>
-        ) : (
-          allIdeas > 0 && (
-            <span className="hb-chip" data-street-known>
-              {L.known(known, allIdeas)}
+          <>
+            <span className="pt-st-count" data-street-count>
+              {L.count(game.found.length, hosts)}
             </span>
+            {won && (
+              <button type="button" className="pt-knob" onClick={startGame} data-street-replay>
+                {L.replay}
+              </button>
+            )}
+            <button type="button" className="pt-knob" onClick={() => setGame(null)} data-street-stop>
+              {L.stop}
+            </button>
+          </>
+        ) : (
+          canPlay && (
+            <button type="button" className="pt-knob" onClick={startGame} data-street-game>
+              {L.play}
+            </button>
           )
         )}
         <button
           type="button"
-          className="hb-btn hb-sq"
+          className="pt-round pt-tool"
           onClick={() => window.print()}
           aria-label={L.print}
           title={L.print}
           data-street-print
         >
-          <Printer aria-hidden="true" />
+          <Printer size={22} aria-hidden="true" />
         </button>
         <button
           type="button"
-          className="hb-btn hb-sq"
+          className="pt-round pt-tool"
           aria-pressed={sound}
           aria-label={L.sound}
           title={L.sound}
           onClick={() => setPrefs({ fx: !sound })}
           data-street-sound
         >
-          {sound ? <Volume2 aria-hidden="true" /> : <VolumeX aria-hidden="true" />}
+          {sound ? <Volume2 size={22} aria-hidden="true" /> : <VolumeX size={22} aria-hidden="true" />}
         </button>
         <button
           type="button"
-          className="hb-btn hb-sq"
+          className="pt-round pt-tool"
           aria-pressed={full}
           aria-label={full ? L.leave : L.full}
           title={full ? L.leave : L.full}
           onClick={toggleFull}
           data-game-full-toggle
         >
-          {full ? <Minimize2 aria-hidden="true" /> : <Maximize2 aria-hidden="true" />}
+          {full ? <Minimize2 size={22} aria-hidden="true" /> : <Maximize2 size={22} aria-hidden="true" />}
         </button>
-      </div>
+      </PortHead>
+      {!game && allIdeas > 0 && (
+        <p className="pt-st-legend">
+          {first ? (
+            <Link
+              className="pt-link"
+              to={`${revisionPath(first.s.id)}${firstStop ? `?arret=${firstStop}` : ''}`}
+              data-street-today
+            >
+              {L.today(toRevise.length)}
+            </Link>
+          ) : (
+            <b data-street-known>{L.known(known, allIdeas)}</b>
+          )}
+          <span>
+            <Badge state="k" /> {L.legend.k}
+          </span>
+          <span>
+            <Badge state="a" /> {L.legend.a}
+          </span>
+        </p>
+      )}
 
-      <div className="hb-st-street" ref={fit} data-street-shops={shops.length}>
+      <div ref={fit} data-street-shops={shops.length}>
         {shops.map((shop, i) => {
           const box = layout.shops[i];
           const shut = shop.kind === 'soon' || shop.kind === 'hidden';
           const dim = game && !game.deal[shop.id];
-          const style = {
-            left: box.x,
-            top: layout.top,
-            width: box.w,
-            height: layout.height,
-            '--c': shop.colour,
-            '--t': shop.tint,
-            '--d': 120 + i * 110,
-          };
           return (
             <div
               key={shop.id}
-              className={`hb-st-shop hb-st-rise${box.narrow ? ' hb-st-narrow' : ''}${shut ? ' hb-st-shut' : ''}${dim ? ' hb-st-dim' : ''}`}
-              style={style}
+              className={`pt-st-shop${box.narrow ? ' pt-narrow' : ''}${dim ? ' pt-dim' : ''}`}
+              style={{ left: box.x, top: layout.top, width: box.w, height: layout.height }}
               data-street-shop={shop.id}
               data-shop-kind={shop.kind}
             >
-              <div className="hb-st-wall" />
-              <div className="hb-st-sign">
-                <i>{shop.number}</i>
-                <b data-fit-box={22}>
-                  <MathLabel>{shop.title}</MathLabel>
+              <svg
+                className="pt-scene pt-st-house"
+                viewBox={`0 0 ${box.w} ${layout.height}`}
+                aria-hidden="true"
+                dangerouslySetInnerHTML={{
+                  __html: shopArt({
+                    k: i,
+                    w: box.w,
+                    number: shop.number,
+                    shut,
+                    done: shop.st.kind === 'done' && !shut,
+                  }),
+                }}
+              />
+              <div className="pt-st-sign" style={{ top: SHOP.sign.top, height: SHOP.sign.height }}>
+                <b data-fit-box={20}>
+                  <MathLabel>{glued(shop.title)}</MathLabel>
                 </b>
-                {shop.story && <em>{shop.story}</em>}
               </div>
               {shop.kind === 'open' &&
                 shop.ideas.map((idea, k) => {
@@ -736,111 +668,74 @@ export default function ChapterStreet({ unit }) {
                   const found = game?.found.includes(shop.id) && swap?.at === k;
                   const bad = game?.bad === `${shop.id}:${k}`;
                   const state = shop.states[k];
-                  const on = open && open[0] === i && open[1] === k;
                   return (
                     <button
                       type="button"
                       key={`${idea.id}:${game ? 'g' : ''}`}
-                      className={`hb-st-win${win.h < 70 ? ' hb-st-low' : ''}${game ? '' : ` hb-st-${state}`}${on ? ' hb-st-on' : ''}${bad ? ' hb-st-bad' : ''}${found ? ' hb-st-found' : ''}`}
+                      className={`pt-st-win${win.h > 80 ? ' pt-tall' : ''}${game || state === 'u' ? '' : ` pt-${state}`}${bad ? ' pt-bad' : ''}${found ? ' pt-found' : ''}`}
                       style={{ left: win.x, top: win.y, width: win.w, height: win.h }}
                       onClick={() => clickWindow(i, k)}
                       data-street-window={`${shop.id}:${k}`}
                       data-idea-state={state}
+                      aria-label={game ? undefined : `${shown.title}. ${L.state[state]}`}
                     >
-                      <em>
-                        <MathLabel>{shown.title}</MathLabel>
+                      <em data-fit-box={16}>
+                        <MathLabel>{glued(shown.title)}</MathLabel>
                       </em>
                       {shown.chip && (
-                        <span className="hb-st-chip" data-fit={11}>
-                          <MathText>{tex(shown.chip, true)}</MathText>
+                        <span className="pt-st-chip" data-fit="14">
+                          <span>
+                            <MathText>{tex(shown.chip, true)}</MathText>
+                          </span>
                         </span>
                       )}
                       {!game && <Badge state={state} />}
+                      {found && <Badge state="k" />}
                     </button>
                   );
                 })}
-              {shut && (
-                <div className="hb-st-shutter" data-street-shutter={shop.kind}>
-                  <span>{shop.kind === 'hidden' ? shop.why : L.soon}</span>
-                </div>
+              {shut ? (
+                <p className="pt-card pt-st-shutter" data-street-shutter={shop.kind}>
+                  {shop.kind === 'hidden' ? shop.why : L.soon}
+                </p>
+              ) : (
+                <Link
+                  className="pt-st-door"
+                  to={getLessonPath(shop.id) ?? unit.path}
+                  aria-label={`${shop.title}, ${shop.line}`}
+                  data-street-lesson={shop.id}
+                >
+                  <span>{shop.line}</span>
+                  {shop.exam.started && <span data-street-brevet={shop.exam.level}>{L.brevetAt(shop.exam.level)}</span>}
+                </Link>
               )}
-              {!shut && (
-                <>
-                  <span
-                    className="hb-st-plate hb-st-pleft"
-                    data-street-brevet={shop.exam.started ? shop.exam.level : 0}
-                  >
-                    {L.brevet}
-                    <br />
-                    {shop.exam.started ? L.level(shop.exam.level) : L.notStarted}
-                  </span>
-                  <Link
-                    className="hb-st-door"
-                    to={getLessonPath(shop.id) ?? unit.path}
-                    aria-label={shop.title}
-                    data-street-lesson={shop.id}
-                  />
-                  <span className="hb-st-plate hb-st-pright">{shop.line}</span>
-                </>
-              )}
-              {shut && <span className="hb-st-door hb-st-door-shut" />}
             </div>
           );
         })}
       </div>
 
-      <Art
-        className={`hb-st-zero${walk.left ? ' hb-st-zl' : ''}`}
-        style={{ left: walk.x, top: ZERO_TOP, width: ZERO_W }}
-        html={zeroArt}
-        aria-hidden="true"
-        data-street-zero={target}
-      />
-      <div
-        className={`hb-st-bub${game?.ok === false ? ' hb-no' : game?.ok ? ' hb-yes' : ''}`}
-        style={{ left: bubbleLeft }}
+      <Scene className="pt-scene pt-st-water" aria-hidden="true">
+        <g className="pt-boat" style={{ transform: `translate(${zeroX}px, 672px)` }} data-street-zero={target}>
+          <Draw className="pt-bob" html={rowing(hat, won)} />
+        </g>
+      </Scene>
+      <p
+        className={`pt-card pt-st-bub${game?.ok === false ? ' pt-no' : game?.ok ? ' pt-yes' : ''}`}
+        style={{ left: ground.bubble, width: BUBBLE_W }}
         key={`${say}:${game?.bad ?? ''}`}
         aria-live="polite"
         data-street-say
       >
-        <p>
+        <span>
           <MathText>{say}</MathText>
-        </p>
-        <div className="hb-st-row">
-          {!game && canPlay && (
-            <button type="button" className="hb-btn hb-y" onClick={startGame} data-street-game>
-              {L.play}
-            </button>
-          )}
-          {game && (
-            <>
-              {won && (
-                <button type="button" className="hb-btn hb-y" onClick={startGame} data-street-replay>
-                  {L.replay}
-                </button>
-              )}
-              <button type="button" className="hb-btn" onClick={() => setGame(null)} data-street-stop>
-                {L.stop}
-              </button>
-            </>
-          )}
-          {!game && allIdeas > 0 && (
-            <span className="hb-st-legend">
-              <Badge state="k" /> {L.legend.k}
-              <Badge state="a" /> {L.legend.a}
-            </span>
-          )}
-        </div>
-      </div>
+        </span>
+      </p>
 
       {stall && <ChallengeStall stall={stall} side={ground.stall} />}
 
       {open && shops[open[0]]?.ideas[open[1]] && (
-        <>
-          <div className="hb-st-dimmer" onClick={close} aria-hidden="true" />
-          <Panel key={`${open[0]}:${open[1]}`} shop={shops[open[0]]} k={open[1]} play={play} onClose={close} />
-        </>
+        <Panel key={`${open[0]}:${open[1]}`} shop={shops[open[0]]} k={open[1]} play={play} onClose={close} />
       )}
-    </HubStage>
+    </PortStage>
   );
 }

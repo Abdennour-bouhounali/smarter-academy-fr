@@ -86,19 +86,19 @@
 
 /* ── Le look jeu (l'élève, grande fenêtre ; gameLook.css pose les jetons) ──
    Excalidraw garde ses gestes et sa mise en place : seules ses variables changent — la
-   police du jeu, des rayons plus ronds — et ses îlots prennent le bord bleu du hub. Le
+   police du jeu, des rayons plus ronds — et ses îlots prennent le trait d'encre du port. Le
    canevas reste blanc : le dessin est ce qu'on regarde. */
 [data-ml-look='game'] .sa-ml-whiteboard .excalidraw {
   --ui-font: var(--ml-font);
   --border-radius-lg: 14px;
   --border-radius-md: 10px;
-  --island-bg-color: #fff;
-  --shadow-island: 0 4px 0 var(--ml-line-d);
-  --default-border-color: #c9d6ff;
-  --color-surface-low: #e6ecff;
-  --color-surface-mid: #eef2ff;
-  --button-gray-1: #e6ecff;
-  --button-gray-2: #dfe6ff;
+  --island-bg-color: var(--card);
+  --shadow-island: none;
+  --default-border-color: var(--ml-edge);
+  --color-surface-low: var(--ml-tint);
+  --color-surface-mid: var(--ml-pale);
+  --button-gray-1: var(--ml-tint);
+  --button-gray-2: var(--ml-tint);
 }
 [data-ml-look='game'] .sa-ml-whiteboard .excalidraw .Island {
   border: 2.5px solid var(--ml-line);

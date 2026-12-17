@@ -1,56 +1,60 @@
 /**
- * « LES LEÇONS DE MÉTHODE » (`/espace/enigmes/methode`) — the mockup's second screen: six doors, one per step of SMART
- * and the eye of « J'observe ». A door whose lesson exists is a link to it and says where he is (« Commencer »,
- * « Reprendre · étape 2 sur 6 », « Terminée »); the others are drawn closed, « Bientôt ».
+ * « LES LEÇONS DE MÉTHODE » (`/espace/enigmes/methode`) — six buildings on the quay, one per step of SMART and the
+ * observatory of « J'observe ». A building whose lesson exists is a link to it and says where he is; the one to enter now
+ * has the flag and the green key, and Zéro's boat waits under it; the others are drawn shut, « Bientôt ».
  */
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Art } from '../../hub/HubStage';
-import { SpaceFrame, SpaceHead, ZeroStanding } from './SpaceFrame';
-import { eyeSvg } from './spaceArt';
-import { doorsOf } from './spaceModel';
+import { fx } from '../../../sound/service';
+import { Draw, Scene } from '../../hub/PortStage';
+import { boat, cloud, harbour } from '../../hub/portArt';
+import { useHat } from '../../hub/useHat';
+import { SpaceFrame } from './SpaceFrame';
+import { frontAt, stepBuilding } from './spaceArt';
+import { doorsOf, nextDoor } from './spaceModel';
+
+const LOOK = { soon: 'shut', paid: 'paid', done: 'done' };
 
 export default function Lessons({ home }) {
   const { t } = useTranslation('thinkingSpace');
+  const [hat] = useHat();
   const doors = doorsOf(home?.lessons);
+  const next = nextDoor(doors);
   return (
-    <SpaceFrame screen="enigmes-methode" back="/espace/enigmes" data-tl-place="methode">
-      <SpaceHead a={t('lessons.titleA')} b={t('lessons.titleB')} lead={t('lessons.lead')} />
-      {doors.map((door, i) => {
-        const { key, lesson, state } = door;
-        const inner = (
-          <>
-            <span className="tls-door-top">
-              {key === 'O' ? <Art as="b" html={eyeSvg(104)} /> : <b>{key}</b>}
-            </span>
-            <h3>{t(`phases.${key}`)}</h3>
-            <h2>{lesson?.title ?? t(`lessons.doors.${key}.title`)}</h2>
-            <p>{lesson?.tagline ?? t(`lessons.doors.${key}.line`)}</p>
-            <span className="tls-st">
-              {t(`lessons.state.${state}`, { stage: Math.min((lesson?.stage ?? 0) + 1, lesson?.stages ?? 1), stages: lesson?.stages ?? 0 })}
-            </span>
-          </>
-        );
-        const props = {
-          className: `tls-door tls-${state} hb-pop`,
-          style: { left: 40 + i * 216, '--c': door.color, '--d': i * 70 },
-          'data-tl-door': key,
-          'data-tl-door-state': state,
-        };
-        return lesson ? (
-          <Link key={key} to={`/espace/enigmes/methode/${lesson.id}`} {...props}>
-            {inner}
-          </Link>
-        ) : (
-          <div key={key} {...props}>
-            {inner}
-          </div>
-        );
-      })}
-      <ZeroStanding className="tls-z-lessons" />
-      <div className="hb-bubble hb-left tls-say tls-say-lessons hb-pop" style={{ '--d': 500 }}>
-        {t('lessons.zero')}
-      </div>
+    <SpaceFrame
+      screen="enigmes-methode"
+      title={t('lessons.title')}
+      sub={t('lessons.lead')}
+      right={<b className="pt-labcount">{t('hall.countLessons', { count: doors.filter((d) => d.state === 'done').length, total: doors.length })}</b>}
+      data-tl-place="methode"
+    >
+      <Scene>
+        <g aria-hidden="true">
+          <Draw html={cloud(760, 120, 0.7) + harbour()} />
+          <Draw className="pt-boat" style={{ transform: `translate(${frontAt(next ? doors.indexOf(next) : 5).c}px,676px)` }} html={boat(hat)} />
+        </g>
+        {doors.map((door, k) => {
+          const { key, lesson, state } = door;
+          const name = t(`phases.${key}`);
+          const line = lesson?.tagline ?? t(`lessons.doors.${key}`);
+          const where = t(`lessons.state.${state}`, { stage: Math.min((lesson?.stage ?? 0) + 1, lesson?.stages ?? 1), stages: lesson?.stages ?? 0 });
+          const art = <Draw html={stepBuilding({ k, letter: key, name, line, state: where, look: door === next ? 'now' : (LOOK[state] ?? 'open') })} aria-hidden="true" />;
+          const props = {
+            'aria-label': `${lesson?.title && lesson.title !== name ? `${lesson.title}. ` : ''}${name}. ${line}. ${where}`,
+            'data-tl-door': key,
+            'data-tl-door-state': state,
+          };
+          return lesson ? (
+            <Link key={key} to={`/espace/enigmes/methode/${lesson.id}`} className="pt-hot" onClick={() => fx('open')} {...props}>
+              {art}
+            </Link>
+          ) : (
+            <g key={key} role="img" {...props}>
+              {art}
+            </g>
+          );
+        })}
+      </Scene>
     </SpaceFrame>
   );
 }

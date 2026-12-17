@@ -88,18 +88,18 @@ const railShown = (page) =>
 const cut = (page) =>
   page.evaluate(() => {
     const bad = [];
-    for (const el of document.querySelectorAll('.bb-home-paper, .bb-home-side, .bb-sheet:not([hidden]), .bb-copy, .bb-result-side, .bb-foot, .bb-tabs, .hb-br-side, .bb-count')) {
+    for (const el of document.querySelectorAll('.pt-bb-paper, .pt-bb-do, .pt-bb-scope, .pt-bb-copy:not([hidden]), .pt-bb-marked, .pt-bb-after, .pt-bb-foot, .pt-bb-bar, .pt-bb-pips, .pt-br-side, .pt-br-stairs li > *, .pt-cd')) {
       const r = el.getBoundingClientRect();
       if (r.width && (r.right > window.innerWidth + 1 || r.bottom > window.innerHeight + 1)) bad.push(`leaves: ${el.className}`);
     }
-    for (const card of document.querySelectorAll('.bb-count, .bb-take, .bb-home-paper')) {
+    for (const card of document.querySelectorAll('.pt-cd, .pt-bb-after, .pt-bb-paper, .pt-bb-marked, .pt-br-sheet strong')) {
       const r = card.getBoundingClientRect();
       for (const el of card.querySelectorAll('*')) {
         const c = el.getBoundingClientRect();
         if (c.width && (c.right > r.right + 1 || c.left < r.left - 1)) bad.push(`out of its card: ${el.className || el.tagName}`);
       }
     }
-    for (const el of document.querySelectorAll('.bb-sheet:not([hidden]) [data-di-fitbox]')) {
+    for (const el of document.querySelectorAll('.pt-bb-copy:not([hidden]) [data-di-fitbox]')) {
       const inner = el.firstElementChild;
       if (inner && inner.getBoundingClientRect().height > el.getBoundingClientRect().height + 2) bad.push('a Fit box is cut');
     }
@@ -182,11 +182,11 @@ try {
   await page.waitForSelector('[data-brevet-blanc="sit"]', { timeout: 60000 });
   const tabs = await page.locator('[data-brevet-page]').count();
   check(tabs === 8, `a mini paper of 8 exercises: 4 automatisms, 4 problems (${tabs})`);
-  check((await page.locator('.bb-calc-off:visible').count()) === 1, 'part 1 says « Sans calculatrice »');
+  check((await page.locator('[data-brevet-calc="off"]:visible').count()) === 1, 'part 1 says « Sans calculatrice »');
   await shot(page, '02-sit-auto1');
   const a0 = await answerVisible(page);
   check(a0 > 0, `exercise 1 answered (${a0} boxes)`);
-  check((await page.locator('.bb-full, .bb-part, [data-brevet-step-mark]').count()) === 0, 'no verdict during the sitting');
+  check((await page.locator('[data-brevet-step-mark], .pt-bb-model').count()) === 0, 'no verdict during the sitting');
   await page.click('[data-brevet-clock-hide]');
   check((await page.locator('[data-brevet-clock-show]').count()) === 1, 'the clock can be hidden');
   await page.click('[data-brevet-next]');
@@ -238,7 +238,7 @@ try {
   // ── 6. the correction, after the sitting only ──
   await page.click('[data-brevet-correction]');
   await page.waitForSelector('[data-brevet-blanc="correction"]');
-  check((await page.locator('.bb-model:visible').count()) > 0, 'the correction shows the model solution');
+  check((await page.locator('.pt-bb-model:visible').count()) > 0, 'the correction shows the model solution');
   await shot(page, '08-correction-auto1');
   await page.click('[data-brevet-correction-page="4"]');
   await shot(page, '09-correction-problem1');

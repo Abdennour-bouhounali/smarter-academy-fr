@@ -23,7 +23,7 @@ import TurretIcon from './TurretIcon';
  * tout seul (pilote automatique) : on voit ce qu'on va faire avant de lire quoi que ce soit.
  *
  * UN écran, rien ne défile (1366 × 768, à côté de la barre) :
- *   à gauche   le titre, ZÉRO qui raconte la mission (l'histoire du jeu : ce qu'on attrape, ce qu'on évite, pourquoi),
+ *   à gauche   le titre et son savoir-faire, ZÉRO qui raconte la mission (l'histoire du jeu : ce qu'on attrape, ce qu'on évite, pourquoi),
  *              puis la carte de départ — records, bouton de départ (−1 vie, ou « gratuit » pour un jeu de maths),
  *              station de ravitaillement, touches ;
  *   au centre  le jeu qui tourne (ou la carte des 50 paliers d'un jeu de maths ; pour « Les rails de Zéro », ses records) ;
@@ -67,18 +67,18 @@ export default function Lobby({ state, game = 'orbit', busy, error, muted, onTog
   ];
 
   const refuelButton = (big) => (
-    <button type="button" onClick={onRefuel} disabled={busy} className={`mg-btn mg-btn--wide ${big ? 'mg-btn--go mg-btn--big mg-pulse' : ''}`} data-action="refuel">
+    <button type="button" onClick={onRefuel} disabled={busy} className={`mg-btn mg-btn--wide ${big ? 'mg-btn--go mg-btn--big mg-pulse' : '!min-h-[60px]'}`} data-action="refuel">
       <Fuel size={big ? 24 : 20} strokeWidth={2.6} aria-hidden="true" />
       <span className="flex flex-col items-start leading-tight">
         <span>{t('lobby.refuel')}</span>
-        {!big && <span className="text-[12px] font-bold text-[#5c6689]">{t('lobby.refuelHint')}</span>}
+        {!big && <span className="text-[14px] font-bold text-[#4b6976]">{t('lobby.refuelHint')}</span>}
       </span>
     </button>
   );
 
   return (
     <Stage className="mg z-10" data-madar-lobby>
-      <div className="mg-lobby">
+      <div className={`mg-lobby ${isMath ? 'mg-lobby--math' : ''}`}>
         <header className="mg-lobby__top">
           <Link to={hubPath} className="mg-chip" data-action="hub">
             <ArrowBack size={17} aria-hidden="true" /> <span>{t('hub.back')}</span>
@@ -93,12 +93,9 @@ export default function Lobby({ state, game = 'orbit', busy, error, muted, onTog
 
         {/* ── À gauche : le titre, la mission, le départ ── */}
         <div className="mg-lobby__left">
-          <div className="mg-rise">
-            <h1 className="mg-toon text-[44px]">{t(`games.${game}.name`)}</h1>
-            <p className="mt-3 flex flex-wrap items-center gap-1.5">
-              <span className="mg-tag mg-tag--sun">{t(`games.${game}.skill`)}</span>
-              {free && <span className="mg-tag mg-tag--leaf">{t('sniper.free')}</span>}
-            </p>
+          <div className="mg-lobby__name mg-rise">
+            <h1 className="mg-toon mg-toon--over">{t(`games.${game}.name`)}</h1>
+            <p className="mg-toon--over">{t(`games.${game}.skill`)}</p>
           </div>
 
           <AdjustmentNotice adjustments={state.adjustments} onDismiss={onDismissNotices} />
@@ -108,10 +105,10 @@ export default function Lobby({ state, game = 'orbit', busy, error, muted, onTog
             <p className="mg-bubble min-w-0 flex-1" data-madar-story>{t(`games.${game}.story`)}</p>
           </div>
 
-          <section className="mg-card flex flex-col gap-2.5 p-3.5" data-madar-launch>
-            <dl className="grid grid-cols-3 gap-2">
+          <section className="mg-card flex flex-col gap-3 p-4" data-madar-launch>
+            <dl className="mg-figures">
               {stats.map(([key, value]) => (
-                <div key={key} className="mg-tile mg-stat">
+                <div key={key} className="mg-stat">
                   <dd className="order-1 m-0"><b>{value}</b></dd>
                   <dt className="order-2"><span>{t(key)}</span></dt>
                 </div>
@@ -136,7 +133,7 @@ export default function Lobby({ state, game = 'orbit', busy, error, muted, onTog
                   <button type="button" onClick={() => (isExplorer ? onPlay(nextLevel) : onPlay())} disabled={Boolean(blocker) || busy} className="mg-btn mg-btn--go mg-btn--big mg-btn--wide" data-action="play">
                     <Rocket size={24} strokeWidth={2.6} aria-hidden="true" />
                     {isExplorer ? t('explorer.map.go', { n: nextLevel }) : t(`games.${game}.play`)}
-                    {free ? <span className="mg-tag mg-tag--leaf !text-[12px]" data-free>{t('sniper.free')}</span> : <CostBadge />}
+                    {free ? <span className="mg-tag mg-tag--leaf !text-[14px]" data-free>{t('sniper.free')}</span> : <CostBadge />}
                   </button>
                 )}
                 {canRefuel && refuelButton(false)}
@@ -147,21 +144,21 @@ export default function Lobby({ state, game = 'orbit', busy, error, muted, onTog
 
             {error && <p role="alert" className="mg-alert">{error}</p>}
 
-            <p className="text-center text-[12.5px] font-bold leading-snug text-[#5c6689]">⌨ {t(`games.${game}.keys`)}</p>
+            <p className="text-balance text-center text-[14px] font-bold leading-snug text-[#4b6976]">{t(`games.${game}.keys`)}</p>
 
             {goal && !isExplorer && !isMath && (
-              <div className="mg-tile flex items-center gap-2.5 px-2.5 py-1.5">
+              <div className="flex items-center gap-2.5">
                 {isDefense ? <TurretIcon type={goal.id} size={34} locked /> : <ShipIcon id={goal.id} size={46} locked />}
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[12.5px] font-black">
-                    {isDefense ? t(`defense.turrets.${goal.id}.name`) : t(`ships.names.${goal.id}`)} · {
+                  <p className="truncate text-[14px] font-black">
+                    {isDefense ? t(`defense.turrets.${goal.id}.name`) : t(`ships.names.${goal.id}`)}{'\u00a0: '}{
                       goal.rule.kind === 'best' ? t('ships.ruleBest', { n: formatScore(goal.rule.threshold) })
                         : goal.rule.kind === 'wave' ? t('defense.turrets.ruleWave', { n: goal.rule.threshold })
                           : t('ships.ruleRefuel', { n: goal.rule.threshold })}
                   </p>
                   <span className="mg-bar mt-1" aria-hidden="true"><i style={{ width: `${goal.ratio * 100}%` }} /></span>
                 </div>
-                <span className="mg-num text-[12px] font-black text-[#5c6689]">{formatScore(goal.rule.progress)}{' / '}{formatScore(goal.rule.threshold)}</span>
+                <span className="mg-num text-[14px] font-black text-[#4b6976]">{formatScore(goal.rule.progress)}{' / '}{formatScore(goal.rule.threshold)}</span>
               </div>
             )}
           </section>

@@ -18,5 +18,9 @@ export default function CompassPage() {
   const point = params.get('point') || null;
   useDocumentMeta(t('meta.title'), t('meta.description'));
   const stops = Number(params.get('n')) || null;
-  return <SideFrame name="boussole">{() => <Journey key={point ?? 'check'} point={point} stops={stops} />}</SideFrame>;
+  return (
+    <SideFrame name="boussole" ownKey>
+      {(frame) => <Journey key={point ?? 'check'} point={point} stops={stops} {...frame} />}
+    </SideFrame>
+  );
 }

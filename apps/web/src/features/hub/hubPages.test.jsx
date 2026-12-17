@@ -4,7 +4,6 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import HubGames from './HubGames';
 import GameSpaceFrame from '../../components/student/GameSpaceFrame';
 import { levelOf } from './hubData';
-import * as art from './hubArtPages';
 
 import i18n from '../../i18n/index.js';
 import { formatScore } from '../madar/madarModel';
@@ -18,22 +17,6 @@ const isLinkTo = (html, mark, to) => {
 };
 // the games' sentences are a namespace loaded on demand (i18n/index.js)
 beforeAll(() => i18n.loadNamespaces('madar'));
-
-describe('the drawings of the game pages', () => {
-  it('every builder returns a whole drawing: no hole, no broken number', () => {
-    const drawings = [
-      art.heart(), art.heart(false), art.rocket(0, 0), art.shipArt('#e86fa3'), art.spaceScene(), art.roomScene(), art.roomScene(980),
-      art.workshopScene(), art.whiteboardArt(), art.pennantArt('3e A'),
-      ...['orbit', 'defense', 'explorer', 'sniper', 'odd', 'mental', 'a-game-not-drawn-yet'].map(art.gameArt),
-      ...['num', 'graph', 'trig', 'compass', 'die', 'board', 'tool'].map(art.pageIco),
-    ];
-    for (const drawing of drawings) {
-      expect(typeof drawing).toBe('string');
-      expect(drawing.length).toBeGreaterThan(40);
-      expect(drawing).not.toMatch(/undefined|NaN/);
-    }
-  });
-});
 
 describe('the player’s level, from his experience points alone', () => {
   it('level n starts at 10 × n × (n − 1) points', () => {
@@ -98,7 +81,7 @@ describe('« Espace jeux » as a place', () => {
 
   it('a game the teacher closed stays on its shelf, locked: no link, and the reason', () => {
     const html = room();
-    expect(tagWith(html, 'data-hub-game="explorer"')).toMatch(/^<div [^>]*data-closed-by="class"/);
+    expect(tagWith(html, 'data-hub-game="explorer"')).toMatch(/^<g role="img"[^>]*data-closed-by="class"/);
     expect(html).not.toContain('href="/espace/jeux/explorer"');
     expect(html).toContain('Ton professeur a fermé ce jeu');
   });
@@ -113,7 +96,7 @@ describe('« Espace jeux » as a place', () => {
 
   it('the week’s ranking of his class, himself marked; no class, no ranking', () => {
     const html = room();
-    expect(html).toMatch(/class="hb-me"[^>]*><i>2<\/i>Lina M\./);
+    expect(html).toMatch(/class="pt-me"[^>]*><i>2<\/i>Lina M\./);
     expect(html).toContain('11 joueurs cette semaine.');
     expect(room({ competition: null })).toContain('Le classement de la semaine se joue dans une classe');
   });
@@ -121,11 +104,10 @@ describe('« Espace jeux » as a place', () => {
   it('the hangar: his ship is marked, a locked one says what opens it and cannot be chosen', () => {
     const html = room();
     const ship = (id) => tagWith(html, `data-ship="${id}"`);
-    expect(ship('sahm')).toContain('class="hb-sel"');
     expect(ship('sahm')).toContain('aria-pressed="true"');
     expect(ship('saqr')).toContain('aria-pressed="false"');
     expect(ship('saqr')).not.toContain('disabled');
-    expect(ship('nayzak')).toContain('class="hb-lock"');
+    expect(ship('nayzak')).toContain('class="pt-locked"');
     expect(ship('nayzak')).toContain('disabled');
     expect(html).toContain(`Record de ${formatScore(2500)}`);
   });

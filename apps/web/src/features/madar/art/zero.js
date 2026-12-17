@@ -168,29 +168,10 @@ export function zeroBust(pose = 'hello') {
   return svg('0 0 160 170', `${left}${torso(80, 136)}${right}${zFace(80, 62, pose === 'sad' ? 0 : 6, mood)}`, 'class="mg-zero" aria-hidden="true"');
 }
 
-/**
- * Zéro at the refuelling pump (the station's picture): the pump shows a heart — a right answer fills one.
- * `mood` as `zFace`. viewBox 0 0 300 190.
- */
-export function stationArt(mood = 'happy') {
-  const heart = 'M12 21s-7.5-4.6-9.6-9.4C.9 8.2 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.6.8-1.4 2.3-2.6 4.4-2.6 3.6 0 5.7 3.7 4.2 7.1C19.5 16.4 12 21 12 21z';
-  return svg(
-    '0 0 300 190',
-    `<ellipse cx="150" cy="180" rx="138" ry="8" fill="rgba(59,108,246,.14)"/>
-    <path d="M204 104C150 96 176 168 126 150" fill="none" stroke="${INK}" stroke-width="10" stroke-linecap="round"/>
-    <path d="M204 104C150 96 176 168 126 150" fill="none" stroke="${C.pale}" stroke-width="4" stroke-linecap="round"/>
-    <rect x="186" y="164" width="106" height="16" rx="8" fill="${C.pale}" stroke="${INK}" stroke-width="5"/>
-    <rect x="196" y="20" width="86" height="150" rx="16" fill="${C.cream}" stroke="${INK}" stroke-width="6"/>
-    <rect x="208" y="34" width="62" height="52" rx="10" fill="${C.tint}" stroke="${INK}" stroke-width="4"/>
-    <g transform="translate(222 43) scale(1.42)"><path d="${heart}" fill="${C.coral}" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/></g>
-    <rect x="208" y="98" width="62" height="11" rx="5.5" fill="${C.sun}" stroke="${INK}" stroke-width="3"/>
-    <rect x="208" y="118" width="40" height="9" rx="4.5" fill="${C.pale}"/><rect x="208" y="134" width="52" height="9" rx="4.5" fill="${C.pale}"/>
-    ${limb('M62 132Q44 150 48 170')}${hand(48, 172)}
-    ${torso(84, 148)}
-    ${limb('M104 130Q120 132 124 148')}${hand(125, 150)}
-    ${zFace(84, 74, 8, mood)}`,
-    'class="mg-zero" aria-hidden="true"',
-  );
+/** Zéro on his two feet beside the pump (art/quay.js › stationArt): his feet at (x, y), one hand up towards it. */
+export function zeroStand(x, y, mood = 'happy') {
+  const foot = (d) => `${limb(`M${d * 12}-58L${d * 14}-8`, 12)}<path d="M${d * 14 - 8}-4h20" stroke="${Z}" stroke-width="11" stroke-linecap="round"/>`;
+  return `<g transform="translate(${x} ${y})">${foot(-1)}${foot(1)}${limb('M-18-96Q-38-78-34-58')}${hand(-34, -55)}${torso(0, -82)}${limb('M18-98L48-116')}${hand(51, -118)}${zFace(0, -154, 8, mood)}</g>`;
 }
 
 /** Zéro's head alone (a chip, a bubble's tail). viewBox 0 0 100 100. */

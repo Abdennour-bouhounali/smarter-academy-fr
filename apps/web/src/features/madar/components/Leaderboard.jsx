@@ -13,14 +13,14 @@ import ShipIcon from './ShipIcon';
 export default function Leaderboard({ competition, classroom, game = 'orbit' }) {
   const { t } = useTranslation('madar');
   const title = (
-    <h2 id="madar-board-title" className="mg-h"><Trophy size={18} color="#f2b84b" strokeWidth={2.6} aria-hidden="true" /> {t('board.title')}</h2>
+    <h2 id="madar-board-title" className="mg-h"><Trophy size={18} fill="#ffdf8f" strokeWidth={2.6} aria-hidden="true" /> {t('board.title')}</h2>
   );
 
   if (!competition) {
     return (
       <Panel aria-labelledby="madar-board-title">
         {title}
-        <p className="mt-2 flex items-start gap-2 text-[13.5px] font-bold leading-snug text-[#5c6689]"><Users size={16} className="mt-0.5 shrink-0" aria-hidden="true" />{t('lobby.independent')}</p>
+        <p className="mt-2 flex items-start gap-2 text-[15px] font-bold leading-snug text-[#4b6976]"><Users size={16} className="mt-0.5 shrink-0" aria-hidden="true" />{t('lobby.independent')}</p>
       </Panel>
     );
   }
@@ -37,9 +37,9 @@ export default function Leaderboard({ competition, classroom, game = 'orbit' }) 
       {classroom?.name && <p className="mg-sub mt-0.5 truncate">{t('board.subtitle', { name: classroom.name })}</p>}
 
       {top.length === 0 ? (
-        <div className="mt-3 flex items-center gap-2 rounded-2xl bg-[#eef2ff] p-3">
-          <Zero pose="hello" size={64} />
-          <p className="text-[13.5px] font-bold leading-snug">{t('board.empty')}</p>
+        <div className="mt-3 flex items-center gap-2">
+          <Zero pose="hello" size={72} />
+          <p className="text-[15.5px] font-bold leading-snug">{t('board.empty')}</p>
         </div>
       ) : (
         <ol className="mt-2">
@@ -64,14 +64,14 @@ export default function Leaderboard({ competition, classroom, game = 'orbit' }) 
       )}
 
       {!meInTop && (
-        <div className="mt-2 flex items-center justify-between rounded-xl border-2 border-dashed border-[#c9d6ff] px-3 py-1.5 text-[13px] font-bold">
+        <div className="mt-2 flex items-center justify-between border-0 border-t-2 border-solid border-[#b9ccd1] px-1 pt-2 text-[15px] font-bold">
           {me ? (
             <>
-              <span className="text-[#5c6689]">{t('board.yourRank')}</span>
+              <span className="text-[#4b6976]">{t('board.yourRank')}</span>
               <span className="mg-num font-black">{t('board.rankScore', { rank: me.rank, score: formatScore(me.best) })}</span>
             </>
           ) : (
-            <span className="text-[#5c6689]">{t('board.notRanked')}</span>
+            <span className="text-[#4b6976]">{t('board.notRanked')}</span>
           )}
         </div>
       )}

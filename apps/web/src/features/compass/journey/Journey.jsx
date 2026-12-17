@@ -1,10 +1,10 @@
 /**
- * « Ma boussole » as a PLAYABLE JOURNEY (owner's validated mockup `docs/reports/mockups/boussole-jeu.html`, tabs 1–6;
- * contract docs/architecture/YEAR_COMPASS.md §2, France block of 2026-12-13).
+ * « Ma boussole » as a PLAYABLE JOURNEY in the look of the port since 2026-12-17 (the first
+ * mockup: `docs/reports/mockups/boussole-jeu.html`; contract docs/architecture/YEAR_COMPASS.md §2, France block of 2026-12-13).
  *
  *   L'arrivée → « Ta classe » (the tram line: he taps the chapters seen in class) → the ride: a round of eight stops —
- *   EVERY question asked at a stop, Zéro standing at a shelter (a typed field, or balloon parcels in its screen), then
- *   the feedback card until his « On repart ▶ », then a stretch of play (`stretches.js`) to the next stop → « Fin de
+ *   EVERY question asked at a stop, Zéro standing at a kiosk (a typed field, or large keys on its board), then
+ *   the feedback card until his « On repart », then a stretch of play (`stretches.js`) to the next stop → « Fin de
  *   manche » → the terminus → « Ta carte du brevet » (the server's chapter states) → « Mon plan ».
  *   « Le point » (`?point=<unit>`): the same ride, a few stops on one chapter, then back to « Mon plan ».
  *
@@ -15,7 +15,7 @@
 import { useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Gamepad2, Volume2, VolumeX } from 'lucide-react';
+import { Gamepad2, Maximize2, Minimize2, Volume2, VolumeX } from 'lucide-react';
 import { AuthContext } from '../../../context/AuthContext';
 import { useMusic, useSoundPrefs } from '../../../sound/useSound';
 import {
@@ -30,11 +30,13 @@ import {
 import { createRide } from './rideEngine';
 import { createSounds } from './sounds';
 import { sayFeedback } from './voice';
-import { rose, bigRose, ROOF, BX, G, W, H } from './worldArt';
+import { rose, bigRose, shelter, dressRide, voyageSea, ROOF, SCREEN, BX, G, W, H } from './worldArt';
 import TramLine, { STOP_LOOK } from './TramLine';
 import { ShelterScreen, FeedbackCard } from './StopScreen';
 import { designFor, duskOf } from './stretches';
 import { feedbackBlocks, answerText } from './feedback';
+import { Icon } from '../../hub/PortStage';
+import '../../hub/portKit.css';
 import './journey.css';
 import ProgressStrip from '../progress/ProgressStrip';
 import ProgressStops from '../progress/ProgressStops';
@@ -42,7 +44,7 @@ import RetakeLater from '../progress/RetakeLater';
 
 /** « Le point » asks at most this many questions (the server's `config/compass.php › point_questions`). */
 const POINT_MAX = 4;
-const LEGEND = ['ready', 'almost', 'to_work', 'not_measured', 'not_seen'];
+const LEGEND = ['ready', 'almost', 'to_work', 'not_measured', 'not_seen', 'coming'];
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /** A call the API may throttle (429): tried again after a short wait, three times at most. */
@@ -105,7 +107,21 @@ const typing = (e) => {
   return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'BUTTON' || tag === 'A' || e.target?.isContentEditable || e.target?.getAttribute?.('role') === 'button';
 };
 
-export default function Journey({ point = null, stops = null }) {
+/** A kiosk of the port that stands by itself on the quay: the opening, the round's end, a message. */
+const Kiosk = ({ className = '', children, ...rest }) => (
+  <div className={`cj-ov cj-kiosk ${className}`} {...rest}>
+    <svg className="cj-draw" viewBox={`0 0 ${W} ${H}`} aria-hidden="true" dangerouslySetInnerHTML={{ __html: shelter(SCREEN.x, { color: 'var(--c1)' }) }} />
+    <div className="cj-screen">{children}</div>
+  </div>
+);
+/** The sea behind the line of chapters. */
+const Sea = () => (
+  <svg className="cj-draw cj-sea" viewBox={`0 0 ${W} ${H}`} aria-hidden="true" dangerouslySetInnerHTML={{ __html: voyageSea() }} />
+);
+const STAR = 'M0 -17 L5 -6 L17 -5 L8 3 L11 15 L0 9 L-11 15 L-8 3 L-17 -5 L-5 -6Z';
+const FULL = { on: 'Plein écran', off: 'Quitter le plein écran' };
+
+export default function Journey({ point = null, stops = null, full = false, toggleFull }) {
   // the plan says how many questions today's « point » asks (2, or 4 for a five-minute session); the server caps at 4
   const POINT_STOPS = Math.min(POINT_MAX, Math.max(1, Number(stops) || POINT_MAX));
   const { t } = useTranslation('compass');
@@ -124,7 +140,7 @@ export default function Journey({ point = null, stops = null }) {
   const [tick, setTick] = useState(null);
   const [stop, setStop] = useState(null); // { q, mode, choices, title, num, color }
   const [arrived, setArrived] = useState(false);
-  const [fb, setFb] = useState(null); // the feedback card's blocks, until his « On repart ▶ »
+  const [fb, setFb] = useState(null); // the feedback card's blocks, until his « On repart »
   const [combo, setCombo] = useState(0);
   // the game between two questions is HIS to switch off (owner, 2026-12-13); kept on this device
   const [fun, setFun] = useState(readFun);
@@ -196,6 +212,7 @@ export default function Journey({ point = null, stops = null }) {
         starsRef.current?.classList.add('is-bump');
       },
     });
+    dressRide(hostRef.current);
     rideRef.current = ride;
     if (import.meta.env.DEV) {
       window.__cj = {
@@ -362,7 +379,7 @@ export default function Journey({ point = null, stops = null }) {
     [nextStop, showBanner, t],
   );
 
-  // the server's verdict on his answer → the feedback card; nothing moves until his « On repart ▶ »
+  // the server's verdict on his answer → the feedback card; nothing moves until his « On repart »
   const answer = useCallback(
     async (value, unsure, k = null) => {
       const f = flow.current;
@@ -401,7 +418,7 @@ export default function Journey({ point = null, stops = null }) {
     [token, fail],
   );
 
-  /** His « On repart ▶ »: the only way out of a stop — the flourish, then the next stretch. */
+  /** His « On repart »: the only way out of a stop — the flourish, then the next stretch. */
   const leave = useCallback(() => {
     const f = flow.current;
     if (!f.answering || f.session?.pending) return;
@@ -610,58 +627,63 @@ export default function Journey({ point = null, stops = null }) {
 
   return (
     <div ref={rootRef} className="cj-root" data-cj-screen-name={screen} onPointerDown={onWorldDown} onPointerUp={onWorldUp}>
-      <div className="cj-stage" style={{
+      <div
+        className="pt cj-stage"
+        style={{
           transform: `translate(${fit.x}px, ${fit.y}px) scale(${fit.k})`,
           '--cut': `${Math.round(fit.cut ?? 0)}px`,
           '--lift': `${Math.round(Math.max(0, (fit.cut ?? 0) - LOW_MARGIN))}px`,
-        }}>
+        }}
+      >
         <div ref={hostRef} className="cj-host" />
 
         {(screen === 'ride' || screen === 'round' || screen === 'end') && (
           <div className="cj-hud">
-            <button type="button" className="cj-chip" onClick={() => navigate('/espace')} data-cj-leave>
-              ← {t('hud.leave')}
+            <button type="button" className="pt-key" onClick={() => navigate('/espace')} data-cj-leave>
+              <Icon id="left" />
+              {t('hud.leave')}
             </button>
-            <span className="cj-chip is-soft">{isPoint ? t('ride.pointTitle') : t('hud.name')}</span>
+            <b className="cj-name">{isPoint ? t('ride.pointTitle') : t('hud.name')}</b>
             <span className="cj-sp" />
-            <svg className="cj-rose" viewBox="-34 -34 68 68" role="img" aria-label={t('hud.rose')} data-cj-rose={petals.length}>
-              <g dangerouslySetInnerHTML={{ __html: rose(nPetals, petals, cur, 28) }} />
-            </svg>
             {combo >= 2 && (
-              <span key={combo} className="cj-chip cj-combo" data-cj-combo={combo}>
+              <span key={combo} className="pt-chip cj-count cj-combo" data-cj-combo={combo}>
                 {t('hud.combo', { n: combo })}
               </span>
             )}
-            <span ref={starsRef} className="cj-chip cj-stars" aria-label={t('hud.stars')} data-cj-stars={stars}>
-              ⭐ {stars}
+            <span ref={starsRef} className="pt-chip cj-count cj-stars" aria-label={t('hud.stars')} data-cj-stars={stars}>
+              <svg viewBox="-20 -20 40 40" aria-hidden="true">
+                <path d={STAR} fill="var(--s6)" stroke="var(--on)" strokeWidth="3.5" strokeLinejoin="round" />
+              </svg>
+              {stars}
             </span>
+            <svg className="cj-rose" viewBox="-34 -34 68 68" role="img" aria-label={t('hud.rose')} data-cj-rose={petals.length}>
+              <g dangerouslySetInnerHTML={{ __html: rose(nPetals, petals, cur, 28) }} />
+            </svg>
             <button
               type="button"
-              className={`cj-key${fun ? '' : ' is-off'}`}
+              className={`pt-round cj-round${fun ? '' : ' is-off'}`}
               aria-pressed={fun}
               aria-label={t(fun ? 'hud.funOn' : 'hud.funOff')}
               title={t(fun ? 'hud.funOn' : 'hud.funOff')}
               onClick={toggleFun}
               data-cj-fun={fun ? 'on' : 'off'}
             >
-              <Gamepad2 size={22} aria-hidden="true" />
+              <Gamepad2 size={24} aria-hidden="true" />
             </button>
             <button
               type="button"
-              className="cj-key"
+              className="pt-round cj-round"
               aria-pressed={soundOn}
               aria-label={t('hud.sound')}
               title={t('hud.sound')}
               onClick={() => setPrefs({ fx: !soundOn, music: !soundOn })}
             >
-              {soundOn ? <Volume2 size={22} aria-hidden="true" /> : <VolumeX size={22} aria-hidden="true" />}
+              {soundOn ? <Volume2 size={24} aria-hidden="true" /> : <VolumeX size={24} aria-hidden="true" />}
             </button>
           </div>
         )}
 
-        {screen === 'ride' && (
-          <p className={`cj-hint cj-chip is-soft${hint && !arrived ? '' : ' is-off'}`}>{t('ride.hint')}</p>
-        )}
+        {screen === 'ride' && <p className={`cj-hint${hint && !arrived ? '' : ' is-off'}`}>{t('ride.hint')}</p>}
 
         {screen === 'ride' && stop && arrived && !fb && (
           <ShelterScreen
@@ -684,73 +706,51 @@ export default function Journey({ point = null, stops = null }) {
         )}
 
         {screen === 'intro' && (
-          <div className="cj-ov cj-intro" data-cj-intro>
-            <h1 className="cj-toon cj-pop">
-              {t('intro.title')} <span className="cj-bl">{t('intro.titleBlue')}</span>
-            </h1>
-            <svg className="cj-bigrose cj-pop" style={{ '--d': 200 }} viewBox="-34 -34 68 68" aria-hidden="true">
-              <g dangerouslySetInnerHTML={{ __html: bigRose() }} />
-            </svg>
-            <p className="cj-tag cj-pop" style={{ '--d': 250 }}>
-              {t('intro.tag')}
-            </p>
-            <div className="cj-card cj-say cj-pop" style={{ '--d': 900 }}>
-              {t('intro.sayHello')} <b>{t('intro.sayName')}</b>
-              {t('intro.sayRide')}
-              <br />
-              {t('intro.sayStops')} <b>{t('intro.sayMap')}</b>.
-            </div>
-            <div className="cj-facts">
+          <Kiosk className="cj-intro cj-rise" data-cj-intro>
+            <h1>{t('intro.title')}</h1>
+            <p className="cj-tag">{t('intro.tag')}</p>
+            <p className="cj-say">{t('intro.say')}</p>
+            <p className="cj-facts">
               {[t('intro.minutes'), t('intro.noMark'), t('intro.noClock')].map((s, i) => (
-                <span key={s} className="cj-chip is-soft cj-pop" style={{ '--d': 1300 + i * 130 }}>
+                <span key={s} className={`pt-chip pt-h${[1, 4, 5][i]}`}>
                   {s}
                 </span>
               ))}
-            </div>
+            </p>
             <button
               type="button"
-              className="cj-btn is-y is-big cj-go cj-pop"
-              style={{ '--d': 1750 }}
+              className="pt-go cj-big"
               onClick={() => {
                 sfxRef.current?.press();
                 setScreen('class');
               }}
               data-cj-go
             >
+              <Icon id="play" />
               {t('intro.go')}
             </button>
-          </div>
+            <svg className="cj-bigrose" viewBox="-34 -34 68 68" aria-hidden="true">
+              <g dangerouslySetInnerHTML={{ __html: bigRose() }} />
+            </svg>
+          </Kiosk>
         )}
 
         {screen === 'class' && (
-          <div className="cj-ov cj-veil" data-cj-class>
+          <div className="cj-ov" data-cj-class>
+            <Sea />
             <div className="cj-head">
-              <h2 className="cj-toon">
-                {t('class.title')} <span className="cj-bl">{t('class.titleBlue')}</span> {t('class.titleEnd')}
-              </h2>
+              <h2>{t('class.title')}</h2>
             </div>
-            <TramLine
-              stops={units}
-              stateOf={(code) => (picked.has(code) ? 'seen' : 'unseen')}
-              mode="pick"
-              onTap={tap}
-              tick={tick}
-              label={`${t('class.title')} ${t('class.titleBlue')} ${t('class.titleEnd')}`}
-            />
-            <div className="cj-foot" style={{ justifyContent: 'center' }}>
-              <span className="cj-chip is-soft" data-cj-count={picked.size}>
+            <TramLine stops={units} stateOf={(code) => (picked.has(code) ? 'seen' : 'unseen')} mode="pick" onTap={tap} tick={tick} label={t('class.title')} />
+            <div className="cj-foot">
+              <b className="cj-picked" data-cj-count={picked.size}>
                 {t('class.count', { count: picked.size })}
-              </span>
-              <button
-                type="button"
-                className={`cj-btn is-y is-big${picked.size ? ' is-pulse' : ''}`}
-                disabled={!picked.size || busy}
-                onClick={() => startCheck(chosenOrdered)}
-                data-cj-class-go
-              >
+              </b>
+              <button type="button" className="pt-go cj-big" disabled={!picked.size || busy} onClick={() => startCheck(chosenOrdered)} data-cj-class-go>
+                <Icon id="play" />
                 {t('class.go')}
               </button>
-              <button type="button" className="cj-btn is-quiet" disabled={busy} onClick={() => startCheck(null)} data-cj-dont-know>
+              <button type="button" className="pt-key" disabled={busy} onClick={() => startCheck(null)} data-cj-dont-know>
                 {t('class.dontKnow')}
               </button>
             </div>
@@ -759,80 +759,76 @@ export default function Journey({ point = null, stops = null }) {
         )}
 
         {screen === 'round' && (
-          <div className="cj-ov" data-cj-round>
-            <div className="cj-end cj-card cj-pop">
-              <h2 className="cj-toon" style={{ fontSize: 52 }}>
-                {t('round.title')} <span className="cj-bl">{t('round.titleBlue')}</span>
-              </h2>
-              <p style={{ fontSize: 23, margin: '20px 0 6px' }}>{t('round.body', { count: ROUND, stars })}</p>
-              <p className="cj-mut" style={{ fontSize: 18, marginBottom: 24 }}>
-                {t('round.saved')}
-              </p>
-              <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
-                <button
-                  type="button"
-                  className="cj-btn is-y is-big is-pulse"
-                  onClick={() => {
-                    flow.current.acked = flow.current.session.answers.length;
-                    enterRide(flow.current.session);
-                  }}
-                  data-cj-continue
-                >
-                  {t('round.continue')}
-                </button>
-                <button
-                  type="button"
-                  className="cj-btn"
-                  onClick={async () => {
-                    try {
-                      await finishOnce(flow.current.session?.uuid);
-                      showMap();
-                    } catch (e) {
-                      fail(e);
-                    }
-                  }}
-                  data-cj-to-map
-                >
-                  {t('round.map')}
-                </button>
-                <button type="button" className="cj-btn is-quiet" onClick={() => navigate('/espace')} data-cj-stop>
-                  {t('round.stop')}
-                </button>
-              </div>
+          <Kiosk className="cj-rise" data-cj-round>
+            <h2>{t('round.title')}</h2>
+            <p className="cj-tag">{t('round.body', { count: ROUND, stars })}</p>
+            <p className="cj-say">{t('round.saved')}</p>
+            <div className="cj-ends">
+              <button
+                type="button"
+                className="pt-go cj-big"
+                onClick={() => {
+                  flow.current.acked = flow.current.session.answers.length;
+                  enterRide(flow.current.session);
+                }}
+                data-cj-continue
+              >
+                <Icon id="play" />
+                {t('round.continue')}
+              </button>
+              <button
+                type="button"
+                className="pt-key"
+                onClick={async () => {
+                  try {
+                    await finishOnce(flow.current.session?.uuid);
+                    showMap();
+                  } catch (e) {
+                    fail(e);
+                  }
+                }}
+                data-cj-to-map
+              >
+                {t('round.map')}
+              </button>
+              <button type="button" className="pt-key" onClick={() => navigate('/espace')} data-cj-stop>
+                {t('round.stop')}
+              </button>
             </div>
-          </div>
+          </Kiosk>
         )}
 
         {screen === 'end' && (
-          <div className="cj-msg is-end cj-card cj-pop" data-cj-terminus>
-            <h2 className="cj-toon" style={{ fontSize: 44 }}>
-              {t('end.title')}
-            </h2>
-            <p style={{ fontSize: 22, marginTop: 8 }}>{t('end.body')}</p>
+          <div className="cj-terminus pt-card cj-rise" role="status" data-cj-terminus>
+            <h2>{t('end.body')}</h2>
           </div>
         )}
 
         {screen === 'map' && (
-          <div className="cj-ov cj-veil" data-cj-map>
+          <div className="cj-ov" data-cj-map>
+            <Sea />
             <div className="cj-head">
-              <h2 className="cj-toon">
-                {t('map.title')} <span className="cj-bl">{t('map.titleBlue')}</span>
-              </h2>
-              <span className="cj-sp" />
-              <div className="cj-legend">
-                {LEGEND.map((k) => (
-                  <span key={k}>
-                    <i
-                      style={{
-                        background: STOP_LOOK[k].fill,
-                        borderColor: STOP_LOOK[k].dashed ? '#8a94b8' : '#16203d',
-                        borderStyle: STOP_LOOK[k].dashed ? 'dashed' : 'solid',
-                      }}
-                    />
-                    {t(`states.${k}`)}
-                  </span>
-                ))}
-              </div>
+              <h2>{t('map.title')}</h2>
+              {readiness && (
+                <ul className="cj-legend">
+                  {LEGEND.map((k) => [k, units.filter((u) => (readyStates.get(u.code) ?? 'not_seen') === k).length])
+                    .filter(([, n]) => n > 0)
+                    .map(([k, n]) => (
+                      <li key={k}>
+                        <i
+                          style={{
+                            background: STOP_LOOK[k].fill,
+                            color: STOP_LOOK[k].light ? '#fff' : undefined,
+                            borderStyle: STOP_LOOK[k].dashed ? 'dashed' : STOP_LOOK[k].dotted ? 'dotted' : undefined,
+                          }}
+                        >
+                          {n}
+                        </i>
+                        {t(`states.${k}`)}
+                      </li>
+                    ))}
+                </ul>
+              )}
             </div>
             {readiness ? (
               <>
@@ -843,27 +839,30 @@ export default function Journey({ point = null, stops = null }) {
                   here={readiness.next?.unitCode ?? null}
                   hereOn={hereOn}
                   hereText={t('map.startHere')}
-                  label={`${t('map.title')} ${t('map.titleBlue')}`}
+                  label={t('map.title')}
                 />
                 {/* the before / after since his starting point (mockup tab 9), when something moved */}
                 <ProgressStops stops={units} progress={readiness.progress} />
                 <ProgressStrip progress={readiness.progress} />
-                <div className="cj-foot cj-week cj-card cj-rise" style={{ '--d': 3300 }}>
+                <div className="cj-foot cj-week">
                   <div className="cj-week__text">
-                    <p style={{ fontSize: 21, fontWeight: 700 }}>{t('map.week')}</p>
-                    <p className="cj-mut" style={{ fontSize: 15.5, marginTop: 3 }}>
-                      {t('map.weekSub')}
-                    </p>
+                    <h3>{t('map.week')}</h3>
+                    <p>{t('map.weekSub')}</p>
+                    {chips.length > 0 && (
+                      <ol>
+                        {chips.map((u, i) => (
+                          <li key={u.code}>
+                            <i>{i + 1}</i>
+                            {shortTitle(u.title)}
+                          </li>
+                        ))}
+                      </ol>
+                    )}
                   </div>
-                  {chips.map((u, i) => (
-                    <span key={u.code} className={`cj-chip${i ? ' is-soft' : ''}`} style={{ fontSize: 16 }}>
-                      {i + 1} · {shortTitle(u.title)}
-                    </span>
-                  ))}
                   {!server?.active && !server?.nextRetakeAt && (
                     <button
                       type="button"
-                      className="cj-btn is-quiet"
+                      className="pt-key"
                       onClick={() => {
                         setPicked(new Set(savedUnits(server) ?? []));
                         setScreen('class');
@@ -874,16 +873,17 @@ export default function Journey({ point = null, stops = null }) {
                     </button>
                   )}
                   {!server?.active && server?.nextRetakeAt && <RetakeLater retakeOn={server.retakeOn} />}
-                  <button type="button" className="cj-btn is-y is-big is-pulse" onClick={() => navigate('/espace/plan')} data-cj-plan>
+                  <button type="button" className="pt-go cj-big" onClick={() => navigate('/espace/plan')} data-cj-plan>
                     {t('map.plan')}
+                    <Icon id="right" />
                   </button>
                 </div>
               </>
             ) : (
               mapFailed && (
-                <div className="cj-msg cj-card">
-                  <p style={{ fontSize: 22 }}>{t('map.none')}</p>
-                  <button type="button" className="cj-btn is-y" style={{ marginTop: 16 }} onClick={showMap}>
+                <div className="cj-foot" role="alert">
+                  <b>{t('map.none')}</b>
+                  <button type="button" className="pt-go" onClick={showMap}>
                     {t('map.retry')}
                   </button>
                 </div>
@@ -893,26 +893,40 @@ export default function Journey({ point = null, stops = null }) {
         )}
 
         {screen === 'disabled' && (
-          <div className="cj-msg cj-card" data-cj-disabled>
-            <h2 className="cj-toon" style={{ fontSize: 34 }}>
-              {t('disabled.title')}
-            </h2>
-            <p style={{ fontSize: 20, margin: '12px 0 18px' }}>{t('disabled.body')}</p>
-            <button type="button" className="cj-btn is-y" onClick={() => navigate('/espace')}>
-              {t('disabled.back')}
-            </button>
-          </div>
+          <Kiosk className="cj-rise" data-cj-disabled>
+            <h2>{t('disabled.title')}</h2>
+            <p className="cj-tag">{t('disabled.body')}</p>
+            <div className="cj-ends">
+              <button type="button" className="pt-go cj-big" onClick={() => navigate('/espace')}>
+                {t('disabled.back')}
+              </button>
+            </div>
+          </Kiosk>
         )}
 
         {screen === 'error' && (
-          <div className="cj-msg cj-card" role="alert" data-cj-error={failed ?? ''}>
-            <h2 className="cj-toon" style={{ fontSize: 34 }}>
-              {t('error.title')}
-            </h2>
-            <button type="button" className="cj-btn is-y" style={{ marginTop: 18 }} onClick={load}>
-              {t('error.retry')}
-            </button>
-          </div>
+          <Kiosk className="cj-rise" role="alert" data-cj-error={failed ?? ''}>
+            <h2>{t('error.title')}</h2>
+            <div className="cj-ends">
+              <button type="button" className="pt-go cj-big" onClick={load}>
+                {t('error.retry')}
+              </button>
+            </div>
+          </Kiosk>
+        )}
+
+        {toggleFull && (
+          <button
+            type="button"
+            className="pt-round cj-round cj-full"
+            onClick={toggleFull}
+            aria-pressed={full}
+            aria-label={full ? FULL.off : FULL.on}
+            title={full ? FULL.off : FULL.on}
+            data-game-full-toggle
+          >
+            {full ? <Minimize2 size={22} aria-hidden="true" /> : <Maximize2 size={22} aria-hidden="true" />}
+          </button>
         )}
       </div>
     </div>

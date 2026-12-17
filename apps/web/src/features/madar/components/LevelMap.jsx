@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Lock, Star } from 'lucide-react';
 
-const WORLD_TINT = { moon: '#eef2ff', mars: '#ffe9df', nebula: '#ece9fd' };
+const WORLD_TINT = { moon: '#d5eef0', mars: '#ffd9cc', nebula: '#e3d9fa' };
 
 /**
  * La carte des sorties de « L’explorateur » : trois mondes de quatre niveaux, les étoiles gagnées, le niveau suivant
@@ -17,7 +17,7 @@ export default function LevelMap({ explorer, disabled, onPlay }) {
     <div className="space-y-1.5" title={t('explorer.map.rules')} data-level-map>
       {worlds.map((world) => (
         <section key={world} aria-label={t(`explorer.worlds.${world}`)} className="flex items-center gap-2">
-          <p className="w-[78px] shrink-0 text-[12.5px] font-black leading-tight">{t(`explorer.worlds.${world}`)}</p>
+          <p className="w-[84px] shrink-0 text-[15px] font-black leading-tight">{t(`explorer.worlds.${world}`)}</p>
           <ol className="grid flex-1 grid-cols-4 gap-1.5">
             {levels.filter((l) => l.world === world).map((l) => {
               const isNext = l.n === next;
@@ -27,14 +27,14 @@ export default function LevelMap({ explorer, disabled, onPlay }) {
                     type="button"
                     disabled={!l.unlocked || disabled}
                     onClick={() => onPlay(l.n)}
-                    className={`mg-tile flex h-[42px] w-full flex-col items-center justify-center ${isNext ? 'mg-tile--on mg-pulse' : l.unlocked ? '' : 'mg-tile--off'}`}
+                    className={`mg-tile flex h-[45px] w-full flex-col items-center justify-center ${isNext ? 'mg-tile--on mg-pulse' : l.unlocked ? '' : 'mg-tile--off'}`}
                     style={l.unlocked && !isNext ? { background: WORLD_TINT[world] } : undefined}
                     data-level={l.n} data-unlocked={l.unlocked || undefined}
                   >
-                    <span className="text-[15px] font-black leading-none">{l.unlocked ? l.n : <Lock size={14} aria-label={t('explorer.map.locked')} />}</span>
+                    <span className="text-[17px] font-black leading-none">{l.unlocked ? l.n : <Lock size={14} aria-label={t('explorer.map.locked')} />}</span>
                     <span className="mt-0.5 flex gap-px" aria-label={t('explorer.map.stars', { n: l.stars })}>
                       {[1, 2, 3].map((i) => (
-                        <Star key={i} size={10} aria-hidden="true" strokeWidth={2.4} color={i <= l.stars ? '#f2b84b' : '#c9d6ff'} fill={i <= l.stars ? '#ffd25e' : 'none'} />
+                        <Star key={i} size={13} aria-hidden="true" strokeWidth={2.4} color={i <= l.stars ? '#14384a' : '#8ea9b1'} fill={i <= l.stars ? '#ffd25e' : 'none'} />
                       ))}
                     </span>
                   </button>

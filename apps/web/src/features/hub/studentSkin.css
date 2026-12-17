@@ -1,56 +1,62 @@
-/* THE STUDENT'S SKIN — the lesson's title-screen colours on what is NOT a hub screen (owner, 2026-12-10: « fix the
-   remaining pages and windows that are still on the old style »): the plain pages of his space, and every window that
-   opens over them (settings, notifications, the account's menu, the page's visit, a dialog). Colours only: no rule,
-   no request, no sentence lives here. Loaded when his space first opens (useStudentSkin), out of the first download;
-   the ground of his space, which must never be white, is in studentWaiting.css (entry). Active while `body[data-student-skin]` is set (useStudentSkin.js) — the teacher's,
-   the school's, the parent's and the admin's spaces never carry it. Classes `sk-`; a window is marked in its own
-   component with `data-skin-window` (STUDENT_HUB.md §2ter). */
+/* THE STUDENT'S SKIN — the port's colours and letters on what is NOT one of its drawn screens (owner, 2026-12-10: « fix
+   the remaining pages and windows that are still on the old style »; in the port's look since 2026-12-17): the plain
+   pages of his space, and every window that opens over them (settings, notifications, the account's menu, the page's
+   visit, a dialog). Dress only: no rule, no request, no sentence lives here. Loaded when his space first opens
+   (useStudentSkin), out of the first download; the ground of his space, which must never be white, is in
+   studentWaiting.css (entry). Active while `body[data-student-skin]` is set — the teacher's, the school's, the parent's
+   and the admin's spaces never carry it. Classes `sk-`; a window is marked in its own component with `data-skin-window`
+   (STUDENT_HUB.md §2ter). The colours are port.css's, under names no page shares. */
 body[data-student-skin] {
-  --sk-ink: #16203d;
-  --sk-line: #3b6cf6;
-  --sk-line-d: #2a50c8;
-  --sk-pale: #c9d6ff;
-  --sk-sun: #ffd25e;
-  --sk-face: 'Nunito', 'Ubuntu', 'Segoe UI', system-ui, sans-serif;
+  --sk-on: #14384a;
+  --sk-soft: #4b6976;
+  --sk-card: #fffdf5;
+  --sk-acc: #157a4b;
+  --sk-ad: #0d5a36;
+  --sk-sand: #ffdf8f;
+  --sk-sun: #fff0a8;
+  --sk-sea: #8edbe8;
+  --sk-fh: 'SA Baloo', 'Nunito', 'Ubuntu', system-ui, sans-serif;
+  --sk-fb: 'SA Nunito', 'Nunito', 'Ubuntu', system-ui, sans-serif;
 }
 
 /* a plain page's own cards and headings (a lesson's `.sa-page` is never a direct child of the shell's <main>) */
+body[data-student-skin] .sa-workspace-main > .sa-page {
+  font-family: var(--sk-fb);
+}
 body[data-student-skin] .sa-workspace-main > .sa-page :is(h1, h2, h3) {
-  font-family: var(--sk-face);
-  font-weight: 800;
-  color: var(--sk-ink);
+  font-family: var(--sk-fh);
+  font-weight: 700;
+  color: var(--sk-on);
 }
 body[data-student-skin] .sa-workspace-main > .sa-page .glass-card:not(.sk-card) {
-  background: #fff;
-  border: 2px solid var(--sk-pale);
-  border-radius: 20px;
-  box-shadow: 0 4px 0 var(--sk-pale);
+  background: var(--sk-card);
+  border: 3px solid var(--sk-on);
+  border-radius: 22px;
+  box-shadow: none;
   backdrop-filter: none;
 }
 body[data-student-skin] .sa-workspace-main > .sa-page a.glass-card:not(.sk-card):hover {
-  border-color: var(--sk-line);
-  box-shadow: 0 4px 0 var(--sk-line);
+  background: var(--sk-sun);
 }
 
 /* ── a card and a key, for a page that says one thing (an empty state, a choice) ── */
 body[data-student-skin] .sk-card {
-  background: #fff;
-  border: 3px solid var(--sk-line);
+  background: var(--sk-card);
+  border: 3px solid var(--sk-on);
   border-radius: 24px;
-  box-shadow: 0 7px 0 var(--sk-line);
-  color: var(--sk-ink);
-  font-family: var(--sk-face);
+  box-shadow: none;
+  color: var(--sk-on);
+  font-family: var(--sk-fb);
   backdrop-filter: none;
 }
-body[data-student-skin] .sk-card :is(h1, h2, h3, p) {
-  font-family: var(--sk-face);
-}
 body[data-student-skin] .sk-card :is(h1, h2, h3) {
-  color: var(--sk-ink);
-  font-weight: 800;
+  color: var(--sk-on);
+  font-family: var(--sk-fh);
+  font-weight: 700;
 }
 body[data-student-skin] .sk-card p {
-  color: #46527a;
+  color: var(--sk-soft);
+  font-family: var(--sk-fb);
   font-weight: 600;
 }
 body[data-student-skin] :is(.sk-btn, [data-skin-window] [data-skin-go]) {
@@ -58,53 +64,48 @@ body[data-student-skin] :is(.sk-btn, [data-skin-window] [data-skin-go]) {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 46px;
-  padding: 0 20px;
-  border: 3px solid var(--sk-line-d);
+  min-height: 48px;
+  padding: 0 22px 4px;
+  border: 3px solid var(--sk-on);
   border-radius: 16px;
   /* !important: a key of the page's visit sets its colour inline */
-  background: var(--sk-line) !important;
-  box-shadow: 0 5px 0 var(--sk-line-d);
+  background: var(--sk-acc) !important;
+  box-shadow: inset 0 -5px 0 var(--sk-ad);
   color: #fff;
-  font-family: var(--sk-face);
-  font-size: 17px;
-  font-weight: 800;
+  font-family: var(--sk-fh);
+  font-size: 19px;
+  font-weight: 700;
   transition:
-    transform 0.12s,
-    box-shadow 0.12s;
+    transform 0.15s,
+    filter 0.15s;
 }
 body[data-student-skin] :is(.sk-btn, [data-skin-window] [data-skin-go]):hover {
   transform: translateY(-2px);
-  box-shadow: 0 7px 0 var(--sk-line-d);
+  filter: brightness(1.07);
 }
 body[data-student-skin] :is(.sk-btn, [data-skin-window] [data-skin-go]):active {
-  transform: translateY(4px);
-  box-shadow: 0 1px 0 var(--sk-line-d);
+  transform: translateY(2px);
 }
-/* a row he picks (a class to choose): a white key that lifts */
+/* a row he picks (a class to choose) */
 body[data-student-skin] .sk-row {
-  background: #fff;
-  border: 3px solid var(--sk-line);
+  background: var(--sk-card);
+  border: 3px solid var(--sk-on);
   border-radius: 20px;
-  box-shadow: 0 5px 0 var(--sk-line);
-  color: var(--sk-ink);
-  font-family: var(--sk-face);
+  box-shadow: inset 0 -5px 0 var(--sk-sand);
+  color: var(--sk-on);
+  font-family: var(--sk-fb);
   transition:
-    transform 0.12s,
-    box-shadow 0.12s;
+    transform 0.15s,
+    background 0.15s;
 }
 body[data-student-skin] .sk-row:hover {
   transform: translateY(-3px);
-  box-shadow: 0 8px 0 var(--sk-line);
-}
-body[data-student-skin] .sk-row:active {
-  transform: translateY(4px);
-  box-shadow: 0 1px 0 var(--sk-line);
+  background: var(--sk-sun);
 }
 body[data-student-skin] .sk-row [data-skin-badge] {
-  background: var(--sk-sun) !important;
-  color: var(--sk-ink);
-  border: 3px solid var(--sk-line);
+  background: var(--sk-sea) !important;
+  color: var(--sk-on);
+  border: 3px solid var(--sk-on);
   box-shadow: none;
 }
 body[data-student-skin] .sk-zero {
@@ -127,50 +128,157 @@ body[data-student-skin] .sk-zero {
 
 /* ── a window over the page ── */
 body[data-student-skin] [data-skin-veil] {
-  background: rgba(46, 58, 120, 0.42);
+  background: rgba(20, 56, 74, 0.4);
 }
 body[data-student-skin] [data-skin-window] {
-  background: #fff;
-  border: 3px solid var(--sk-line);
+  background: var(--sk-card);
+  border: 3px solid var(--sk-on);
   border-radius: 22px;
-  box-shadow:
-    0 7px 0 var(--sk-line),
-    0 22px 44px rgba(22, 32, 61, 0.28);
-  color: var(--sk-ink);
-  font-family: var(--sk-face);
+  box-shadow: none;
+  color: var(--sk-on);
+  font-family: var(--sk-fb);
+  --tw-ring-shadow: 0 0 #0000;
 }
-body[data-student-skin] [data-skin-window] :is(h2, h3, p, span, label, button, a, li) {
-  font-family: var(--sk-face);
+body[data-student-skin] [data-skin-window] :is(p, span, label, button, a, li) {
+  font-family: var(--sk-fb);
 }
 body[data-student-skin] [data-skin-window] :is(h2, h3, [data-skin-title]) {
-  color: var(--sk-ink);
-  font-weight: 800;
+  font-family: var(--sk-fh);
+  color: var(--sk-on);
+  font-weight: 700;
+}
+body[data-student-skin] [data-skin-window='dialog'] > [data-skin-head] h2 {
+  font-size: 27px;
+  line-height: 1.1;
+}
+body[data-student-skin] [data-skin-window] > :is([data-skin-head], [data-skin-foot]) {
+  border: 0;
 }
 body[data-student-skin] [data-skin-window] > [data-skin-head] {
-  border-bottom: 3px solid #e3eaff;
+  padding-bottom: 4px;
 }
-body[data-student-skin] [data-skin-window] > [data-skin-foot] {
-  border-top: 3px solid #e3eaff;
+/* the round key that closes a window */
+body[data-student-skin] [data-skin-head] > button {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 3px solid var(--sk-on);
+  border-radius: 50%;
+  color: var(--sk-on);
 }
-/* what a window frames inside itself: a pale line of the same blue, never a grey hairline */
-body[data-student-skin] [data-skin-window] :is(section, label).rounded-2xl,
-body[data-student-skin] [data-skin-window] :is(section, label).rounded-xl {
+body[data-student-skin] [data-skin-head] > button:hover {
+  background: var(--sk-sand);
+}
+/* what a window sets apart inside itself: white ground, no frame in a frame */
+body[data-student-skin] [data-skin-window] section.rounded-2xl {
+  background: none;
   box-shadow: none;
-  border: 2px solid var(--sk-pale);
+  border: 0;
+  border-radius: 0;
+  padding: 10px 0 4px;
 }
-body[data-student-skin] [data-skin-window] label.rounded-xl:hover {
-  background: #f1f5ff;
+body[data-student-skin] [data-skin-window] section.rounded-2xl h2 {
+  font-size: 20px;
+}
+body[data-student-skin] [data-skin-window] section.rounded-2xl h2 svg {
+  color: var(--sk-acc);
+}
+body[data-student-skin] [data-skin-window] label.rounded-xl {
+  box-shadow: none;
+  border: 2.5px solid var(--sk-on);
+  border-radius: 16px;
+}
+body[data-student-skin] [data-skin-window] :is(label.rounded-xl, [data-skin-row], li > button, [role='menuitem']):not(p):hover {
+  background: var(--sk-sun);
+}
+body[data-student-skin] [data-skin-window] :is(.text-slate-500, .text-slate-600, .text-slate-700) {
+  color: var(--sk-soft);
 }
 body[data-student-skin] [data-skin-window] input[type='checkbox'] {
-  accent-color: var(--sk-line);
+  accent-color: var(--sk-acc);
+  border-color: var(--sk-on);
+  border-width: 2.5px;
 }
-body[data-student-skin] [data-skin-window] [data-skin-row]:hover {
-  background: #f1f5ff;
+body[data-student-skin] [data-skin-window] input[type='checkbox']:checked {
+  background-color: var(--sk-acc);
+}
+/* the account's menu */
+body[data-student-skin] [data-skin-window='menu'] {
+  width: 290px;
+  padding: 12px;
+}
+body[data-student-skin] [data-skin-window='menu'] [role='menuitem'] {
+  min-height: 46px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--sk-on);
+}
+body[data-student-skin] [data-skin-window='menu'] > div:first-child {
+  border-bottom: 3px solid var(--sk-sand);
+  margin-bottom: 6px;
+}
+body[data-student-skin] [data-skin-window='menu'] > div:first-child > p:first-child {
+  font-family: var(--sk-fh);
+  font-size: 20px;
+  color: var(--sk-on);
+}
+body[data-student-skin] [data-skin-window='menu'] [role='menuitem']:last-child {
+  margin-top: 6px;
+  border-top: 0;
+  color: #a33a22 !important;
+}
+/* a window opened from the menu keeps the menu mounted behind it: not shown twice */
+body[data-student-skin]:has([data-skin-window='dialog']) [data-skin-window='menu'] {
+  visibility: hidden;
+}
+/* the notifications */
+body[data-student-skin] [data-skin-window='panel'] {
+  width: 330px;
+  padding: 14px;
+}
+body[data-student-skin] [data-skin-window='panel'] p {
+  font-size: 16px;
+}
+body[data-student-skin] [data-skin-window='panel'] > div:first-child > p {
+  font-family: var(--sk-fh);
+  font-size: 21px;
+  color: var(--sk-on);
+}
+body[data-student-skin] [data-skin-window='panel'] li > button {
+  border-radius: 12px;
+  font-size: 15.5px;
+  color: var(--sk-on);
+}
+/* the page's visit */
+body[data-student-skin] [data-skin-window='tour'] {
+  padding: 18px 20px;
+}
+body[data-student-skin] [data-skin-window='tour'] h2 {
+  font-size: 22px;
+}
+body[data-student-skin] [data-skin-window='tour'] p {
+  font-size: 16px;
+  color: var(--sk-soft);
+}
+body[data-student-skin] [data-skin-window='tour'] [aria-hidden='true'] > .bg-blue-500 {
+  background: var(--sk-acc);
 }
 body[data-student-skin] [data-skin-window='tour'] [data-skin-go] {
-  min-height: 38px;
-  padding: 0 14px;
+  min-height: 42px;
+  padding: 0 16px 3px;
+  border-radius: 13px;
+  font-size: 16px;
+}
+body[data-student-skin] [data-skin-window='tour'] [data-tour-prev] {
+  min-height: 42px;
+  border: 3px solid var(--sk-on);
   border-radius: 13px;
   font-size: 15px;
-  box-shadow: 0 4px 0 var(--sk-line-d);
+  color: var(--sk-on);
+}
+body[data-student-skin] [data-tour-spotlight] {
+  --tw-ring-color: var(--sk-sand);
 }

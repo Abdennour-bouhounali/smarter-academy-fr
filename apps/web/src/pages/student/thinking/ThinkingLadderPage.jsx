@@ -9,7 +9,7 @@ export default function ThinkingLadderPage() {
   useDocumentMeta(t('meta.archipel'), t('meta.description'));
   const ladder = useLadder();
   return (
-    <SpaceScreen ladder={ladder} screen="enigmes-echelle" back="/espace/enigmes">
+    <SpaceScreen ladder={ladder} screen="enigmes-echelle">
       {(home) => <Ladder home={home} />}
     </SpaceScreen>
   );

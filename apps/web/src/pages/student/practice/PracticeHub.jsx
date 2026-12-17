@@ -18,6 +18,9 @@ import MathLabel from '../../../lessons/common/components/MathLabel';
 import { useLearningViewer } from '../../../features/learning/learningViewer';
 import { exerciseIdsFor } from '../../../features/practice/practiceContent';
 import { teacherOverview, teacherBankPath } from '../../../features/practice/teacherBank';
+import { useHubScreen } from '../../../features/hub/HubStage';
+import PortPracticeHub, { PortPracticeNotice } from '../../../features/practice/PortPracticeHub';
+import StudentWaiting from '../../../features/hub/StudentWaiting';
 
 /**
  * Le Hub de pratique d'une leçon : les niveaux, et l'état des connaissances
@@ -41,6 +44,8 @@ export default function PracticeHub() {
   const { token } = useContext(AuthContext);
   const navigate = useNavigate();
   const coursesPath = `${workspaceBase ?? '/espace'}/cours`;
+  // the student's harbour (PortPracticeHub); the teacher and a narrow window keep this plain page
+  const drawn = useHubScreen() && !isTeacher;
 
   const [overview, setOverview] = useState(null);
   const [error, setError] = useState(null);
@@ -101,6 +106,7 @@ export default function PracticeHub() {
 
   // an answer with no lesson in it (the server does not know this lesson yet) is an error to SAY, never a crash
   if ((error && !overview) || (overview && !overview.lesson)) {
+    if (drawn) return <PortPracticeNotice error={error || t('practice.unavailable.practice_unavailable')} back={coursesPath}>{t('practice.backToMyCourses')}</PortPracticeNotice>;
     return (
       <div className="sa-surface-plain sa-page sa-page--flush py-6 sm:py-8 space-y-6">
         <p className="text-rose-700 bg-rose-50 border-2 border-rose-200 rounded-xl p-4">{error || t('practice.unavailable.practice_unavailable')}</p>
@@ -111,6 +117,7 @@ export default function PracticeHub() {
     );
   }
 
+  if (!overview && drawn) return <StudentWaiting fill="main" />;
   if (!overview) {
     return <div className="sa-surface-plain sa-page sa-page--flush py-6 sm:py-8"><div className="h-64 rounded-2xl bg-slate-100 animate-pulse" /></div>;
   }
@@ -124,6 +131,24 @@ export default function PracticeHub() {
   // L'API de pratique ne renvoie que le code de la leçon ; le chemin de son
   // cours vient du catalogue, seule source de vérité des URLs de leçon.
   const lessonPath = getLessonPath(lessonCode);
+  if (drawn) {
+    return (
+      <PortPracticeHub
+        lessonCode={lessonCode}
+        lesson={lesson}
+        levels={levels}
+        recommendedLevel={recommendedLevel}
+        openSession={openSession}
+        learningPoints={learningPoints ?? []}
+        medals={exam ? medals : null}
+        lessonPath={lessonPath}
+        coursesPath={coursesPath}
+        onStart={start}
+        busyLevel={busyLevel}
+        error={error}
+      />
+    );
+  }
   const lpItems = (cols) => (
     <ul className={`grid grid-cols-1 gap-2 ${cols}`}>
       {learningPoints.map((lp) => {

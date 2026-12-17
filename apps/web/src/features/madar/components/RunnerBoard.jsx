@@ -13,9 +13,9 @@ import { gradeOfUser } from '../runner/rules';
 import { playSounds } from '../runner/sounds';
 import { keepRun } from '../runner/store';
 import { RunKeys } from './Hud';
-import { ZeroFace } from './Art';
+import { Zero } from './Art';
 import RunnerTex from './RunnerTex';
-import Sheet, { primaryBtn, secondaryBtn } from './Sheet';
+import Sheet, { Quay, primaryBtn, secondaryBtn } from './Sheet';
 import Stage from './Stage';
 
 /** How long a « Continuer » waits for his click before the run ends by itself. */
@@ -378,8 +378,8 @@ const RunnerBoard = forwardRef(function RunnerBoard({
             <div key={p} className="mg-chip mg-pop !h-auto !gap-2 !py-1.5 !pe-3">
               <PowerIcon power={p} />
               <span className="flex flex-col gap-1">
-                <span className="text-[13px] font-black leading-none">{t(`odd.power.${p}`)}</span>
-                <span className="block h-[7px] w-[96px] overflow-hidden rounded-full border-2 border-solid border-[#3b6cf6] bg-white">
+                <span className="text-[14px] font-black leading-none">{t(`odd.power.${p}`)}</span>
+                <span className="block h-[7px] w-[96px] overflow-hidden rounded-full border-2 border-solid border-[#14384a] bg-white">
                   <span ref={(el) => { numRef.current[p] = el; }} className="block h-full origin-left bg-[#7a6ff0]" />
                 </span>
               </span>
@@ -391,7 +391,7 @@ const RunnerBoard = forwardRef(function RunnerBoard({
         <div className="absolute right-5 top-3.5 flex flex-col items-end gap-2">
           <div className="mg-plate !flex items-center gap-3 !py-2">
             <span className="flex flex-col items-end">
-              <span className="text-[12px] font-black uppercase tracking-wider text-[#5c6689]">{t('odd.hud.points')}</span>
+              <span className="text-[14px] font-black text-[#4b6976]">{t('odd.hud.points')}</span>
               <b ref={(el) => { numRef.current.points = el; }} className="mg-num !text-[30px]" dir="ltr">0</b>
             </span>
             <motion.span
@@ -407,8 +407,8 @@ const RunnerBoard = forwardRef(function RunnerBoard({
           </div>
           <div className="flex gap-2">
             {game.guard.near && (
-              <span className="mg-chip mg-pop !gap-1.5 !bg-[#fde4ee]" data-runner-guard>
-                <Bell size={17} strokeWidth={2.8} className="text-[#e86fa3]" aria-hidden="true" />
+              <span className="mg-chip mg-pop !gap-1.5 !bg-[#ffe1d6]" data-runner-guard>
+                <Bell size={17} strokeWidth={2.8} className="text-[#8c2f14]" aria-hidden="true" />
                 <b className="text-[14px]">{t('odd.guard.chip')}</b>
               </span>
             )}
@@ -422,8 +422,8 @@ const RunnerBoard = forwardRef(function RunnerBoard({
           </div>
           {/* the speed: it climbs the longer he lasts */}
           <span className="mg-chip !h-auto !gap-2 !py-1.5" data-runner-speed title={t('odd.hud.speed')}>
-            <Gauge size={18} strokeWidth={2.8} className="text-[#3b6cf6]" aria-hidden="true" />
-            <span className="block h-[8px] w-[86px] overflow-hidden rounded-full border-2 border-solid border-[#3b6cf6] bg-white" aria-hidden="true">
+            <Gauge size={18} strokeWidth={2.8} className="text-[#14384a]" aria-hidden="true" />
+            <span className="block h-[8px] w-[86px] overflow-hidden rounded-full border-2 border-solid border-[#14384a] bg-white" aria-hidden="true">
               <span ref={(el) => { numRef.current.speedBar = el; }} className="block h-full origin-left bg-[#ffd25e]" />
             </span>
             <b ref={(el) => { numRef.current.speed = el; }} className="mg-num w-[66px] text-end text-[15px]" dir="ltr">0 km/h</b>
@@ -438,15 +438,15 @@ const RunnerBoard = forwardRef(function RunnerBoard({
               initial={reduced ? { x: '-50%' } : { x: '-50%', y: -30, opacity: 0 }}
               animate={{ x: '-50%', y: 0, opacity: 1 }}
               exit={{ x: '-50%', y: -20, opacity: 0 }}
-              className={`mg-card absolute left-1/2 top-3 w-[540px] px-5 pb-3 pt-2.5 text-center ${shownVerdict ? (shownVerdict.ok ? 'mg-card--leaf' : 'mg-card--coral') : 'mg-card--sun'}`}
+              className={`mg-card absolute left-1/2 top-3 w-[540px] px-5 pb-3 pt-2.5 text-center ${shownVerdict ? (shownVerdict.ok ? 'mg-card--leaf' : 'mg-card--coral') : ''}`}
               style={{ pointerEvents: 'none' }}
               data-runner-sign={shownVerdict ? (shownVerdict.ok ? 'ok' : 'miss') : 'ask'}
             >
-              <p className="m-0 flex items-center justify-center gap-2 text-[13px] font-black uppercase tracking-wider text-[#5c6689]">
+              <p className="m-0 flex items-center justify-center gap-2 text-[14px] font-black text-[#4b6976]">
                 {t(sign.q.form === 'tf' ? 'odd.hud.statement' : 'odd.hud.gate')}
               </p>
               <div className="mt-0.5 flex min-h-[44px] items-center justify-center" data-runner-rule>
-                <RunnerTex tokens={sign.q.rule} className={`${sign.q.form === 'tf' ? 'text-[24px]' : 'text-[30px]'} font-bold leading-none text-[#16203d]`} />
+                <RunnerTex tokens={sign.q.rule} className={`${sign.q.form === 'tf' ? 'text-[24px]' : 'text-[30px]'} font-bold leading-none text-[#14384a]`} />
               </div>
               <div className="mt-2 grid grid-cols-3 gap-3">
                 {sign.q.values.map((v, lane) => {
@@ -456,7 +456,7 @@ const RunnerBoard = forwardRef(function RunnerBoard({
                       <span
                         // eslint-disable-next-line react/no-array-index-key
                         key={lane}
-                        className={`flex h-[58px] flex-col items-center justify-center gap-1 rounded-2xl border-[3px] border-dashed border-[#b9c6f5] text-[13px] font-extrabold text-[#5c6689] ${shownVerdict ? 'opacity-50' : ''}`}
+                        className={`flex h-[58px] flex-col items-center justify-center gap-1 rounded-2xl border-[3px] border-dashed border-[#8ea9b1] text-[14px] font-extrabold text-[#4b6976] ${shownVerdict ? 'opacity-50' : ''}`}
                         data-runner-card={LANE_KEYS[lane]}
                         data-runner-free
                       >
@@ -466,25 +466,25 @@ const RunnerBoard = forwardRef(function RunnerBoard({
                     );
                   }
                   const mine = shownVerdict && shownVerdict.lane === lane;
-                  const tone = mine ? (shownVerdict.ok ? '!border-[#2fbf71] !bg-[#d5f3e1]' : '!border-[#e86fa3] !bg-[#fde4ee]') : '';
+                  const tone = mine ? (shownVerdict.ok ? '!bg-[#dcf3c9]' : '!bg-[#ffe1d6]') : '';
                   return (
                     <span
                       // eslint-disable-next-line react/no-array-index-key
                       key={lane}
-                      className={`mg-card--sm flex h-[58px] items-center justify-center rounded-2xl border-[3px] border-solid border-[#3b6cf6] bg-white ${tone} ${shownVerdict && !mine ? 'opacity-50' : ''}`}
+                      className={`mg-card--sm flex h-[58px] items-center justify-center rounded-2xl border-[3px] border-solid border-[#14384a] bg-white ${tone} ${shownVerdict && !mine ? 'opacity-50' : ''}`}
                       data-runner-card={LANE_KEYS[lane]}
                     >
-                      <RunnerTex tokens={v.tokens} className="text-[26px] font-bold leading-none text-[#16203d]" />
+                      <RunnerTex tokens={v.tokens} className="text-[26px] font-bold leading-none text-[#14384a]" />
                     </span>
                   );
                 })}
               </div>
               <p className="m-0 mt-2 flex min-h-[22px] items-center justify-center gap-1.5 text-[15px] font-extrabold" aria-live="polite">
-                {!shownVerdict && <span className="text-[#2a50c8]">{t(sign.q.form === 'tf' ? 'odd.hud.judge' : 'odd.hud.pick')}</span>}
-                {shownVerdict?.ok && <span className="text-[#14703f]">{t('odd.hud.yes', { n: GATE_COINS })}</span>}
+                {!shownVerdict && <span className="text-[#157a4b]">{t(sign.q.form === 'tf' ? 'odd.hud.judge' : 'odd.hud.pick')}</span>}
+                {shownVerdict?.ok && <span className="text-[#157a4b]">{t('odd.hud.yes', { n: GATE_COINS })}</span>}
                 {shownVerdict && !shownVerdict.ok && (
-                  <span className="flex items-center gap-1.5 text-[#b02e6c]" data-runner-why>
-                    {t('odd.hud.wrong')} <RunnerTex tokens={shownVerdict.why} className="text-[16px] text-[#16203d]" />
+                  <span className="flex items-center gap-1.5 text-[#8c2f14]" data-runner-why>
+                    {t('odd.hud.wrong')} <RunnerTex tokens={shownVerdict.why} className="text-[16px] text-[#14384a]" />
                   </span>
                 )}
               </p>
@@ -502,7 +502,7 @@ const RunnerBoard = forwardRef(function RunnerBoard({
                 initial={reduced ? false : { y: 14, opacity: 0, scale: 0.85 }}
                 animate={{ y: 0, opacity: 1, scale: 1 }}
                 exit={{ y: -16, opacity: 0 }}
-                className={`mg-tag mg-tag--${call.tone} m-0 whitespace-nowrap !px-4 !py-1.5 !text-[20px] shadow-[0_4px_0_#3b6cf6]`}
+                className={`mg-tag mg-tag--${call.tone} m-0 whitespace-nowrap !px-4 !py-1.5 !text-[20px] border-[3px] border-solid border-[#14384a]`}
                 role="status"
                 data-runner-call
               >
@@ -557,25 +557,22 @@ function ContinueSheet({ cause, distance, reduced, paused, onContinue, onEnd }) 
     return () => clearTimeout(id);
   }, [left, paused]);
   return (
-    <Sheet labelledBy="runner-continue-title" tone="danger" onEscape={onEnd} data-runner-continue>
-      <div className="flex items-center gap-3">
-        <ZeroFace mood="hurt" size={84} className={reduced ? '' : 'mg-shake'} />
-        <div className="min-w-0 flex-1">
-          <h2 id="runner-continue-title" className="text-[27px] font-black leading-tight">{t(`odd.crash.${cause ?? 'train'}`)}</h2>
-          <p className="mt-1 text-[15px] font-bold text-[#5c6689]">{t('odd.crash.subtitle', { m: formatScore(distance) })}</p>
-        </div>
-      </div>
-      <div className="mt-5 space-y-3">
+    <Sheet labelledBy="runner-continue-title" onEscape={onEnd} data-runner-continue>
+      <Quay danger zero={<Zero pose="sad" size={116} className={reduced ? '' : 'mg-shake'} />}>
+        <h2 id="runner-continue-title">{t(`odd.crash.${cause ?? 'train'}`)}</h2>
+        <p>{t('odd.crash.subtitle', { m: formatScore(distance) })}</p>
+      </Quay>
+      <div className="mg-sheet__in space-y-3">
         <button type="button" className={primaryBtn} onClick={onContinue} data-action="continue" data-autofocus>
           <Play size={22} aria-hidden="true" /> {t('odd.crash.continue')}
-          <span className="mg-tag mg-tag--leaf !text-[12px]">{t('sniper.free')}</span>
-          <span className="mg-num ms-auto text-[16px] font-black text-[#2a50c8]" dir="ltr">{left}</span>
+          <span className="mg-tag mg-tag--leaf !text-[14px]">{t('sniper.free')}</span>
+          <span className="mg-num ms-auto text-[18px]" dir="ltr">{left}</span>
         </button>
         <button type="button" className={secondaryBtn} onClick={onEnd} data-action="end">
           <Flag size={16} aria-hidden="true" /> {t('crash.end')}
         </button>
+        <p className="text-center text-[15px] font-bold text-[#4b6976]">{t('odd.crash.once')}</p>
       </div>
-      <p className="mt-4 text-center text-[13px] font-bold text-[#5c6689]">{t('odd.crash.once')}</p>
     </Sheet>
   );
 }

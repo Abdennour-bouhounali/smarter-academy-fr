@@ -54,7 +54,9 @@ export default function MedalCabinet({ medals }) {
           ))}
         </div>
       </div>
-      <p className="mt-3 border-t border-amber-200/70 pt-2 text-xs text-slate-600">{t('practice.medals.rules')}</p>
+      <p className="mt-3 border-t border-amber-200/70 pt-2 text-xs text-slate-600">
+        {`🥇 ${t('practice.medals.rules.gold')} · 🥈 ${t('practice.medals.rules.silver')} · 🥉 ${t('practice.medals.rules.bronze')}. ${t('practice.medals.rules.note')}`}
+      </p>
     </section>
   );
 }

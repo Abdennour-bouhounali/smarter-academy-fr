@@ -4,9 +4,13 @@ import { useTranslation } from 'react-i18next';
 import { Target } from 'lucide-react';
 import { ArrowForward } from '../../../components/common/DirectionalIcons';
 import { AuthContext } from '../../../context/AuthContext';
-import { fetchPracticeSession, fetchPracticeOverview } from '../../../services/practiceService';
+import { fetchLessonMedals, fetchPracticeSession, fetchPracticeOverview } from '../../../services/practiceService';
 import { MASTERY_STATES, resolveMasteryState, reasonLabel, freshnessLabel } from '../../../lessons/common/components/LearningPointMastery';
 import MISCONCEPTIONS from '../../../../../../content/practice/misconceptions.json';
+import StudentWaiting from '../../../features/hub/StudentWaiting';
+import { useHubScreen } from '../../../features/hub/HubStage';
+import { DocTrouble } from '../../../features/hub/PortDoc';
+import PortPracticeSummary from '../../../features/practice/PortPracticeSummary';
 import MathLabel from '../../../lessons/common/components/MathLabel';
 
 const TONE = {
@@ -30,6 +34,8 @@ export default function PracticeSummary() {
   const [data, setData] = useState(null);
   const [overview, setOverview] = useState(null);
   const [error, setError] = useState(null);
+  const [medals, setMedals] = useState(null);
+  const drawn = useHubScreen(); // a wide window: the port's page; otherwise the plain one below
 
   useEffect(() => {
     if (!token) return undefined;
@@ -48,6 +54,29 @@ export default function PracticeSummary() {
 
     return () => { cancelled = true; };
   }, [token, sessionId, lessonCode]);
+
+  // His medals stand on the port's page; without them the page is whole all the same.
+  useEffect(() => {
+    if (!token || !drawn) return undefined;
+    let cancelled = false;
+    fetchLessonMedals(token, lessonCode).then((d) => !cancelled && setMedals(d.total ?? null)).catch(() => {});
+    return () => { cancelled = true; };
+  }, [token, lessonCode, drawn]);
+
+  if (drawn && error) return <DocTrouble name="summary" text={error} to={`/espace/pratique/${lessonCode}`}>{t('practice.backToPractice')}</DocTrouble>;
+  if (drawn && (!data || !overview)) return <StudentWaiting fill="main" />;
+  if (drawn) {
+    return (
+      <PortPracticeSummary
+        lessonCode={lessonCode}
+        level={data.session.level}
+        lessonTitle={overview.lesson.title}
+        summary={data.summary ?? {}}
+        learningPoints={overview.learningPoints}
+        medals={medals}
+      />
+    );
+  }
 
   if (error) {
     return (

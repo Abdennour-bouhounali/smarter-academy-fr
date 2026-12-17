@@ -57,7 +57,7 @@ A session ends after 30 minutes without an active beat (`config/usage.php › se
 | Leçons, then one lesson | which lesson, then which STAGE: students who reached it, median time of one student, the longest stage, the biggest loss of students | `/usage/lessons`, `/usage/lessons/{code}` |
 | Jeux et activités | which game, challenge, tool; who comes back | `/usage/activities` |
 | Rythme et fidélité | which day and hour, how long a session, which screen, who still works after 1 to 4 weeks | `/usage/rhythm` |
-| Allures | which look is preferred | `/admin/analytics/hub-themes` (`STUDENT_HUB.md`) |
+| Allures | which of the five looks of 2026-12-15 was preferred (withdrawn on 2026-12-17: a record, no new data) | `/admin/analytics/hub-themes` (`STUDENT_HUB.md`) |
 | a student's page | his time and his places | `/usage/students/{id}` |
 
 - `?days=` is 7, 28 or 90. « Revenus » = students who came on at least two different days.

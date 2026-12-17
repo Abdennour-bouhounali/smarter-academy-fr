@@ -57,10 +57,10 @@ await w.run(async () => {
       await page.waitForTimeout(400);
       const t = await state();
       w.expect(t.turned === '0' && t.say.length > 8, `${s.id}: a wrong number does not turn the card and gets a reason`);
-      await page.locator('.hb-dk-type input').fill(TYPED[LESSON]?.[s.id] ?? '');
+      await page.locator('[data-deck-input]').fill(TYPED[LESSON]?.[s.id] ?? '');
       await page.keyboard.press('Enter');
     } else if (s.kind === 'pick') {
-      const n = await page.locator('.hb-dk-opt').count();
+      const n = await page.locator('[data-deck-option]').count();
       for (let k = 1; k <= n; k++) {
         await page.keyboard.press(String(k));
         await page.waitForTimeout(400);

@@ -24,7 +24,7 @@ import MathText from '../../../lessons/common/components/MathText';
 import { fetchVoiceClip } from '../../../services/thinkingLabService';
 import { SCENES } from './scenes';
 import { typedInteger } from './director';
-import { Art, Hud, Notebook, Said, Zero, Zone, fx, place, usePlayer, useStage } from './core';
+import { Art, Cover, Hud, Notebook, Said, Zero, Zone, fx, place, usePlayer, useStage } from './core';
 import { sophiePortrait } from './art';
 
 /** The statement, its last question apart (it is what he must answer). */
@@ -311,38 +311,35 @@ export default function VoicedChallenge({ challenge, replay, token, busy, error,
         </div>
 
         {stage === 'cover' && (
-          <div className="tlp-over" data-tl-cover>
-            <div>
-              {track ? <h1 className="tlp-toon" style={{ fontSize: 52 }}>{track.title}</h1> : <h1 className="tlp-toon">{t('voiced.coverTitle')} <span className="bl">{challenge.number}</span></h1>}
-              <p>{track ? t('voiced.coverProgramme', { unit: track.unit }) : t('voiced.coverA')}<br />{t('voiced.coverB')}</p>
-              <div className="row">
-                {done ? (
-                  <>
-                    <button type="button" className="tlp-btn" data-tl-start onClick={present}>{t('voiced.hearAgain')}</button>
-                    <button type="button" className="tlp-btn y" data-tl-session style={{ height: 60, fontSize: 22, padding: '0 34px' }} onClick={() => toSession()}>{t('voiced.seeSession')}</button>
-                  </>
-                ) : (
-                  <button type="button" className="tlp-btn y" data-tl-start style={{ height: 60, fontSize: 22, padding: '0 34px' }} onClick={present}>{t('voiced.start')}</button>
-                )}
-              </div>
+          <Cover mark={track ? null : challenge.number} data-tl-cover>
+            <h1>{track ? track.title : t('voiced.number', { number: challenge.number })}</h1>
+            {track && <p className="tlp-unit">{track.unit}</p>}
+            <p>{t('voiced.coverA')}<br />{t('voiced.coverB')}</p>
+            <div className="row">
+              {done ? (
+                <>
+                  <button type="button" className="tlp-btn" data-tl-start onClick={present}>{t('voiced.hearAgain')}</button>
+                  <button type="button" className="tlp-btn y big" data-tl-session onClick={() => toSession()}>{t('voiced.seeSession')}</button>
+                </>
+              ) : (
+                <button type="button" className="tlp-btn y big" data-tl-start onClick={present}>{t('voiced.start')}</button>
+              )}
             </div>
-          </div>
+          </Cover>
         )}
         {stage === 'won' && after && (
-          <div className="tlp-over" data-tl-won>
-            <div>
-              <h1 className="tlp-toon" style={{ fontSize: 46, marginBottom: 18 }}>{t('voiced.cardWonA')} <span className="bl">{t('voiced.cardWonB')}</span></h1>
-              <div className="tlp-mcard">
-                <small>{t('voiced.tool')}</small>
-                <b>{after.card.title}</b>
-                <p>{after.card.text}</p>
-              </div>
-              <div className="row">
-                <button type="button" className="tlp-btn" onClick={() => { fx('tap'); session(true); }}>{t('voiced.reviewSession')}</button>
-                <Link className="tlp-btn y" to={home}>{track ? t('voiced.backProgrammeList') : t('voiced.backLadder')}</Link>
-              </div>
+          <Cover won data-tl-won>
+            <h1>{t('voiced.cardWon')}</h1>
+            <div className="tlp-mcard">
+              <small>{t('voiced.tool')}</small>
+              <b>{after.card.title}</b>
+              <p>{after.card.text}</p>
             </div>
-          </div>
+            <div className="row">
+              <button type="button" className="tlp-btn" onClick={() => { fx('tap'); session(true); }}>{t('voiced.reviewSession')}</button>
+              <Link className="tlp-btn y" to={home}>{track ? t('voiced.backProgrammeList') : t('voiced.backLadder')}</Link>
+            </div>
+          </Cover>
         )}
       </div>
     </div>

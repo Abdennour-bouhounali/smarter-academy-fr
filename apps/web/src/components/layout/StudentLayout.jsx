@@ -1,4 +1,4 @@
-import { Suspense, useContext, useEffect } from 'react';
+import { Suspense, useContext } from 'react';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import StudentNavbar from '../student/StudentNavbar';
 import { DoorTabs, RAIL_WIDTH } from '../common/WorkspaceNav';
@@ -33,18 +33,13 @@ import StudentWaiting from '../../features/hub/StudentWaiting';
  * (see WorkspaceLayoutContext).
  */
 export default function StudentLayout() {
-  const { user, token } = useContext(AuthContext);
+  const { user } = useContext(AuthContext);
   // THE MUSIC OF THE STUDENT'S SPACE (founder, 2026-12-10; docs/architecture/SOUND.md): the lessons' own track, softer,
   // claimed by the shell so it never restarts between pages; a lesson or a game takes the same player louder, the
   // sitting silences it, and it comes back where it was when they leave.
   useMusic('hub', { track: 'lesson', level: 0.5, base: true });
-  // the lesson's colours on his plain pages and on every window over them (features/hub/studentSkin.css)
+  // the port's colours on his plain pages and on every window over them (features/hub/studentSkin.css)
   useStudentSkin();
-  // his look: drawn at random by the server on his first visit, then his to change (features/hub/hubThemes.js, loaded
-  // here on demand: it stays out of every visitor's first download)
-  useEffect(() => {
-    if (user?.role === 'student') import('../../features/hub/hubThemes').then((m) => m.syncHubTheme(token)).catch(() => {});
-  }, [token, user?.role]);
   const { isPrior, contentGutter } = useWorkspaceLayout();
   const location = useLocation();
 

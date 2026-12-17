@@ -93,7 +93,7 @@ export default function Hud({ statsRef, hearts, maxHearts, muted, onToggleMute, 
         <p className="text-[19px] font-black leading-tight">{t(`sectors.${sectorAt(stats.sector).id}`)}</p>
         <div className="mt-1.5 flex items-center gap-1.5" role="img" aria-label={t('hud.lap', { n: stats.lap + 1 })}>
           {[0, 1, 2, 3, 4].map((i) => (
-            <span key={i} className="h-3 flex-1 rounded-full border-2 border-solid border-[#3b6cf6]" style={{ background: i < stats.lap ? '#ffd25e' : i === stats.lap ? '#fff3c4' : '#fff' }} />
+            <span key={i} className="h-3 flex-1 rounded-full border-2 border-solid border-[#14384a]" style={{ background: i < stats.lap ? '#157a4b' : i === stats.lap ? '#a9df80' : '#fff' }} />
           ))}
         </div>
         {stats.shield && (
@@ -114,7 +114,7 @@ export default function Hud({ statsRef, hearts, maxHearts, muted, onToggleMute, 
             role="status"
           >
             <p className="text-[21px] leading-tight">{t('hud.delivered', { name: t(`sectors.${banner.done}`) })}</p>
-            <p className="mt-0.5 text-[14px] font-bold text-[#5c6689]">{banner.done === banner.next ? t('hud.sameAgain') : t('hud.heading', { name: t(`sectors.${banner.next}`) })}</p>
+            <p className="mt-0.5 text-[14px] font-bold text-[#4b6976]">{banner.done === banner.next ? t('hud.sameAgain') : t('hud.heading', { name: t(`sectors.${banner.next}`) })}</p>
           </motion.div>
         )}
       </AnimatePresence>

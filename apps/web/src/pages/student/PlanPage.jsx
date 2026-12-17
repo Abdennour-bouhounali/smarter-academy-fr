@@ -1,45 +1,46 @@
 /**
  * « TON PLAN » — /espace/plan (owner, 2026-12-13: « the diagnostic must also be practical: helping the student planning
  * his studies, know every time what to do »; the validated mockup `docs/reports/mockups/boussole-jeu.html`, tab 7).
- * The departures board stands in the street with Zéro beside it: today's session « à quai » (how long, why this chapter,
- * its steps, « Commencer »), his three days on the week's line (tap a session, then a free day), the next departures,
- * « J'ai un contrôle bientôt », the strip to the brevet. Then the session itself, ONE station at a time, and its end.
+ * In the port since 2026-12-17 (founder: « redesign all the remaining pages »): his week on the water. Today's session is
+ * the cargo on the quay, a crate per step, with ONE key; a buoy per session from Monday to Sunday (a tap says what the
+ * day holds, a tap on a free day then moves it); the lighthouse opens the way to the brevet. Then the session itself,
+ * ONE crate at a time, and its end.
  *
- * The SERVER decides the plan; every choice is sent (`PUT /plan`, `POST /plan/sessions`…) and the board redraws from its
+ * The SERVER decides the plan; every choice is sent (`PUT /plan`, `POST /plan/sessions`…) and the page redraws from its
  * answer. Kept on this device only: which steps of today's session he already went to (sessionStorage, keyed by date).
  */
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { AuthContext } from '../../context/AuthContext';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta';
-import HubStage, { Scene, Zero } from '../../features/hub/HubStage';
-import { streetBands, streetScene } from '../../features/hub/hubArt';
-import { Board, BrevetStrip, Departures, Posts, ResultChip, WeekLine } from '../../features/plan/DepartureBoard';
+import PortStage, { Icon } from '../../features/hub/PortStage';
+import { PortHead } from '../../features/hub/PortKit';
+import { useHat } from '../../features/hub/useHat';
+import PlanScene from '../../features/plan/PlanScene';
+import { ParentSheet, VoyageSheet } from '../../features/plan/PlanSheets';
 import {
   currentStep,
+  dayHolds,
   deferDay,
   departureWords,
-  detailRows,
   hasPoint,
   isTestEve,
   nextDeparture,
   sessionMinutes,
+  sessionsLine,
   stepGo,
   stepLabel,
   tapDay,
-  upcoming,
+  weekLine,
   weekdayName,
   whyLine,
 } from '../../features/plan/planModel';
-import QuestionText from '../../features/plan/QuestionText';
 import TestFeeling from '../../features/plan/TestFeeling';
 import { readSession, stepTarget, usePlan, writeSession } from '../../features/plan/usePlan';
-import { T } from '../../features/plan/text';
-import { deferSession, fetchCompassDetail, finishSession, savePlan, startSession } from '../../services/planService';
+import { T, bare } from '../../features/plan/text';
+import { deferSession, finishSession, savePlan, startSession } from '../../services/planService';
 import { fx } from '../../sound/service';
-
-const BOARD = { left: 300, top: 62, width: 1022, height: 420 };
-const PER_PAGE = 4;
+import '../../features/plan/portPlan.css';
 
 export default function PlanPage() {
   useDocumentMeta('Ton plan');
@@ -50,10 +51,11 @@ export default function PlanPage() {
   const [busy, setBusy] = useState(false);
   const [say, setSay] = useState('');
   const [picked, setPicked] = useState(null);
-  const [panel, setPanel] = useState(null); // 'parent'
+  const [looked, setLooked] = useState(null); // the day he tapped last: Zéro says what it holds
+  const [panel, setPanel] = useState(null); // 'parent' | 'voyage'
+  const [hat] = useHat();
   const [sess, setSess] = useState({ started: false, ticked: [] });
   const [party, setParty] = useState(false);
-  const scene = useMemo(() => streetBands() + streetScene(55, 21, 1150, 150, 70), []);
 
   const today = plan?.today ?? null;
   const now = plan?.now ?? null;
@@ -154,271 +156,267 @@ export default function PlanPage() {
   const onTap = (weekday) => {
     const r = tapDay(plan.days, picked, weekday, { started, weekdays: plan.weekdays });
     setPicked(r.selected);
+    setLooked(r.weekdays || r.say === '' ? null : weekday);
     setSay(r.say);
     fx('press');
     if (r.weekdays) act(() => savePlan(token, { weekdays: r.weekdays }));
   };
 
+  const closePanel = () => {
+    fx('close');
+    setPanel(null);
+  };
+
   const dep = plan ? nextDeparture(plan) : null;
   const week = plan?.week ?? { done: 0, total: 3, sessions: [] };
+  const test = plan?.test ?? null;
+  const running = state === 'session' && started && !isDone;
+  const view = !plan
+    ? null
+    : plan.ready === false
+      ? 'notReady'
+      : running
+        ? 'session'
+        : { session: 'session-ready', done: 'done', missed: 'missed' }[state] ?? 'rest';
+  const onWater = view !== null && view !== 'notReady' && view !== 'session'; // his week is drawn
+
   const zeroLine = (() => {
     if (status === 'error' || say === 'error') return T.zero.error;
-    if (plan && plan.ready === false) return T.zero.notReady;
+    if (view === 'notReady') return T.zero.notReady;
+    if (say && typeof T.zero[say] === 'string' && !(say === 'session' && isDone)) return T.zero[say];
     if (isDone) return dep ? T.zero.done(weekdayName(dep.date)) : T.zero.doneNoNext;
-    if (say && T.zero[say] && typeof T.zero[say] === 'string') return T.zero[say];
-    if (started && state === 'session') return T.zero.session;
+    if (running) return T.zero.session;
     return T.zero.plan;
   })();
+  const day = onWater && looked !== null ? weekLine(plan).find((d) => d.weekday === looked) : null;
 
-  const session = state === 'session' && started && !isDone;
+  const minutes = (value, onPick, label) => <Minutes value={value} busy={busy} onPick={onPick} label={label} />;
+  const planMinutes = () => minutes(plan.minutes, (m) => act(() => savePlan(token, { minutes: m })));
+  const free = (
+    <Link className="pt-link" to="/espace/cours" data-plan-free>
+      {T.freeLesson}
+    </Link>
+  );
+  // one line when it holds in the column, else two
+  const title = (text) => {
+    const size = Math.floor(510 / (text.length * 0.47));
+    return <h2 style={{ fontSize: size >= 36 ? Math.min(46, size) : 40 }}>{text}</h2>;
+  };
 
-  let body = null;
-  if (plan && plan.ready === false) {
-    body = (
-      <div className="pl-one" data-plan-state="notReady">
-        <span className="pl-kick">{T.line}</span>
-        <h3 className="pl-h">{T.notReadyTitle}</h3>
-        <p className="pl-p">{T.notReadyBody}</p>
-        <span className="pl-fill" />
-        <div className="pl-row">
-          <Link className="pl-go pl-big pl-pulse" to="/espace/boussole" data-plan-boussole>
-            {T.notReadyGo}
-          </Link>
-          <span className="pl-fill" />
-          <Link className="pl-link" to="/espace/controle" data-plan-eve-door>
-            {T.eve.notReadyLink}
-          </Link>
-        </div>
-      </div>
-    );
-  } else if (plan && session) {
-    const step = steps[cur];
-    body = (
-      <div className="pl-one" data-plan-state="session">
-        <span className="pl-kick" data-plan-eve={isTestEve(plan) ? '1' : undefined}>
-          {isTestEve(plan)
-            ? T.testEveKick(now.unit?.title ?? '')
-            : `${T.atQuayN(now.number ?? 1)} · ${now.unit?.title}`}
-        </span>
-        <div className="pl-stations" data-plan-stations>
-          {steps.map((s, k) => (
-            <div
-              key={k}
-              className={`pl-st${k < cur ? ' pl-past' : k === cur ? ' pl-cur' : ''}`}
-              data-plan-station={k}
-              data-plan-station-state={k < cur ? 'past' : k === cur ? 'current' : 'next'}
-            >
-              <i>{k < cur ? '✔' : k + 1}</i>
-              <span>{stepLabel(s)}</span>
-              <em>{T.min(s.minutes ?? 0)}</em>
-            </div>
-          ))}
-        </div>
-        {cur === 0 && (
-          <Minutes
-            label={T.moreTime}
-            value={sessionMinutes(steps, plan.minutes)}
-            busy={busy}
-            onPick={(m) => act(() => startSession(token, m))}
-          />
-        )}
-        <span className="pl-fill" />
-        {step ? (
-          <div className="pl-row">
-            <span className="pl-p" style={{ marginTop: 0, flex: 1 }}>
-              <b>{T.sessionOf(cur + 1, steps.length)}</b> · {stepLabel(step)}
-            </span>
-            <button
-              type="button"
-              className="pl-go pl-big pl-pulse"
-              onClick={() => goStep(cur)}
-              data-plan-step-go={step.kind}
-            >
-              {stepGo(step)}
-            </button>
-          </div>
-        ) : (
-          <p className="pl-p">{T.arrived}</p>
-        )}
-      </div>
-    );
-  } else if (plan) {
-    const test = plan.test ?? null;
-    let colA;
-    if (isDone) {
-      colA = (
-        <div className="pl-colA" data-plan-state="done">
-          <span className="pl-kick">{T.todayKick}</span>
-          <h3 className="pl-h pl-ok" style={{ fontSize: 36, marginTop: 6 }}>
-            {T.doneTitle}
-          </h3>
-          {now?.unit?.title && now.unit.state && (
-            <p className="pl-p" style={{ fontSize: 18 }}>
-              {T.doneMap(now.unit.title)} <b style={{ color: '#2a50c8' }}>{STATE_WORDS[now.unit.state] ?? ''}</b>{' '}
-              {T.doneOnMap}
-            </p>
-          )}
-          <p className="pl-p" style={{ fontSize: 18 }}>
-            <b>{T.doneToday}</b>
-          </p>
-          {dep && (
-            <p className="pl-p" style={{ fontSize: 17 }}>
-              {T.nextDep(departureWords(dep))}
-            </p>
-          )}
-          {plan.checked === false && (
-            <p className="pl-mut" style={{ marginTop: 8, fontSize: 16 }} data-plan-boussole-line>
-              {T.boussoleLine}{' '}
-              <Link className="pl-link" to="/espace/boussole" data-plan-boussole>
-                {T.boussoleLink}
-              </Link>
-            </p>
-          )}
-          <span className="pl-fill" />
-          <div className="pl-row">
-            <Link className="pl-quiet" to="/espace/jeux" data-plan-play>
-              {T.play}
-            </Link>
-            <Link className="pl-quiet" to="/espace/cours" data-plan-free>
-              {T.freeLesson}
-            </Link>
-          </div>
-        </div>
-      );
-    } else if (state === 'missed') {
-      colA = (
-        <div className="pl-colA" data-plan-state="missed">
-          <span className="pl-kick">{T.todayKick}</span>
-          <h3 className="pl-h">{T.missedTitle(weekdayName(now.missedOn ?? today))}</h3>
-          <p className="pl-p" style={{ fontSize: 18 }}>
-            {T.missedBody}
-          </p>
-          <span className="pl-fill" />
-          <div className="pl-row">
-            <button type="button" className="pl-go" disabled={busy} onClick={start} data-plan-now>
-              {T.missedNow(plan.minutes ?? 15)}
-            </button>
-            {deferDay(plan) && (
-              <button
-                type="button"
-                className="pl-quiet"
-                disabled={busy}
-                onClick={() => act(() => deferSession(token, deferDay(plan)))}
-                data-plan-defer
-              >
-                {T.missedLater(weekdayName(deferDay(plan)))}
-              </button>
-            )}
-          </div>
-        </div>
-      );
-    } else if (state === 'session') {
-      const why = whyLine(now.why, { test });
-      colA = (
-        <div className="pl-colA" data-plan-state="session-ready">
-          <span className="pl-kick">{T.atQuay}</span>
-          <h3 className="pl-h" title={now.unit?.title}>
-            {now.unit?.title}
-          </h3>
-          {why && <p className="pl-why">{why}</p>}
-          <Minutes value={plan.minutes} busy={busy} onPick={(m) => act(() => savePlan(token, { minutes: m }))} />
-          {steps.map((s, k) => (
-            <div key={k} className="pl-step" data-plan-step={s.kind}>
-              <i>{k + 1}</i>
-              <span>{stepLabel(s)}</span>
-              <em>{T.min(s.minutes ?? 0)}</em>
-            </div>
-          ))}
-          <span className="pl-fill" />
-          <button type="button" className="pl-go pl-pulse" disabled={busy} onClick={start} data-plan-start>
-            {T.start}
-          </button>
-        </div>
-      );
-    } else {
-      colA = (
-        <div className="pl-colA" data-plan-state="rest">
-          <span className="pl-kick">{T.todayKick}</span>
-          <h3 className="pl-h">{T.restTitle}</h3>
-          {dep && (
-            <p className="pl-p" style={{ fontSize: 18 }}>
-              {T.nextDep(departureWords(dep))}
-            </p>
-          )}
-          <Minutes value={plan.minutes} busy={busy} onPick={(m) => act(() => savePlan(token, { minutes: m }))} />
-          <span className="pl-fill" />
-          {steps.length > 0 && (
-            <button type="button" className="pl-go" disabled={busy} onClick={start} data-plan-start="extra">
-              {T.restGo(plan?.minutes ?? 15)}
-            </button>
-          )}
-          <Link className="pl-quiet" to="/espace/cours" data-plan-free>
-            {T.freeLesson}
-          </Link>
-        </div>
-      );
-    }
-    body = (
+  const step = steps[cur];
+  const body = {
+    notReady: () => (
       <>
-        {colA}
-        <div className="pl-colB">
-          <span className="pl-kick">{T.threeDays}</span>
-          <WeekLine days={plan.days ?? []} picked={picked} onTap={onTap} />
-          <span className="pl-kick">{T.nextDeps}</span>
-          <Departures sessions={upcoming(plan)} today={today} test={test} />
-          <span className="pl-fill" />
-          <div className="pl-row">
-            <Link
-              className={`pl-quiet pl-sm${test ? ' pl-sel' : ''}`}
-              to="/espace/controle"
-              onClick={() => fx('press')}
-              title={test ? T.testSetTitle(test.unit?.title ?? '', weekdayName(test.on)) : undefined}
-              data-plan-test
-            >
-              {test ? T.testSet(weekdayName(test.on)) : T.testAsk}
-            </Link>
-            <span className="pl-mut">{test ? T.testOnHint : T.testHint}</span>
+        {title(T.homeNotReadyTitle)}
+        <p>{T.notReadyBody}</p>
+        <div className="pt-row">
+          <Link className="pt-go" to="/espace/boussole" onClick={() => fx('press')} data-plan-boussole>
+            <Icon id="play" />
+            {bare(T.notReadyGo)}
+          </Link>
+        </div>
+        <p className="pt-links">
+          <Link className="pt-link" to="/espace/controle" data-plan-eve-door>
+            {bare(T.eve.notReadyLink)}
+          </Link>
+        </p>
+      </>
+    ),
+    session: () => (
+      <>
+        <p className="pt-kick" data-plan-eve={isTestEve(plan) ? '1' : undefined}>
+          {isTestEve(plan) ? T.testEveKick : T.atQuayN(now.number ?? 1)}
+        </p>
+        {title(now.unit?.title ?? '')}
+        {step ? (
+          <>
+            <p>
+              <b>{T.holds(T.sessionOf(cur + 1, steps.length), '')}</b>
+              {stepLabel(step)}
+            </p>
+            {cur === 0 &&
+              minutes(sessionMinutes(steps, plan.minutes), (m) => act(() => startSession(token, m)), T.moreTime)}
+            <div className="pt-row">
+              <button type="button" className="pt-go" onClick={() => goStep(cur)} data-plan-step-go={step.kind}>
+                <Icon id="play" />
+                {bare(stepGo(step))}
+              </button>
+            </div>
+          </>
+        ) : (
+          <p>{T.arrived}</p>
+        )}
+      </>
+    ),
+    'session-ready': () => {
+      const why = whyLine(now.why, { test });
+      return (
+        <>
+          <p className="pt-kick">{T.atQuay}</p>
+          {title(now.unit?.title ?? '')}
+          {why && <p>{why}</p>}
+          {planMinutes()}
+          <div className="pt-row">
+            <button type="button" className="pt-go" disabled={busy} onClick={start} data-plan-start>
+              <Icon id="play" />
+              {bare(T.start)}
+            </button>
           </div>
+        </>
+      );
+    },
+    done: () => (
+      <>
+        <p className="pt-kick">{T.todayKick}</p>
+        {title(T.doneTitle)}
+        {now?.unit?.title && now.unit.state && (
+          <p>
+            {T.doneMap(now.unit.title)} <b>{STATE_WORDS[now.unit.state] ?? ''}</b> {T.doneOnMap}
+          </p>
+        )}
+        <p>
+          {T.doneToday} {dep && T.nextDep(departureWords(dep))}
+        </p>
+        {plan.checked === false && (
+          <p data-plan-boussole-line>
+            {T.boussoleLine}{' '}
+            <Link className="pt-link" to="/espace/boussole" data-plan-boussole>
+              {bare(T.boussoleLink)}
+            </Link>
+          </p>
+        )}
+        <div className="pt-row">
+          <Link className="pt-go" to="/espace/jeux" onClick={() => fx('press')} data-plan-play>
+            <Icon id="play" />
+            {T.play}
+          </Link>
+          {free}
         </div>
       </>
-    );
-  }
+    ),
+    missed: () => (
+      <>
+        <p className="pt-kick">{T.todayKick}</p>
+        {title(T.missedTitle(weekdayName(now.missedOn ?? today)))}
+        <p>{T.missedBody}</p>
+        <div className="pt-row">
+          <button type="button" className="pt-go" disabled={busy} onClick={start} data-plan-now>
+            <Icon id="play" />
+            {bare(T.missedNow(plan.minutes ?? 15))}
+          </button>
+          {deferDay(plan) && (
+            <button
+              type="button"
+              className="pt-go pt-quiet"
+              disabled={busy}
+              onClick={() => act(() => deferSession(token, deferDay(plan)))}
+              data-plan-defer
+            >
+              {T.missedLater(weekdayName(deferDay(plan)))}
+            </button>
+          )}
+        </div>
+      </>
+    ),
+    rest: () => (
+      <>
+        <p className="pt-kick">{T.todayKick}</p>
+        {title(T.restTitle)}
+        {dep && <p>{T.nextDep(departureWords(dep))}</p>}
+        {planMinutes()}
+        <div className="pt-row">
+          {steps.length > 0 && (
+            <button type="button" className="pt-go" disabled={busy} onClick={start} data-plan-start="extra">
+              <Icon id="play" />
+              {bare(T.restGo(plan.minutes ?? 15))}
+            </button>
+          )}
+          {free}
+        </div>
+      </>
+    ),
+  }[view];
 
   return (
-    <HubStage screen="plan" data-plan-page data-plan-status={status}>
-      <Scene html={scene} />
-      <div className="pl-say hb-pop" style={{ left: 36, top: plan?.testAfter ? 60 : 186, '--d': 500 }} data-plan-say>
-        {plan?.testAfter ? <TestFeeling plan={plan} token={token} setPlan={setPlan} /> : zeroLine}
-        {status === 'error' && (
-          <button type="button" className="pl-link" style={{ display: 'block', marginTop: 8 }} onClick={reload}>
-            {T.retry}
-          </button>
-        )}
-      </div>
-      <Zero className="pl-zero" style={{ position: 'absolute', left: 26, top: 336, width: 262, zIndex: 2 }} />
-      {plan && plan.ready !== false && (
-        <div className="pl-corner">
-          <button type="button" className="pl-link" onClick={() => setPanel('parent')} data-plan-parent>
-            {T.parentLink}
-          </button>
-        </div>
-      )}
-      <Posts {...BOARD} />
-      <Board
-        title={session ? T.line : T.lineWeek}
-        done={week.done ?? 0}
-        total={week.total ?? 3}
+    <PortStage screen="plan" data-plan-page data-plan-status={status}>
+      <PlanScene
+        plan={plan}
+        view={view}
+        steps={steps}
+        current={cur}
+        hat={hat}
+        picked={picked}
         fresh={party}
-        count={!!plan && plan.ready !== false}
-        style={{ left: BOARD.left, top: BOARD.top, width: BOARD.width, height: BOARD.height, '--d': 150 }}
+        onTap={onTap}
+        onBrevet={() => {
+          fx('open');
+          setPanel('voyage');
+        }}
+      />
+      <PortHead back={{ to: '/espace', label: T.back }} title={T.title}>
+        {plan && plan.ready !== false && (
+          <>
+            <button
+              type="button"
+              className="pt-link"
+              onClick={() => {
+                fx('open');
+                setPanel('parent');
+              }}
+              data-plan-parent
+            >
+              {T.parentLink}
+            </button>
+            {!running && (
+              <Link
+                className={`pt-knob${test ? ' pt-noted' : ''}`}
+                to="/espace/controle"
+                onClick={() => fx('press')}
+                title={test ? T.testSetTitle(test.unit?.title ?? '', weekdayName(test.on)) : T.testHint}
+                data-plan-test
+              >
+                {test && <Icon id="ok" />}
+                {test ? bare(T.testSet(weekdayName(test.on))) : T.testAsk}
+              </Link>
+            )}
+          </>
+        )}
+      </PortHead>
+
+      <section
+        className="pt-berth"
         data-plan-board
+        data-plan-state={view ?? undefined}
         data-plan-minutes={plan ? sessionMinutes(steps, plan.minutes) : undefined}
       >
-        {body}
-      </Board>
-      {plan?.exam && plan.ready !== false && <BrevetStrip periods={plan.periods} today={today} exam={plan.exam} />}
-      {panel === 'parent' && <ParentPanel token={token} onClose={() => setPanel(null)} />}
-    </HubStage>
+        {body?.()}
+      </section>
+
+      {plan?.testAfter && !running ? (
+        <div className="pt-plan-feel" data-plan-say>
+          <TestFeeling plan={plan} token={token} setPlan={setPlan} />
+        </div>
+      ) : (
+        <div className={`pt-card pt-plan-say${running ? ' pt-right-of' : ''}`} aria-live="polite" data-plan-say>
+          {day && <b>{dayHolds(day, today)}</b>} {zeroLine}
+          {status === 'error' && (
+            <button type="button" className="pt-link" onClick={reload}>
+              {T.retry}
+            </button>
+          )}
+        </div>
+      )}
+      {view && view !== 'notReady' && (
+        <p className="pt-plan-count" data-plan-count={`${week.done ?? 0}/${week.total ?? 3}`}>
+          {T.week(sessionsLine(week.done ?? 0, week.total ?? 3))}
+        </p>
+      )}
+
+      {plan && plan.ready !== false && (
+        <VoyageSheet plan={plan} open={panel === 'voyage'} onClose={closePanel} />
+      )}
+      {panel === 'parent' && <ParentSheet token={token} onClose={closePanel} />}
+    </PortStage>
   );
 }
 
@@ -427,13 +425,12 @@ const STATE_WORDS = { ready: 'prêt', almost: 'presque', to_work: 'à travailler
 /** « Tu as combien de temps ? » 5, 15 or 30 minutes — the server redraws the steps. */
 function Minutes({ value, busy, onPick, label = T.howLong }) {
   return (
-    <div className="pl-lens" data-plan-lens>
-      {label}&nbsp;
+    <div className="pt-lens" role="group" aria-label={label} data-plan-lens>
+      <span>{label}</span>
       {[5, 15, 30].map((m) => (
         <button
           key={m}
           type="button"
-          className={`pl-len${value === m ? ' pl-on' : ''}`}
           aria-pressed={value === m}
           disabled={busy}
           onClick={() => value !== m && (fx('press'), onPick(m))}
@@ -442,63 +439,6 @@ function Minutes({ value, busy, onPick, label = T.howLong }) {
           {T.min(m)}
         </button>
       ))}
-    </div>
-  );
-}
-
-/** « Ce que voit ton parent » — each question and its result, a page at a time, never what he typed. */
-function ParentPanel({ token, onClose }) {
-  const [rows, setRows] = useState(null);
-  const [page, setPage] = useState(0);
-  useEffect(() => {
-    let alive = true;
-    fetchCompassDetail(token)
-      .then((d) => alive && setRows(detailRows(d.checks)))
-      .catch(() => alive && setRows([]));
-    return () => {
-      alive = false;
-    };
-  }, [token]);
-  const pages = Math.max(1, Math.ceil((rows?.length ?? 0) / PER_PAGE));
-  const at = Math.min(page, pages - 1);
-  const shown = (rows ?? []).slice(at * PER_PAGE, at * PER_PAGE + PER_PAGE);
-  return (
-    <div className="pl-veil" onClick={(e) => e.target === e.currentTarget && onClose()} data-plan-parent-panel>
-      <div className="pl-panel" role="dialog" aria-modal="true" aria-label={T.parentTitle} style={{ width: 860 }}>
-        <h2>{T.parentTitle}</h2>
-        <p className="pl-mut" style={{ fontSize: 16.5 }}>
-          {T.parentLead}
-        </p>
-        {rows && rows.length === 0 && <p className="pl-p">{T.parentNone}</p>}
-        <div className="pl-qs">
-          {shown.map((r) => (
-            <div key={r.key} className="pl-q" data-plan-question>
-              <ResultChip result={r.result} />
-              <div className="pl-qt">
-                <small>{r.unit?.title}</small>
-                <QuestionText content={r.content} />
-              </div>
-            </div>
-          ))}
-        </div>
-        <div className="pl-foot">
-          {pages > 1 && (
-            <div className="pl-pager" data-plan-pager>
-              <button type="button" disabled={at === 0} onClick={() => setPage(at - 1)} aria-label={T.prev}>
-                ‹
-              </button>
-              <span>{T.page(at + 1, pages)}</span>
-              <button type="button" disabled={at >= pages - 1} onClick={() => setPage(at + 1)} aria-label={T.next}>
-                ›
-              </button>
-            </div>
-          )}
-          <span className="pl-sp" />
-          <button type="button" className="pl-go" onClick={onClose} data-plan-parent-close>
-            {T.close}
-          </button>
-        </div>
-      </div>
     </div>
   );
 }

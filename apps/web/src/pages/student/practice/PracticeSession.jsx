@@ -19,6 +19,10 @@ import QuestionRenderer from '../../../features/practice/QuestionRenderer';
 import HintPanel from '../../../features/practice/HintPanel';
 import FeedbackPanel from '../../../features/practice/FeedbackPanel';
 import SessionProgress from '../../../features/practice/SessionProgress';
+import StudentWaiting from '../../../features/hub/StudentWaiting';
+import { useHubScreen } from '../../../features/hub/HubStage';
+import { DocSea, DocTrouble, portDoc } from '../../../features/hub/PortDoc';
+import '../../../features/practice/portPractice.css';
 import NotebookButton from '../../../features/practice/NotebookButton';
 import ReportButton from '../../../features/reports/ReportButton';
 import RichText from '../../../features/practice/RichText';
@@ -102,6 +106,8 @@ const reducedMotion = () => typeof window !== 'undefined'
  */
 export default function PracticeSession() {
   const { t } = useTranslation('student');
+  // a wide window: the port's dress (portPractice.css). One tree for both, so a resize never loses an answer
+  const drawn = useHubScreen();
   // La colonne du point d'apprentissage se replie : l'exercice prend toute la largeur.
   const [sideHidden, toggleSide] = useSideColumn();
   const { lessonCode, sessionId } = useParams();
@@ -640,6 +646,7 @@ export default function PracticeSession() {
   };
 
   if (error) {
+    if (drawn) return <DocTrouble name="session" text={error} to={`/espace/pratique/${lessonCode}`}>{t('practice.backToPractice')}</DocTrouble>;
     return (
       <div className="sa-surface-plain sa-page sa-page--flush py-6 sm:py-8 space-y-6">
         <p className="text-rose-700 bg-rose-50 border-2 border-rose-200 rounded-xl p-4">{error}</p>
@@ -651,6 +658,7 @@ export default function PracticeSession() {
   }
 
   if (!exercise || !question) {
+    if (drawn) return <StudentWaiting fill="main" />;
     return <div className="sa-surface-plain sa-page sa-page--flush py-6 sm:py-8"><div className="h-64 rounded-2xl bg-slate-100 animate-pulse" /></div>;
   }
 
@@ -926,7 +934,7 @@ export default function PracticeSession() {
           <span className="font-bold">{t('practice.exerciseDone')}</span>
           {totalQuestions > 1 && (
             <>
-              {' · '}{t('practice.exerciseScore')}{' '}
+              <span data-sep>{' · '}</span>{t('practice.exerciseScore')}{' '}
               <bdi dir="ltr" className="font-bold tabular-nums">{score.correct}{'\u00A0/\u00A0'}{score.total}</bdi>
             </>
           )}
@@ -977,7 +985,7 @@ export default function PracticeSession() {
     // formats (demande du propriétaire, 2026-09-24) : le cadre partagé
     // `.sa-page` avec sa variante `--flush` (index.css), sans largeur
     // maximale — l'exercice prend tout ce que la colonne latérale laisse.
-    <div className={`sa-surface-plain sa-page sa-page--flush ${isExam ? 'py-3 sm:py-4' : 'py-6 sm:py-8'}`}>
+    <div className={drawn ? portDoc('session') : `sa-surface-plain sa-page sa-page--flush ${isExam ? 'py-3 sm:py-4' : 'py-6 sm:py-8'}`}>
       <MotionConfig reducedMotion="user">
       {isExam && <MedalCelebration award={award} onDone={clearAward} />}
       {/* MODE CLASSE : la coquille enveloppe TOUTE la page pour que
@@ -1024,7 +1032,7 @@ export default function PracticeSession() {
           {isExam && (
             <span className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-nav-accent-soft px-3.5 text-sm font-bold text-nav-accent ring-1 ring-indigo-100 whitespace-nowrap" data-exercise-level>
               <BarChart3 className="h-4 w-4" aria-hidden="true" />
-              {t('practice.levelLabel', { level: session.level })}{levelName ? ` · ${levelName}` : ''}
+              {t('practice.levelLabel', { level: session.level })}{levelName && <><span data-sep> · </span>{levelName}</>}
             </span>
           )}
         </span>
@@ -1085,7 +1093,7 @@ export default function PracticeSession() {
         {!isExam && <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm font-semibold text-slate-600" data-exercise-level>
           <span className="inline-flex items-center gap-1.5 font-bold text-nav-accent">
             <BarChart3 className="h-4 w-4" aria-hidden="true" />
-            {t('practice.levelLabel', { level: session.level })}{levelName ? ` · ${levelName}` : ''}
+            {t('practice.levelLabel', { level: session.level })}{levelName && <><span data-sep> · </span>{levelName}</>}
           </span>
           {minutes && !isExam ? (
             <span className="inline-flex items-center gap-1">
@@ -1336,6 +1344,7 @@ export default function PracticeSession() {
       </div>
       </ClassroomPresentation>
       </MotionConfig>
+      {drawn && <DocSea />}
     </div>
   );
 }

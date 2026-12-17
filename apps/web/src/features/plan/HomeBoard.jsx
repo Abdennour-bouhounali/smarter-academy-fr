@@ -12,12 +12,10 @@ import { headSize } from '../hub/portArt';
 import { deferSession } from '../../services/planService';
 import { fx } from '../../sound/service';
 import { deferDay, departureWords, homeState, nextDeparture, sessionMinutes, stepsSummary, weekdayName } from './planModel';
-import { T } from './text';
+import { T, bare } from './text';
 import TestFeeling from './TestFeeling';
 
 const press = () => fx('press');
-/** The words of the keys end with « ▶ » or « › », start with « ✔ »: here the key draws its own icon. */
-const bare = (words) => words.replace(/\s*[▶›✔]\s*/g, '');
 
 /**
  * @param {{ to: string, go: Function, title: string, line: string, started: boolean }|null} lesson  his lesson
@@ -143,7 +141,7 @@ export default function HomeBoard({ plan, setPlan, token, lesson, mapTo, mapLabe
           <span key={k}>{link}</span>
         ))}
       </div>
-      {plan.testAfter && <TestFeeling plan={plan} token={token} setPlan={setPlan} look="pt" />}
+      {plan.testAfter && <TestFeeling plan={plan} token={token} setPlan={setPlan} />}
     </section>
   );
 }

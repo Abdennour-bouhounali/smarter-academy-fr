@@ -1,8 +1,8 @@
 /**
- * « TON CONTRÔLE, ÇA S'EST PASSÉ COMMENT ? » — ONE light question in Zéro's bubble, the first time he comes after the
+ * « TON CONTRÔLE, ÇA S'EST PASSÉ COMMENT ? » — ONE light question, the first time he comes after the
  * day of a test he announced (`plan.testAfter`, the server's). Three faces drawn in code; the answer is his own (never
- * the parent's) and only keeps (« moyen », « pas terrible ») or drops the chapter at the top of his plan. `look`: `pt` on « Aujourd'hui » (the port),
- * `pl` on « Ton plan ».
+ * the parent's) and only keeps (« moyen », « pas terrible ») or drops the chapter at the top of his plan. On « Aujourd'hui » and
+ * on « Ton plan » (portPlan.css lays it on one line there).
  */
 import { useState } from 'react';
 import { sendTestFeeling } from '../../services/planService';
@@ -14,15 +14,15 @@ const MOUTH = { good: 'M-7 5 Q0 11 7 5', medium: 'M-7 6 L7 6', bad: 'M-7 8 Q0 2 
 function Face({ kind }) {
   return (
     <svg viewBox="-14 -14 28 28" aria-hidden="true">
-      <circle r="12.5" fill="var(--s6, #ffd25e)" stroke="var(--on, #16203d)" strokeWidth="2" />
-      <circle cx="-4.5" cy="-3" r="1.8" fill="var(--on, #16203d)" />
-      <circle cx="4.5" cy="-3" r="1.8" fill="var(--on, #16203d)" />
-      <path d={MOUTH[kind]} fill="none" stroke="var(--on, #16203d)" strokeWidth="2" strokeLinecap="round" />
+      <circle r="12.5" fill="var(--s6)" stroke="var(--on)" strokeWidth="2" />
+      <circle cx="-4.5" cy="-3" r="1.8" fill="var(--on)" />
+      <circle cx="4.5" cy="-3" r="1.8" fill="var(--on)" />
+      <path d={MOUTH[kind]} fill="none" stroke="var(--on)" strokeWidth="2" strokeLinecap="round" />
     </svg>
   );
 }
 
-export default function TestFeeling({ plan, token, setPlan, look = 'pl' }) {
+export default function TestFeeling({ plan, token, setPlan }) {
   const [busy, setBusy] = useState(false);
   const ask = plan?.testAfter;
   if (!ask) return null;
@@ -40,9 +40,9 @@ export default function TestFeeling({ plan, token, setPlan, look = 'pl' }) {
     }
   };
   return (
-    <div className={look === 'pt' ? 'pt-card pt-feel' : 'pl-feel'} data-plan-feel>
+    <div className="pt-card pt-feel" data-plan-feel>
       <p>{T.feel.ask(ask.unit?.title ?? '')}</p>
-      <div className={`${look}-feel-row`}>
+      <div className="pt-feel-row">
         {['good', 'medium', 'bad'].map((k) => (
           <button key={k} type="button" disabled={busy} onClick={() => answer(k)} data-plan-feel-answer={k}>
             <Face kind={k} />

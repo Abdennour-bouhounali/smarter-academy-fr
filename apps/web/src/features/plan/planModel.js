@@ -1,13 +1,12 @@
 /**
  * THE STUDY PLAN, PURE (owner, 2026-12-13: « the diagnostic must also be practical: helping the student planning his
  * studies, know every time what to do »; the validated mockup `docs/reports/mockups/boussole-jeu.html`, tabs 7, 8, 10).
- * No React, no storage, no request: the server's payload (`GET /plan`) in, the words and the positions of the departures
- * board out. The server decides WHAT is planned; this file only says it.
+ * No React, no storage, no request: the server's payload (`GET /plan`) in, the words and the positions of the page out. The server decides WHAT is planned; this file only says it.
  *
  * Dates are the server's `YYYY-MM-DD` strings (the school's days); they are counted in UTC so that no time zone and no
  * change of hour moves a day. A weekday is ISO: 1 = Monday … 7 = Sunday.
  */
-import { T } from './text';
+import { T, bare } from './text';
 
 const DAY_MS = 86400000;
 const parse = (iso) => {
@@ -17,6 +16,8 @@ const parse = (iso) => {
 
 /** How many days from `from` to `to` (negative when `to` is before). */
 export const diffDays = (from, to) => Math.round((parse(to) - parse(from)) / DAY_MS);
+/** The date `n` days after `date`. */
+const addDays = (date, n) => new Date(parse(date) + n * DAY_MS).toISOString().slice(0, 10);
 /** The ISO weekday of a date: 1 = Monday … 7 = Sunday. */
 export const weekdayOf = (date) => ((new Date(parse(date)).getUTCDay() + 6) % 7) + 1;
 /** « lundi » … « dimanche ». */
@@ -78,6 +79,9 @@ export function stepLabel(step) {
       return '';
   }
 }
+
+/** What a step of the session is, in a word or two (on its crate). */
+export const stepName = (step) => (T.crate[step?.kind] ?? T.crate.lesson)(step?.count ?? 0);
 
 /** The button of a station of the session. */
 export const stepGo = (step) => T.go[step?.kind] ?? T.go.lesson;
@@ -159,7 +163,46 @@ export function deferDay(plan) {
 export const departureWords = (dep) =>
   dep ? (dep.unit?.title ? `${weekdayName(dep.date)}, ${dep.unit.title}` : weekdayName(dep.date)) : '';
 
-/* ---------- « TES 3 JOURS »: moving a session ---------- */
+/* ---------- his week on the water, Monday to Sunday ---------- */
+
+/**
+ * The seven days of THIS week: `{ weekday, name, date, today, tone, unit, planned, test }`. `tone`: `done`, `missed`,
+ * `today`, `planned`, `later` (nothing left on that day this week, a session on it from the next one) or `free`.
+ * `planned`: the day is one of his session days (the server's `days`, which run from today). `unit`: what the day holds.
+ */
+export function weekLine(plan) {
+  const today = plan?.today;
+  if (!today) return [];
+  const from = plan.week?.from ?? addDays(today, 1 - weekdayOf(today));
+  return T.weekdays.map((name, k) => {
+    const weekday = k + 1;
+    const date = addDays(from, k);
+    const day = (plan.days ?? []).find((d) => d.weekday === weekday) ?? null;
+    const here = day?.date === date;
+    const session = (plan.week?.sessions ?? []).find((s) => s.date === date) ?? null;
+    const planned = Boolean(day?.planned);
+    const done = session?.state === 'done' || Boolean(here && day.today && day.done);
+    let tone = 'free';
+    if (done) tone = 'done';
+    else if (session?.state === 'missed') tone = 'missed';
+    else if (session || (here && planned)) tone = date === today ? 'today' : 'planned';
+    else if (planned) tone = 'later';
+    const unit = session?.unit ?? (plan.next ?? []).find((d) => d.date === day?.date)?.unit ?? null;
+    return { weekday, name: cap(name), date, today: date === today, tone, unit, planned, test: Boolean(here && day.test) };
+  });
+}
+
+/** What a day of the week holds, in one line: « Samedi : Thalès, dans 3 jours. » */
+export function dayHolds(day, today) {
+  const name = dayTitle(day.date, today);
+  if (day.tone === 'free') return `${T.holds(name, T.free)}.`;
+  const title = day.unit?.title ?? T.oneSession;
+  if (day.tone === 'later') return `${T.holds(name, title)}, ${relDay(addDays(day.date, 7), today)}.`;
+  const state = day.tone === 'done' || day.tone === 'missed' ? bare(T.chip[day.tone]) : day.today ? '' : relDay(day.date, today);
+  return `${T.holds(name, title)}${state ? `, ${state}` : ''}.`;
+}
+
+/* ---------- his session days: moving a session ---------- */
 
 /** Can this day's session be moved? Today's own cannot, once started or done. */
 export const canMoveDay = (day, { started = false } = {}) =>
@@ -179,7 +222,7 @@ export function moveWeekday(weekdays, from, to) {
 }
 
 /**
- * The next tap on the week's line: `{ selected, weekdays, say }` — `weekdays` set only when a move is made, `say` the
+ * The next tap on a day of the week: `{ selected, weekdays, say }` — `weekdays` set only when a move is made, `say` the
  * key of Zéro's line (`pickFree`, `cannotMove`, `moved`, `picked`, '' when a selection is undone).
  */
 export function tapDay(days, selected, weekday, { started = false, weekdays = [] } = {}) {
@@ -239,7 +282,7 @@ export const hasPoint = (steps) => (steps ?? []).some((s) => s.kind === 'point')
 /* ---------- « D'ici le brevet » ---------- */
 
 /**
- * The strip to the brevet, laid on `width` px: the months (a tick at each 1st), the periods as bars, « Tu es ici » at
+ * The way to the brevet, laid on `width` px: the months (a tick at each 1st), the periods as bars, « Tu es ici » at
  * today, the flag at the exam. Positions are fractions of [today, exam] times `width`.
  */
 export function brevetStrip(periods, today, exam, width) {

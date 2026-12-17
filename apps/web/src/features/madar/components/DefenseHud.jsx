@@ -59,7 +59,7 @@ export default function DefenseHud({ statsRef, hearts, maxHearts, muted, onToggl
       </div>
       <div className="mg-plate absolute left-5 top-[150px] w-[176px]" data-crystals={s.crystals}>
         <small>{t('defense.hud.crystals')}</small>
-        <b className="!flex items-center gap-1.5 !text-[26px] text-[#14703f]"><Recycle size={22} strokeWidth={2.8} aria-hidden="true" />{s.crystals}</b>
+        <b className="!flex items-center gap-1.5 !text-[26px] text-[#157a4b]"><Recycle size={22} strokeWidth={2.8} aria-hidden="true" />{s.crystals}</b>
       </div>
 
       <div className="mg-chip absolute right-5 top-3.5"><HeartsRow hearts={hearts} max={maxHearts} size={20} /></div>
@@ -67,13 +67,13 @@ export default function DefenseHud({ statsRef, hearts, maxHearts, muted, onToggl
       <div className="mg-plate absolute right-5 top-[74px] w-[210px]">
         <small>{t('defense.hud.health')}</small>
         <div className="mt-1 flex items-center gap-2" role="meter" aria-valuemin={0} aria-valuemax={PLANET_HEALTH} aria-valuenow={s.health} aria-label={t('defense.hud.health')}>
-          <span className="block h-4 flex-1 overflow-hidden rounded-full border-2 border-solid border-[#3b6cf6] bg-white">
+          <span className="block h-4 flex-1 overflow-hidden rounded-full border-2 border-solid border-[#14384a] bg-white">
             <span className="block h-full rounded-full transition-all duration-300" style={{ width: `${ratio * 100}%`, background: tone }} />
           </span>
           <span className="mg-num text-[14px] font-black">{s.health}{' / '}{PLANET_HEALTH}</span>
         </div>
         <p className="mt-2 text-[19px] font-black leading-tight" data-wave={s.wave}>{s.wave > 0 ? t('defense.hud.wave', { n: s.wave }) : t('defense.hud.ready')}</p>
-        <p className="text-[12.5px] font-bold text-[#5c6689]">{t('defense.hud.next', { s: s.nextIn })}</p>
+        <p className="text-[14px] font-bold text-[#4b6976]">{t('defense.hud.next', { s: s.nextIn })}</p>
       </div>
 
       <AnimatePresence>
@@ -89,9 +89,9 @@ export default function DefenseHud({ statsRef, hearts, maxHearts, muted, onToggl
             role="status"
           >
             <p className="text-[22px] leading-tight">{t('defense.hud.wave', { n: banner.wave })}</p>
-            <p className="mt-0.5 text-[14px] font-bold text-[#5c6689]">
+            <p className="mt-0.5 text-[14px] font-bold text-[#4b6976]">
               {t('defense.hud.enemies', { n: banner.enemies })}
-              {banner.boss && <span className="ms-1 font-black text-[#b02e6c]">· {t('defense.hud.boss')}</span>}
+              {banner.boss && <span className="ms-1 font-black text-[#8c2f14]">{t('defense.hud.boss')}</span>}
             </p>
           </motion.div>
         )}

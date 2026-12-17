@@ -1,0 +1,27 @@
+/* « ESPACE JEUX »: the arcade (HubGames.jsx, arcadeArt.js) — after port.css and portKit.css */
+.pt-jeux .pt-disc{transition:transform .25s cubic-bezier(.3,1.7,.5,1)}
+.pt-machine:is(:hover,:focus-visible) .pt-disc{transform:scale(1.06)}
+.pt-awning{position:absolute;top:114px;text-align:center;font-size:17px;font-weight:700;pointer-events:none}
+.pt-awning b{font:700 21px/1 var(--fh);margin-right:4px}
+.pt-lives{display:flex;gap:5px}
+.pt-lives svg{width:32px;height:32px}
+.pt-fullkey{background:var(--card);color:var(--ink)}
+.pt-runs{position:absolute;right:36px;top:76px;font-size:16px;font-weight:700}
+.pt-say{position:absolute;left:359px;top:250px;width:540px;padding:22px 28px;z-index:4;font-size:19px}
+.pt-say p+p{margin-top:8px}
+.pt-say .pt-key{margin-top:14px}
+.pt-ranks{display:grid;gap:8px;margin:14px 0!important;padding:0}
+.pt-ranks li{display:flex;align-items:center;gap:14px;height:56px;padding:0 18px 0 10px;border:3px solid var(--on);border-radius:16px;font-weight:800;font-size:18px}
+.pt-ranks i{width:36px;height:36px;border:3px solid var(--on);border-radius:50%;display:grid;place-items:center;background:var(--c4);font:700 18px/1 var(--fh);flex:none}
+.pt-ranks li:nth-child(1) i{background:var(--c2)}.pt-ranks li:nth-child(3) i{background:var(--c3)}
+.pt-ranks span{margin-left:auto}
+.pt-ranks .pt-me{background:var(--s6)}
+.pt-ships{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:150px;gap:12px;margin-top:14px}
+.pt-ships button{display:flex;flex-direction:column;align-items:center;justify-content:center;border:3px solid var(--on);border-radius:18px;background:color-mix(in srgb,var(--c4) 35%,var(--card));text-align:center;transition:background .15s,transform .15s}
+.pt-ships button:not(:disabled):hover{background:var(--s6);transform:translateY(-3px)}
+.pt-ships [aria-pressed=true]{background:var(--s6)}
+.pt-ships svg{width:120px;height:60px}
+.pt-ships b{font:700 20px/1.1 var(--fh)}
+.pt-ships small{font-size:15px;color:var(--soft)}
+.pt-ships .pt-locked{background:none;border-style:dashed}
+.pt-ships .pt-locked svg{filter:grayscale(1);opacity:.45}

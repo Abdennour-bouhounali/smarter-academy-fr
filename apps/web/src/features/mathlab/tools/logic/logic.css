@@ -942,25 +942,25 @@
 
 /* ── Le look jeu (l'élève, grande fenêtre ; gameLook.css pose les jetons et les gabarits) ──
    Les quatre aires, les cartes et le panneau restent où ils sont ; l'indigo de la page claire
-   devient le bleu du hub, les touches et les cartes prennent son bord épais. */
+   devient l'encre et le vert du port, les touches et les cartes prennent son trait d'encre. */
 [data-ml-look='game'] .sa-ml-lg {
   --lg-primary: var(--ml-line);
-  --lg-border: #c9d6ff;
+  --lg-border: var(--ml-edge);
 }
 [data-ml-look='game'] .sa-ml-lg__areas { background: var(--ml-pale-2); border-bottom: 3px solid var(--ml-line); }
 [data-ml-look='game'] .sa-ml-lg__area {
   min-height: 38px;
-  border: 2.5px solid #c9d6ff;
-  background: #fff;
+  border: 2.5px solid var(--ml-edge);
+  background: var(--card);
   color: var(--ml-ink);
   font-weight: 700;
 }
-[data-ml-look='game'] .sa-ml-lg__area:hover { border-color: var(--ml-line); background: #dfe6ff; }
+[data-ml-look='game'] .sa-ml-lg__area:hover { border-color: var(--ml-line); background: var(--ml-hover); }
 [data-ml-look='game'] .sa-ml-lg__area[aria-pressed='true'] {
-  border-color: var(--ml-line-d);
-  background: var(--ml-line);
-  box-shadow: var(--ml-key-sh);
-  color: #fff;
+  border-color: var(--ml-line);
+  background: var(--ml-on);
+  box-shadow: inset 0 -3px 0 var(--ml-on-d);
+  color: var(--ml-ink);
 }
 [data-ml-look='game'] .sa-ml-lg__panel { border-inline-start-width: 3px; }
 [data-ml-look='game'] .sa-ml-lg__card,
@@ -981,18 +981,23 @@
   font-weight: 800;
 }
 [data-ml-look='game'] .sa-ml-lg__btn:hover:not(:disabled),
-[data-ml-look='game'] .sa-ml-lg__panel-toggle:hover:not(:disabled) { background: #dfe6ff; }
+[data-ml-look='game'] .sa-ml-lg__panel-toggle:hover:not(:disabled) { background: var(--ml-hover); }
+[data-ml-look='game'] .sa-ml-lg__btn[aria-pressed='true'] {
+  border-color: var(--ml-line);
+  background: var(--ml-on);
+  box-shadow: inset 0 -3px 0 var(--ml-on-d);
+  color: var(--ml-ink);
+}
 [data-ml-look='game'] .sa-ml-lg__btn--primary,
-[data-ml-look='game'] .sa-ml-lg__btn[aria-pressed='true'],
 [data-ml-look='game'] .sa-ml-lg__btn--primary:hover:not(:disabled) {
-  border-color: var(--ml-line-d);
-  background: var(--ml-line);
+  border-color: var(--ml-line);
+  background: var(--ml-go);
   box-shadow: var(--ml-key-sh);
   color: #fff;
 }
-[data-ml-look='game'] .sa-ml-lg__btn--primary:hover:not(:disabled) { background: var(--ml-line-d); }
+[data-ml-look='game'] .sa-ml-lg__btn--primary:hover:not(:disabled) { background: var(--ml-go-h); }
 [data-ml-look='game'] .sa-ml-lg__btn:disabled { box-shadow: none; }
-[data-ml-look='game'] .sa-ml-lg__step { border-color: #c9d6ff; font-weight: 700; }
+[data-ml-look='game'] .sa-ml-lg__step { border-color: var(--ml-edge); font-weight: 700; }
 [data-ml-look='game'] .sa-ml-lg__step[aria-pressed='true'],
 [data-ml-look='game'] .sa-ml-lg__step.is-dropTarget { border-color: var(--ml-line); box-shadow: var(--ml-key-sh-pale); }
 [data-ml-look='game'] .sa-ml-lg__input,
@@ -1002,10 +1007,15 @@
   font-weight: 700;
 }
 [data-ml-look='game'] .sa-ml-lg__input:focus-visible,
-[data-ml-look='game'] .sa-ml-lg__select:focus-visible { border-color: var(--ml-line); outline: 3px solid #c9d6ff; outline-offset: 0; }
-[data-ml-look='game'] .sa-ml-lg__chainEmpty { border: 2.5px dashed #c9d6ff; border-radius: 14px; }
-[data-ml-look='game'] .sa-ml-lg__chip { border: 2px solid #c9d6ff; background: var(--ml-pale); font-weight: 700; }
+[data-ml-look='game'] .sa-ml-lg__select:focus-visible { border-color: var(--ml-line); outline: 3px solid var(--ml-edge); outline-offset: 0; }
+[data-ml-look='game'] .sa-ml-lg__chainEmpty { border: 2.5px dashed var(--ml-edge); border-radius: 14px; }
+[data-ml-look='game'] .sa-ml-lg__card--accent { border-color: var(--ml-line); background: var(--ml-pale); }
+[data-ml-look='game'] .sa-ml-lg__chain li::before,
+[data-ml-look='game'] .sa-ml-lg__table tbody tr.is-current,
+[data-ml-look='game'] .sa-ml-lg__step[aria-pressed='true'] { background: var(--ml-good); }
+[data-ml-look='game'] .sa-ml-lg__chip { border: 2px solid var(--ml-edge); background: var(--ml-pale); font-weight: 700; }
 [data-ml-look='game'] .sa-ml-lg__table th,
 [data-ml-look='game'] .sa-ml-lg__table td { border-width: 2px; }
-/* la rangée d'outils (le fil de la démarche, les exercices, le lexique) : des touches posées sur le ciel, entre les deux cartes */
+/* la rangée d'outils (le fil de la démarche, les exercices, le lexique) : des touches posées sur le fond pâle, entre les deux cartes */
 [data-ml-look='game'] .sa-ml-lg__panel { padding: 0 2px 6px; border: 0; background: none; }
+[data-ml-look='game'] .sa-ml-lg__btn--primary { justify-content: center; }

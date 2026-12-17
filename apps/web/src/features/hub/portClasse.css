@@ -1,0 +1,93 @@
+/* « MA CLASSE »: the school on the quay (HubClass.jsx, classArt.js) — after port.css and portKit.css */
+
+/* the notice on the wall: what his teacher sees, whole */
+.pt-classe .pt-notice{position:absolute;left:62px;top:146px;width:636px;height:412px;padding:18px 26px;border-radius:14px;display:flex;align-items:center}
+.pt-classe .pt-shared h2{font-size:24px;margin-bottom:8px}
+.pt-classe .pt-shared p{font-size:16px;line-height:1.36}
+.pt-classe .pt-shared ul{margin:7px 0}
+.pt-classe .pt-shared li{position:relative;padding:2px 0 2px 28px;font-size:17px;font-weight:800;line-height:1.3}
+.pt-classe .pt-shared li::before{content:'';position:absolute;left:2px;top:5px;width:15px;height:15px;border:2.5px solid var(--on);border-radius:50%;background:var(--acc)}
+.pt-classe .pt-shared .pt-no::before{background:var(--card)}
+.pt-classe .pt-shared .pt-no::after{content:'';position:absolute;left:3px;top:11px;width:13px;border-top:2.5px solid var(--on);transform:rotate(-45deg)}
+.pt-classe .pt-shared p+p{margin-top:6px}
+.pt-classe .pt-sheet{gap:10px;overflow-y:auto}
+.pt-classe .pt-sheet-top h2{font-size:27px}
+.pt-classe .pt-sheet .pt-shared li{padding-block:4px}
+.pt-classe .pt-sheet .pt-shared li::before{top:7px}
+.pt-classe .pt-sheet .pt-shared .pt-no::after{top:13px}
+.pt-classe .pt-sheet .pt-shared p+p{margin-top:10px}
+
+/* the great door: the code lock, or the consent the server waits for */
+.pt-classe .pt-gate{position:absolute;left:742px;top:232px;width:432px;height:338px;min-height:0;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  box-shadow:none;color:#fff;text-align:center;transform:none;background:none}
+.pt-classe .pt-gate h2{font-size:29px}
+.pt-classe .pt-gate>p{font-size:17px;line-height:1.32;max-width:24em}
+.pt-classe .pt-gate .pt-err{font-size:16px;padding:7px 14px}
+.pt-classe .pt-gate .pt-go{font-size:22px!important;padding-inline:20px;box-shadow:inset 0 -5px 0 var(--ad),0 0 0 3px var(--card)}
+.pt-classe .pt-gate .pt-go:disabled{opacity:1;background:color-mix(in srgb,var(--acc) 45%,var(--k1))!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--card) 45%,transparent)}
+.pt-classe .pt-gate .pt-quiet{box-shadow:inset 0 -5px 0 var(--c2)}
+.pt-classe .pt-gate .pt-hint{font-weight:800}
+.pt-classe .pt-asks h2{font-size:22px;line-height:1.14}
+.pt-classe .pt-asks>p{font-size:16px;max-width:none}
+.pt-classe .pt-asks .pt-keys{justify-content:center;flex-wrap:nowrap;gap:16px;margin-top:4px}
+.pt-classe .pt-asks .pt-go{min-height:52px;font-size:20px!important}
+
+.pt-classe .pt-lock{position:relative;display:flex;gap:9px;margin:4px 0}
+.pt-classe .pt-lock i{position:relative;width:60px;height:72px;border:3px solid var(--on);border-radius:14px;background:color-mix(in srgb,var(--card) 72%,var(--c4));display:grid;place-items:center;
+  color:var(--ink);font:700 42px/1 var(--fh);transition:background .15s}
+.pt-classe .pt-lock i.pt-typed{background:var(--card);animation:pt-tile .22s cubic-bezier(.3,1.7,.5,1)}
+.pt-classe .pt-lock i.pt-caret{background:var(--s6)}
+.pt-classe .pt-lock i.pt-caret::after{content:'';width:4px;height:36px;border-radius:2px;background:var(--on);animation:pt-blink 1.1s steps(1) infinite}
+.pt-classe .pt-lock i.pt-picked{background:var(--c4)}
+.pt-classe .pt-lock.pt-wrong i{background:var(--c3)}
+@keyframes pt-tile{from{transform:translateY(-8px)}}
+@keyframes pt-blink{50%{opacity:0}}
+.pt-classe .pt-lock:focus-within i{box-shadow:0 0 0 3px var(--card)}
+.pt-classe .pt-lock input{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;outline:none!important;background:none;color:transparent;caret-color:transparent;letter-spacing:44px;font-size:24px;box-shadow:none;cursor:text}
+.pt-classe .pt-lock input::selection{background:none;color:transparent}
+
+/* his class: its sign over the door, its facts on the wall */
+.pt-classe .pt-entry{position:absolute;left:736px;top:148px;width:444px;height:292px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.pt-classe .pt-entry h2{max-width:100%;padding:12px 26px 15px;border:3px solid var(--on);border-radius:16px;background:var(--s6);color:var(--ink);text-align:center;line-height:1.1;overflow-wrap:anywhere}
+.pt-classe .pt-entry dl{width:380px;margin:0}
+.pt-classe .pt-entry dl>div{display:flex;align-items:baseline;justify-content:space-between;gap:18px;padding:6px 0}
+.pt-classe .pt-entry dl>div+div{border-top:3px dotted color-mix(in srgb,var(--on) 35%,transparent)}
+.pt-classe .pt-entry dt{flex:none;font-size:17px;font-weight:700}
+.pt-classe .pt-entry dd{min-width:0;margin:0;font:700 21px/1.2 var(--fh)}
+.pt-classe .pt-entry.pt-tight{top:138px;height:80px}
+.pt-classe .pt-entry.pt-tight :is(dl,.pt-pager){display:none}
+.pt-classe .pt-entry.pt-tight h2{padding:7px 20px 9px}
+
+/* his teacher's advice, pinned on the wall */
+.pt-classe .pt-cork{position:absolute;left:62px;top:146px;width:636px;height:326px;padding:13px 20px 16px;border:3px solid var(--on);border-radius:14px;background:var(--sand);display:flex;flex-direction:column}
+.pt-classe .pt-cork-top{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:40px}
+.pt-classe .pt-cork h2{font-size:25px}
+.pt-classe .pt-cork>p:not(.pt-advice){margin-top:2px;font-size:15.5px;line-height:1.3;color:var(--ink)}
+.pt-classe .pt-pinned{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}
+.pt-classe .pt-advice{position:relative;min-width:0;display:flex;flex-direction:column;padding:16px 16px 12px;border:3px solid var(--on);border-radius:6px;color:var(--ink)}
+.pt-classe .pt-advice::before{content:'';position:absolute;left:50%;top:-9px;width:17px;height:17px;margin-left:-9px;border:3px solid var(--on);border-radius:50%;background:var(--card)}
+.pt-classe .pt-pinned .pt-advice:nth-child(1){transform:rotate(-1deg)}
+.pt-classe .pt-pinned .pt-advice:nth-child(2){transform:rotate(.8deg)}
+.pt-classe .pt-advice small{font-size:14.5px;font-weight:700;line-height:1.2}
+.pt-classe .pt-advice b{margin-top:3px;font:700 20px/1.14 var(--fh)}
+.pt-classe .pt-advice p{margin-top:4px;font-size:15.5px;line-height:1.28}
+.pt-classe .pt-advice-keys{display:flex;align-items:center;gap:16px;margin-top:auto;padding-top:8px}
+.pt-classe .pt-advice-keys .pt-key{min-height:38px;padding:0 16px 3px;font-size:17px!important}
+.pt-classe .pt-advice-keys .pt-link{font-size:15.5px}
+.pt-classe .pt-none{margin:auto!important;padding:26px 30px 24px;background:var(--card);font-size:19px!important;font-weight:700;max-width:340px;text-align:center;transform:rotate(-1deg)}
+.pt-classe .pt-sheet .pt-advice{margin-top:8px}
+.pt-classe .pt-sheet .pt-advice p{font-size:17px;line-height:1.4}
+
+/* the glasses and their plate */
+.pt-classe .pt-thing{position:absolute;border-radius:20px;left:70px;top:490px;display:flex;align-items:center;gap:14px;transition:transform .28s cubic-bezier(.3,1.7,.5,1)}
+.pt-classe .pt-thing:hover{transform:translateY(-5px)}
+.pt-classe .pt-thing svg{width:128px;height:75px;overflow:visible;stroke:var(--on);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.pt-classe .pt-thing>span{padding:8px 18px 10px;border-radius:16px;transition:background .15s}
+.pt-classe .pt-thing:is(:hover,:focus-visible)>span{background:var(--s6)}
+.pt-classe .pt-thing b{display:block;font:700 23px/1.15 var(--fh)}
+.pt-classe .pt-thing small{display:block;font-size:16px;color:var(--soft)}
+
+/* the water */
+.pt-classe .pt-says{position:absolute;left:204px;top:632px;max-width:560px;padding:10px 20px;border-radius:18px;font-size:17px;font-weight:700;line-height:1.32}
+.pt-classe .pt-says::before{content:'';position:absolute;left:-11px;top:18px;width:16px;height:16px;border:3px solid var(--on);border-width:0 0 3px 3px;background:inherit;transform:rotate(45deg)}
+.pt-classe .pt-quiets{position:absolute;right:48px;top:642px;display:flex;gap:28px;font-size:18px}

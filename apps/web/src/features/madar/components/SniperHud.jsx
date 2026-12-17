@@ -12,7 +12,7 @@ import Stage from './Stage';
 export function WarmupChip() {
   const { t } = useTranslation('madar');
   return (
-    <p className="mg-tag mg-tag--leaf !whitespace-normal !px-3 !py-1 !text-[12.5px] !leading-snug" data-warmup>
+    <p className="mg-tag mg-tag--leaf !whitespace-normal !gap-2 !rounded-2xl !px-3 !py-1.5 text-left !text-[14px] !leading-snug" data-warmup>
       <Flame size={14} strokeWidth={2.8} className="shrink-0" aria-hidden="true" /> {t('sniper.hud.warmup')}
     </p>
   );
@@ -33,11 +33,11 @@ export function LevelBanner({ change, className = '', style }) {
       exit={{ opacity: 0, y: -8 }}
       transition={{ type: 'spring', stiffness: 380, damping: 20 }}
       className={`mg-banner !flex items-center justify-center gap-2 !px-5 !py-2 text-[16px] ${className}`}
-      style={{ borderColor: up ? '#2fbf71' : '#3b6cf6', boxShadow: `0 6px 0 ${up ? '#2fbf71' : '#3b6cf6'}`, pointerEvents: 'none', ...style }}
+      style={{ background: up ? '#dcf3c9' : undefined, pointerEvents: 'none', ...style }}
       role="status"
       data-level-change={change.kind}
     >
-      {up ? <TrendingUp size={19} strokeWidth={3} className="shrink-0 text-[#14703f]" aria-hidden="true" /> : <TrendingDown size={19} strokeWidth={3} className="shrink-0 text-[#2a50c8]" aria-hidden="true" />}
+      {up ? <TrendingUp size={19} strokeWidth={3} className="shrink-0 text-[#157a4b]" aria-hidden="true" /> : <TrendingDown size={19} strokeWidth={3} className="shrink-0 text-[#157a4b]" aria-hidden="true" />}
       {t(up ? 'sniper.hud.levelUp' : 'sniper.hud.levelDown', { n: change.level, sub: SUB_LETTERS[change.sub - 1] })}
     </motion.p>
   );
@@ -110,16 +110,16 @@ export default function SniperHud({ statsRef, muted, onToggleMute, onPause }) {
       {s.levelId && (
         <div className="mg-plate absolute left-5 top-[176px] w-[186px]" data-sniper-level={`${s.level}-${s.sub}`}>
           <small>{t('sniper.hud.level', { n: s.level, sub: SUB_LETTERS[s.sub - 1] })}</small>
-          <p className="mt-0.5 text-[13.5px] font-extrabold leading-snug text-[#16203d]">{t(`sniper.levels.${s.levelId}`)}</p>
+          <p className="mt-0.5 text-[14px] font-extrabold leading-snug text-[#14384a]">{t(`sniper.levels.${s.levelId}`)}</p>
         </div>
       )}
 
       <div className="mg-chip absolute right-5 top-3.5 !gap-1.5" role="meter" aria-valuemin={0} aria-valuemax={LIVES} aria-valuenow={s.lives} aria-label={t('sniper.hud.shields')} data-lives={s.lives}>
         {Array.from({ length: LIVES }, (_, i) => (
-          <Shield key={i} size={22} strokeWidth={2.6} aria-hidden="true" className={i < s.lives ? 'fill-[#19a3a8] text-[#3b6cf6]' : 'fill-white text-[#c3cdf0]'} />
+          <Shield key={i} size={22} strokeWidth={2.6} aria-hidden="true" className={i < s.lives ? 'fill-[#8edbe8] text-[#14384a]' : 'fill-white text-[#b9ccd1]'} />
         ))}
       </div>
-      {s.warming && <div className="absolute right-5 top-[74px] w-[186px] text-right"><WarmupChip /></div>}
+      {s.warming && <div className="absolute right-5 top-[70px] w-[250px]"><WarmupChip /></div>}
 
       <div className="absolute left-1/2 top-3.5 flex w-[620px] -translate-x-1/2 flex-col items-center" style={{ pointerEvents: 'none' }} aria-live="polite">
         <AnimatePresence mode="popLayout">
@@ -130,11 +130,11 @@ export default function SniperHud({ statsRef, muted, onToggleMute, onPause }) {
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={reduce ? undefined : { opacity: 0, scale: 0.9 }}
               transition={{ type: 'spring', stiffness: 380, damping: 22 }}
-              className="mg-card mg-card--sun flex min-h-[78px] items-center gap-4 !bg-white px-6 py-2"
+              className="mg-card flex min-h-[78px] items-center gap-4 !bg-white px-6 py-2"
               data-sniper-target
             >
-              <span className="max-w-[230px] text-[15px] font-extrabold leading-tight text-[#5c6689]">{prompt}</span>
-              <MathTokens tokens={s.target.tokens} className="mg-num text-[40px] font-black text-[#16203d]" />
+              <span className="max-w-[230px] text-[15px] font-extrabold leading-tight text-[#4b6976]">{prompt}</span>
+              <MathTokens tokens={s.target.tokens} className="mg-num text-[40px] font-black text-[#14384a]" />
             </motion.div>
           )}
         </AnimatePresence>

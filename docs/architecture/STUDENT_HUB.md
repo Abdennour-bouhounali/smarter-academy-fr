@@ -28,18 +28,50 @@ commit « the student space's six first screens » on `dev` (`git revert`), whic
 
 - **Universal scenes** (his word: « no need to use images from inside the chapter or lesson »): nothing drawn here names
   or shows a lesson's game; the same builders serve the four classes.
-- **Files**: `PortStage.jsx` (the stage, 1258 × 712, scaled by `useStageFit.js`, which `HubStage` uses too; the launch
+- **Files**: `PortStage.jsx` (the stage, 1258 × 712, scaled by `useStageFit.js`; the launch
   of §2 unchanged), `portArt.js` and `portZero.js` (pure SVG strings), `port.css` (classes `pt-`; the colours « Petit
   monde » and the letters Baloo / Nunito, `fonts/`, SIL OFL, under names of their own: `SA Baloo`, `SA Nunito`). A title
   is cut by `portArt › wrapText` / `fitText`: never a line that starts with « : » or « ? ».
-- **The five looks of §2quater do NOT reach these six screens nor the bar**; they still dress every page behind them.
-  What becomes of them is the founder's decision.
-- **Still in the older look**: « Ton plan », « Contrôle demain », the games, the atelier, the notebook, the class, the
-  account, « Ma progression », the deck, the chapter's summary, « Autres classes ».
+- **One look only.** The five looks of 2026-12-15 were withdrawn on 2026-12-17 (§2quater).
 - Tests: `portPages.test.jsx`, `gameRail.test.jsx`. Walks: `study-plan`, `test-eve`, `chapter-summary`, `lesson-doors`,
   `sound`. The gestures (dragging the sea, the slider, the wheel, the hats, the launch) and the fit of every chapter of
   the four classes were checked once by a script that is not in the repository, at 1366 × 768, 1280 × 600, 1440 × 900 and
   1920 × 1080. `Planned`: that script as a walk.
+
+## 0bis. The pages behind the doors, in the same look (founder, 2026-12-17)
+
+**Status: built on `dev` 2026-12-17 on his word « redesign all the remning pages », NOT played by him.** Same stage, colours
+and letters as §0; every page is one drawn PLACE, not cards on a ground. The pages keep their state, services, handlers and
+`data-*` handles: only the drawing changed. Where §1bis, §1ter or §1quater describes an older drawing, this table is right.
+
+| Page | Component | The place |
+|---|---|---|
+| « Espace jeux » | `HubGames` (`arcadeArt.js`, `portGames.css`) | an arcade: a machine per game, the cup opens the week's ranking, the rocket opens the hangar, lives as hearts |
+| « L'atelier » and its tools | `HubAtelier`, `features/mathlab/gameLook.css` | MATH_LAB.md §2.2 |
+| « Le labo des énigmes » | `features/thinkingLab/space/` (`portLab.css`), the player's frame (`player.css`, `coverArt.js`) | a lighthouse whose floors are S M A R T, an archipelago, a street of methods, a wall of posters; THINKING_LAB.md §8ter.3. The puzzles' own drawings are unchanged |
+| « Ton plan » | `features/plan/PlanScene.jsx`, `PlanSheets.jsx` (`planArt.js`, `portPlan.css`) | today's session as crates under a crane, the week as buoys, the lighthouse « Le brevet » opens what is ahead |
+| « Contrôle demain » | `TestEvePage` (`eveArt.js`, `portEve.css`) | the chapters as numbered stops, then when, then a school bag that is packed |
+| « Ma boussole » | `features/compass/journey/` | the ride along the quay, questions on a kiosk's board; YEAR_COMPASS.md. The engine is unchanged |
+| « Ma progression » | `HubProgress` (`gardenArt.js`, `portProgress.css`) | a garden: a bed per chapter, a plant per lesson (seed, sprout, young plant, tree), a water drop on what is to work again; a sign names the ONE lesson to do now |
+| « Autres classes » | `HubIsles` (`islesArt.js`, `portIsles.css`) | four islands, his boat at his class |
+| « Mon cahier », a note, the review | `HubNotebook`, `HubNote`, `HubReview` (`cahierArt.js`, `portCahier.css`) | a ring notebook with index tabs, five notes a page; the review is a card that flips. The floating notebook wears the same paper (`notebookGame.css`) |
+| « Ma classe » | `HubClass` (`classArt.js`, `portClasse.css`) | a school: what is shared is written whole on its wall, the code is typed on its door; then the class's sign and the teacher's advice pinned |
+| « Mon compte » | `HubAccount` (`accountArt.js`, `portCompte.css`) | a student card on a desk; the parent's phone and the switches each open a sheet |
+| « Révision » | `features/revision/RevisionDeck.jsx` (`deckArt.js`) | a pile of cards and two baskets; REVISION_PAGE.md §4 |
+| « Résumé du chapitre » | `features/revision/ChapterStreet.jsx` (`streetArt.js`) | the shops on the quay; REVISION_PAGE.md §5. A shop no longer shows the story's name |
+| « Espace brevet » | `HubBrevet` (`brevetArt.js`, `portBrevet.css`) | a staircase on the quay, a step per palier, the flag at the top |
+| « Brevet blanc » | `features/brevet/BrevetBlancPage.jsx` (`examDeskArt.js`, `brevet.css`) | an exam paper on a desk |
+| « Exercices » of a lesson | `features/practice/PortPracticeHub.jsx` (`practiceArt.js`, `portPractice.css`) | a harbour, a boat per level: the advised one carries a flag, a locked one says why on its sail; medals and « Ce que tu as montré » on the quay |
+| A session, a corrected answer, « Ce que voit ton parent » | `PortDoc.jsx` (`portPlain.css`) around the page's own content | a document on the port's ground — the ONE shell whose page scrolls; an exam paper keeps its serif letters |
+| The end of a session | `PortPracticeSummary.jsx` | his numbers, his medals, one key; what resisted beside |
+| « Bienvenue », « Prénom et nom », the subscription, the activation | `PortWelcome.jsx` (`welcomeArt.js`, `portWelcome.css`), `portPlain.css` | four islands, a desk, a ticket. The name page is drawn for a STUDENT only: a parent keeps his plain one |
+| A closed feature, the larger-screen notice, the waiting screen | `PortNotices.jsx`, `StudentWaiting.jsx` | Zéro in his boat |
+| Settings, notifications, account menu, page visit, dialogs | `studentSkin.css` | §2ter |
+
+- **The kit** — `PortKit.jsx` + `portKit.css`: `PortHead` (way back, title, keys), `usePages` / `Pager`, `Sheet` (a window that
+  keeps the focus and gives it back), `Ask` (a question before a gesture that cannot be undone), `Toggle`. A page's own
+  rules are scoped under its own class and live in its own `port<Page>.css`; its drawings in its own `<page>Art.js`.
+- **Not redrawn**: « Mon labo » inside a lesson and the lesson worlds (founder: « do not touch the lessons yet »).
 
 ## 1. What it is
 
@@ -150,8 +182,6 @@ REVISION_PAGE.md §5); none of these pages opens over the window.
   `bankSitting.js`, `ExamSitting.jsx`). « Espace jeu » is one key away (the kit's map, `PracticeHub gameOnly`), and
   closes back on the staircase. « Entraîne-toi d'abord » (two fails) and « tout est fait » of « Ma progression » now
   lead to the lesson's deck (`lessonEntry.js › goToRevision`).
-- **A hub key keeps the pointer** (`hub.css › .hb-btn::after`): a key hovered on its bottom edge lifted, lost the
-  pointer and flickered (seen 2026-12-10).
 - Handles: `data-lesson-home-door="revision|labo|entrainement"`, `data-lesson-home-enter`, `data-brevet-stairs`,
   `data-brevet-go`, `data-di-exam-level`, `data-deck-*`, `data-game-full-toggle`, `data-side-frame`. Walk:
   `apps/web/e2e/lesson-doors.mjs <outDir> [--lesson=<id>] [--chapter=<unit>]` (38 checks green for `fonction-lineaire`).
@@ -160,14 +190,13 @@ REVISION_PAGE.md §5); none of these pages opens over the window.
 
 ## 2. How a screen is made
 
-- **One stage, 1366 × 732**, absolute positions taken from the mockup. `HubStage` fills what the shell leaves of the
-  window, scales the stage to fit and centres it; a scene draws past the stage (`hubArt › bands`) so the bands above and
-  below are never empty. Nothing scrolls.
-- **`hub.css`** is the mockup's stylesheet with every class and keyframe prefixed `hb-`, under the root `.hub`; its resets
-  weigh nothing (`:where`). It was generated once from the mockup and is now maintained by hand.
-- **`hubArt.js`**, `hubArtPages.js`, `doorArt.js` — the drawings of the pages behind the doors, SVG strings drawn in code.
-  Pure; no image. Zéro on his bike is in `zeroBike.js` (re-exported here), because the lesson's loading screen draws him
-  too. The six first screens have `portArt.js` (§0).
+- **One stage, 1258 × 712** (`PortStage.jsx`), scaled to what the shell leaves of the window and centred; a scene draws
+  past the stage so no band is empty. Nothing scrolls, except a document (`PortDoc.jsx`, §0bis).
+- **The drawings** are SVG strings built in code, pure, no image: `portArt.js` and `portZero.js` shared, one `<page>Art.js`
+  per page.
+- **`HubStage.jsx`** keeps what every screen shares: `useHubScreen`, `prefersLessMotion`, the launch card; **`hub.css`**
+  dresses that card only, in the LESSON's colours because the loading screen goes on with it; its Zéro on a bike is
+  `zeroBike.js`. `hubArt.js`, `hubArtPages.js`, `doorArt.js`, `hubPages.css` and `hubDoors.css` were deleted on 2026-12-17.
 - **`hubData.js`** — pure: the chapters of a class in the order of the year, a chapter's summary, the size of a title, the
   level. Tested in `hubData.test.js` on every class of the catalogue.
 - **`useLessonState`** — the state of a lesson (`soon` / `todo` / `now` / `done`), read where the catalogue pages read
@@ -186,9 +215,9 @@ His words: « fix the remaining pages and windows that are still on the old styl
 the white style in loading or the nav bar appear while the main space is white at any point of navigation ».
 
 - **The skin** — `features/hub/studentSkin.css`, switched on by `useStudentSkin()` (`body[data-student-skin]`; the
-  student's shell, « Choisis ton niveau », the name step of a student). Colours only, classes `sk-`: the ground of his
-  space is the lesson's sky at its first hour (the whole `<main>`, page or no page), a plain page's cards and headings take
-  the game's face and blue lines, and EVERY window over his pages is dressed the same — a component marks its window with
+  student's shell, « Choisis ton niveau », the name step of a student). Dress only, classes `sk-`, in the port's
+  colours and letters since 2026-12-17: the ground of his space is the port's sky (the whole `<main>`, page or no page), a
+  plain page's cards and headings take the round letters and the ink line, and EVERY window over his pages is dressed the same — a component marks its window with
   `data-skin-window` (`dialog`: the shared `Modal`, so « Réglages » and every confirmation; `panel`: the notifications;
   `menu`: the account's menu; `tour`: the page's visit), its veil `data-skin-veil`, its head and foot, its main key
   `data-skin-go`. Outside his space the marks do nothing: the teacher's, school's, parent's and admin's look is unchanged.
@@ -231,54 +260,12 @@ blue light opens in his palm and covers everything: the logo alone and the name,
 - To look at it: `?ouverture`, which stays until a click; without the app,
   `docs/reports/mockups/ouverture.html` (a click plays it again).
 
-**The looks (themes)** — he chose the candidate « 0,20 » of `docs/reports/mockups/hors-lecons/` and its versions B, C,
-D, then « build the three themes … in addition to the current one, with a random start ». FIVE looks of the same
-screens, only the dress differs (frames, block shadows, the fill of the main keys): `jeu` (today's), `adouci` (« Jeu
-adouci », 0,20: thinner frames, lower shadows), `doux` (no frames, soft shadows, pills, white board header), `encre`
-(navy ink frames and shadows, sun-yellow main keys and board header), `verre` (« Verre clair »: frosted white panels,
-the bar a floating capsule).
-- **Beyond the dress** the type is Nunito on every page a look reaches — the plain pages (`.sa-page`), the compass ride,
-  the riddle player — loaded ONLY while one of the four is worn (`hubThemeId.js` › `wearLook` adds the `<link
-  id="sa-look-font">` and takes it away in « jeu » and when the skin leaves), so « jeu » keeps the type it always showed;
-  the plan's board has no posts, no compass and no capitals. Since 2026-12-17 no look changes the bar nor the six first
-  screens (§0): their rules left `build-hub-themes.mjs`.
-- Their CSS, `features/hub/hubThemes.css`, is GENERATED by `node scripts/brand/build-hub-themes.mjs` from EVERY style
-  file of `apps/web/src` that draws in the brand blue (`var(--line)` or a page's own copy `var(--xx-line)`: `sk` the skin, `ml` the lab, `mg` the games, `gl` the notebook) — FOUND, not listed (owner, 2026-12-15: « the other pages
-  also must be updated for each theme »): today 29 files, among them the pages behind « Je m'entraîne » and « Moi », the
-  games and each game's page, the lab and its nine tools, the notebook, the riddle player, the compass, the plan, the
-  brevet space, the revision deck and the chapter street. In « doux » and « verre » a thin frame (a chip, a row, a key)
-  fades to a trace of blue, or goes on a blue fill; what the four looks did by hand to the hub's own pieces is computed
-  for every page (owner, 2026-12-15, after « Je m'entraîne » in « Verre »: « apply to other pages … the transformation
-  you applied »): a key or a chip (its last class ends in `btn`, `button`, `chip`, `pill`, `tag`, `go`, `play`, `enter`,
-  `cta`) is a pill in « doux » and « verre »; a white card or panel is frosted glass in « verre » — never a key, never a
-  surface one draws on (a plane, a stage, a chart, a paper), never a piece another rule paints in another colour (a
-  state, a variant: the frost would outweigh it); a main key painted as a blue gradient under white text turns sun
-  yellow with ink text in « encre »; what a rule cannot reach is written by hand (`LAB`: the lab keys'
-  tokens; `KEY`: the games' full-screen key; `EXTRA`). Run it again after changing a page's style. Never dressed: the
-  lesson worlds (`src/lessons/`) and the riddles' puzzle drawings (`thinkingLab/player/scenes/`).
-- On `<body>` as `data-hub-theme` only while the student's skin is held (`useStudentSkin`), so no other space wears it.
-  The device keeps a copy (`sa_hub_theme`, `features/hub/hubThemeId.js` — the only part in the first download; forgotten
-  at sign-out with the skin), the student's layout asks the server once per load (`hubThemes.js`, loaded on demand).
-- **Random start, his choice, the owner's data** — the API (`app/Domain/HubTheme/HubThemeService.php`, tables
-  `hub_themes` and `hub_theme_events`): the first `GET /me/hub-theme` of a student draws one of the five at random and
-  logs it; `PUT /me/hub-theme` is his choice, logged with the one he left. He changes it in « Mon compte » › Réglages and in
-  the « Réglages » window (`ThemePicker`, « L’allure de ton espace »). The admin reads « Les allures de l’espace élève »
-  under Usage › Allures (`GET /admin/analytics/hub-themes`): per look, how many received it, KEPT it (never
-  left — the fair comparison, since the start is random), chose it, left it, have it now, and the minutes of study and
-  lessons finished per student of those who have it now.
-- Checked 2026-12-15 at 1366 × 768 on a local API (copy of the demo database): « Aujourd'hui », « Mes leçons », a chapter
-  and « Moi » in the five looks (no scroll bar, no page error), a choice in « Mon compte » shown at once and kept by the
-  server, the admin table. NOT seen: a lesson's home (« Le quartier ») and its three doors, the pages behind « Je
-  m'entraîne », the games, the thinking lab, the revision deck and the chapter street in each look; a phone. Looked at
-  again after the structure above was added: the five screens (lesson home included) in the four looks and in « jeu »,
-  which did not change. Looked at again after « the other pages »: twenty-seven pages of his space in the five looks (the
-  list is in plan §9), a script counting on each the pieces still framed or shadowed in the brand blue in « doux », and
-  the type drawn (Nunito present in the four, absent in « jeu », gone again when « jeu » is chosen back). NOT seen: a
-  game being PLAYED, a riddle past its opening, a practice session and its summary, a teacher's correction, « Mon labo »
-  and « Espace brevet » inside a lesson; a phone.
-- The « Réglages » window, opened from the account menu, stays open while he clicks in it: the menu no longer takes a click
-  in a window drawn on `<body>` for a click away (`WorkspaceNav` › `AccountMenu`); a look clicked there changes the page
-  behind at once.
+**The five looks: WITHDRAWN on 2026-12-17.** From 2026-12-15 the student's space had five looks (`jeu`, `adouci`, `doux`,
+`encre`, `verre`), one drawn at random on his first visit, then his to change. They dressed the older drawing; every page
+they dressed is redrawn in one look (§0, §0bis), so the picker, the generated style sheet and its script
+(`build-hub-themes.mjs`) are deleted from `apps/web`. The branch `ancien-espace-eleve` keeps them working. What stays: the
+API (`GET` / `PUT /me/hub-theme`, tables `hub_themes` and `hub_theme_events`), which the web no longer calls, and the
+admin's table « Allures » (`GET /admin/analytics/hub-themes`), the record of what the students had kept.
 
 ## 2bis. The game bar and the loading screen (2026-12-09)
 
@@ -304,10 +291,10 @@ the bar a floating capsule).
   key « Plein écran » (bottom right of the frame, `data-game-full-toggle`; in the room, a key of the HUD) hides the
   shell's bars (`body[data-game-full]`) and asks the browser for its real full screen; Escape, or the same key, comes
   back. The teacher's own play (`/enseignant/classes/:classId/jeux`) is not framed.
-- **On a hub screen the bar lies ON the scene**: beside the game rail `.hub` starts at the window's edge (hub.css, a
-  negative margin of `--sa-sidebar-w`) and `HubStage` places its stage in what the rail leaves; the rail has no
+- **On a hub screen the bar lies ON the scene**: beside the game rail `.pt` starts at the window's edge (port.css, a
+  negative margin of `--sa-sidebar-w`) and `PortStage` places its stage in what the rail leaves; the rail has no
   background there, only a veil of light. Beside a plain page the rail carries the lesson's sky itself.
-- **A launch takes the window**: `HubStage` marks the body (`data-hub-launching`), the rail rides off, and the launch
+- **A launch takes the window**: `PortStage` marks the body (`data-hub-launching`), the rail rides off, and the launch
   card's burst fills the window (`.hub` clips it, not the stage).
 - **The lesson's loading screen is the launch card going on** (owner: « the old loading lesson must be replaced by the
   new one, robot on the vélo »): `lessons/common/gameworld/WorldLoading.jsx` — the ONE screen of `GAME_WORLD.md` §1bis —
@@ -315,10 +302,9 @@ the bar a floating capsule).
   « C'est parti ! », and its bar and sentence where the card's pill was. `useLaunch` hands it the name the card showed
   (the story's, `nameWorldLoading`), so the title does not change between the two. It is in the ENTRY bundle: it takes
   Zéro's drawing and the title's size from two small files of the hub (`zeroBike.js`, `titleSize.js`), never
-  `hubArt.js` nor `hub.css`.
+  `hub.css`.
 
-Nothing in the hub names a lesson. One small table chooses a picture by CHAPTER (`hubData › UNIT_ICON`, else its theme's). (« Vers le brevet » had a flag, its pips on the map and its legend
-line; all deleted with the lesson kind by the founder on 2026-12-10.)
+Nothing in the hub names a lesson, and no picture is chosen by chapter: the same builders serve every class.
 
 ## 3. Handles kept, handles added
 
@@ -362,12 +348,10 @@ Effets, Musique, Voix). A stop of the rail sounds « press »; a page in `SideFr
 
 - **No stars.** The mockup shows stars per lesson; nothing in the app awards any (`pages/unit/unitStars.js` has a reader
   and no writer). The hub shows steps, « finie », and mastered savoir-faire. `Planned`: stars once a world gives them.
-- **Medals repeat** in 6e, 5e, 4e (one picture per theme). A chapter has its own picture when its id holds one of the
-  twelve words of `hubData › UNIT_ICON` (the 3e chapters of the mockup; and, by the same words, nine chapters of the
-  other classes: equations, powers, Thalès, functions, volumes). A word, never the whole id: two chapters' ids hold a
-  lesson's id, which shared code may not write (`lessons/lessonPack.test.js`).
-- **A wider window than 1366 : 732** shows plain bands at the sides of a street or meadow scene.
-- **The pages of §1bis were looked at once**, at 1366 × 768 on a doubled API, each as a still picture: the two landings,
+- **The pages of §0bis (2026-12-17)** were looked at in their main states at 1366 × 768, and once each at 1280 × 600 and
+  1920 × 1080. NOT seen: a real class, parent link or payment (the answers were doubled), a won level of « L'explorateur »,
+  the 6e–4e gardens (their classes still get the plain page), a phone; the walks `mathlab*.mjs` were not run.
+- **Before the redraw, the pages of §1bis were looked at once**, at 1366 × 768 on a doubled API, each as a still picture: the two landings,
   the games' room, the atelier, the progression, the notebook, the class (joined, alone, a consent asked), the account
   (no parent link, a link), a narrow window sent to the plain page. NOT played in a
   browser: typing the class code, changing the name, turning a page, the notebook's filters, the two « are you sure »
@@ -378,7 +362,6 @@ Effets, Musique, Voix). A stop of the rail sounds « press »; a page in `SideFr
   note »). NOT seen: the floating notebook over a lesson and over an exercise, its key in a lesson, printing, a phone.
 - **No stars' total on the bar** — the same absence as the first line of this section. `Planned`, with the stars.
 - **The lives cost one `GET /madar` per opening of the student's shell**, even for a student who never opens the games.
-- **In the atelier a tool's picture is its icon in a coloured disc**, not the mockup's drawing of each tool.
 - **The atelier's golden gears are not stars and are not on the bar.** A tool's three défis give « rouages d'or », kept
   on the device per account (`sa_ml_defis`), never sent to the server; the landing does not show them (`Planned`).
 - **The atelier's tool pages were played once**, at 1366 × 768 on a doubled API (MATH_LAB.md §2.2 « What was seen »);

@@ -1,19 +1,14 @@
 /**
- * THE HUB'S STAGE (owner, 2026-12-09; docs/architecture/STUDENT_HUB.md) — the screens a student meets OUTSIDE a lesson
- * (his home, the map of his class, the islands of the other classes, a chapter, a lesson's door) are drawn like the
- * lesson's own title screen. A screen is designed once, at 1366 × 732, with absolute positions (the validated mockup
- * `docs/reports/mockups/accueil-jeu.html`); this component fills what the shell leaves of the window, scales that stage
- * to fit and centres it — the scene draws past the stage (`hubArt › bands`), so no band is ever empty. Nothing scrolls.
+ * WHAT EVERY SCREEN OF THE STUDENT'S SPACE SHARES (docs/architecture/STUDENT_HUB.md §2): whether this window shows the
+ * drawn screens, whether he asks for less motion, and the launch card — the one piece still in the lesson's own look,
+ * because it is the way INTO a lesson (the loading screen that follows, WorldLoading, goes on with it). The stage itself
+ * is `PortStage.jsx`.
  */
 import { useEffect, useRef, useState } from 'react';
 import './hub.css';
 import MathLabel from '../../lessons/common/components/MathLabel';
-import { hubDefs, zb } from './hubArt';
-import { titleSize } from './hubData';
-import { useStageFit } from './useStageFit';
-
-const STAGE_W = 1366;
-const STAGE_H = 732;
+import { titleSize } from './titleSize';
+import { zb } from './zeroBike';
 
 const WIDE = '(min-width: 1100px) and (min-height: 560px)';
 const canAsk = () => typeof window !== 'undefined' && typeof window.matchMedia === 'function';
@@ -38,26 +33,8 @@ export function useHubScreen() {
 /** Does the student ask for less motion? The launch then opens the lesson at once. */
 export const prefersLessMotion = () => canAsk() && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/** A drawing of `hubArt` (an SVG string drawn in code) placed in the page. */
-export function Art({ html, as: Tag = 'span', ...props }) {
-  return <Tag {...props} dangerouslySetInnerHTML={{ __html: html }} />;
-}
-
-/** The scene behind a screen: `html` is what a scene builder of `hubArt` returned (memoise it — it is long). */
-export function Scene({ html }) {
-  return (
-    <svg
-      className="hb-scene"
-      viewBox={`0 0 ${STAGE_W} ${STAGE_H}`}
-      preserveAspectRatio="xMidYMid slice"
-      aria-hidden="true"
-      dangerouslySetInnerHTML={{ __html: html }}
-    />
-  );
-}
-
 /** Zéro on his cargo bike. `riding`: the wheels turn; `wave`: he waves. */
-export function Zero({ className, riding = false, wave = false, style }) {
+function Zero({ className, riding = false, wave = false, style }) {
   const html = useRef(null);
   if (html.current === null) html.current = zb(riding ? 'hb-riding' : '', '', wave);
   return <div className={className} style={style} aria-hidden="true" dangerouslySetInnerHTML={{ __html: html.current }} />;
@@ -78,49 +55,6 @@ export function LaunchCard({ title, line, shown }) {
           <span>{line}</span>
         </div>
       )}
-    </div>
-  );
-}
-
-// where a screen closes like an iris when a lesson is launched from it (the mockup's)
-const IRIS = { accueil: [350, 300], lecon: [683, 440] };
-
-/**
- * @param {string} screen   the screen's name (`accueil`, `carte`, `iles`, `chapitre`, `lecon`): its class `hb-s-<screen>`
- * @param {boolean} launching  the lesson's door is opening (HubLesson)
- * @param {number[]} [iris]  where the screen closes when a lesson is launched from it, `[x, y]` on the stage
- * @param {React.ReactNode} after  what lies under the screen and shows when it leaves (the launch card)
- */
-export default function HubStage({ screen, launching = false, after = null, iris, children, ...rest }) {
-  const box = useRef(null);
-  const fit = useStageFit(box, STAGE_W, STAGE_H);
-
-  // a launch takes the window: the game rail rides off (gameRail.css)
-  useEffect(() => {
-    if (!launching) return undefined;
-    document.body.setAttribute('data-hub-launching', '');
-    return () => document.body.removeAttribute('data-hub-launching');
-  }, [launching]);
-
-  return (
-    <div ref={box} className="hub" style={{ height: fit.h }} data-hub={screen} {...rest}>
-      {/* the gradients every street scene shares */}
-      <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
-        <defs dangerouslySetInnerHTML={{ __html: hubDefs() }} />
-      </svg>
-      <div
-        className={`hb-stage${launching ? ' hb-launching' : ''}`}
-        style={{ transform: `translate(${fit.x}px, ${fit.y}px) scale(${fit.s})` }}
-        data-hub-stage
-      >
-        <section
-          className={`hb-screen hb-active hb-s-${screen}`}
-          style={{ '--ix': `${(iris ?? IRIS[screen] ?? [683, 366])[0]}px`, '--iy': `${(iris ?? IRIS[screen] ?? [683, 366])[1]}px` }}
-        >
-          {children}
-        </section>
-        {after}
-      </div>
     </div>
   );
 }

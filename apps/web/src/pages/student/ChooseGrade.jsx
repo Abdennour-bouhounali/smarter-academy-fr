@@ -13,6 +13,8 @@ import { postAuthPath } from '../../features/classJoin/pendingClassJoin';
 import { getDisplayName } from '../../utils/userDisplay';
 import { isFeatureOn } from '../../config/features';
 import { useStudentSkin } from '../../features/hub/useStudentSkin';
+import { useHubScreen } from '../../features/hub/HubStage';
+import PortWelcome from '../../features/hub/PortWelcome';
 import { zHead } from '../../features/hub/zeroBike';
 
 const GRADES_BY_LEVEL = getAllGrades().reduce((groups, grade) => {
@@ -28,6 +30,8 @@ const GRADE_BADGE = Object.fromEntries(courseLevels.flatMap((level) => level.gra
 const LEVEL_GRADIENT = {
   college: '#3B5BDB',
 };
+
+const isSoon = (g) => g.curriculumStatus === 'not_supplied' || g.lessonCount === 0;
 
 /**
  * Where a student goes once his grade is chosen: the diagnostic where one exists AND is shown (config/features.js —
@@ -56,6 +60,7 @@ export default function ChooseGrade() {
   const navigate = useNavigate();
   const [selecting, setSelecting] = useState(null);
   const [error, setError] = useState('');
+  const drawn = useHubScreen(); // a wide window: the port's islands (PortWelcome); otherwise the plain list below
   const hasGrades = Object.keys(GRADES_BY_LEVEL).length > 0;
 
   if (needsName(user)) {
@@ -83,6 +88,20 @@ export default function ChooseGrade() {
       setSelecting(null);
     }
   };
+
+  if (drawn) {
+    return (
+      <PortWelcome
+        name={getDisplayName(user)}
+        levelTitle={Object.keys(GRADES_BY_LEVEL).join(', ')}
+        grades={Object.values(GRADES_BY_LEVEL).flat().map((g) => ({ ...g, badge: GRADE_BADGE[g.id], soon: isSoon(g) }))}
+        selecting={selecting}
+        error={error}
+        onSelect={handleSelect}
+        onEnter={() => navigate('/espace')}
+      />
+    );
+  }
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-8 px-4 sm:px-6 lg:px-8 relative overflow-hidden" data-skin-ground>
@@ -134,7 +153,7 @@ export default function ChooseGrade() {
                 <div className="grid gap-4 sm:grid-cols-2">
                   {grades.map((g) => {
                     const badge = GRADE_BADGE[g.id];
-                    const soon = g.curriculumStatus === 'not_supplied' || g.lessonCount === 0;
+                    const soon = isSoon(g);
                     const busy = selecting === g.id;
                     return (
                       <button

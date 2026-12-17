@@ -31,7 +31,7 @@ export function Countdown({ onDone }) {
             animate={{ scale: 1, opacity: 1, rotate: 0 }}
             exit={reduce ? undefined : { scale: 0.6, opacity: 0 }}
             transition={{ type: 'spring', stiffness: 300, damping: 18 }}
-            className="mg-toon text-center"
+            className="mg-toon mg-toon--over text-center"
             style={{ fontSize: n === 0 ? 'min(13vw, 96px)' : 'min(22vw, 170px)' }}
           >
             {n === 0 ? t('countdown.go') : n}
@@ -81,8 +81,8 @@ export function Coach({ game = 'orbit' }) {
         <ZeroFace size={58} className="mg-bob mt-1" />
         <div className="mg-bubble min-w-0 flex-1">
           <p className="text-[15.5px] font-black leading-snug">{t(`${k}.tap`)}</p>
-          <p className="mt-0.5 text-[13.5px] font-bold leading-snug text-[#5c6689]">{t(`${k}.goal`)}</p>
-          <p className="mt-1.5 text-[12.5px] font-bold leading-snug text-[#2a50c8]">⌨ {t(`${k}.keys`)}</p>
+          <p className="mt-0.5 text-[14px] font-bold leading-snug text-[#4b6976]">{t(`${k}.goal`)}</p>
+          <p className="mt-1.5 text-[14px] font-bold leading-snug text-[#157a4b]">{t(`${k}.keys`)}</p>
         </div>
       </div>
     </Stage>

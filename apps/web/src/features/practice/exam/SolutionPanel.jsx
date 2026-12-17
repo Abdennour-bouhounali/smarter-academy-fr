@@ -58,7 +58,7 @@ export default function SolutionPanel({ solution, open = false, className = '', 
     >
       <summary className="flex min-h-[40px] cursor-pointer list-none items-center gap-1.5 text-sm font-bold text-emerald-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded">
         <BookOpenCheck className="h-4 w-4" aria-hidden="true" /> {t('practice.exam.solution')}
-        <span className="text-xs font-semibold text-emerald-700 group-open:hidden">· {t('practice.exam.showSolution')}</span>
+        <span className="text-xs font-semibold text-emerald-700 group-open:hidden"><span data-sep>· </span>{t('practice.exam.showSolution')}</span>
       </summary>
       {body}
     </details>

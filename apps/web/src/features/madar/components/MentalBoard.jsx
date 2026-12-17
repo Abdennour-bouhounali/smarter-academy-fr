@@ -245,7 +245,7 @@ const MentalBoard = forwardRef(function MentalBoard({
         <div ref={gatesRef} key={p.i} className="absolute left-0 top-0" style={{ transform: `translateX(${gateX(game)}px)` }} data-mental-gates={p.choices.length}>
           {p.choices.map((text, l) => {
             const mine = fb?.lane === l;
-            const tone = mine ? (fb.correct ? 'mg-card--leaf !bg-[#d5f3e1]' : 'mg-card--coral mg-shake !bg-[#fde4ee]') : '';
+            const tone = mine ? (fb.correct ? 'mg-card--leaf !bg-[#dcf3c9]' : 'mg-card--coral mg-shake !bg-[#ffe1d6]') : '';
             return (
               <button
                 // eslint-disable-next-line react/no-array-index-key
@@ -253,7 +253,7 @@ const MentalBoard = forwardRef(function MentalBoard({
                 type="button"
                 disabled={Boolean(fb)}
                 onClick={() => act((g) => aim(g, l), boost)}
-                className={`mg-card mg-card--sm mg-num absolute grid cursor-pointer place-items-center !rounded-[26px] p-0 text-[44px] font-black text-[#16203d] transition-opacity duration-150 enabled:hover:-translate-y-0.5 disabled:cursor-default ${tone} ${fb && !mine ? 'opacity-40' : ''}`}
+                className={`mg-card mg-card--sm mg-num absolute grid cursor-pointer place-items-center !rounded-[26px] p-0 text-[44px] font-black text-[#14384a] transition-opacity duration-150 enabled:hover:-translate-y-0.5 disabled:cursor-default ${tone} ${fb && !mine ? 'opacity-40' : ''}`}
                 style={{ left: 0, top: laneY(l) - LANE.top - GATE.h / 2 - 4, width: GATE.w, height: GATE.h }}
                 dir="ltr"
                 data-mental-gate={l}
@@ -288,31 +288,31 @@ const MentalBoard = forwardRef(function MentalBoard({
           <b className="mg-num" dir="ltr" data-score={game.score}>{formatScore(game.score)}</b>
           {game.streak >= 3 && (
             <span className="mg-tag mg-tag--plum mg-pop mt-1.5 !text-[15px]" dir="ltr" key={game.streak} data-streak={game.streak}>
-              <Flame size={15} strokeWidth={2.8} aria-hidden="true" /> {game.streak} · ×{mult}
+              <Flame size={15} strokeWidth={2.8} aria-hidden="true" /> {game.streak} ×{mult}
             </span>
           )}
         </div>
         <div className="mg-plate absolute left-5 top-[196px] w-[250px] !py-2" data-mental-level={`${p.level}-${p.sub}`}>
           <small>{t('sniper.hud.level', { n: p.level, sub: SUB_LETTERS[p.sub - 1] })}</small>
-          <p className="mt-0.5 truncate text-[13.5px] font-extrabold leading-snug text-[#16203d]">{t(`mental.levels.${p.levelId}`)}</p>
+          <p className="mt-0.5 truncate text-[14px] font-extrabold leading-snug text-[#14384a]">{t(`mental.levels.${p.levelId}`)}</p>
         </div>
 
         <div className="mg-chip absolute right-5 top-3.5 !gap-1.5" role="meter" aria-valuemin={0} aria-valuemax={LIVES} aria-valuenow={game.lives} aria-label={t('sniper.hud.shields')} data-lives={game.lives}>
           {Array.from({ length: LIVES }, (_, i) => (
-            <Shield key={i} size={22} strokeWidth={2.6} aria-hidden="true" className={i < game.lives ? 'fill-[#19a3a8] text-[#3b6cf6]' : 'fill-white text-[#c3cdf0]'} />
+            <Shield key={i} size={22} strokeWidth={2.6} aria-hidden="true" className={i < game.lives ? 'fill-[#8edbe8] text-[#14384a]' : 'fill-white text-[#b9ccd1]'} />
           ))}
         </div>
-        {isWarmingUp(game) && <div className="absolute right-5 top-[74px] w-[186px] text-right"><WarmupChip /></div>}
+        {isWarmingUp(game) && <div className="absolute right-5 top-[70px] w-[250px]"><WarmupChip /></div>}
 
         {/* L'étape : dix portes jusqu'à la planète suivante. */}
         <div className="absolute right-5 top-[128px] flex w-[240px] flex-col items-end gap-1.5" data-mental-track={Math.round(climb * PLANET_EVERY)}>
           <span className="flex items-center gap-2">
-            <span className="mg-tag !text-[13px]"><Flag size={13} strokeWidth={3} aria-hidden="true" /> {t(`sectors.${nextPlanet.id}`)}</span>
+            <span className="mg-tag !text-[14px]"><Flag size={13} strokeWidth={3} aria-hidden="true" /> {t(`sectors.${nextPlanet.id}`)}</span>
             <Planet sector={nextPlanet} size={54} />
           </span>
           <span className="flex gap-[5px]" aria-hidden="true">
             {Array.from({ length: PLANET_EVERY }, (_, i) => (
-              <span key={i} className={`block h-[14px] w-[14px] rounded-full border-[3px] border-solid border-[#3b6cf6] ${i < Math.round(climb * PLANET_EVERY) ? 'bg-[#f2b84b]' : 'bg-white'}`} />
+              <span key={i} className={`block h-[14px] w-[14px] rounded-full border-[3px] border-solid border-[#14384a] ${i < Math.round(climb * PLANET_EVERY) ? 'bg-[#ffdf8f]' : 'bg-white'}`} />
             ))}
           </span>
         </div>
@@ -327,11 +327,11 @@ const MentalBoard = forwardRef(function MentalBoard({
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0 }}
                 className="mg-banner !flex items-center gap-2 !px-5 !py-2 text-[16px]"
-                style={{ borderColor: '#f2b84b', boxShadow: '0 6px 0 #f2b84b' }}
+                style={{ background: '#fff3cf' }}
                 role="status"
                 data-mental-banner={banner.kind}
               >
-                {banner.kind === 'planet' ? <Flag size={18} strokeWidth={3} className="shrink-0 text-[#2a50c8]" aria-hidden="true" /> : <Zap size={18} strokeWidth={3} className="shrink-0 text-[#2a50c8]" aria-hidden="true" />}
+                {banner.kind === 'planet' ? <Flag size={18} strokeWidth={3} className="shrink-0 text-[#157a4b]" aria-hidden="true" /> : <Zap size={18} strokeWidth={3} className="shrink-0 text-[#157a4b]" aria-hidden="true" />}
                 {banner.kind === 'planet' ? t('mental.hud.planet', { planet: t(`sectors.${banner.planet}`) }) : t('mental.hud.streak', { n: banner.n })}
               </motion.p>
             )}
@@ -348,18 +348,18 @@ const MentalBoard = forwardRef(function MentalBoard({
           data-mental-problem={p.i}
         >
           <div className="flex items-center gap-2.5" aria-hidden="true">
-            <Timer size={17} strokeWidth={3} className="shrink-0 text-[#2a50c8]" />
-            <span className="block h-4 flex-1 overflow-hidden rounded-full border-[3px] border-solid border-[#3b6cf6] bg-white">
+            <Timer size={17} strokeWidth={3} className="shrink-0 text-[#157a4b]" />
+            <span className="block h-4 flex-1 overflow-hidden rounded-full border-[3px] border-solid border-[#14384a] bg-white">
               <span ref={barRef} className="block h-full origin-left rounded-full bg-[#ffd25e]" style={{ transform: 'scaleX(1)' }} />
             </span>
           </div>
           <div className="mt-3 flex h-[78px] items-center justify-center">
-            <MathTokens tokens={p.tokens} className="mg-num text-[58px] font-black leading-none text-[#16203d]" />
+            <MathTokens tokens={p.tokens} className="mg-num text-[58px] font-black leading-none text-[#14384a]" />
           </div>
           <p className="m-0 mt-1.5 flex h-[26px] items-center justify-center gap-2 text-[15px] font-extrabold" aria-live="polite">
-            {!fb && <span className="text-[#2a50c8]">{t('mental.hud.steerIt')}</span>}
-            {fb?.correct && <span className="text-[#14703f]">{t('mental.hud.right')}</span>}
-            {stalled && <span className="text-[#b02e6c]" data-mental-correction>{t('mental.hud.wrong')}</span>}
+            {!fb && <span className="text-[#157a4b]">{t('mental.hud.steerIt')}</span>}
+            {fb?.correct && <span className="text-[#157a4b]">{t('mental.hud.right')}</span>}
+            {stalled && <span className="text-[#8c2f14]" data-mental-correction>{t('mental.hud.wrong')}</span>}
           </p>
         </motion.div>
 
@@ -374,8 +374,8 @@ const MentalBoard = forwardRef(function MentalBoard({
               style={{ pointerEvents: 'none' }}
               dir="ltr"
             >
-              <span className="mg-num text-[30px] font-black text-[#2a50c8]" style={{ textShadow: '0 0 0 #fff, 2px 2px 0 #fff, -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff' }}>+{pop.points}</span>
-              {pop.turbo && <span className="mg-tag mg-tag--sun !text-[13px]"><Zap size={13} strokeWidth={3} aria-hidden="true" /> {t('mental.hud.turbo')}</span>}
+              <span className="mg-num text-[30px] font-black text-[#157a4b]" style={{ textShadow: '0 0 0 #fff, 2px 2px 0 #fff, -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff' }}>+{pop.points}</span>
+              {pop.turbo && <span className="mg-tag mg-tag--sun !text-[14px]"><Zap size={13} strokeWidth={3} aria-hidden="true" /> {t('mental.hud.turbo')}</span>}
             </motion.p>
           )}
         </AnimatePresence>

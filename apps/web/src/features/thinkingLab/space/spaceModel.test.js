@@ -6,18 +6,18 @@ import {
   groupByUnit,
   hallCounts,
   lessonState,
-  levelGrid,
   levelOfStone,
   levelWord,
   levels,
+  nextDoor,
   pageOf,
+  placeOf,
   programmePage,
   resumeStone,
-  sealColor,
   stoneLook,
   zeroLevel,
 } from './spaceModel';
-import { islandScene, islandSvg, placeArt, routeSvg, seaScene, skyScene } from './spaceArt';
+import { STONES_PER_ISLE, farIsles, hallScene, methodTower, nearIsle, posterColumn, posterWall, riddleStone, stepBuilding, stonePlaces } from './spaceArt';
 
 const stone = (number, status = 'open', extra = {}) => ({ id: `c${number}`, number, summit: false, status, voiced: false, world: null, ...extra });
 const problem = (id, unit, status = 'open') => ({ id, grade: '3e', unit, title: id, tagline: 't', status });
@@ -46,6 +46,14 @@ describe('the doors of the method', () => {
   it('opens six doors when the six lessons exist', () => {
     const lessons = ['S', 'M', 'A', 'R', 'T', '👁'].map((letter, i) => ({ id: `l${i}`, letter, stage: i, stages: 6, done: i === 5 }));
     expect(doorsOf(lessons).map((d) => d.state)).toEqual(['start', 'resume', 'resume', 'resume', 'resume', 'done']);
+  });
+
+  it('lights one door: the lesson in progress, else the first not finished, else none', () => {
+    const six = (states) => doorsOf(states.map((stage, i) => ({ id: `l${i}`, letter: ['S', 'M', 'A', 'R', 'T', 'O'][i], stage, stages: 6, done: stage === 6 })));
+    expect(nextDoor(six([6, 0, 3, 0, 0, 0])).key).toBe('A');
+    expect(nextDoor(six([6, 6, 0, 0, 0, 0])).key).toBe('A');
+    expect(nextDoor(six([6, 6, 6, 6, 6, 6]))).toBeNull();
+    expect(nextDoor(doorsOf([]))).toBeNull();
   });
 });
 
@@ -101,7 +109,9 @@ describe('the archipelago (owner, 2026-12-15)', () => {
       [6, 1],
       [1, 0],
     ]);
-    expect(islands.map((i) => i.seals)).toEqual([[], ['sg', 'jp'], ['cn']]);
+    expect(islands.map((i) => i.places)).toEqual([[], ['Singapour', 'Japon'], ['Chine']]);
+    expect(placeOf({ world: { country: 'kr' } })).toBe('kr');
+    expect(placeOf({ world: null })).toBeNull();
   });
 
   it('never shows an empty level, and ties go by number', () => {
@@ -133,22 +143,18 @@ describe('the archipelago (owner, 2026-12-15)', () => {
     expect(['solved', 'learned', 'trying', 'postponed', 'open', 'locked'].map(stoneLook)).toEqual(['done', 'learned', 'trying', 'postponed', 'open', 'open']);
   });
 
-  it('lays a level out in one row up to four, then two rows', () => {
-    expect([1, 4, 5, 6, 8].map(levelGrid)).toEqual([
-      { cols: 1, rows: 1 },
-      { cols: 4, rows: 1 },
-      { cols: 3, rows: 2 },
-      { cols: 3, rows: 2 },
-      { cols: 4, rows: 2 },
-    ]);
-  });
-});
-
-describe('the seals', () => {
-  it('gives each country a steady seal', () => {
-    expect(sealColor('jp')).toBe('#19a3a8');
-    expect(sealColor('kr')).toBe(sealColor('KR'));
-    expect(sealColor('kr')).toMatch(/^#[0-9a-f]{6}$/);
+  it('lays the stones of a level along one way: on the island, never one on another', () => {
+    for (let n = 1; n <= STONES_PER_ISLE; n += 1) {
+      const places = stonePlaces(n);
+      expect(places).toHaveLength(n);
+      for (const [x, y] of places) {
+        expect(x).toBeGreaterThan(60);
+        expect(x).toBeLessThan(1198);
+        expect(y).toBeGreaterThan(200);
+        expect(y).toBeLessThan(680);
+      }
+      for (let i = 0; i < n; i += 1) for (let j = i + 1; j < n; j += 1) expect(Math.hypot(places[i][0] - places[j][0], places[i][1] - places[j][1])).toBeGreaterThan(90);
+    }
   });
 });
 
@@ -201,15 +207,18 @@ describe('the programme', () => {
 
 describe('the drawings', () => {
   it('are whole SVG strings', () => {
+    const steps = PHASES.map((key, i) => ({ key, name: `Étape ${key}`, done: i === 0 }));
     for (const drawing of [
-      skyScene(),
-      seaScene(),
-      islandScene(3),
-      islandSvg(1),
-      islandSvg(5),
-      islandSvg(0, { ghost: true }),
-      routeSvg(4, { x0: 310, step: 440, y: 300, width: 1940, height: 560 }),
-      ...['methode', 'echelle', 'programme'].map(placeArt)]) {
+      hallScene(),
+      methodTower({ steps, name: 'Les leçons', line: '1 sur 6' }),
+      farIsles({ done: 2, total: 20, name: 'L’archipel', line: '2 sur 20' }),
+      farIsles({ done: 0, total: 0, name: 'L’archipel', line: '0 sur 0' }),
+      posterColumn({ name: 'Les défis', line: '0 sur 1' }),
+      posterWall(),
+      ...[0, 1, 10].map((n) => nearIsle(stonePlaces(n), Math.min(n, 4))),
+      ...['soon', 'paid', 'start', 'resume', 'done'].map((look, k) => stepBuilding({ k, letter: 'S', name: 'Je lis tout', line: 'Lis tout.', state: 'Bientôt', look })),
+      ...['done', 'learned', 'trying', 'postponed', 'open'].map((look) => riddleStone({ x: 200, y: 400, number: 124, look, state: 'à faire', voiced: true, country: 'Japon' })),
+    ]) {
       expect(drawing.length).toBeGreaterThan(100);
       expect(drawing).not.toMatch(/undefined|NaN/);
     }

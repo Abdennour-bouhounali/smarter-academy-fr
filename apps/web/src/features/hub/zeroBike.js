@@ -1,8 +1,8 @@
 /**
  * ZÉRO ON HIS CARGO BIKE — the hub's drawing of the robot (owner, 2026-12-09), alone in its file because TWO places draw
- * it: the hub (`hubArt.js`, `HubStage › Zero`) and the lesson's loading screen (`gameworld/WorldLoading.jsx`, which is in
- * the ENTRY bundle: it must not bring the hub's scenes with it). PURE: an SVG string drawn in code. Its classes are
- * `hb-…`; hub.css animates them in the hub, worldLoading.css on the loading screen.
+ * it: the hub's launch card (`HubStage.jsx`) and the lesson's loading screen (`gameworld/WorldLoading.jsx`, which is in
+ * the ENTRY bundle: it must not bring the hub with it). PURE: an SVG string drawn in code. Its classes are
+ * `hb-…`; hub.css animates them on the card, worldLoading.css on the loading screen.
  */
 const CREAM = '#ffffff';
 const ZINK = '#16203d';

@@ -7,7 +7,7 @@ import { Zero } from './Art';
 import CostBadge from './CostBadge';
 import HeartsRow from './HeartsRow';
 import { Confetti } from './Results';
-import Sheet, { primaryBtn, secondaryBtn } from './Sheet';
+import Sheet, { Quay, primaryBtn, secondaryBtn } from './Sheet';
 
 /**
  * La fin d'une sortie de « L’explorateur » : réussie ou non, les étoiles qui
@@ -31,56 +31,52 @@ export default function ExplorerResults({ local, result, saving, error, hearts, 
   return (
     <Sheet labelledBy="explorer-results-title" wide data-explorer-results={completed ? 'won' : 'failed'}>
       {completed && !reduce && <Confetti />}
-      <div className="flex items-stretch gap-6">
-        <div className="flex w-[250px] shrink-0 flex-col items-center text-center">
-          <Zero pose={completed ? 'cheer' : 'sad'} size={104} className={completed ? 'mg-bob' : ''} />
-          <p className="mt-1 text-[13px] font-black uppercase tracking-wider text-[#5c6689]">{t('explorer.levelName', { n: local.level })}</p>
-          <h2 id="explorer-results-title" className="mt-0.5 text-[24px] font-black leading-tight">{completed ? t('explorer.results.won') : t('explorer.results.failed')}</h2>
-          <div className="mt-2 flex items-end justify-center gap-2" role="img" aria-label={t('explorer.map.stars', { n: stars })}>
-            {[1, 2, 3].map((i) => (
-              <motion.span
-                key={i}
-                initial={reduce ? false : { scale: 0, rotate: -40 }}
-                animate={{ scale: i === 2 ? 1.2 : 1, rotate: 0 }}
-                transition={{ delay: reduce ? 0 : 0.25 + i * 0.25, type: 'spring', stiffness: 400, damping: 14 }}
-                className={i === 2 ? 'mb-2' : ''}
-              >
-                <Star size={i === 2 ? 52 : 42} strokeWidth={2.4} aria-hidden="true" className={i <= stars ? 'fill-[#ffd25e] text-[#3b6cf6]' : 'fill-[#eef2ff] text-[#c3cdf0]'} />
-              </motion.span>
-            ))}
-          </div>
-          <span className="mg-chip mg-chip--flat mt-3"><HeartsRow hearts={hearts} max={maxHearts} size={20} /></span>
+      <Quay tall hearts={<HeartsRow hearts={hearts} max={maxHearts} size={24} />} zero={<Zero pose={completed ? 'cheer' : 'sad'} size={144} className={completed ? 'mg-bob' : ''} />}>
+        <p className="!mt-0">{t('explorer.levelName', { n: local.level })}</p>
+        <h2 id="explorer-results-title">{completed ? t('explorer.results.won') : t('explorer.results.failed')}</h2>
+        <div className="mt-2 flex items-end gap-2" role="img" aria-label={t('explorer.map.stars', { n: stars })}>
+          {[1, 2, 3].map((i) => (
+            <motion.span
+              key={i}
+              initial={reduce ? false : { scale: 0, rotate: -40 }}
+              animate={{ scale: 1, rotate: 0 }}
+              transition={{ delay: reduce ? 0 : 0.25 + i * 0.25, type: 'spring', stiffness: 400, damping: 14 }}
+            >
+              <Star size={46} strokeWidth={2} aria-hidden="true" className={i <= stars ? 'fill-[#ffdf8f] text-[#14384a]' : 'fill-[#fffdf5] text-[#14384a] opacity-50'} />
+            </motion.span>
+          ))}
         </div>
+      </Quay>
 
+      <div className="mg-sheet__in">
         <div className="min-w-0 flex-1">
-          <dl className="grid grid-cols-2 gap-2">
-            <div className="mg-tile mg-stat">
+          <dl className="mg-figures !grid-cols-2">
+            <div className="mg-stat">
               <dd className="order-1 m-0"><b className="mg-num block" data-final-score={result?.run?.score ?? local.score}>{formatScore(result?.run?.score ?? local.score)}</b></dd>
               <dt className="order-2"><span>{t('results.score')}</span></dt>
             </div>
-            <div className="mg-tile mg-stat">
-              <dd className="order-1 m-0"><b className="mg-num inline-flex items-center gap-1.5"><Gem size={20} className="text-[#19a3a8]" aria-hidden="true" />{local.crystals}{' / '}{local.totalCrystals}</b></dd>
+            <div className="mg-stat">
+              <dd className="order-1 m-0"><b className="mg-num inline-flex items-center gap-1.5"><Gem size={20} className="text-[#0e6a8a]" aria-hidden="true" />{local.crystals}{' / '}{local.totalCrystals}</b></dd>
               <dt className="order-2"><span>{t('explorer.results.crystals')}</span></dt>
             </div>
           </dl>
           <ul className="m-0 mt-2.5 list-none space-y-1.5 p-0">
             {goals.map(([done, key]) => (
-              <li key={key} className={`flex items-center gap-2 rounded-xl px-2.5 py-1.5 text-[13.5px] font-black ${done ? 'bg-[#fff3c4] text-[#16203d]' : 'bg-[#f6f8ff] text-[#9aa3c4]'}`}>
-                <span className={`grid h-5 w-5 shrink-0 place-items-center rounded-full ${done ? 'bg-[#2fbf71] text-white' : 'bg-[#dfe6ff] text-transparent'}`}><Check size={13} strokeWidth={4} aria-hidden="true" /></span>
+              <li key={key} className={`flex items-center gap-2 rounded-xl px-2.5 py-1.5 text-[15.5px] font-bold ${done ? 'bg-[#fff3cf] text-[#14384a]' : 'bg-[#f1f8f5] text-[#4b6976]'}`}>
+                <span className={`grid h-5 w-5 shrink-0 place-items-center rounded-full ${done ? 'bg-[#157a4b] text-white' : 'bg-[#d5eef0] text-transparent'}`}><Check size={13} strokeWidth={4} aria-hidden="true" /></span>
                 {t(key)}
               </li>
             ))}
           </ul>
-          <div className="mt-2 min-h-[22px] space-y-1 text-center text-[13.5px] font-bold" aria-live="polite">
-            {saving && <p className="inline-flex items-center gap-2 text-[#5c6689]"><Loader2 size={14} className="mg-spin" aria-hidden="true" />{t('results.saving')}</p>}
+          <div className="mt-2 min-h-[22px] space-y-1 text-center text-[16px] font-bold" aria-live="polite">
+            {saving && <p className="inline-flex items-center gap-2 text-[#4b6976]"><Loader2 size={14} className="mg-spin" aria-hidden="true" />{t('results.saving')}</p>}
             {error && <p role="alert" className="mg-alert">{error}</p>}
-            {level?.nextUnlocked && <p className="font-black text-[#14703f]">{t('explorer.results.unlocked', { n: level.next })}</p>}
+            {level?.nextUnlocked && <p className="font-black text-[#157a4b]">{t('explorer.results.unlocked', { n: level.next })}</p>}
             {result?.newBest && <p><span className="mg-tag mg-tag--sun">{t('results.newBest')}</span></p>}
-            {movement?.kind === 'up' && <p className="inline-flex items-center gap-1.5 font-black text-[#14703f]"><TrendingUp size={16} strokeWidth={3} aria-hidden="true" />{t('results.rankUp', { n: movement.to })}</p>}
-            {result?.run?.flagged && <p className="text-[12px] text-[#5c6689]">{t('results.flagged')}</p>}
+            {movement?.kind === 'up' && <p className="inline-flex items-center gap-1.5 font-black text-[#157a4b]"><TrendingUp size={16} strokeWidth={3} aria-hidden="true" />{t('results.rankUp', { n: movement.to })}</p>}
+            {result?.run?.flagged && <p className="text-[14px] text-[#4b6976]">{t('results.flagged')}</p>}
           </div>
         </div>
-      </div>
 
       <div className="mt-4 flex items-center gap-3">
         <button type="button" className={`${secondaryBtn} !w-auto shrink-0`} onClick={onMap} disabled={saving} data-action="map">
@@ -104,6 +100,7 @@ export default function ExplorerResults({ local, result, saving, error, hearts, 
             <Fuel size={21} className="shrink-0" aria-hidden="true" /> {t('results.refuel')}
           </button>
         )}
+      </div>
       </div>
     </Sheet>
   );

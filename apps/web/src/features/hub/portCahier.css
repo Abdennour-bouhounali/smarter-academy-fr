@@ -1,0 +1,177 @@
+/* the letters of a formula: no other file of these pages brings them */
+@import 'katex/dist/katex.min.css';
+/* « MON CAHIER »: the notebook, one note, the review (HubNotebook.jsx, HubNote.jsx, HubReview.jsx, cahierArt.js) — after
+   port.css and portKit.css. The paper is drawn by `notebook()`: a page starts at 134, its lines fall every 34 px, and the
+   rows of words below are 34 px high so that they sit on them. */
+.pt-nbpen{width:26px;height:26px;margin-left:-6px}
+
+/* ---------- the index tabs on the notebook's edge ---------- */
+.pt-nbtabs{position:absolute;left:0;top:152px;width:217px;display:grid;gap:8px;justify-items:end}
+.pt-nbtabs button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:165px;height:52px;margin-right:2px;padding:0 14px 0 16px;border:3px solid var(--on);border-radius:14px 0 0 14px;
+  background:var(--c);color:var(--ink);font:700 17px/1 var(--fh);white-space:nowrap;transition:width .18s cubic-bezier(.3,1.5,.5,1)}
+.pt-nbtabs button:hover{width:173px}
+.pt-nbtabs [aria-selected=true]{width:184px;margin-right:0;border-right:0;background:var(--card)}
+.pt-nbtabs [aria-selected=true]:hover{width:184px}
+.pt-nbtabs i{font:800 17px/1 var(--fb)}
+
+/* the cards that wait, on the desk */
+.pt-nbpile{position:absolute;left:24px;top:514px;width:164px;display:flex;flex-direction:column;align-items:center;transition:transform .2s cubic-bezier(.3,1.7,.5,1)}
+.pt-nbpile:hover{transform:translateY(-4px)}
+.pt-nbpile svg{width:164px;height:106px;overflow:visible;stroke:var(--on);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.pt-nbpile span{position:absolute;top:30px;display:grid;justify-items:center;font:700 17px/1 var(--fh);color:var(--ink);transform:rotate(-3deg)}
+.pt-nbpile span b{font-size:38px;line-height:.9}
+.pt-nbpile em{margin-top:2px;min-height:48px;font-style:normal!important}
+
+/* ---------- the left page ---------- */
+.pt-nbl{position:absolute;left:214px;top:134px;width:488px;height:540px}
+.pt-nbsearch{position:absolute;left:58px;right:38px;top:14px;display:flex;gap:10px}
+.pt-nbsearch .pt-find{flex:1;width:auto;height:46px;padding:0 14px}
+.pt-nbsearch .pt-find input{font-size:16px}
+.pt-nbsearch .pt-knob{min-height:46px;padding:0 16px;font-size:17px!important}
+.pt-nbsearch .pt-on{background:var(--s6)!important}
+.pt-nbsort{position:absolute;left:58px;right:38px;top:70px;height:34px;display:flex;align-items:center;justify-content:space-between;font-size:16px;font-weight:700}
+.pt-nbsort select,.pt-nofacts select{appearance:none;color:var(--ink);cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314384a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E");background-repeat:no-repeat}
+.pt-nbsort select{width:auto;border:0;padding:4px 24px 4px 8px;border-radius:8px;box-shadow:none;background-color:transparent;background-position:right 4px center;background-size:15px;font:700 16px/1.2 var(--fb);text-align:right}
+.pt-nbsort select:hover{background-color:var(--s6)}
+.pt-nblist{position:absolute;left:0;right:0;top:112px}
+.pt-nblist button{position:relative;display:block;width:100%;height:68px;padding:4px 40px 0 58px}
+.pt-nblist button::before{content:'';position:absolute;left:47px;right:30px;top:5px;bottom:2px;border-radius:10px;transition:background .15s}
+.pt-nblist button:hover::before{background:color-mix(in srgb,var(--c4) 28%,transparent)}
+.pt-nblist [aria-pressed=true]::before{background:var(--s6)!important}
+.pt-nblist button:focus-visible{outline:none}
+.pt-nblist button:focus-visible::before{outline:3px solid var(--on)}
+.pt-nblist>button>*{position:relative}
+.pt-nblist button>i{position:absolute;left:13px;top:24px;width:20px;height:20px;border:3px solid var(--on);border-radius:50%}
+.pt-nblist b,.pt-nblist small{display:flex;align-items:center;gap:8px}
+.pt-nblist b{height:34px;font:700 20px/34px var(--fh);letter-spacing:-.01em}
+.pt-nblist b svg{flex:none;stroke-width:2.6}
+.pt-nblist b svg.lucide-star{fill:var(--c2)}
+.pt-nblist small{height:26px;font-size:15.5px;font-weight:600;color:var(--soft)}
+.pt-nblist strong{font-weight:800;color:var(--ink)}
+.pt-nblist small .pt-one{flex:1;min-width:0}
+.pt-nblist time{flex:none}
+.pt-nbpager{position:absolute;left:58px;right:38px;bottom:14px;display:flex;justify-content:center}
+.pt-nbempty{position:absolute;left:58px;right:44px;top:146px;display:flex;flex-direction:column;align-items:flex-start;gap:0}
+.pt-nbempty h2{font-size:26px;line-height:34px}
+.pt-nbempty p{font-size:18px;line-height:34px;font-weight:600}
+.pt-nbempty .pt-key{margin-top:17px}
+
+/* ---------- the right page ---------- */
+.pt-nbr{position:absolute;left:726px;top:134px;width:480px;height:540px;padding:10px 26px 0 40px}
+.pt-nbr>h2{font-size:27px;line-height:34px;-webkit-line-clamp:2}
+.pt-nbfact{display:flex;align-items:center;gap:10px;height:34px;font-size:16px;font-weight:700}
+.pt-nbfact .pt-chip{flex:none;min-height:27px}
+/* a whole number of lines: what a long note has beyond them is behind « Lire la suite » */
+.pt-nbtext{height:238px;margin-top:0;overflow:hidden}
+.pt-nbr .pt-nbtext .sa-nb-content{font:600 18.5px/34px var(--fb);color:var(--ink)}
+.pt-nbr .pt-nbtext .sa-nb-content :is(p,li,div,blockquote){min-height:0}
+.pt-nbr .pt-nbtext .sa-nb-content :is(h1,h2,h3){margin:0;font-size:21px;line-height:34px}
+.pt-nbr .pt-nbtext .sa-nb-content :is([data-nb=exercise],[data-nb=mistake],[data-nb=knowledge]){margin:0;padding-block:0}
+.pt-nbr .pt-nbtext .sa-nb-content :is(ul,ol,.katex-display){margin:0}
+/* port.css takes the bullets off every list of a page */
+.pt :is(.sa-nb-content,.sa-nb-editor) li{list-style:inherit}
+.pt-nbmore{display:inline-block;height:34px;line-height:34px;font-size:17px}
+.pt-nbr>.pt-err{position:absolute;left:30px;right:18px;top:8px;z-index:2}
+.pt-nbtools{display:flex;flex-wrap:wrap;gap:4px}
+.pt-nbtools button{display:flex;align-items:center;gap:6px;min-height:38px;padding:0 8px;border-radius:10px;font-size:15.5px;font-weight:800;white-space:nowrap;color:var(--ink);background:var(--card);transition:background .15s}
+.pt-nbtools button:hover{background:color-mix(in srgb,var(--c4) 40%,var(--card))}
+.pt-nbtools [aria-pressed=true]{background:var(--s6)!important}
+.pt-nbtools [aria-pressed=true] .lucide-star{fill:var(--c2)}
+.pt-nbtools .pt-nbwarn:hover{background:var(--c3)}
+.pt-nbr .pt-nbtools{position:absolute;left:32px;right:16px;bottom:74px;flex-wrap:nowrap;justify-content:space-between;gap:0}
+.pt-nbr .pt-nbtools button{gap:5px;padding:0 7px;font-size:15px}
+.pt-nbr .pt-nbtools svg{width:18px;height:18px}
+.pt-nbkeys{position:absolute;left:40px;right:20px;bottom:16px;gap:20px}
+.pt-nbkeys .pt-link{padding:0 4px;background:var(--card)}
+.pt-nbzero{position:absolute;inset:60px 0 0 14px;display:flex;flex-direction:column;align-items:center;gap:26px}
+.pt-nbzero svg{width:210px;overflow:visible}
+.pt-nbzero:not(:has(button)){inset:150px 0 0 14px}
+
+/* the sheet of filters */
+.pt-nbpick{margin:18px 0 0;padding:0;border:0;display:flex;flex-wrap:wrap;gap:10px}
+.pt-nbpick legend{padding:0;margin-bottom:8px;font:700 20px/1.2 var(--fh)}
+.pt-nbpick label{cursor:pointer}
+.pt-nbpick input{position:absolute;opacity:0;width:1px;height:1px}
+.pt-nbpick span{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border:3px solid var(--on);border-radius:99px;font-weight:800;font-size:17px;transition:background .15s}
+.pt-nbpick span:hover{background:color-mix(in srgb,var(--c4) 40%,var(--card))}
+.pt-nbpick input:checked+span{background:var(--s6)}
+.pt-nbpick input:focus-visible+span{outline:3px solid var(--on);outline-offset:3px}
+.pt-nbpick i{width:16px;height:16px;border:2.5px solid var(--on);border-radius:50%}
+.pt-nbpickend{margin-top:28px}
+
+/* ---------- one note: the page he writes ---------- */
+.pt-nowrite{position:absolute;left:58px;top:136px;width:770px;height:536px}
+.pt-notop{position:absolute;left:42px;right:34px;top:12px;height:56px;display:flex;align-items:center;gap:12px}
+.pt-notitle{flex:1;min-width:0;height:50px;padding:0 14px;border:0;border-radius:10px;box-shadow:none;background:none;color:var(--ink);font:700 29px/1 var(--fh);letter-spacing:-.01em;outline:none}
+.pt-notitle:hover{background:color-mix(in srgb,var(--c4) 22%,transparent)}
+.pt-notitle:focus{background:var(--s6)}
+.pt-notitle::placeholder{color:var(--soft);opacity:1}
+.pt-nopaper{--nb-paper:transparent;position:absolute;left:0;right:18px;top:72px;bottom:62px;display:flex;flex-direction:column}
+.pt-nopaper .sa-nb-paper{background:none;box-shadow:none!important}
+/* the margin is the notebook's own, drawn from the top of the page to its foot */
+.pt-nopaper .sa-nb-sheet{padding-inline:56px 26px;margin-top:-2px}
+.pt-nopaper .sa-nb-sheet::before{display:none}
+.pt-notools{position:absolute;left:0;right:24px;bottom:2px;z-index:2;background:var(--card);border-radius:0 0 0 12px}
+.pt-notools .pt-err{margin:0 34px 10px 56px}
+.pt-notools{padding:0 12px 0 8px}
+.pt-notools .sa-nb-toolbar{padding:5px 0}
+.pt-notools .sa-nb-tools-row{flex-wrap:nowrap}
+.pt-notools .sa-nb-tools-secondary{display:flex}
+.pt-notools .sa-nb-more{display:none}
+.pt-nofacts{position:absolute;left:854px;top:134px;width:350px;height:540px;padding:16px 22px 14px 42px;display:flex;flex-direction:column;align-items:stretch}
+.pt-nofacts label,.pt-nofacts h2{font:700 18px/1.2 var(--fh)}
+.pt-nofacts select{height:46px;margin:5px 0 12px;padding:0 40px 0 14px;border:3px solid var(--on);border-radius:14px;background-color:#fff;font:700 18px/1 var(--fb);background-position:right 14px center;background-size:18px}
+.pt-nofacts ul{margin-top:4px}
+.pt-nofacts li{font-size:16px;line-height:1.3;font-weight:700}
+.pt-nofacts .pt-link{align-self:flex-start;margin-top:6px;font-size:17px}
+.pt-nofacts>.pt-mut{margin-top:10px;font-size:15px;line-height:1.4}
+.pt-nofacts .pt-nbtools{margin:auto -12px 0 -8px;display:grid;grid-template-columns:1fr 1fr;padding-top:8px;border-top:3px solid var(--c4)}
+.pt-nofacts .pt-nbwide{grid-column:1/3}
+.pt-nolost{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center}
+.pt-nolost svg{width:190px;overflow:visible}
+.pt-nolost h2{font-size:30px}
+
+/* ---------- the review: the card, the pile, Zéro ---------- */
+.pt-rvplace{position:absolute;left:226px;top:104px;width:806px;height:486px}
+.pt-rvcard{position:absolute;inset:0;outline:none}
+.pt-rvside,.pt-rvfront{position:absolute;inset:0;border:3px solid var(--on);border-radius:22px;background:var(--card);color:var(--ink)}
+.pt-rvside::before,.pt-rvfront::before{content:'';position:absolute;left:0;right:0;top:56px;border-top:3px solid var(--c3)}
+.pt-dealt{animation:pt-deal .42s cubic-bezier(.2,1.1,.4,1)}
+/* the turn: for its first half one sees the front go, blank. Once down the card is flat again: in 3D its words are blurred */
+.pt-rvfront{visibility:hidden}
+@media (prefers-reduced-motion:no-preference){
+  .pt-rvplace:has(.pt-turned){perspective:1800px}
+  .pt-turned{transform-style:preserve-3d;animation:pt-turn .62s cubic-bezier(.4,.1,.3,1)}
+  .pt-turned>*{backface-visibility:hidden}
+  .pt-turned .pt-rvfront{visibility:visible;transform:rotateY(180deg)}
+}
+@keyframes pt-deal{from{transform:translate(440px,150px) rotate(9deg) scale(.3);opacity:0}}
+@keyframes pt-turn{from{transform:rotateY(-180deg)}}
+.pt-rvtop{display:flex;align-items:center;gap:12px;height:56px;padding:0 26px;font-size:16px;font-weight:700}
+.pt-rvtop .pt-chip{flex:none}
+.pt-rvask{position:absolute;inset:72px 28px 20px 32px;display:flex;flex-direction:column}
+.pt-rvask .pt-mut{font-size:17px;font-weight:700}
+.pt-rvask h2{margin-top:2px;font-size:31px;line-height:1.14}
+.pt-rvask label{margin-top:14px;font:700 19px/1.2 var(--fh)}
+.pt-rvask textarea{flex:1;min-height:0;margin:6px -8px 0;padding:0 12px;resize:none;border:0;border-radius:12px;outline:none;box-shadow:none;color:var(--ink);font:600 20px/38px var(--fb);
+  background:repeating-linear-gradient(transparent 0 36px,color-mix(in srgb,var(--c4) 60%,var(--card)) 36px 38px) local,color-mix(in srgb,var(--c4) 12%,var(--card))}
+.pt-rvask textarea:focus{box-shadow:0 0 0 3px var(--on)}
+.pt-rvask textarea::placeholder{color:var(--soft);opacity:1}
+.pt-rvtwo{position:absolute;inset:59px 0 0;display:grid;grid-template-columns:300px 1fr}
+.pt-rvtwo section{min-width:0;min-height:0;padding:16px 26px 20px;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--on) transparent}
+.pt-rvtwo h3{margin:0 0 6px;font:700 17px/1.25 var(--fh);color:var(--soft)}
+.pt-rvmine{border-right:3px solid var(--on);border-radius:0 0 0 19px;background:color-mix(in srgb,var(--c4) 30%,var(--card))}
+.pt-rvmine p{font-size:19px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.pt-rvnote h2{font-size:26px;margin-bottom:6px}
+.pt-rvnote .sa-nb-content{font:600 20px/1.6 var(--fb);color:var(--ink)}
+.pt-rvkeys{position:absolute;left:226px;width:806px;top:612px;display:flex;justify-content:center;gap:16px}
+.pt-rverr{position:absolute;left:330px;width:600px;top:540px;z-index:2;text-align:center}
+.pt-rvzero{position:absolute;left:34px;top:432px;width:168px;overflow:visible;pointer-events:none}
+.pt-rvleft{position:absolute;left:1056px;top:616px;width:188px;text-align:center;font-weight:700;font-size:17px;line-height:1.25}
+.pt-rvleft b{display:block;font:700 30px/1.1 var(--fh)}
+.pt-rvend{position:absolute;left:40px;top:118px;width:540px;height:316px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:26px}
+.pt-rvend h2{font-size:46px}
+.pt-rvend p{margin-top:12px;font-size:21px;line-height:1.4}
+.pt-rvend .pt-err{font-size:19px}
+.pt-rvbig{left:680px;top:330px;width:280px}

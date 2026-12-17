@@ -4,7 +4,7 @@
 // localStorage so a reload resumes from it; an answer carries `feedback: { text, rule }` like CompassService::feedbackOf.
 //
 // EVERY question is asked at a stop, Zéro standing (owner, 2026-12-13), and after EVERY answer the shelter's screen is a
-// feedback card that stays — nothing moves — until « On repart ▶ ». It plays: the arrival → « Ta classe » (three stops
+// feedback card that stays — nothing moves — until « On repart ». It plays: the arrival → « Ta classe » (three stops
 // tapped) → a typed stop right (Enter; « Ta méthode ») → a typed stop wrong (« Valider »; his answer, the remark, « La
 // règle », a long LaTeX feedback that must fit) → a parcel at the shelter by a click → a parcel by ← → and Entrée (wrong:
 // no parcel is ever marked right) → « Pas sûr » on the parcels → a parcel by its number key → a long choice as big keys →
@@ -227,7 +227,7 @@ await w.run(async () => {
     w.check(text.length > 25, `${where}: a feedback text is shown (« ${text.slice(0, 90)}… »)`);
     return text;
   };
-  /** « On repart ▶ »: by the key or the button; the card leaves and he rides. */
+  /** « On repart »: by the key or the button; the card leaves and he rides. */
   const goOn = async (byKey = false) => {
     if (byKey) {
       await page.waitForTimeout(300);
@@ -322,7 +322,7 @@ await w.run(async () => {
 
   // ── 5. the parcels at the shelter: a click ──
   at = await arrive();
-  w.expect(at === 'parcels', `stop 3 is the parcels at the shelter (${at})`);
+  w.expect(at === 'parcels', `stop 3 is the large keys of the kiosk (${at})`);
   await page.waitForTimeout(700);
   await w.shot(page, 'stop3-parcels');
   const order3 = await order();

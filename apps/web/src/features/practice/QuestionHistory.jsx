@@ -154,7 +154,7 @@ function PreviousQuestionCard({ entry, total }) {
         </span>
         <h3 id={`${panelId}-title`} className="text-sm font-bold text-slate-800">
           {t('practice.history.previous')}
-          <span className="font-semibold text-slate-600"> · {t('practice.progress.questionOfShort', { current: entry.number, total })}</span>
+          <span className="font-semibold text-slate-600"><span data-sep> · </span>{t('practice.progress.questionOfShort', { current: entry.number, total })}</span>
         </h3>
         <span className={`rounded-md px-2 py-0.5 text-xs font-bold ${style.chip}`}>
           {t(`practice.history.statusLong.${entry.tone}`)}

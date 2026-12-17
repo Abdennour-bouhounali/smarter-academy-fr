@@ -1,0 +1,63 @@
+/* « MA PROGRESSION »: his garden (HubProgress.jsx, gardenArt.js) — after port.css and portKit.css */
+.pt-progression .pt-bed{cursor:pointer;outline:none;transition:opacity .2s;animation:pt-bed-grow .45s cubic-bezier(.2,1.3,.4,1) var(--d,0s) backwards}
+@keyframes pt-bed-grow{from{opacity:0;transform:translateY(14px)}}
+.pt-progression .pt-bed>g{transition:transform .28s cubic-bezier(.3,1.7,.5,1)}
+.pt-progression .pt-bed:is(:hover,:focus-visible)>g{transform:translateY(-6px)}
+.pt-progression .pt-bed:is(:hover,:focus-visible) .pt-bedname{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.pt-progression .pt-bed:focus-visible .pt-coast{stroke-width:6}
+.pt-progression .pt-bed.pt-dim{opacity:.3}
+.pt-progression .pt-drip{animation:pt-bed-drip 1.5s ease-in infinite}
+.pt-progression .pt-drip:nth-of-type(odd){animation-delay:.5s}
+@keyframes pt-bed-drip{from{transform:translateY(-8px);opacity:0}40%{opacity:1}to{transform:translateY(10px);opacity:0}}
+
+/* the search, the filters (each carries the sign it keeps), the themes */
+.pt-progression .pt-right{gap:12px}
+.pt-progression .pt-find{width:270px}
+.pt-progression .pt-find output{width:322px;line-height:1.3}
+.pt-progression .pt-find output b{display:block}
+.pt-progression .pt-filter{min-height:48px;padding:0 15px;gap:5px;font-size:17px!important}
+.pt-progression .pt-filter svg{width:30px;height:30px;margin-left:-5px;stroke:var(--on);stroke-width:3;stroke-linejoin:round;stroke-linecap:round;overflow:visible}
+.pt-progression .pt-filter[aria-pressed=true]{background:var(--s6)!important}
+.pt-progression .pt-themes{position:absolute;left:40px;top:127px;display:flex;gap:8px 24px;z-index:2}
+.pt-progression .pt-themes button{display:flex;align-items:center;gap:8px;min-height:28px;font-weight:800;font-size:15.5px;white-space:nowrap}
+.pt-progression .pt-themes i{width:26px;height:15px;border:2.5px solid var(--on);border-radius:99px;background:var(--t)}
+.pt-progression .pt-themes button:hover span,.pt-progression .pt-themes [aria-pressed=true] span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.pt-progression .pt-themes [aria-pressed=true] i{box-shadow:0 0 0 3px var(--card)}
+.pt-progression .pt-more{position:absolute;right:36px;top:118px;z-index:2}
+
+/* the sign: the one thing to do now */
+.pt-progression .pt-board{position:absolute;bottom:104px;padding:13px 16px 12px;z-index:2;display:flex;flex-direction:column;gap:6px}
+.pt-progression .pt-board h2{font-size:21px;white-space:nowrap}
+.pt-progression .pt-board p{font-size:18px;line-height:1.24;font-weight:800}
+.pt-progression .pt-board .pt-mut{font-size:15.5px;font-weight:700}
+.pt-progression .pt-board .pt-go{min-height:50px;margin-top:4px;padding:0 12px 4px;font-size:20px!important}
+.pt-progression .pt-board .pt-link{align-self:center;font-size:15.5px}
+.pt-progression .pt-say1{display:flex;align-items:center;gap:7px}
+
+/* the sheets: a chapter's lessons, a lesson's savoir-faire, what to work on */
+.pt-progression .pt-sheet{width:580px}
+.pt-progression .pt-way{display:flex;justify-content:space-between;align-items:baseline;gap:20px}
+.pt-progression .pt-sheet-top h2{font-size:25px}
+.pt-progression .pt-sheet>.pt-mut{margin-top:4px;font-weight:700;font-size:17px}
+.pt-progression .pt-rows{display:grid;margin:10px 0 0!important}
+.pt-progression .pt-rows li{display:flex;align-items:center;gap:12px;min-height:78px;padding:8px 0;border-top:2.5px solid color-mix(in srgb,var(--on) 16%,transparent)}
+.pt-progression .pt-rows li:first-child{border-top:0}
+.pt-progression .pt-rows li>div{flex:1;min-width:0}
+.pt-progression .pt-pot{width:46px;height:46px;flex:none;stroke:var(--on);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;overflow:visible}
+.pt-progression .pt-name{display:block;width:100%;font:700 17.5px/1.18 var(--fh)!important}
+.pt-progression button.pt-name:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.pt-progression .pt-meta{display:flex;align-items:center;gap:9px;margin-top:4px;font-size:15px;font-weight:700;color:var(--soft)}
+.pt-progression .pt-marks{display:flex;gap:3px}
+.pt-progression .pt-mark{width:20px;height:20px;flex:none;stroke:var(--on);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.pt-progression .pt-rows .pt-key{min-height:42px;padding:0 13px 4px;font-size:16px!important;flex:none}
+.pt-progression .pt-states{display:grid;grid-template-columns:auto auto;gap:4px 18px;font-size:14.5px;font-weight:700;color:var(--soft)}
+.pt-progression .pt-states li{display:flex;align-items:center;gap:7px}
+.pt-progression .pt-points .pt-mark{width:27px;height:27px}
+.pt-progression .pt-points li{min-height:62px}
+.pt-progression .pt-points b:not(.pt-cut3){display:block}
+.pt-progression .pt-points b{font-size:16.5px;line-height:1.25;font-weight:700}
+.pt-progression .pt-points small{display:block;font-size:15px;font-weight:800;color:var(--soft)}
+.pt-progression .pt-sheet .pt-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:10px;min-height:46px}
+.pt-progression .pt-works li{padding:6px 0}
+.pt-progression .pt-works+.pt-pager{justify-content:center}
+.pt-progression .pt-sheet .pt-note{margin-top:10px;font-size:15.5px;line-height:1.34}

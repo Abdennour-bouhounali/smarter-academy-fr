@@ -1225,23 +1225,22 @@
 
 /* ── Le look jeu (l'élève, grande fenêtre ; gameLook.css pose les jetons et les gabarits) ──
    Le triangle, le cercle et le panneau restent où ils sont ; les touches violettes de la
-   page claire deviennent le bleu du hub, les champs et les cartes prennent son bord épais.
+   page claire deviennent l'encre et le vert du port, les champs et les cartes prennent son trait d'encre.
    Jamais de panneau sombre : la bulle de la figure est pâle. Le violet reste la couleur de
    l'angle sur la figure. */
-[data-ml-look='game'] .sa-ml-trig__panel { border-inline-start: 3px solid #c9d6ff; }
-[data-ml-look='game'] .sa-ml-trig__panel-head { border-bottom: 2.5px solid #dfe6ff; }
-[data-ml-look='game'] .sa-ml-trig__section { border-top: 2.5px solid #dfe6ff; }
-[data-ml-look='game'] .sa-ml-trig__formula { border: 2.5px solid var(--ml-line); border-radius: 14px; background: #fff; }
+[data-ml-look='game'] .sa-ml-trig__panel-head { border-bottom: 2.5px solid var(--ml-tint); }
+[data-ml-look='game'] .sa-ml-trig__section { border-top: 2.5px solid var(--ml-tint); }
+[data-ml-look='game'] .sa-ml-trig__formula { border: 2.5px solid var(--ml-line); border-radius: 14px; background: var(--card); }
 [data-ml-look='game'] .sa-ml-trig__micro {
   border: 2.5px solid var(--ml-line);
-  background: #fff;
+  background: var(--card);
   box-shadow: var(--ml-key-sh);
   color: var(--ml-ink);
   font-weight: 700;
 }
-[data-ml-look='game'] .sa-ml-trig__guide { border: 3px solid var(--ml-line); border-radius: 14px; box-shadow: 0 5px 0 var(--ml-line-d); }
+[data-ml-look='game'] .sa-ml-trig__guide { border: 3px solid var(--ml-line); border-radius: 14px; box-shadow: none; }
 [data-ml-look='game'] .sa-ml-trig__ratio { border: var(--ml-card-b); border-radius: var(--ml-key-r); }
-[data-ml-look='game'] .sa-ml-trig__signchip { border: 2px solid #c9d6ff; border-radius: 8px; }
+[data-ml-look='game'] .sa-ml-trig__signchip { border: 2px solid var(--ml-edge); border-radius: 8px; }
 [data-ml-look='game'] .sa-ml-trig__input,
 [data-ml-look='game'] .sa-ml-trig__select {
   border: var(--ml-field-b);
@@ -1249,32 +1248,37 @@
   font-weight: 700;
 }
 [data-ml-look='game'] .sa-ml-trig__input:focus-visible,
-[data-ml-look='game'] .sa-ml-trig__select:focus-visible { border-color: var(--ml-line); outline: 3px solid #c9d6ff; outline-offset: 0; }
+[data-ml-look='game'] .sa-ml-trig__select:focus-visible { border-color: var(--ml-line); outline: 3px solid var(--ml-edge); outline-offset: 0; }
 [data-ml-look='game'] .sa-ml-trig__chip,
 [data-ml-look='game'] .sa-ml-trig__nudge,
 [data-ml-look='game'] .sa-ml-trig__btn {
   border: var(--ml-key-b);
   border-radius: var(--ml-key-r);
-  background: #fff;
+  background: var(--card);
   color: var(--ml-ink);
   font-weight: 800;
 }
 [data-ml-look='game'] .sa-ml-trig__nudge { border-width: 2px; border-radius: 10px; }
 [data-ml-look='game'] .sa-ml-trig__chip:hover:not(:disabled),
 [data-ml-look='game'] .sa-ml-trig__nudge:hover:not(:disabled),
-[data-ml-look='game'] .sa-ml-trig__btn:hover:not(:disabled) { background: #dfe6ff; }
-[data-ml-look='game'] .sa-ml-trig__chip--active,
+[data-ml-look='game'] .sa-ml-trig__btn:hover:not(:disabled) { background: var(--ml-hover); }
+[data-ml-look='game'] .sa-ml-trig__chip--active {
+  border-color: var(--ml-line);
+  background: var(--ml-on);
+  box-shadow: inset 0 -3px 0 var(--ml-on-d);
+  color: var(--ml-ink);
+}
 [data-ml-look='game'] .sa-ml-trig__btn--primary,
 [data-ml-look='game'] .sa-ml-trig__btn--primary:hover:not(:disabled) {
-  border-color: var(--ml-line-d);
-  background: var(--ml-line);
+  border-color: var(--ml-line);
+  background: var(--ml-go);
   box-shadow: var(--ml-key-sh);
   color: #fff;
 }
-[data-ml-look='game'] .sa-ml-trig__btn--primary:hover:not(:disabled) { background: var(--ml-line-d); }
+[data-ml-look='game'] .sa-ml-trig__btn--primary:hover:not(:disabled) { background: var(--ml-go-h); }
 [data-ml-look='game'] .sa-ml-trig__practice { border: var(--ml-card-b); border-radius: 14px; background: var(--ml-pale-2); }
-[data-ml-look='game'] .sa-ml-trig__explain { border: 2px solid #c9d6ff; border-radius: 10px; }
-[data-ml-look='game'] .sa-ml-trig__equivalent { border: 2px solid var(--ml-sun-d); border-radius: 10px; background: #fff6dc; color: #6b4a00; }
-[data-ml-look='game'] .sa-ml-trig__impossible { border: 2.5px solid #f4b6d0; background: #fde4ee; color: #b03a6c; }
+[data-ml-look='game'] .sa-ml-trig__explain { border: 2px solid var(--ml-edge); border-radius: 10px; }
+[data-ml-look='game'] .sa-ml-trig__equivalent { border: 2px solid var(--ml-sun-d); border-radius: 10px; background: var(--ml-warm); color: var(--ml-ink); }
+[data-ml-look='game'] .sa-ml-trig__impossible { border: 2.5px solid var(--ml-line); background: var(--ml-bad); color: var(--ml-bad-ink); }
 [data-ml-look='game'] .sa-ml-trig__seg { font-weight: 700; }
-[data-ml-look='game'] .sa-ml-trig__seg--active { box-shadow: 0 0 0 2.5px var(--ml-line); color: var(--ml-line-d); font-weight: 800; }
+[data-ml-look='game'] .sa-ml-trig__seg--active { box-shadow: 0 0 0 2.5px var(--ml-line); color: var(--ml-ink); font-weight: 800; }

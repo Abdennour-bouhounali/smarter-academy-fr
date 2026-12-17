@@ -1,0 +1,60 @@
+/* « TON PLAN »: his week on the water (PlanPage.jsx, PlanScene.jsx, planArt.js) — after port.css and portKit.css */
+.pt-berth{position:absolute;left:44px;top:100px;width:510px;height:336px;z-index:2;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.pt-kick{font:700 21px/1.1 var(--fh);color:var(--k1);margin-bottom:8px!important}
+.pt-berth>p:not(.pt-kick){font-size:19px;line-height:1.36;color:var(--ons);margin-top:9px;font-weight:700}
+.pt-berth>p b{color:var(--on);font-weight:800}
+.pt-berth>.pt-row{margin-top:18px;gap:12px 20px}
+.pt-berth .pt-link{font-size:18px;color:var(--on)}
+.pt-berth .pt-go{padding:0 24px 5px;font-size:21px!important}
+
+.pt-lens{display:flex;align-items:center;gap:8px;margin-top:14px;font-weight:800;font-size:17px;white-space:nowrap}
+.pt-lens span{margin-right:4px}
+.pt-lens button{min-width:74px;height:42px;padding:0 10px;border:3px solid var(--on);border-radius:99px;background:var(--card);color:var(--ink);font:700 18px/1 var(--fh);text-align:center;transition:background .15s,transform .15s}
+.pt-lens button:hover:not(:disabled){transform:translateY(-2px);background:var(--s6)}
+.pt-lens [aria-pressed=true]{background:var(--c1)}
+
+/* what Zéro says from his boat */
+.pt-plan-say{position:absolute;left:214px;top:462px;max-width:640px;padding:10px 20px 11px;border-radius:18px;font-size:18px;font-weight:700;line-height:1.34;z-index:2}
+.pt-plan-say::before{content:'';position:absolute;left:-12px;bottom:14px;width:19px;height:19px;background:var(--card);border:3px solid var(--on);border-top:0;border-right:0;transform:rotate(45deg)}
+.pt-plan-say.pt-right-of{left:764px;top:536px}
+.pt-plan-say .pt-link{margin-left:10px}
+.pt-plan-count{position:absolute;right:40px;top:470px;font:700 21px/1.1 var(--fh);z-index:1}
+.pt-plan-feel{position:absolute;left:150px;top:462px;z-index:2}
+.pt-plan-feel .pt-feel{display:flex;align-items:center;gap:20px;margin:0;max-width:none;padding:9px 12px 10px 20px;border-radius:18px;font-size:17px;font-weight:700}
+.pt-plan-feel .pt-feel p{max-width:300px;line-height:1.25}
+.pt-plan-feel .pt-feel-row{margin:0}
+
+.pt-noted{background:var(--s6)!important}
+.pt-hook{transition:transform .5s cubic-bezier(.4,0,.3,1)}
+.pt-needle{animation:pt-needle 2.6s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes pt-needle{from{transform:rotate(-200deg)}to{transform:rotate(28deg)}}
+.pt-day-buoy{transform-origin:50% 60%}
+.pt-day-buoy:focus-visible>rect{stroke:var(--on);stroke-width:4}
+.pt-fresh .pt-is-today .pt-ringed{animation:pt-ringed .7s .3s cubic-bezier(.2,1.8,.4,1) backwards;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes pt-ringed{from{transform:scale(.2)}}
+
+/* the voyage to the brevet: one line of stops, top to bottom */
+.pt-way{width:570px}
+.pt-voyage{display:grid;gap:11px;margin:10px 0 0!important}
+.pt-voyage li{position:relative;padding-left:44px}
+.pt-voyage li::before{content:'';position:absolute;left:4px;top:3px;width:22px;height:22px;border:3px solid var(--on);border-radius:50%;background:var(--card);z-index:1}
+.pt-voyage li:not(:last-child)::after{content:'';position:absolute;left:13px;top:24px;bottom:-18px;border-left:4px dotted var(--k1)}
+.pt-voyage b{font:700 20px/1.15 var(--fh)}
+.pt-voyage small{display:block;margin-top:1px;font-size:16px;font-weight:700;color:var(--soft)}
+.pt-voyage [data-tone=now]::before{background:var(--s6)}
+.pt-voyage [data-tone=done]::before{background:var(--s5)}
+.pt-voyage :is([data-tone=missed],[data-tone=test])::before{background:var(--c3)}
+.pt-voyage [data-tone=end]::before{background:var(--c1)}
+.pt-year{margin-top:14px!important;padding-top:14px!important;border-top:3px solid var(--on)}
+
+/* what his parent sees */
+.pt-parent{width:620px}
+.pt-parent>.pt-mut{margin-top:6px;font-size:17px}
+.pt-seen{margin-top:8px!important}
+.pt-seen li{display:grid;grid-template-columns:104px 1fr;gap:0 16px;align-items:center;min-height:92px;padding:10px 0;border-top:2.5px solid color-mix(in srgb,var(--on) 22%,transparent)}
+.pt-seen li:first-child{border-top:0}
+.pt-seen .pt-chip{grid-row:1/3;justify-content:center}
+.pt-seen small{align-self:end;font-size:15px;font-weight:700;color:var(--soft)}
+.pt-seen div{align-self:start;font-size:18px;font-weight:700;line-height:1.35}
+.pt-none{margin-top:18px!important}
+.pt-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:14px}

@@ -62,13 +62,15 @@ Nothing on the server. Ticked steps stay in the browser (`sa:revision:<lesson>:s
 ## 4. Look and print
 **The student's page is THE DECK** (owner, 2026-12-09: « Révision » has ONE mode, slides — « En une page » and its
 switch are deleted, and so is the dark paged page `RevisionArcade`; his choice of 2026-12-10: the mix of « La tournée »
-and « Les cartes »). `RevisionDeck.jsx` + `revisionDeck.css`, a hub screen (STUDENT_HUB.md §2) beside the nav bar that
-takes the whole screen only on its full-screen key; nothing scrolls; every symbol is KaTeX; a formula is one line (one
-too wide is set smaller, `data-fit`).
+and « Les cartes »). `RevisionDeck.jsx` + `revisionDeck.css` + `deckArt.js`, a screen of the port (`PortStage`,
+STUDENT_HUB.md; founder, 2026-12-17) beside the nav bar that takes the whole screen only on its full-screen key; nothing
+scrolls; every symbol is KaTeX; a formula is one line (one too wide is set smaller, never under 14 px: `useFitMath.js`).
 
-- **A road of stops** under the table, one idea of the lesson per stop; Zéro rides from card to card, each card is a
-  dot on the road (green: « Je sais », pink: « À revoir »), the flag at the end.
-- **One card on the table, which turns.** The rhythm of a stop is fixed: `rule` (a question to remember → the rule and
+- **The desk of the lesson's console**: the big card in the middle on the pile that is left, his two trays « À revoir »
+  and « Je sais » on either side, the cards he sorted standing in them (a tray is also the key that fills it).
+- **The stops** under the card, one idea of the lesson per stop, a small card per card (green: « Je sais », coral:
+  « À revoir »); a stop opens on a click.
+- **One card, which turns.** The rhythm of a stop is fixed: `rule` (a question to remember → the rule and
   its formula), `brevet` (a situation and 1) 2) 3) → the copy: justify, calculate, conclude with the unit), `trap` (a
   tempting sentence → why it is wrong), then « à toi »: `type` (a number he TYPES) or `pick` (choices dealt anew at each
   display). A card he turns he then SORTS into a tray, « À revoir » or « Je sais »; a card he answers turns only when
@@ -99,23 +101,24 @@ world and knowledge sheets (`summaryLessons`, `hasSheets`); the old « leçons c
 **The teacher** keeps ONE page of tables (`UnitSummaryPage.jsx › Sheet`): one table per lesson, every lesson with sheets.
 
 **The student** walks « La rue du chapitre » (`ChapterStreet.jsx` + `chapterStreet.css`; its pure part `street.js`,
-tested by `street.test.js`) — his choice C of the three propositions (`docs/reports/mockups/resume-du-chapitre-propositions.html`):
-- a hub screen (HubStage, the hub's pale sky and colours) beside the nav bar; the whole screen only on its key; nothing
-  scrolls at 1366×768;
-- ONE SHOP PER LESSON of the chapter, in the chapter's order (one to six fit; five and more are
-  « narrow »). Its sign: the lesson's TITLE big (« the title of the lesson is more important » than the story's name),
-  measured to fit its sign, the story's name small under it (`useStoryNames`). Its windows: the lesson's ideas (the
-  knowledge items that have a `memo.rule`, four at most), one a row, the idea's title and its `memo.chip` on ONE line
-  (set smaller; under 11 px the window shows its title only). Its door opens the lesson; its plates say his « Espace
-  brevet » level (`hub/examFacts.js`) and where he is in its game (`useLessonState`);
-- a lesson not written yet, or one he may not open (hidden by his teacher, closed), is a shop with its SHUTTER DOWN:
+tested by `street.test.js`; its drawings `streetArt.js`) — his choice C of the three propositions
+(`docs/reports/mockups/resume-du-chapitre-propositions.html`), drawn since 2026-12-17 as the quay of the chapter's page:
+- a screen of the port (`PortStage`) beside the nav bar; the whole screen only on its key; nothing scrolls;
+- ONE HOUSE PER LESSON of the chapter, in the chapter's order (one to six fit; five and more are « narrow »; three or
+  fewer leave the lighthouse its place). Its sign: the lesson's TITLE, measured to fit. In its shop window: a plate per
+  idea of the lesson (the knowledge items that have a `memo.rule`, four at most), one a row, the idea's title and its
+  `memo.chip` on ONE line, 14 px at least; when both do not hold, the plate shows its title only. Its door opens the
+  lesson; its plate says where he is in its game (`useLessonState`) and, once started, his « Espace brevet » level
+  (`hub/examFacts.js`);
+- a lesson not written yet, or one he may not open (hidden by his teacher, closed), is a house with its SHUTTER DOWN:
   its title and « Bientôt » or « Masquée par ton professeur », no idea. His progress NEVER closes a shop (owner,
   2026-12-13): a written lesson he has not played yet is open, its windows readable, its plate « Pas encore jouée »;
-- each window is bordered by what HIS deck's trays say (`sa:revision:<lesson>:deck`, §4): ✓ « Je sais » when every card
+- each plate is marked by what HIS deck's trays say (`sa:revision:<lesson>:deck`, §4): ✓ « Je sais » when every card
   of the idea's stop is known, ↺ « À revoir » when one waits there (`ideaStates`: the stop that names the idea, else the
-  stop of the same rank when the deck has one stop per idea). The head's chip « Aujourd'hui : n idées à revoir › »
+  stop of the same rank when the deck has one stop per idea). The head's line « Aujourd'hui : n idées à revoir »
   opens the deck of the first one on its stop (`/espace/revision/:lesson?arret=<n>`, read by `RevisionPage`);
-- a window opens IN PLACE: the rule across the panel on one line, the example, the trap, the way to remember, and —
+- a plate opens its SHEET (`PortKit › Sheet`): the rule, then the example, each on one line, the trap, the way to
+  remember, and —
   when the brevet sentence (`memo.exam`) is made of three steps or more that he does (« je … », « j’… »; never cut inside
   « … » or $…$, `methodSteps`) — « La méthode, en désordre : remets-la », dealt anew at each opening; a step clicked too
   early gets « Pas encore : avant cette étape, il en manque une. » and places nothing; otherwise the sentence is shown
@@ -125,7 +128,8 @@ tested by `street.test.js`) — his choice C of the three propositions (`docs/re
   in a ring (each one's intruder is the idea the next one loses: no idea shows twice), never a formula the host already
   shows (`dealIntruders`); a wrong click gets the reason of the idea he clicked (its `memo.hook`: « Elle est bien
   d'ici »), never the intruder; replayed, it deals anew;
-- Zéro walks along the pavement to the shop he looks at (`zStand('hb-walk')`), cheers when the game is won; the deck's
+- Zéro rows to the house he looks at, his words beside his boat (« Le défi du chapitre » is a raft on the same water:
+  `pavement` keeps the three apart), cheers when the game is won; the deck's
   sounds (`createDeckSound`) on the account's effects switch;
 - its print key prints the TABLES (the teacher's `Sheet`, kept in the page as `rv--paper`, hidden on screen).
 

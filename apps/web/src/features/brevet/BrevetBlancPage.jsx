@@ -4,9 +4,10 @@
  * chapters his class has seen (« Ma boussole › Ta classe »), else all chapters with content — and the screen says which.
  * Its shape is the 2027 paper's: part 1 automatisms without a calculator, part 2 problems, marked on 20; its length is
  * a « mini brevet blanc » of about 45 minutes, because the bank's sheets are shorter than a brevet's exercises
- * (assemble.js). Four screens on the hub's stage (beside the nav bar, nothing scrolls):
- *   home        the countdown, what this paper is, which chapters, « Commencer » or « Reprendre », his last mark;
- *   sit         one exercise per page, the answers in the practice space's own fields, NO verdict, no hint; a clock he
+ * (assemble.js). Four screens on the port's stage (founder, 2026-12-17; beside the nav bar, nothing scrolls):
+ *   home        the exam desk: the paper's first page, which chapters, « Commencer » or « Reprendre », his last mark, the
+ *               calendar of the countdown;
+ *   sit         the copy alone, no scene: one exercise per page, the answers in the practice space's own fields, NO verdict, no hint; a clock he
  *               can hide, which never ends anything (« le temps conseillé est écoulé, tu peux finir »); « Je reviens plus
  *               tard » keeps everything on this device (store.js);
  *   result      the copy in the brevet's shape — points per exercise and per part, the total on 20, the chapters to take
@@ -22,8 +23,10 @@ import { AuthContext } from '../../context/AuthContext';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta';
 import { isFeatureOn } from '../../config/features';
 import { fetchCompass } from '../../services/compassService';
-import HubStage, { Art, Scene } from '../hub/HubStage';
-import { skyScene, zFace } from '../hub/doorArt';
+import PortStage, { Draw, Icon, Scene, ZeroArt } from '../hub/PortStage';
+import { PortHead } from '../hub/PortKit';
+import { desk } from '../hub/portArt';
+import { useHat } from '../hub/useHat';
 import MathText from '../../lessons/common/components/MathText';
 import ProblemTable from '../../lessons/common/components/ProblemTable';
 import StatementFigure from '../../lessons/common/components/StatementFigure';
@@ -34,6 +37,7 @@ import { useMusic } from '../../sound/useSound';
 import { advisedMinutes, assemblePaper, paperFromRefs, refsOf, scopeOf, SCALE } from './assemble';
 import { brevetCatalogue, chaptersOf, loadSheet } from './catalogue';
 import Countdown from './Countdown';
+import { calculator, eraser, pencil, underPaper } from './examDeskArt';
 import { dealChoices, emptyExercises, exercisesOf, fmt, markOf, modelOf, paperView, resultOf, sheetsOf, writtenOf, answered } from './paper';
 import { pushHistory, readCurrent, readHistory, usedIds, writeCurrent } from './store';
 import { useExamDate } from './useExamDate';
@@ -198,56 +202,88 @@ export default function BrevetBlancPage() {
 
 /* ───────────────────────────── home ───────────────────────────── */
 
+/** Where the paper lies on the desk. */
+const PAPER = { x: 430, y: 74, w: 468, h: 590 };
+
+const Calculator = ({ allowed }) => (
+  <svg viewBox="0 0 56 64" aria-hidden="true" dangerouslySetInnerHTML={{ __html: calculator(allowed) }} />
+);
+
 function Home({ t, exam, loading, failed, current, last, chosen, classOk, classSaid, setScope, chapters, onStart, onResume, onCorrection }) {
-  const scene = useMemo(() => skyScene(668), []);
   const names = chapters.map((c) => c.title);
   const shownNames = names.length > 4 ? `${names.slice(0, 4).join(', ')}${t('home.andMore', { count: names.length - 4 })}` : names.join(', ');
   const doneSteps = current ? Object.keys(current.answers ?? {}).length : 0;
   return (
-    <HubStage screen="brevet-blanc" data-brevet-blanc="home">
-      <Scene html={scene} />
-      <div className="hb-hud">
-        <h1 className="hb-toon bb-title">{t('title')}</h1>
-        <span className="hb-chip bb-mini">{t('home.mini')}</span>
-      </div>
+    <PortStage screen="brevet-blanc" data-brevet-blanc="home">
+      <Scene aria-hidden="true">
+        <Draw html={desk() + underPaper(PAPER.x, PAPER.y, PAPER.w, PAPER.h) + pencil(1068, 560) + eraser(1120, 640)} />
+      </Scene>
+      <PortHead back={{ to: '/espace/entrainement', label: t('home.back') }} title={t('title')} />
 
-      <section className="bb-home-paper hb-pop" data-brevet-format>
-        <h2>{t('home.what')}</h2>
-        <ol className="bb-parts">
+      <div className="pt-bb-do">
+        <p className="pt-bb-say" data-brevet-say>
+          {failed ? t('home.failed') : current ? t('home.resumeSay', { count: doneSteps }) : t('home.say')}
+        </p>
+        {current ? (
+          <button type="button" className="pt-go" onClick={onResume} disabled={loading} data-brevet-resume>
+            <Icon id="play" /> {t('home.resume')}
+          </button>
+        ) : (
+          <button type="button" className="pt-go" onClick={onStart} disabled={loading} data-brevet-start>
+            {!loading && <Icon id="play" />} {loading ? t('home.preparing') : t('home.start')}
+          </button>
+        )}
+        {last && !current && (
+          <p data-brevet-last>
+            {t('home.last', { mark: fmt(last.total), scale: last.scale ?? SCALE })}{' '}
+            <button type="button" className="pt-link" onClick={() => onCorrection(last)} data-brevet-last-open>
+              {t('home.lastOpen')}
+            </button>
+          </p>
+        )}
+      </div>
+      <Countdown exam={exam} className="pt-bb-count" />
+
+      <section className="pt-card pt-bb-paper" style={{ left: PAPER.x, top: PAPER.y, width: PAPER.w, height: PAPER.h }} data-brevet-format>
+        <h2>{t('home.mini')}</h2>
+        <p>{t('home.what')}</p>
+        <ol>
           <li>
-            <b>{t('home.part1')}</b>
-            <span>{t('home.part1Line')}</span>
+            <Calculator allowed={false} />
+            <span>
+              <b>{t('home.part1')}</b>
+              {t('home.part1Line')}
+            </span>
           </li>
           <li>
-            <b>{t('home.part2')}</b>
-            <span>{t('home.part2Line')}</span>
+            <Calculator allowed />
+            <span>
+              <b>{t('home.part2')}</b>
+              {t('home.part2Line')}
+            </span>
           </li>
         </ol>
-        <p className="bb-honest">{t('home.honest')}</p>
-        <div className="bb-scope" role="radiogroup" aria-label={t('home.scope')}>
+        <p className="pt-mut">{t('home.honest')}</p>
+      </section>
+
+      <div className="pt-bb-scope">
+        <h2>{t('home.scope')}</h2>
+        <div role="radiogroup" aria-label={t('home.scope')}>
           <button
             type="button"
             role="radio"
             aria-checked={chosen === 'class'}
             disabled={!classOk}
-            className={`bb-pill${chosen === 'class' ? ' bb-on' : ''}`}
             onClick={() => setScope('class')}
             data-brevet-scope="class"
           >
-            {t('home.scopeClass')}
+            <i /> {t('home.scopeClass')}
           </button>
-          <button
-            type="button"
-            role="radio"
-            aria-checked={chosen === 'all'}
-            className={`bb-pill${chosen === 'all' ? ' bb-on' : ''}`}
-            onClick={() => setScope('all')}
-            data-brevet-scope="all"
-          >
-            {t('home.scopeAll')}
+          <button type="button" role="radio" aria-checked={chosen === 'all'} onClick={() => setScope('all')} data-brevet-scope="all">
+            <i /> {t('home.scopeAll')}
           </button>
         </div>
-        <p className="bb-scope-line" data-brevet-scope-line={chosen}>
+        <p data-brevet-scope-line={chosen}>
           {chosen === 'class'
             ? t('home.onClass', { list: shownNames })
             : classSaid
@@ -256,35 +292,8 @@ function Home({ t, exam, loading, failed, current, last, chosen, classOk, classS
                 : t('home.classTooSmall')
               : t('home.classNotSaid')}
         </p>
-      </section>
-
-      <aside className="bb-home-side">
-        <Countdown exam={exam} className="hb-pop" />
-        <div className="bb-say">
-          <Art className="bb-face" html={zFace()} />
-          <p className="hb-bub" data-brevet-say>
-            {failed ? t('home.failed') : current ? t('home.resumeSay', { count: doneSteps }) : t('home.say')}
-          </p>
-        </div>
-        {current ? (
-          <button type="button" className="hb-btn hb-y bb-go" onClick={onResume} disabled={loading} data-brevet-resume>
-            <i className="hb-tri" aria-hidden="true" /> {t('home.resume')}
-          </button>
-        ) : (
-          <button type="button" className="hb-btn hb-y bb-go" onClick={onStart} disabled={loading} data-brevet-start>
-            <i className="hb-tri" aria-hidden="true" /> {loading ? t('home.preparing') : t('home.start')}
-          </button>
-        )}
-        {last && !current && (
-          <p className="bb-last" data-brevet-last>
-            {t('home.last', { mark: fmt(last.total), scale: last.scale ?? SCALE })}{' '}
-            <button type="button" className="bb-link" onClick={() => onCorrection(last)} data-brevet-last-open>
-              {t('home.lastOpen')}
-            </button>
-          </p>
-        )}
-      </aside>
-    </HubStage>
+      </div>
+    </PortStage>
   );
 }
 
@@ -295,17 +304,17 @@ function Statement({ e }) {
   return (
     <>
       {e.figure && (
-        <div className="bb-figure">
+        <div className="pt-bb-figure">
           <StatementFigure {...e.figure} maxWidth="100%" />
         </div>
       )}
       {e.statement.split('\n\n').map((p, i) => (
-        <div key={i} className="bb-statement">
+        <div key={i} className="pt-bb-statement">
           <MathText>{p}</MathText>
         </div>
       ))}
       {e.formulas.length > 0 && (
-        <p className="bb-formulas">
+        <p className="pt-bb-formulas">
           {e.formulas.map((f) => (
             <MathText key={f}>{`$${f}$`}</MathText>
           ))}
@@ -317,7 +326,7 @@ function Statement({ e }) {
 }
 
 const Num = ({ q }) => (
-  <b className="bb-n">
+  <b className="pt-bb-n">
     {Number(q.step) || q.step})
     {q.sub && ` ${q.sub})`}
   </b>
@@ -381,34 +390,33 @@ function Sitting({ view, saved, onLeave, onHandIn, t }) {
   const label = (x) => (x.part === 'auto' ? t('sit.autoShort', { n: x.n }) : t('sit.probShort', { n: x.n }));
 
   return (
-    <HubStage screen="brevet-blanc" data-brevet-blanc="sit">
-      <div className="bb-desk" aria-hidden="true" />
-      <div className="hb-hud bb-sit-hud">
-        <h1 className="hb-toon bb-title bb-title-s">{t('title')}</h1>
+    <PortStage screen="brevet-blanc" data-brevet-blanc="sit">
+      <header className="pt-bb-bar">
+        <h1>{t('title')}</h1>
         {hideClock ? (
-          <button type="button" className="hb-btn bb-small" onClick={() => setHideClock(false)} data-brevet-clock-show>
+          <button type="button" className="pt-link" onClick={() => setHideClock(false)} data-brevet-clock-show>
             {t('sit.showClock')}
           </button>
         ) : (
-          <span className="hb-chip bb-clock" data-brevet-clock={elapsed}>
+          <span className="pt-bb-clock" data-brevet-clock={elapsed}>
             {t('sit.clock', { spent: clock(elapsed), advised: clock(advised) })}
-            <button type="button" className="bb-link" onClick={() => setHideClock(true)} data-brevet-clock-hide>
+            <button type="button" className="pt-link" onClick={() => setHideClock(true)} data-brevet-clock-hide>
               {t('sit.hideClock')}
             </button>
           </span>
         )}
-        <span className="hb-sp" />
-        <button type="button" className="hb-btn bb-small" onClick={() => onLeave(state.current)} data-brevet-leave>
+        <span className="pt-bb-gap" />
+        <button type="button" className="pt-key" onClick={() => onLeave(state.current)} data-brevet-leave>
           {t('sit.leave')}
         </button>
-        <button type="button" className="hb-btn hb-y bb-small" onClick={askHand} data-brevet-hand>
+        <button type="button" className="pt-key pt-main" onClick={askHand} data-brevet-hand>
           {t('sit.hand')}
         </button>
-      </div>
+      </header>
 
-      <nav className="bb-tabs" aria-label={t('sit.pages')}>
+      <nav className="pt-bb-pips" aria-label={t('sit.pages')}>
         {view.parts.map((p) => (
-          <div key={p.key} className="bb-tabgroup">
+          <div key={p.key}>
             <span>{p.key === 'auto' ? t('sit.part1') : t('sit.part2')}</span>
             {p.exercises.map((x) => {
               const i = all.indexOf(x);
@@ -416,7 +424,7 @@ function Sitting({ view, saved, onLeave, onHandIn, t }) {
                 <button
                   key={x.id}
                   type="button"
-                  className={`bb-tab${i === page ? ' bb-on' : ''}${ask?.empty?.includes(i) ? ' bb-empty' : ''}`}
+                  className={`${doneOf(x) === typedOf(x).length ? 'pt-all' : ''}${ask?.empty?.includes(i) ? ' pt-empty' : ''}`}
                   onClick={() => go(i)}
                   aria-current={i === page ? 'page' : undefined}
                   data-brevet-page={i}
@@ -433,27 +441,30 @@ function Sitting({ view, saved, onLeave, onHandIn, t }) {
       </nav>
 
       {over && !hideClock && (
-        <p className="bb-note" role="status" data-brevet-time-over>
+        <p className="pt-bb-note" role="status" data-brevet-time-over>
           {t('sit.timeOver')}
         </p>
       )}
 
       {all.map((x, i) => (
-        <section key={x.id} className="bb-sheet" hidden={i !== page} data-brevet-sheet={x.id}>
-          <header className="bb-band">
+        <section key={x.id} className="pt-card pt-bb-copy" hidden={i !== page} data-brevet-sheet={x.id}>
+          <header className="pt-bb-band">
             <b>{label(x)}</b>
             <span>{t('sit.points', { count: x.points, points: fmt(x.points) })}</span>
-            <em className={x.calculator ? 'bb-calc-on' : 'bb-calc-off'}>{x.calculator ? t('sit.calcOn') : t('sit.calcOff')}</em>
+            <em data-brevet-calc={x.calculator ? 'on' : 'off'}>
+              <Calculator allowed={x.calculator} />
+              {x.calculator ? t('sit.calcOn') : t('sit.calcOff')}
+            </em>
           </header>
-          <div className="bb-cols">
-            <Fit floor={12} min={0.6} className="bb-fit bb-left">
+          <div className="pt-bb-cols">
+            <Fit floor={12} min={0.6} className="pt-bb-fit">
               <Statement e={x} />
             </Fit>
-            <Fit floor={12} min={0.6} className="bb-fit bb-right">
-              <ol className="bb-steps">
+            <Fit floor={12} min={0.6} className="pt-bb-fit">
+              <ol className="pt-bb-steps">
                 {x.questions.map((q) => (
                   <li key={q.id} data-brevet-step={q.id}>
-                    <div className="bb-ask">
+                    <div className="pt-bb-ask">
                       <Num q={q} />{' '}
                       {q.lead && (
                         <>
@@ -471,107 +482,123 @@ function Sitting({ view, saved, onLeave, onHandIn, t }) {
         </section>
       ))}
 
-      <footer className="bb-foot">
-        <button type="button" className="hb-btn bb-small" disabled={page === 0} onClick={() => go(page - 1)} data-brevet-prev>
-          ‹ {t('sit.prev')}
+      <footer className="pt-bb-foot">
+        <button type="button" className="pt-key" disabled={page === 0} onClick={() => go(page - 1)} data-brevet-prev>
+          <Icon id="left" /> {t('sit.prev')}
         </button>
-        <span className="bb-where">{part.key === 'auto' ? t('sit.part1') : t('sit.part2')}</span>
+        <span className="pt-bb-where">{part.key === 'auto' ? t('sit.part1') : t('sit.part2')}</span>
         {ask?.empty ? (
-          <span className="bb-ask-box" role="status" data-brevet-empty={ask.empty.join(',')}>
+          <span className="pt-card pt-bb-askbox" role="status" data-brevet-empty={ask.empty.join(',')}>
             {t('sit.emptyLeft', { list: ask.empty.map((i) => label(all[i])).join(', '), count: ask.empty.length })}
-            <button type="button" className="hb-btn bb-small" onClick={() => go(ask.empty[0])} data-brevet-empty-go>
+            <button type="button" className="pt-key" onClick={() => go(ask.empty[0])} data-brevet-empty-go>
               {t('sit.emptyGo')}
             </button>
           </span>
         ) : ask?.sure ? (
-          <span className="bb-ask-box" role="status">
+          <span className="pt-card pt-bb-askbox" role="status">
             {t('sit.sure')}
-            <button type="button" className="hb-btn hb-y bb-small" onClick={() => {
+            <button
+              type="button"
+              className="pt-key pt-main"
+              onClick={() => {
                 handed.current = true;
                 onHandIn(answers);
               }}
-              data-brevet-hand-yes>
+              data-brevet-hand-yes
+            >
               {t('sit.yes')}
             </button>
-            <button type="button" className="hb-btn bb-small" onClick={() => setAsk(null)} data-brevet-hand-no>
+            <button type="button" className="pt-key" onClick={() => setAsk(null)} data-brevet-hand-no>
               {t('sit.no')}
             </button>
           </span>
         ) : (
-          <button type="button" className="hb-btn bb-small" disabled={page === all.length - 1} onClick={() => go(page + 1)} data-brevet-next>
-            {t('sit.next')} ›
+          <button type="button" className="pt-key" disabled={page === all.length - 1} onClick={() => go(page + 1)} data-brevet-next>
+            {t('sit.next')} <Icon id="right" />
           </button>
         )}
       </footer>
-    </HubStage>
+    </PortStage>
   );
 }
 
 /* ───────────────────────────── the result ───────────────────────────── */
 
 function Result({ review, onCorrection, onHome, t }) {
-  const scene = useMemo(() => skyScene(668), []);
+  const [hat] = useHat();
   const { result } = review;
   const planOn = isFeatureOn('compass');
+  const good = result.takeBack.length === 0;
   return (
-    <HubStage screen="brevet-blanc" data-brevet-blanc="result">
-      <Scene html={scene} />
-      <div className="hb-hud">
-        <button type="button" className="hb-btn" onClick={onHome} data-brevet-home>
-          ‹ {t('title')}
+    <PortStage screen="brevet-blanc" data-brevet-blanc="result">
+      <Scene aria-hidden="true">
+        <Draw html={desk() + underPaper(40, 112, 748, 568)} />
+      </Scene>
+      <header className="pt-head">
+        <button type="button" className="pt-link pt-back" onClick={onHome} data-brevet-home>
+          {t('title')}
         </button>
-        <h1 className="hb-toon bb-title">{t('result.title')}</h1>
-      </div>
-      <section className="bb-copy hb-pop" data-brevet-result={result.total}>
-        <p className="bb-total">
-          <b>{fmt(result.total)}</b>
-          <i>/ {result.scale}</i>
-        </p>
-        <ul className="bb-lines">
+        <h1>{t('result.title')}</h1>
+      </header>
+      <section className="pt-card pt-bb-marked" data-brevet-result={result.total}>
+        <div className="pt-bb-top">
+          <p className="pt-bb-mark">
+            <b>{fmt(result.total)}</b> / {result.scale}
+          </p>
+          <p className="pt-bb-bothparts">
+            {result.parts.map((p) => (
+              <span key={p.key}>
+                {p.key === 'auto' ? t('sit.part1') : t('sit.part2')}
+                <b>
+                  {fmt(p.got)}
+                  {'\u00a0'}/{'\u00a0'}
+                  {p.points}
+                </b>
+              </span>
+            ))}
+          </p>
+        </div>
+        <ul>
           {result.exercises.map((x) => (
             <li key={x.id} data-brevet-line={x.id}>
-              <span className="bb-line-name">
+              <span>
                 {x.part === 'auto' ? t('sit.autoShort', { n: x.n }) : t('sit.probShort', { n: x.n })}
-                <small>{x.unitTitle}</small>
+                <small className="pt-one">{x.unitTitle}</small>
               </span>
-              <span className="bb-bar" aria-hidden="true">
-                <i style={{ width: `${x.points ? (x.got / x.points) * 100 : 0}%` }} />
-              </span>
+              <i aria-hidden="true">
+                <u style={{ width: `${x.points ? (x.got / x.points) * 100 : 0}%` }} />
+              </i>
               <b>
-                {fmt(x.got)}{'\u00a0'}/{'\u00a0'}{fmt(x.points)}
+                {fmt(x.got)}
+                {'\u00a0'}/{'\u00a0'}
+                {fmt(x.points)}
               </b>
             </li>
           ))}
         </ul>
-        <p className="bb-parts-line">
-          {result.parts.map((p) => (
-            <span key={p.key}>
-              {p.key === 'auto' ? t('sit.part1') : t('sit.part2')}{'\u00a0'}: <b>{fmt(p.got)}{'\u00a0'}/{'\u00a0'}{p.points}</b>
-            </span>
-          ))}
-        </p>
       </section>
-      <aside className="bb-result-side">
-        <div className="bb-take hb-pop" data-brevet-takeback={result.takeBack.length}>
-          <h2>{result.takeBack.length ? t('result.takeBack') : t('result.allGood')}</h2>
-          {result.takeBack.length > 0 && (
-            <ul>
-              {result.takeBack.slice(0, 4).map((c) => (
-                <li key={c.unit}>{c.title}</li>
-              ))}
-            </ul>
-          )}
+      <aside className="pt-bb-after" data-brevet-takeback={result.takeBack.length}>
+        <h2>{good ? t('result.allGood') : t('result.takeBack')}</h2>
+        {!good && (
+          <ul>
+            {result.takeBack.slice(0, 4).map((c) => (
+              <li key={c.unit}>{c.title}</li>
+            ))}
+          </ul>
+        )}
+        <div className="pt-keys">
           {planOn && (
-            <Link to="/espace/plan" className="hb-btn hb-y bb-go" data-brevet-plan>
-              <i className="hb-tri" aria-hidden="true" /> {t('result.plan')}
+            <Link to="/espace/plan" className="pt-go" data-brevet-plan>
+              <Icon id="play" /> {t('result.plan')}
             </Link>
           )}
+          <button type="button" className="pt-key" onClick={onCorrection} data-brevet-correction>
+            {t('result.correction')}
+          </button>
         </div>
-        <button type="button" className="hb-btn bb-go" onClick={onCorrection} data-brevet-correction>
-          {t('result.correction')}
-        </button>
       </aside>
-    </HubStage>
+      <ZeroArt pose={good ? 'cheer' : 'hello'} hat={hat} className="pt-bb-z" />
+    </PortStage>
   );
 }
 
@@ -591,44 +618,53 @@ function Correction({ review, onBack, t }) {
   };
   const w = writtenOf(q, review.answers[q.id]);
   return (
-    <HubStage screen="brevet-blanc" data-brevet-blanc="correction">
-      <div className="bb-desk" aria-hidden="true" />
-      <div className="hb-hud bb-sit-hud">
-        <button type="button" className="hb-btn bb-small" onClick={onBack} data-brevet-back>
-          ‹ {t('correction.back')}
+    <PortStage screen="brevet-blanc" data-brevet-blanc="correction">
+      <header className="pt-bb-bar">
+        <button type="button" className="pt-link" onClick={onBack} data-brevet-back>
+          {t('correction.back')}
         </button>
-        <h1 className="hb-toon bb-title bb-title-s">{t('correction.title')}</h1>
-      </div>
-      <nav className="bb-tabs">
-        {all.map((x, i) => (
-          <button
-            key={x.id}
-            type="button"
-            className={`bb-tab bb-tab-wide${i === page ? ' bb-on' : ''}`}
-            onClick={() => turn(i)}
-            data-brevet-correction-page={i}
-          >
-            {label(x)}
-          </button>
+        <h1>{t('correction.title')}</h1>
+      </header>
+      <nav className="pt-bb-pips" aria-label={t('sit.pages')}>
+        {review.view.parts.map((p) => (
+          <div key={p.key}>
+            <span>{p.key === 'auto' ? t('sit.part1') : t('sit.part2')}</span>
+            {p.exercises.map((x) => {
+              const i = all.indexOf(x);
+              return (
+                <button
+                  key={x.id}
+                  type="button"
+                  onClick={() => turn(i)}
+                  aria-label={label(x)}
+                  aria-current={i === page ? 'page' : undefined}
+                  data-brevet-correction-page={i}
+                >
+                  {x.n}
+                </button>
+              );
+            })}
+          </div>
         ))}
       </nav>
-      <section className="bb-sheet" data-brevet-correction-sheet={e.id}>
-        <header className="bb-band">
+      <section className="pt-card pt-bb-copy" data-brevet-correction-sheet={e.id}>
+        <header className="pt-bb-band">
           <b>{label(e)}</b>
           <span>{e.unitTitle}</span>
-          <em className="bb-calc-on">
+          <em>
             {fmt(e.questions.reduce((sum, x) => sum + got(x), 0))}{'\u00a0'}/{'\u00a0'}{fmt(e.points)}
           </em>
         </header>
-        <div className="bb-cols">
-          <Fit key={`l${e.id}`} floor={12} min={0.6} className="bb-fit bb-left">
+        <div className="pt-bb-cols">
+          <Fit key={`l${e.id}`} floor={12} min={0.6} className="pt-bb-fit">
             <Statement e={e} />
-            <ol className="bb-steps bb-steps-c">
+            <ol className="pt-bb-asked">
               {e.questions.map((x, k) => (
                 <li key={x.id}>
                   <button
                     type="button"
-                    className={`bb-pick${x === q ? ' bb-on' : ''}`}
+                    className="pt-bb-pick"
+                    aria-pressed={x === q}
                     onClick={() => setStep(k)}
                     data-brevet-correction-step={k}
                   >
@@ -636,7 +672,7 @@ function Correction({ review, onBack, t }) {
                       <Num q={x} /> <MathText>{x.text}</MathText>
                     </span>
                     {!x.paper && (
-                      <b className={got(x) >= x.points ? 'bb-full' : 'bb-part'} data-brevet-step-mark={got(x)}>
+                      <b className={`pt-chip ${got(x) >= x.points ? 'pt-h1' : 'pt-h3'}`} data-brevet-step-mark={got(x)}>
                         {fmt(got(x))}{'\u00a0'}/{'\u00a0'}{fmt(x.points)}
                       </b>
                     )}
@@ -645,19 +681,19 @@ function Correction({ review, onBack, t }) {
               ))}
             </ol>
           </Fit>
-          <Fit key={`r${e.id}-${q.id}`} floor={12} min={0.6} className="bb-fit bb-right">
-            <div className="bb-corr" data-brevet-correction-of={q.id}>
-              <div className="bb-ask">
+          <Fit key={`r${e.id}-${q.id}`} floor={12} min={0.6} className="pt-bb-fit">
+            <div className="pt-bb-corr" data-brevet-correction-of={q.id}>
+              <div className="pt-bb-ask">
                 <Num q={q} /> {q.lead && <MathText>{q.lead}</MathText>} <MathText>{q.text}</MathText>
               </div>
-              <div className="bb-his">
+              <div className="pt-bb-his">
                 <span>{t('correction.his')}</span>{' '}
-                {q.paper ? <i>{t('correction.onPaper')}</i> : w ? <span className="bb-ink"><MathText>{w}</MathText></span> : <i>{t('correction.none')}</i>}
+                {q.paper ? <i>{t('correction.onPaper')}</i> : w ? <span className="pt-bb-ink"><MathText>{w}</MathText></span> : <i>{t('correction.none')}</i>}
               </div>
-              <div className="bb-model">
+              <div className="pt-bb-model">
                 <span>{t('correction.model')}</span>
                 {modelOf(q).map((line, k) => (
-                  <div key={k} className="bb-model-line">
+                  <div key={k} className="pt-bb-model-line">
                     <MathText>{line}</MathText>
                   </div>
                 ))}
@@ -666,6 +702,6 @@ function Correction({ review, onBack, t }) {
           </Fit>
         </div>
       </section>
-    </HubStage>
+    </PortStage>
   );
 }

@@ -10,7 +10,7 @@ import { STOP_LOOK } from '../journey/TramLine';
 import { movedUnits } from './progressModel';
 import './progress.css';
 
-const INK = '#16203d';
+const INK = 'var(--on)';
 /** When the line's own reveal is over (TramLine: 300 ms + 2.4 s of drawing) and the « Commence ici » tag has dropped. */
 const MELT_AT = 3600;
 const MELT_STEP = 450;
@@ -35,9 +35,9 @@ export default function ProgressStops({ stops, progress }) {
               className="cjp-ring"
               cx={p.x}
               cy={p.y}
-              r="25"
+              r="31"
               fill="none"
-              stroke={now.fill === '#fff' ? INK : now.fill}
+              stroke={now.dashed ? INK : now.fill}
               strokeWidth="5"
               style={{ '--melt': melt }}
             />
@@ -45,13 +45,13 @@ export default function ProgressStops({ stops, progress }) {
               <circle
                 cx={p.x}
                 cy={p.y}
-                r="25"
+                r="31"
                 fill={was.fill}
-                stroke={was.dashed ? '#8a94b8' : INK}
-                strokeWidth="4"
+                stroke={INK}
+                strokeWidth="3"
                 strokeDasharray={was.dashed ? '7 5' : undefined}
               />
-              <text x={p.x} y={p.y + 7} textAnchor="middle" style={{ fontSize: 19, fontWeight: 700, fill: was.light ? '#fff' : INK }}>
+              <text x={p.x} y={p.y + 9} textAnchor="middle" style={{ fontSize: 25, fontWeight: 700, fill: was.light ? '#fff' : INK }}>
                 {s.number ?? i + 1}
               </text>
             </g>

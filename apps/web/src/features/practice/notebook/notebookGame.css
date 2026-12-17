@@ -1,23 +1,39 @@
-/* THE NOTEBOOK IN THE GAME'S LOOK — the student's (owner, 2026-12-09: « this part also need to be redesigned and
-   integrated for the student »; docs/architecture/STUDENT_HUB.md §1ter). Everything here hangs on the attribute
-   `data-nb-look="game"`, which only a STUDENT's notebook carries (`notebookLook.js`): the teacher's notebook keeps
-   `notebook.css` as it is. Same boxes, same sizes, same handles — the colours, the letters and the keys are the hub's
-   (`features/hub/hub.css`: navy ink, the brand blue for every line, white cards with a solid shadow, yellow for « on »). */
+/* THE NOTEBOOK IN THE PORT'S LOOK — the student's (owner, 2026-12-09: « this part also need to be redesigned and
+   integrated for the student »; in the port's paper, ink and keys since 2026-12-17; docs/architecture/STUDENT_HUB.md).
+   Everything here hangs on the attribute `data-nb-look="game"`, which only a STUDENT's notebook carries
+   (`notebookLook.js`): the teacher's notebook keeps `notebook.css` as it is. Same boxes, same sizes, same handles. The
+   window is a portal, opened in a lesson too: the colours are port.css's under names of their own, and its two letters
+   are declared again (the same files, loaded once). */
+@font-face {
+  font-family: 'SA Baloo';
+  src: url('../../hub/fonts/baloo.woff2') format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'SA Nunito';
+  src: url('../../hub/fonts/nunito.woff2') format('woff2');
+  font-weight: 200 1000;
+  font-display: swap;
+}
 [data-nb-look='game'] {
-  --gl-ink: #16203d;
-  --gl-line: #3b6cf6;
-  --gl-line-d: #2a50c8;
-  --gl-soft: #eef2ff;
-  --gl-pale: #dfe6ff;
-  --gl-mute: #5c6689;
-  --gl-sun: #fff3c4;
-  --gl-sun-d: #f2b84b;
-  --gl-coral: #e86fa3;
-  --nb-paper: #ffffff;
-  --nb-line: #dfe6ff;
-  --nb-margin: rgba(232, 111, 163, 0.6);
-  color: var(--gl-ink);
-  font-family: 'Nunito', 'Ubuntu', 'Segoe UI', system-ui, sans-serif;
+  --gl-on: #14384a;
+  --gl-soft: #4b6976;
+  --gl-card: #fffdf5;
+  --gl-sea: #8edbe8;
+  --gl-pale: #e2f5f4;
+  --gl-sand: #ffdf8f;
+  --gl-sun: #fff0a8;
+  --gl-coral: #ffb59b;
+  --gl-acc: #157a4b;
+  --gl-ad: #0d5a36;
+  --gl-fh: 'SA Baloo', 'Nunito', 'Ubuntu', system-ui, sans-serif;
+  --gl-fb: 'SA Nunito', 'Nunito', 'Ubuntu', system-ui, sans-serif;
+  --nb-paper: var(--gl-card);
+  --nb-line: #bfe9ee;
+  --nb-margin: var(--gl-coral);
+  color: var(--gl-on);
+  font-family: var(--gl-fb);
 }
 
 /* ---------- the window ---------- */
@@ -26,7 +42,7 @@
   position: fixed;
   inset: 0;
   z-index: 70;
-  background: rgba(22, 32, 61, 0.3);
+  background: rgba(20, 56, 74, 0.4);
   pointer-events: none;
 }
 @media print {
@@ -57,357 +73,356 @@
   display: none;
 }
 .sa-nb-window[data-nb-look='game'] .sa-nb-frame {
-  border: 4px solid var(--gl-line);
-  border-radius: 22px;
-  background: #ffffff;
-  box-shadow:
-    0 8px 0 var(--gl-line),
-    0 30px 44px -14px rgba(22, 32, 61, 0.36);
+  border: 3px solid var(--gl-on);
+  border-radius: 24px;
+  background: var(--gl-card);
+  box-shadow: none;
 }
 .sa-nb-window[data-nb-look='game'][data-dragging] .sa-nb-frame {
-  box-shadow:
-    0 8px 0 var(--gl-line-d),
-    0 40px 56px -14px rgba(22, 32, 61, 0.44);
+  box-shadow: 0 0 0 4px var(--gl-sun);
 }
+/* the cover and its rings: the window is the notebook of « Mon cahier » */
 [data-nb-look='game'] .sa-nb-binding {
+  height: 1.25rem;
   background:
-    radial-gradient(circle at 50% 55%, var(--gl-line) 0 3px, transparent 3.7px) 0 0 / 1.375rem 0.875rem repeat-x,
-    var(--gl-soft);
+    radial-gradient(ellipse 5px 9px at 50% 50%, var(--gl-card) 0 62%, var(--gl-on) 66% 100%, transparent 100%) 0 0 /
+      2.5rem 1.25rem round no-repeat,
+    var(--gl-sea);
 }
 [data-nb-look='game'] .sa-nb-header {
-  background: var(--gl-soft);
-  border-bottom: 3px solid var(--gl-line);
-  padding: 0.375rem 0.625rem 0.5rem 0.875rem;
+  background: var(--gl-sea);
+  border-bottom: 3px solid var(--gl-on);
+  padding: 0.25rem 0.75rem 0.625rem 1.125rem;
 }
 [data-nb-look='game'] .sa-nb-title {
-  color: var(--gl-ink);
-  font-size: 1.25rem;
+  color: var(--gl-on);
+  font-family: var(--gl-fh);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
-[data-nb-look='game'] .sa-nb-title svg {
-  color: var(--gl-line);
-}
+[data-nb-look='game'] .sa-nb-title svg,
 [data-nb-look='game'] .sa-nb-grip {
-  color: #a0abe2;
+  color: var(--gl-on);
 }
 [data-nb-look='game'] .sa-nb-header-actions {
-  gap: 0.375rem;
+  gap: 0.5rem;
 }
 [data-nb-look='game'] .sa-nb-icon-btn {
-  min-width: 2.5rem;
-  min-height: 2.5rem;
-  border: 2.5px solid var(--gl-line);
-  border-radius: 12px;
-  background: #ffffff;
-  color: var(--gl-ink);
-  box-shadow: 0 3px 0 var(--gl-line);
-  font-family: inherit;
-  transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  gap: 0.25rem;
+  border: 3px solid var(--gl-on);
+  border-radius: 999px;
+  background: var(--gl-card);
+  color: var(--gl-on);
+  font-family: var(--gl-fh);
+  transition:
+    transform 150ms ease,
+    background-color 150ms ease;
+}
+[data-nb-look='game'] .sa-nb-icon-btn > span:not(.sr-only) {
+  font-size: 0.9375rem;
 }
 [data-nb-look='game'] .sa-nb-icon-btn:hover {
-  background: var(--gl-soft);
-  color: var(--gl-ink);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 0 var(--gl-line);
+  background: var(--gl-sand);
+  color: var(--gl-on);
+  transform: translateY(-2px);
 }
 [data-nb-look='game'] .sa-nb-icon-btn:active {
   transform: translateY(2px);
-  box-shadow: 0 1px 0 var(--gl-line);
-}
-[data-nb-look='game'] .sa-nb-icon-btn--danger {
-  border-color: var(--gl-coral);
-  box-shadow: 0 3px 0 var(--gl-coral);
-  color: #b03a6c;
 }
 [data-nb-look='game'] .sa-nb-icon-btn--danger:hover {
-  background: #fde4ee;
-  color: #b03a6c;
-  box-shadow: 0 4px 0 var(--gl-coral);
+  background: var(--gl-coral);
+  color: var(--gl-on);
 }
 [data-nb-look='game'] .sa-nb-icon-btn:disabled {
   transform: none;
 }
-[data-nb-look='game'] .sa-nb-icon-btn:focus-visible,
-[data-nb-look='game'] .sa-nb-tool:focus-visible,
-[data-nb-look='game'] .sa-nb-btn:focus-visible,
-[data-nb-look='game'] .sa-nb-swatch:focus-visible,
-[data-nb-look='game'] .sa-nb-chip:focus-visible,
-[data-nb-look='game'] .sa-nb-select:focus-visible {
-  outline: 3px dashed var(--gl-ink);
-  outline-offset: 2px;
+[data-nb-look='game']
+  :is(.sa-nb-icon-btn, .sa-nb-tool, .sa-nb-btn, .sa-nb-swatch, .sa-nb-chip, .sa-nb-select):focus-visible {
+  outline: 3px solid var(--gl-on);
+  outline-offset: 3px;
 }
 
 /* where the note belongs */
 [data-nb-look='game'] .sa-nb-context {
-  background: #f6f8ff;
-  border-bottom: 2px solid var(--gl-pale);
-  color: var(--gl-mute);
-  font-size: 0.875rem;
+  background: var(--gl-pale);
+  border-bottom: 0;
+  padding-block: 0.375rem;
+  color: var(--gl-soft);
+  font-size: 0.9375rem;
   font-weight: 700;
 }
 [data-nb-look='game'] .sa-nb-context .sa-nb-context-place {
-  color: var(--gl-ink);
+  color: var(--gl-on);
 }
 
 /* ---------- the paper and what is written on it ---------- */
 [data-nb-look='game'] .sa-nb-paper:focus-within {
-  box-shadow: inset 0 0 0 3px rgba(59, 108, 246, 0.22);
+  box-shadow: none;
 }
-[data-nb-look='game'] .sa-nb-editor,
-[data-nb-look='game'] .sa-nb-content {
+[data-nb-look='game'] :is(.sa-nb-editor, .sa-nb-content) {
   font-family: inherit;
   font-size: 1.125rem;
+  /* under 600: from there the browser takes plain writing for bold, and the « gras » key lights up */
   font-weight: 500;
-  color: var(--gl-ink);
-  caret-color: var(--gl-line);
+  color: var(--gl-on);
+  caret-color: var(--gl-acc);
 }
 [data-nb-look='game'] .sa-nb-editor[data-empty='true']::before {
-  color: #8a93b2;
+  color: var(--gl-soft);
 }
-[data-nb-look='game'] .sa-nb-editor h1,
-[data-nb-look='game'] .sa-nb-editor h2,
-[data-nb-look='game'] .sa-nb-editor h3,
-[data-nb-look='game'] .sa-nb-content h1,
-[data-nb-look='game'] .sa-nb-content h2,
-[data-nb-look='game'] .sa-nb-content h3 {
-  color: var(--gl-line-d);
+[data-nb-look='game'] :is(.sa-nb-editor, .sa-nb-content) :is(h1, h2, h3) {
+  color: #0e6a8a;
+  font-family: var(--gl-fh);
+  font-weight: 700;
 }
 [data-nb-look='game'] .sa-nb-editor u {
-  text-decoration-color: var(--gl-line);
+  text-decoration-color: var(--gl-acc);
 }
-[data-nb-look='game'] .sa-nb-editor [data-nb='knowledge'],
-[data-nb-look='game'] .sa-nb-content [data-nb='knowledge'] {
-  border-inline-start-color: var(--gl-sun-d);
-  background: rgba(255, 210, 94, 0.2);
+/* a statement, a mistake, a piece of knowledge kept in the note: three flat grounds */
+[data-nb-look='game']
+  :is(.sa-nb-editor, .sa-nb-content)
+  :is([data-nb='exercise'], [data-nb='mistake'], [data-nb='knowledge']) {
+  border-inline-start: 5px solid var(--gl-sea);
+  background: var(--gl-pale);
 }
-[data-nb-look='game'] .sa-nb-editor [data-nb='knowledge'] [data-nb='label'],
-[data-nb-look='game'] .sa-nb-content [data-nb='knowledge'] [data-nb='label'] {
-  color: #8a5a00;
+[data-nb-look='game'] :is(.sa-nb-editor, .sa-nb-content) [data-nb='mistake'] {
+  border-inline-start-color: var(--gl-coral);
+  background: #fff0e6;
+}
+[data-nb-look='game'] :is(.sa-nb-editor, .sa-nb-content) [data-nb='knowledge'] {
+  border-inline-start-color: #a9df80;
+  background: #eff9df;
+}
+[data-nb-look='game'] :is(.sa-nb-editor, .sa-nb-content) [data-nb] [data-nb='label'] {
+  color: var(--gl-on);
+  font-size: 0.9375rem;
 }
 
 /* ---------- the tools ---------- */
 [data-nb-look='game'] .sa-nb-toolbar {
-  background: #f6f8ff;
-  border-top: 3px solid var(--gl-pale);
+  background: var(--gl-card);
+  border-top: 3px solid var(--gl-sea);
 }
 [data-nb-look='game'] .sa-nb-tool {
-  color: var(--gl-ink);
+  color: var(--gl-on);
   border-radius: 12px;
   border-width: 2.5px;
   font-family: inherit;
 }
-[data-nb-look='game'] .sa-nb-tool:hover,
-[data-nb-look='game'] .sa-nb-swatch:hover {
-  background: var(--gl-pale);
-  color: var(--gl-ink);
+[data-nb-look='game'] :is(.sa-nb-tool, .sa-nb-swatch):hover {
+  background: #cdeff1;
+  color: var(--gl-on);
 }
-[data-nb-look='game'] .sa-nb-tool[aria-pressed='true'],
-[data-nb-look='game'] .sa-nb-tool[aria-expanded='true'] {
+[data-nb-look='game'] .sa-nb-tool:is([aria-pressed='true'], [aria-expanded='true']) {
   background: var(--gl-sun);
-  border-color: var(--gl-sun-d);
-  color: var(--gl-ink);
+  border-color: var(--gl-on);
+  color: var(--gl-on);
+}
+[data-nb-look='game'] .sa-nb-swatch > span {
+  box-shadow: none;
+  border: 2.5px solid var(--gl-on);
 }
 [data-nb-look='game'] .sa-nb-sep {
-  width: 2px;
-  background: #c9d2f4;
+  width: 2.5px;
+  background: var(--gl-sea);
 }
 
 /* ---------- the foot: kind of mistake, state, « Enregistrer » ---------- */
 [data-nb-look='game'] .sa-nb-footer {
-  background: #ffffff;
-  border-top: 3px solid var(--gl-pale);
-  padding: 0.5rem 0.75rem 0.75rem;
+  background: var(--gl-card);
+  border-top: 3px solid var(--gl-sea);
+  padding: 0.625rem 0.875rem 0.875rem;
 }
 [data-nb-look='game'] .sa-nb-chips {
   gap: 0.375rem;
 }
-[data-nb-look='game'] .sa-nb-chip {
-  border: 2.5px solid var(--gl-line);
+[data-nb-look='game'] :is(.sa-nb-chip, .sa-nb-select) {
+  border: 2.5px solid var(--gl-on);
   border-radius: 999px;
-  background: #ffffff;
-  color: var(--gl-ink);
+  background: var(--gl-card);
+  color: var(--gl-on);
   font-family: inherit;
-  font-size: 0.875rem;
-  padding: 0 0.75rem;
-}
-[data-nb-look='game'] .sa-nb-chip:hover {
-  border-color: var(--gl-line-d);
-  background: var(--gl-soft);
-}
-[data-nb-look='game'] .sa-nb-chip[aria-pressed='true'] {
-  border-color: var(--gl-line-d);
-  background: var(--gl-line);
-  color: #ffffff;
-}
-[data-nb-look='game'] .sa-nb-select {
-  border: 2.5px solid var(--gl-line);
-  border-radius: 999px;
-  color: var(--gl-ink);
+  font-size: 0.9375rem;
   padding: 0 0.875rem;
 }
-[data-nb-look='game'] .sa-nb-btn {
-  border-radius: 14px;
-  border: 3px solid var(--gl-line);
-  background: #ffffff;
-  color: var(--gl-ink);
-  box-shadow: 0 4px 0 var(--gl-line);
-  font-family: inherit;
-  font-size: 1rem;
-  transition: transform 120ms ease, box-shadow 120ms ease;
+[data-nb-look='game'] .sa-nb-chip:hover {
+  border-color: var(--gl-on);
+  background: #cdeff1;
 }
-[data-nb-look='game'] .sa-nb-btn:hover {
+[data-nb-look='game'] .sa-nb-chip[aria-pressed='true'] {
+  border-color: var(--gl-on);
+  background: var(--gl-sun);
+  color: var(--gl-on);
+}
+/* the keys of the port: ink outline, a foot of the same family inside */
+:is([data-nb-look='game'] .sa-nb-btn, .sa-ns-confirm-backdrop[data-nb-look='game'] .sa-ns-btn) {
+  min-height: 3rem;
+  padding: 0 1.25rem 4px;
+  border: 3px solid var(--gl-on);
+  border-radius: 16px;
+  background: var(--gl-card);
+  color: var(--gl-on);
+  box-shadow: inset 0 -4px 0 var(--gl-sand);
+  font-family: var(--gl-fh);
+  font-size: 1.125rem;
+  font-weight: 700;
+  transition:
+    transform 150ms ease,
+    background-color 150ms ease,
+    filter 150ms ease;
+}
+:is([data-nb-look='game'] .sa-nb-btn, .sa-ns-confirm-backdrop[data-nb-look='game'] .sa-ns-btn):hover {
+  border-color: var(--gl-on);
+  background: var(--gl-sun);
+  color: var(--gl-on);
   transform: translateY(-2px);
-  box-shadow: 0 6px 0 var(--gl-line);
 }
-[data-nb-look='game'] .sa-nb-btn:active {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 var(--gl-line);
+:is([data-nb-look='game'] .sa-nb-btn, .sa-ns-confirm-backdrop[data-nb-look='game'] .sa-ns-btn):active {
+  transform: translateY(2px);
 }
-[data-nb-look='game'] .sa-nb-btn--primary,
-[data-nb-look='game'] .sa-nb-btn--primary:hover {
-  background: var(--gl-line);
-  border-color: var(--gl-line-d);
+:is([data-nb-look='game'] .sa-nb-btn--primary, .sa-ns-confirm-backdrop[data-nb-look='game'] .sa-ns-btn--primary),
+:is([data-nb-look='game'] .sa-nb-btn--primary, .sa-ns-confirm-backdrop[data-nb-look='game'] .sa-ns-btn--primary):hover {
+  background: var(--gl-acc);
   color: #ffffff;
-  box-shadow: 0 4px 0 var(--gl-line-d);
+  box-shadow: inset 0 -4px 0 var(--gl-ad);
 }
-[data-nb-look='game'] .sa-nb-btn--primary:hover {
-  box-shadow: 0 6px 0 var(--gl-line-d);
-}
-[data-nb-look='game'] .sa-nb-btn--primary:active {
-  box-shadow: 0 1px 0 var(--gl-line-d);
+:is([data-nb-look='game'] .sa-nb-btn--primary, .sa-ns-confirm-backdrop[data-nb-look='game'] .sa-ns-btn--primary):hover {
+  filter: brightness(1.08);
 }
 [data-nb-look='game'] .sa-nb-btn--primary:disabled {
-  background: var(--gl-line);
-  opacity: 0.45;
+  background: var(--gl-acc);
+  opacity: 0.5;
   transform: none;
-  box-shadow: 0 4px 0 var(--gl-line-d);
+  filter: none;
 }
-[data-nb-look='game'] .sa-nb-btn--ghost,
-[data-nb-look='game'] .sa-nb-btn--ghost:hover {
-  background: #ffffff;
-  border-color: var(--gl-line);
-  color: var(--gl-ink);
+:is([data-nb-look='game'] .sa-nb-btn--danger, .sa-ns-confirm-backdrop[data-nb-look='game'] .sa-ns-btn--danger) {
+  box-shadow: inset 0 -4px 0 var(--gl-coral);
 }
-[data-nb-look='game'] .sa-nb-btn--danger,
-[data-nb-look='game'] .sa-nb-btn--danger:hover {
-  background: #ffffff;
-  border-color: var(--gl-coral);
-  color: #b03a6c;
-  box-shadow: 0 4px 0 var(--gl-coral);
+:is([data-nb-look='game'] .sa-nb-btn--danger, .sa-ns-confirm-backdrop[data-nb-look='game'] .sa-ns-btn--danger):hover {
+  background: var(--gl-coral);
 }
 [data-nb-look='game'] .sa-nb-status {
-  font-size: 0.875rem;
-  color: var(--gl-mute);
-  background: var(--gl-soft);
+  font-size: 0.9375rem;
+  color: var(--gl-on);
+  background: var(--gl-pale);
 }
 /* nothing to say yet: no empty pill */
 [data-nb-look='game'] .sa-nb-status[data-state='idle'] {
   visibility: hidden;
 }
 [data-nb-look='game'] .sa-nb-status[data-state='dirty'] {
-  color: #8a5a00;
+  color: var(--gl-on);
   background: var(--gl-sun);
 }
 [data-nb-look='game'] .sa-nb-status[data-state='saved'] {
-  color: #17663c;
-  background: #dff5e6;
+  color: var(--gl-on);
+  background: #a9df80;
 }
 [data-nb-look='game'] .sa-nb-status[data-state='error'] {
-  color: #b03a6c;
-  background: #fde4ee;
+  color: var(--gl-on);
+  background: var(--gl-coral);
 }
 [data-nb-look='game'] .sa-nb-notice {
   background: var(--gl-sun);
-  border-bottom: 2px solid var(--gl-sun-d);
-  color: var(--gl-ink);
+  border-bottom: 0;
+  color: var(--gl-on);
+  font-size: 1rem;
   font-weight: 700;
 }
 [data-nb-look='game'] .sa-nb-notice--info {
-  background: var(--gl-soft);
-  border-color: var(--gl-pale);
-  color: var(--gl-ink);
+  background: var(--gl-pale);
 }
 [data-nb-look='game'] .sa-nb-confirm {
-  background: rgba(238, 242, 255, 0.86);
+  background: rgba(196, 236, 240, 0.72);
   backdrop-filter: none;
 }
 [data-nb-look='game'] .sa-nb-confirm-card {
-  border: 4px solid var(--gl-line);
-  border-radius: 18px;
-  box-shadow: 0 6px 0 var(--gl-line);
+  border: 3px solid var(--gl-on);
+  border-radius: 22px;
+  background: var(--gl-card);
+  box-shadow: none;
 }
 [data-nb-look='game'] .sa-nb-confirm-card p {
-  color: var(--gl-ink);
+  color: var(--gl-on);
+  font-size: 1.0625rem;
+}
+[data-nb-look='game'] .sa-nb-confirm-card p:first-child {
+  font-family: var(--gl-fh);
+  font-size: 1.375rem;
+  line-height: 1.15;
 }
 
-/* ---------- the key that opens it, in a lesson and in an exercise ---------- */
+/* ---------- the key that opens it, in a lesson and in an exercise ----------
+   It stands among a lesson's own keys, so it keeps THEIR colours: the lessons are not in the port's look. */
 .sa-nb-lesson-trigger[data-nb-look='game'] {
-  border: 3.5px solid var(--gl-line);
+  border: 3.5px solid #3b6cf6;
   border-radius: 16px;
   background: #ffffff;
-  color: var(--gl-ink);
+  color: #16203d;
   font-weight: 800;
-  box-shadow: 0 5px 0 var(--gl-line);
+  box-shadow: 0 5px 0 #3b6cf6;
 }
 .sa-nb-lesson-trigger[data-nb-look='game']:hover {
-  border-color: var(--gl-line);
+  border-color: #3b6cf6;
   transform: translateY(-2px);
-  box-shadow: 0 7px 0 var(--gl-line);
+  box-shadow: 0 7px 0 #3b6cf6;
 }
 .sa-nb-lesson-trigger[data-nb-look='game']:active {
   transform: translateY(3px);
-  box-shadow: 0 2px 0 var(--gl-line);
+  box-shadow: 0 2px 0 #3b6cf6;
 }
 .sa-nb-lesson-trigger[data-nb-look='game'][aria-pressed='true'] {
-  background: var(--gl-line);
-  border-color: var(--gl-line-d);
+  background: #3b6cf6;
+  border-color: #2a50c8;
   color: #ffffff;
-  box-shadow: 0 5px 0 var(--gl-line-d);
+  box-shadow: 0 5px 0 #2a50c8;
 }
 .sa-nb-lesson-trigger[data-nb-look='game']:focus-visible {
-  outline: 3px dashed var(--gl-ink);
+  outline: 3px dashed #16203d;
   outline-offset: 3px;
 }
 
 /* ---------- the two small windows of the notebook's pages: « imprimer », « supprimer » ---------- */
 .sa-ns-confirm-backdrop[data-nb-look='game'] {
-  background: rgba(238, 242, 255, 0.82);
+  background: rgba(196, 236, 240, 0.72);
   backdrop-filter: none;
 }
 .sa-ns-confirm-backdrop[data-nb-look='game'] .sa-ns-confirm {
-  border: 4px solid var(--gl-line) !important;
+  padding: 1.5rem;
+  border: 3px solid var(--gl-on) !important;
   border-radius: 22px;
-  box-shadow: 0 8px 0 var(--gl-line);
-  color: var(--gl-ink);
+  background: var(--gl-card);
+  box-shadow: none;
+  color: var(--gl-on);
 }
-.sa-ns-confirm-backdrop[data-nb-look='game'] .sa-ns-confirm p {
-  color: var(--gl-ink);
+.sa-ns-confirm-backdrop[data-nb-look='game'] .sa-ns-confirm :is(p, h2) {
+  color: var(--gl-on);
+  font-size: 1.0625rem;
+}
+.sa-ns-confirm-backdrop[data-nb-look='game'] .sa-ns-confirm :is(#sa-ns-confirm-title, #sa-ns-print-title) {
+  font-family: var(--gl-fh);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.sa-ns-confirm-backdrop[data-nb-look='game'] .sa-ns-confirm .bg-rose-50 {
+  border: 3px solid var(--gl-on);
+  background: var(--gl-coral);
+  color: var(--gl-on);
 }
 .sa-ns-confirm-backdrop[data-nb-look='game'] .sa-ns-choice {
+  font-size: 1.0625rem;
   font-weight: 700;
-  color: var(--gl-ink);
+  color: var(--gl-on);
+}
+.sa-ns-confirm-backdrop[data-nb-look='game'] .sa-ns-choice:hover {
+  background: #cdeff1;
 }
 .sa-ns-confirm-backdrop[data-nb-look='game'] .sa-ns-choice input {
-  accent-color: var(--gl-line);
-}
-.sa-ns-confirm-backdrop[data-nb-look='game'] .sa-ns-btn {
-  border-radius: 14px;
-  border: 3px solid var(--gl-line);
-  background: #ffffff;
-  color: var(--gl-ink);
-  box-shadow: 0 4px 0 var(--gl-line);
-  font-family: inherit;
-  font-weight: 800;
-}
-.sa-ns-confirm-backdrop[data-nb-look='game'] .sa-ns-btn--primary {
-  background: var(--gl-line);
-  border-color: var(--gl-line-d);
-  color: #ffffff;
-  box-shadow: 0 4px 0 var(--gl-line-d);
-}
-.sa-ns-confirm-backdrop[data-nb-look='game'] .sa-ns-btn--danger {
-  border-color: var(--gl-coral);
-  color: #b03a6c;
-  box-shadow: 0 4px 0 var(--gl-coral);
+  accent-color: var(--gl-acc);
 }
 
 @media (prefers-reduced-motion: reduce) {

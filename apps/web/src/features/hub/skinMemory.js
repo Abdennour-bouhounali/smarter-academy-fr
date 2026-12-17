@@ -15,7 +15,7 @@ export const rememberSkin = () => {
 export const forgetSkin = () => {
   try {
     localStorage.removeItem(KEY);
-    localStorage.removeItem('sa_hub_theme'); // his look goes with his colours (hubThemes.js)
+    localStorage.removeItem('sa_hub_theme'); // left on devices by the five looks withdrawn on 2026-12-17
   } catch {
     /* noop */
   }

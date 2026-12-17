@@ -1,113 +1,267 @@
 /**
- * The drawings of « Le labo des énigmes »'s screens, in code (SVG strings, as `features/hub/hubArt.js`): the sky every
- * screen stands in, the archipelago of the ladder (its sea, its islands), the hall's three pictures, the eye of « J'observe », the speaker's badge.
- * Taken from the validated mockup `docs/reports/mockups/labo-des-enigmes-espace.html`. Pure; no image file.
+ * The drawings of « Le labo des énigmes » in the port (founder, 2026-12-17; docs/architecture/THINKING_LAB.md §8quater.4)
+ * — the lighthouse whose floors are the method and whose lamp is the eye, the column of posters, an island seen close
+ * and its stones, the six buildings of the method, the wall of the programme. Pure SVG strings coloured by the variables
+ * of `features/hub/port.css`, like `portArt.js`; nothing is taken from a riddle or a chapter.
  */
-import { PHASE_COLOR } from './spaceModel';
+import { cloud, fitText } from '../../hub/portArt';
 
-const INK = '#16203d';
+const CARD = 'var(--card)';
+const LIT = 'var(--s6)';
+const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const bx = (x, y, w, h, r, f, e = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${e}/>`;
+const pa = (d, f = 'none', e = '') => `<path d="${d}" fill="${f}" ${e}/>`;
+const ci = (x, y, r, f, e = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`;
+const word = (t, x, y, size, anchor = 'middle', extra = '') =>
+  `<text class="pt-u" x="${x}" y="${y}" font-size="${size}" text-anchor="${anchor}" ${extra}>${esc(t)}</text>`;
+const small = (t, x, y, size = 16, anchor = 'middle', extra = '') =>
+  `<text class="pt-v" x="${x}" y="${y}" font-size="${size}" text-anchor="${anchor}" ${extra}>${esc(t)}</text>`;
+const rows = (lines, x, y, size, step = 1.12) => lines.map((line, k) => word(line, x, y + k * size * step, size)).join('');
+const pale = (c, p = 40) => `color-mix(in srgb,${c} ${p}%,var(--card))`;
 
-/** The lesson's title-screen sky: lavender to peach, a pale sun, clouds, a pale town on the hills. */
-export const skyScene = () => `<defs><linearGradient id="tls-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4e0ff"/><stop offset=".62" stop-color="#fbe9ee"/><stop offset="1" stop-color="#ffe9d6"/></linearGradient></defs>
-<rect x="-400" y="-300" width="2166" height="1332" fill="url(#tls-sky)"/>
-<circle cx="1180" cy="130" r="62" fill="#fff3c9"/><circle cx="1180" cy="130" r="44" fill="#ffe59a"/>
-<g fill="#fff" opacity=".85"><ellipse cx="220" cy="120" rx="80" ry="22"/><ellipse cx="270" cy="104" rx="50" ry="20"/><ellipse cx="900" cy="86" rx="70" ry="18"/><ellipse cx="1010" cy="236" rx="56" ry="15"/><ellipse cx="520" cy="250" rx="46" ry="13"/></g>
-<path d="M-400 560H0Q200 470 420 548T860 528T1366 520H1766V1032H-400Z" fill="#ead9f3"/>
-<g fill="#dccbee"><rect x="96" y="500" width="34" height="60"/><rect x="134" y="478" width="26" height="82"/><rect x="1100" y="470" width="30" height="70"/><rect x="1134" y="490" width="40" height="50"/><path d="M1090 470l20-22 20 22z"/></g>
-<path d="M-400 620H0Q260 560 560 612T1366 584H1766V1032H-400Z" fill="#f4e6ee"/>
-<path d="M-400 676H0Q340 632 700 668T1366 650H1766V1032H-400Z" fill="#fdf3ec"/>`;
+/** The colour of each step of the method, the same in every screen of the lab. */
+const STEP = { S: 'var(--c4)', M: 'var(--c5)', A: 'var(--c2)', R: 'var(--c3)', T: 'var(--c1)', O: 'var(--c6)' };
 
-/** The sky over a pale sea (the archipelago): lavender to peach, a pale sun, clouds, the sea from the horizon down. */
-export const seaScene = () => `<defs><linearGradient id="tls-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4e0ff"/><stop offset="1" stop-color="#fbe9ee"/></linearGradient><linearGradient id="tls-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6eefc"/><stop offset="1" stop-color="#d7e7f7"/></linearGradient></defs>
-<rect x="-400" y="-300" width="2166" height="1332" fill="url(#tls-sky)"/>
-<circle cx="1275" cy="68" r="50" fill="#fff3c9"/><circle cx="1275" cy="68" r="34" fill="#ffe59a"/>
-<g fill="#fff" opacity=".85"><ellipse cx="220" cy="112" rx="80" ry="20"/><ellipse cx="270" cy="98" rx="50" ry="18"/><ellipse cx="880" cy="84" rx="70" ry="17"/><ellipse cx="560" cy="200" rx="46" ry="12"/></g>
-<rect x="-400" y="300" width="2166" height="732" fill="url(#tls-sea)"/>
-<path d="M-400 300H1766" stroke="#fff" stroke-width="3" opacity=".8"/>
-<g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".75"><path d="M90 380q14-8 28 0t28 0"/><path d="M600 352q14-8 28 0t28 0"/><path d="M1040 420q14-8 28 0t28 0"/><path d="M300 690q14-8 28 0t28 0"/><path d="M1220 660q14-8 28 0t28 0"/><path d="M760 700q14-8 28 0t28 0"/></g>`;
+/* ---------- small pieces ---------- */
+const tick = (x, y, r = 18) =>
+  `<g transform="translate(${x} ${y}) scale(${r / 20})">${ci(0, 0, 20, 'var(--k2)')}${pa('M-9 1-3 7 9-6', 'none', 'stroke="#fff" stroke-width="4.5"')}</g>`;
+/** The eye of « J'observe », `w` wide. */
+const eye = (x, y, w) =>
+  pa(`M${x - w / 2} ${y}Q${x} ${y - w * 0.56} ${x + w / 2} ${y}Q${x} ${y + w * 0.56} ${x - w / 2} ${y}Z`, CARD) +
+  ci(x, y, w * 0.17, 'var(--k1)') +
+  ci(x + w * 0.05, y - w * 0.05, w * 0.045, '#fff', 'stroke="none"');
+const speaker = (x, y) =>
+  `${ci(x, y, 16, 'var(--c4)')}<g stroke-width="2.5">${pa(`M${x - 8} ${y - 3}h4l5-5v16l-5-5h-4Z`, CARD)}${pa(`M${x + 5} ${y - 4}q4 4 0 8`)}</g>`;
+const lock = (x, y) => `${pa(`M${x - 8} ${y}v-7a8 8 0 0 1 16 0v7`)}${bx(x - 12, y, 24, 18, 5, 'var(--c2)')}`;
+const tree = (x, y, r) =>
+  `<ellipse cx="${x}" cy="${y + 1}" rx="${r * 0.75}" ry="${r * 0.2}" fill="var(--on)" stroke="none" opacity=".16"/>${pa(`M${x} ${y}V${y - r}`, 'none', 'stroke-width="5"')}${ci(x, y - r * 1.7, r, 'var(--s5)')}`;
+const sprout = (x, y, r) =>
+  `<g stroke-width="2.5">${pa(`M${x} ${y}V${y - r * 0.6}`)}${pa(`M${x} ${y - r * 0.5}c${-r * 0.65} 0 ${-r * 0.7} ${-r * 0.5} ${-r * 0.65} ${-r * 0.55}c${r * 0.55} 0 ${r * 0.65} ${r * 0.3} ${r * 0.65} ${r * 0.55}Zc${r * 0.65} 0 ${r * 0.7} ${-r * 0.5} ${r * 0.65} ${-r * 0.55}c${-r * 0.55} 0 ${-r * 0.65} ${r * 0.3} ${-r * 0.65} ${r * 0.55}Z`, 'var(--c1)')}</g>`;
+const coast = (x, y, w, h, dy, f) =>
+  pa(
+    `M${x - w} ${y + dy}C${x - w * 1.02} ${y - h * 0.8 + dy} ${x - w * 0.4} ${y - h * 1.15 + dy} ${x + w * 0.1} ${y - h + dy}S${x + w * 1.05} ${y - h * 0.5 + dy} ${x + w} ${y + h * 0.1 + dy} ${x + w * 0.3} ${y + h * 1.1 + dy} ${x - w * 0.2} ${y + h + dy} ${x - w * 0.98} ${y + h * 0.7 + dy} ${x - w} ${y + dy}Z`,
+    f,
+  );
+const waves = (spots) => spots.map(([x, y]) => pa(`M${x} ${y}q14-13 28 0t28 0`, 'none', 'stroke="#fff" stroke-width="5"')).join('');
+const plate = (name, line, x, y, w) =>
+  `<g class="pt-sign">${bx(x, y, w, 80, 18, CARD)}${word(name, x + 22, y + 36, fitText(name, w - 40, 1, 27, 18).size, 'start')}${small(line, x + 22, y + 62, 17, 'start')}</g>`;
 
-// an island's ground rises with its level: a flat beach (1), a hill (2), a mountain (3), a snowy one (4 and above)
-const ground = (level, cx, base, w) => {
-  const k = Math.min(Math.max(level, 1), 5);
-  const h = 26 + k * 24;
-  const hill = `<path d="M${cx - w * 0.36} ${base}Q${cx - w * 0.12} ${base - h * 1.15} ${cx + w * 0.02} ${base - h}T${cx + w * 0.34} ${base}Z" fill="#bfe3c0"/>`;
-  const rock = k >= 3 ? `<path d="M${cx - w * 0.14} ${base - 4}L${cx + w * 0.02} ${base - h - 26}L${cx + w * 0.2} ${base - 4}Z" fill="#d9cdf0"/>` : '';
-  const snow = k >= 4 ? `<path d="M${cx - w * 0.035} ${base - h - 6}L${cx + w * 0.02} ${base - h - 26}L${cx + w * 0.075} ${base - h - 6}L${cx + w * 0.04} ${base - h + 2}L${cx + w * 0.02} ${base - h - 8}L${cx} ${base - h + 2}Z" fill="#fff"/>` : '';
-  return hill + rock + snow;
-};
+/* ---------- the hall: the lighthouse, the islands, the column ---------- */
+const HORIZON = 436;
+const BEAM = 'M196 190L1700 30V420L196 232Z';
+/** The sea at the foot of the lighthouse, the beam over it, the quay at the right. */
+export const hallScene = () =>
+  cloud(700, 148, 0.8) +
+  cloud(1180, 190, 0.6) +
+  `<g class="pt-beam">${pa(BEAM, LIT, 'stroke="none" opacity=".85"')}${pa('M196 190L1700 30M196 232L1700 420', 'none', 'stroke="var(--c2)" stroke-width="4" stroke-dasharray="14 14"')}</g>` +
+  bx(-1200, HORIZON, 3700, 1200, 0, 'var(--c4)') +
+  waves([[880, 474], [440, 700], [836, 690], [1240, 474], [-120, 660], [-300, 500], [1400, 690]]) +
+  bx(880, 560, 2000, 66, 0, 'var(--c2)') +
+  Array.from({ length: 12 }, (_, k) => pa(`M${940 + k * 90} 564V622`, 'none', 'opacity=".25"')).join('');
 
-const palm = (x, y) =>
-  `<path d="M${x} ${y}q4-34-6-58" fill="none" stroke="#c9a77a" stroke-width="7" stroke-linecap="round"/><g fill="#8fd19e"><path d="M${x - 6} ${y - 58}q-30-8-44 10q24-6 44-10z"/><path d="M${x - 6} ${y - 58}q28-14 46 2q-26-4-46-2z"/><path d="M${x - 6} ${y - 58}q-10-24 6-36q-4 18-6 36z"/></g>`;
-
+const FLOORS = { top: 246, h: 62, x: 146 };
+/** Half the tower's width at the height `y`. */
+const half = (y) => 50 + ((y - FLOORS.top) / 310) * 24;
 /**
- * One island of the archipelago (380 × 240): its ring of shallow water, its sand, its ground (higher for a harder
- * level), a palm; `ghost`: the misty dashed island of « D'autres énigmes arrivent ».
+ * The lighthouse: a floor per step of the method, its letter on it and its name beside it, ticked when its lesson is
+ * finished; the lamp is the eye. `steps`: `[{ key, name, done }]`, the eye (`O`) last.
  */
-export function islandSvg(level, { ghost = false } = {}) {
-  if (ghost) {
-    return `<svg viewBox="0 0 380 240" aria-hidden="true"><ellipse cx="190" cy="190" rx="170" ry="34" fill="#e9f1fb"/><path d="M40 186Q60 150 190 146Q320 150 340 186Q300 208 190 210Q80 208 40 186Z" fill="#fff" opacity=".6" stroke="#b8c1e2" stroke-width="3" stroke-dasharray="8 8"/><path d="M110 160Q170 70 230 120T290 160" fill="none" stroke="#b8c1e2" stroke-width="3" stroke-dasharray="8 8"/><text x="190" y="140" text-anchor="middle" font-size="44" font-weight="700" fill="#b8c1e2">?</text></svg>`;
-  }
-  return `<svg viewBox="0 0 380 240" aria-hidden="true"><ellipse cx="190" cy="190" rx="172" ry="36" fill="#cfe2f6"/><ellipse cx="190" cy="190" rx="150" ry="26" fill="#e2eefb"/>${ground(level, 180, 172, 300)}<path d="M40 184Q60 152 190 150Q320 152 340 184Q300 206 190 208Q80 206 40 184Z" fill="#fbe7c2"/><path d="M58 182Q190 196 322 182" fill="none" stroke="#f3d6a2" stroke-width="3"/>${palm(92, 170)}</svg>`;
+export function methodTower({ steps, name, line }) {
+  const { top, h, x } = FLOORS;
+  const lamp = steps.find((step) => step.key === 'O');
+  const floors = steps
+    .filter((step) => step.key !== 'O')
+    .map((step, k) => {
+      const y = top + k * h;
+      return (
+        pa(`M${x - half(y)} ${y}H${x + half(y)}L${x + half(y + h)} ${y + h}H${x - half(y + h)}Z`, STEP[step.key]) +
+        word(step.key, x, y + 46, 44) +
+        word(step.name, 244, y + 39, 22, 'start') +
+        (step.done ? tick(x + half(y + h / 2), y + h / 2, 14) : '')
+      );
+    })
+    .join('');
+  return (
+    pa(`M16 606Q30 548 92 548H214Q300 552 330 606Z`, 'var(--sand)') +
+    floors +
+    pa(`M${x - 64} ${top}H${x + 64}`, 'none', 'stroke-width="9"') +
+    bx(x - 44, top - 66, 88, 62, 8, LIT) +
+    `<g class="pt-disc">${eye(x, top - 35, 66)}</g>` +
+    pa(`M${x - 56} ${top - 66}L${x} ${top - 112}L${x + 56} ${top - 66}Z`, 'var(--k1)') +
+    (lamp ? word(lamp.name, 244, top - 27, 22, 'start') + (lamp.done ? tick(x + 48, top - 36, 14) : '') : '') +
+    plate(name, line, 40, 606, 352)
+  );
 }
 
+const ISLES = [[522, 492, 74, 32], [664, 530, 88, 38], [806, 486, 66, 29]];
+/** The archipelago seen from the lighthouse; a tree per part of it behind him. */
+export function farIsles({ done, total, name, line }) {
+  const grown = total ? Math.round((6 * done) / total) : 0;
+  const spot = (x, y, w, k) => [x + (k % 2 ? w * 0.36 : -w * 0.34), y + (k % 2 ? 12 : 6)];
+  return (
+    pa('M396 566C440 590 480 560 522 520S620 560 664 566S770 540 806 516', 'none', 'stroke="#fff" stroke-width="6" stroke-dasharray="3 15"') +
+    ISLES.map(
+      ([x, y, w, h], i) =>
+        `<ellipse cx="${x}" cy="${y + 12}" rx="${w + 14}" ry="${h + 8}" fill="#fff" stroke="none" opacity=".5"/>${coast(x, y, w, h, 11, 'var(--c2)')}${coast(x, y, w, h, 0, done > 0 && grown > i * 2 ? 'var(--c1)' : 'var(--sand)')}${[0, 1]
+          .map((j) => {
+            const [px, py] = spot(x, y, w, j);
+            return i * 2 + j < grown ? tree(px, py, 15) : sprout(px, py, 19);
+          })
+          .join('')}`,
+    ).join('') +
+    plate(name, line, 470, 606, 352)
+  );
+}
+
+/** The column of posters on the quay: the programme's challenges. */
+export const posterColumn = ({ name, line }) =>
+  pa('M992 250Q1000 206 1050 198Q1064 194 1064 176H1080Q1080 194 1094 198Q1144 206 1152 250Z', 'var(--s5)') +
+  ci(1072, 168, 9, LIT) +
+  bx(970, 250, 204, 34, 8, 'var(--s5)') +
+  bx(986, 284, 172, 276, 0, pale('var(--c4)', 45)) +
+  bx(974, 530, 196, 34, 6, 'var(--k1)') +
+  `<g transform="rotate(-3 1040 410)">${bx(998, 310, 100, 140, 4, 'var(--c3)')}${ci(1048, 366, 28, CARD)}${pa('M1014 418H1082M1014 434H1060', 'none', 'stroke-width="5"')}</g>` +
+  `<g transform="rotate(3 1110 420)"><g class="pt-card1">${bx(1074, 356, 76, 110, 4, CARD)}${pa('M1088 380H1136M1088 398H1136M1088 416H1116', 'none', 'opacity=".45"')}${pa('M1104 440 1114 450 1134 426', 'none', 'stroke="var(--acc)" stroke-width="7"')}</g></g>` +
+  bx(1004, 472, 84, 44, 4, 'var(--c5)') +
+  pa('M1018 488H1074M1018 502H1054', 'none', 'stroke-width="4"') +
+  plate(name, line, 900, 606, 322);
+
+/* ---------- the method: six buildings on the quay ---------- */
+const QUAY_Y = 574;
+const FRONT = { w: 186, gap: 12, x: 41 };
+const TALL = [360, 378, 366, 392, 372, 384];
+// prettier-ignore
+const ROOF = [
+  (x, w, y) => pa(`M${x - 8} ${y}L${x + w / 2} ${y - 56}L${x + w + 8} ${y}Z`, 'var(--s5)'),
+  (x, w, y) => pa(`M${x - 6} ${y}L${x + 18} ${y - 40}H${x + w - 18}L${x + w + 6} ${y}Z`, 'var(--k1)'),
+  (x, w, y) => pa(`M${x} ${y}V${y - 18}H${x + w * 0.18}V${y - 36}H${x + w * 0.36}V${y - 54}H${x + w * 0.64}V${y - 36}H${x + w * 0.82}V${y - 18}H${x + w}V${y}Z`, 'var(--c3)'),
+  (x, w, y) => pa(`M${x - 8} ${y}L${x + w / 2} ${y - 56}L${x + w + 8} ${y}Z`, 'var(--c2)'),
+  (x, w, y) => pa(`M${x - 6} ${y}L${x + w * 0.3} ${y - 46}H${x + w * 0.7}L${x + w + 6} ${y}Z`, 'var(--c5)'),
+  (x, w, y) => pa(`M${x + 6} ${y}Q${x + w / 2} ${y - 112} ${x + w - 6} ${y}Z`, 'var(--s5)'),
+];
+/** Where the building `k` stands: its left wall and its middle. */
+export const frontAt = (k) => ({ x: FRONT.x + k * (FRONT.w + FRONT.gap), c: FRONT.x + k * (FRONT.w + FRONT.gap) + FRONT.w / 2 });
 /**
- * The dotted boat route through `n` islands spaced `step` apart from `x0`, at the height `y` (an SVG for the track,
- * `width` wide): a gentle wave between each pair, and a small boat on the first stretch.
+ * A step's building: its letter (the eye for « J'observe »), the gesture it teaches, one line, its door and the word on it.
+ * `look`: `now` (a flag, the green key), `open`, `done` (a tick), `shut` (its lesson does not exist yet), `paid`.
  */
-export function routeSvg(n, { x0, step, y, width, height }) {
-  if (n < 2) return `<svg viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" aria-hidden="true"></svg>`;
-  let d = `M${x0} ${y}`;
-  for (let i = 1; i < n; i += 1) {
-    const a = x0 + (i - 1) * step;
-    const b = x0 + i * step;
-    d += `C${a + step * 0.35} ${y + (i % 2 ? 46 : -46)} ${b - step * 0.35} ${y + (i % 2 ? 46 : -46)} ${b} ${y}`;
-  }
-  const bx = x0 + step / 2;
-  const by = y + 34;
-  const boat = `<g transform="translate(${bx} ${by})"><path d="M-26 0h52l-10 14h-32z" fill="#fff" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><path d="M0 0v-36" stroke="${INK}" stroke-width="3"/><path d="M2 -34l20 28h-20z" fill="#ffd25e" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/></g>`;
-  return `<svg viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" aria-hidden="true"><path d="${d}" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".8"/><path d="${d}" fill="none" stroke="#9fb2ee" stroke-width="4" stroke-dasharray="4 14" stroke-linecap="round"/>${boat}</svg>`;
+export function stepBuilding({ k, letter, name, line, state, look }) {
+  const { w } = FRONT;
+  const { x, c } = frontAt(k);
+  const y = QUAY_Y - TALL[k];
+  const shut = look === 'shut';
+  const single = fitText(name, w - 30, 1, 22, 19);
+  const title = single.lines.length === 1 ? single : fitText(name, w - 34, 2, 22, 16);
+  const said = fitText(line, w - 34, 3, 16, 14);
+  const signH = title.lines.length * title.size * 1.12 + said.lines.length * 19 + 24;
+  const signY = y + 118;
+  const now = look === 'now';
+  const key = fitText(state, w - 42, 2, 19, 14);
+  return (
+    ROOF[k](x, w, y) +
+    bx(x, y, w, TALL[k], 6, shut ? pale(STEP[letter], 25) : STEP[letter]) +
+    (letter === 'O' ? eye(c, y + 60, 118) : word(letter, c, y + 102, 116)) +
+    `<g class="pt-sign">${bx(x + 9, signY, w - 18, signH, 12, now ? LIT : CARD)}${rows(title.lines, c, signY + 8 + title.size, title.size)}${said.lines
+      .map((l, i) => small(l, c, signY + title.lines.length * title.size * 1.12 + 26 + i * 19, said.size))
+      .join('')}</g>` +
+    // the door, and over it the word that says where he is
+    pa(`M${c - 25} ${QUAY_Y}V${QUAY_Y - 40}Q${c - 25} ${QUAY_Y - 60} ${c} ${QUAY_Y - 60}T${c + 25} ${QUAY_Y - 40}V${QUAY_Y}Z`, shut ? CARD : 'var(--k1)') +
+    ci(c + 14, QUAY_Y - 26, 3, shut ? 'var(--ink)' : CARD) +
+    `<g class="pt-disc">${bx(x + 12, QUAY_Y - 120, w - 24, 52, 14, now ? 'var(--ad)' : look === 'done' ? 'var(--c1)' : CARD)}${now ? `${bx(x + 12, QUAY_Y - 120, w - 24, 47, 14, 'var(--acc)', 'stroke="none"')}${bx(x + 12, QUAY_Y - 120, w - 24, 52, 14, 'none')}` : ''}${key.lines
+      .map((l, i) => word(l, c, QUAY_Y - 95 + key.size * 0.32 + (i - (key.lines.length - 1) / 2) * key.size * 1.08, key.size, 'middle', now ? 'style="fill:#fff"' : ''))
+      .join('')}</g>` +
+    (look === 'done' ? tick(x + w - 6, y + 4, 19) : '') +
+    (look === 'paid' ? `${ci(x + w - 8, y + 6, 22, CARD)}${lock(x + w - 8, y + 2)}` : '') +
+    (now ? pa(`M${x + w - 22} ${y - 4}V${y - 66}L${x + w + 16} ${y - 52}L${x + w - 22} ${y - 38}`, 'var(--acc)') : '')
+  );
 }
 
-/** One island seen close (a level's page): the sea, and the island's sand filling the lower stage, its ground behind. */
-export const islandScene = (level) => `${seaScene()}
-<ellipse cx="683" cy="560" rx="720" ry="230" fill="#cfe2f6"/>
-${ground(level, 1140, 360, 520)}
-<path d="M-20 560Q40 340 683 330Q1326 340 1386 560Q1300 760 683 770Q66 760 -20 560Z" fill="#fbe7c2"/>
-<path d="M60 600Q683 690 1306 600" fill="none" stroke="#f3d6a2" stroke-width="4"/>
-${palm(190, 470)}`;
-
-/** The eye of « J'observe » (white strokes, for a coloured disc). */
-export const eyeSvg = (size = 22) =>
-  `<svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="12" cy="12" r="3.2" fill="#fff"/></svg>`;
-
-/** A speaker: the stone of a challenge told aloud. */
-export const speakerSvg = () =>
-  `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9v6h3l5 4V5L8 9z" fill="#fff"/><path d="M17 9a4 4 0 010 6"/></svg>`;
-
-/** A card of « l'outil du mathématicien ». */
-export const cardSvg = () =>
-  `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3" fill="#ffd25e" stroke="${INK}" stroke-width="2"/><path d="M9 9h6M9 13h6" stroke="${INK}" stroke-width="2" stroke-linecap="round"/></svg>`;
-
-/** The flask of the lab (its logo). */
-export const flaskSvg = () =>
-  `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/><path d="M8 15h8"/></svg>`;
-
-/** The pictures of the hall's three places (296 × 158). */
-export function placeArt(place) {
-  if (place === 'methode') {
-    const arches = ['S', 'M', 'A', 'R', 'T']
-      .map(
-        (k, i) =>
-          `<path d="M${42 + i * 44} 158V102a18 18 0 0136 0v56z" fill="${PHASE_COLOR[k]}" stroke="${INK}" stroke-width="3.5"/><text x="${60 + i * 44}" y="130" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">${k}</text>`,
-      )
-      .join('');
-    return `<svg viewBox="0 0 296 158" aria-hidden="true"><rect width="296" height="158" fill="#eaf0ff"/><rect x="28" y="50" width="240" height="108" fill="#fff" stroke="${INK}" stroke-width="4"/><path d="M16 52L148 10l132 42z" fill="#ffd25e" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>${arches}<circle cx="148" cy="38" r="11" fill="#7a6ff0" stroke="${INK}" stroke-width="3"/><circle cx="148" cy="38" r="4" fill="#fff"/></svg>`;
+/* ---------- one island seen close ---------- */
+export const STONES_PER_ISLE = 10;
+/** The places of `n` stones on the island, the easiest first: one winding way up to five, then there and back. */
+export function stonePlaces(n) {
+  if (n <= 0) return [];
+  if (n === 1) return [[629, 400]];
+  if (n <= 5) {
+    const step = Math.min(210, 860 / (n - 1));
+    const from = 629 - ((n - 1) * step) / 2;
+    return Array.from({ length: n }, (_, k) => [from + k * step, k % 2 ? 478 : 336]);
   }
-  if (place === 'echelle') {
-    // the archipelago: three islands rising from easy to hard on a pale sea, a dotted route, a small boat
-    const isle = (x, w, top, peak) =>
-      `<ellipse cx="${x}" cy="124" rx="${w / 2 + 8}" ry="12" fill="#d4e2fb"/><path d="M${x - w / 2} 122q${w / 2} -${top} ${w} 0z" fill="#c6e8c4"/>${peak}<ellipse cx="${x}" cy="122" rx="${w / 2}" ry="9" fill="#fde7b7"/>`;
-    return `<svg viewBox="0 0 296 158" aria-hidden="true"><rect width="296" height="158" fill="#f1ecff"/><rect y="84" width="296" height="74" fill="#e4ecfd"/><path d="M40 134C90 146 120 112 150 128S230 140 262 120" fill="none" stroke="#9fb4ea" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>${isle(54, 70, 34, '')}${isle(150, 80, 56, '')}${isle(246, 84, 70, '<path d="M232 94l14 -40 14 40z" fill="#d9cdf0"/><path d="M241 67l5 -13 5 13 -5 4z" fill="#fff"/>')}<path d="M104 142h22l-4 7h-14z" fill="#fff" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/><path d="M114 141v-18l10 16z" fill="#ffd25e" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
-  }
-  return `<svg viewBox="0 0 296 158" aria-hidden="true"><rect width="296" height="158" fill="#fff4e3"/><rect x="62" y="22" width="150" height="124" rx="10" fill="#fff" stroke="${INK}" stroke-width="4" transform="rotate(-5 137 84)"/><g transform="rotate(-5 137 84)" stroke-linecap="round"><path d="M84 52h70" stroke="#3b6cf6" stroke-width="6"/><path d="M84 76h106M84 96h92M84 116h60" stroke="#cfd7f6" stroke-width="6"/><path d="M168 108l10 10 20-24" fill="none" stroke="#2fbf71" stroke-width="7" stroke-linejoin="round"/></g><g transform="rotate(32 232 80)"><rect x="222" y="26" width="20" height="92" fill="#ffd25e" stroke="${INK}" stroke-width="3.5"/><path d="M222 118l10 20 10-20z" fill="#ffe9c9" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/><rect x="222" y="20" width="20" height="12" fill="#e86fa3" stroke="${INK}" stroke-width="3.5"/></g></svg>`;
+  const top = Math.ceil(n / 2);
+  const line = (count, y, back) => {
+    const step = Math.min(250, 840 / Math.max(1, top - 1));
+    const from = 629 - ((top - 1) * step) / 2;
+    return Array.from({ length: count }, (_, k) => [from + (back ? top - 1 - k : k) * step, y + (k % 2 ? 16 : -4)]);
+  };
+  return [...line(top, 300), ...line(n - top, 502, true)];
 }
+/** The sea, the island and the way through its stones; `done`: how much of the way is behind him. */
+export function nearIsle(places, done) {
+  const way = (list) => {
+    if (!list.length) return '';
+    const [first, ...rest] = list;
+    let d = `M${first[0]} ${first[1] + 14}`;
+    let [px, py] = first;
+    for (const [x, y] of rest) {
+      const turn = x === px || Math.abs(x - px) < 40 ? 150 : 0;
+      d += turn ? `C${px + turn} ${py + 14} ${x + turn} ${y + 14} ${x} ${y + 14}` : `C${(px + x) / 2} ${py + 14} ${(px + x) / 2} ${y + 14} ${x} ${y + 14}`;
+      [px, py] = [x, y];
+    }
+    return d;
+  };
+  const start = places[0] ?? [629, 400];
+  // from the shore, where his boat lands, to the first stone
+  const half = (112 + start[0]) / 2;
+  const shore = `M112 400C${half} 400 ${half} ${start[1] + 14} ${start[0]} ${start[1] + 14}`;
+  const trail = (d, colour, width, dash = '') => pa(d, 'none', `stroke="${colour}" stroke-width="${width}" ${dash}`);
+  const all = `${shore}${way(places)}`;
+  return (
+    waves([[70, 170], [1150, 150], [1190, 640], [30, 640], [-170, 320], [1330, 420], [-220, 600], [1400, 200], [600, 694], [300, 740]]) +
+    '<ellipse cx="629" cy="432" rx="632" ry="262" fill="#fff" stroke="none" opacity=".5"/>' +
+    coast(629, 398, 566, 226, 34, 'var(--c2)') +
+    coast(629, 398, 566, 226, 0, done > 0 && done === places.length ? 'var(--c1)' : 'color-mix(in srgb,var(--c1) 55%,var(--sand))') +
+    trail(all, 'var(--sand)', 40) +
+    trail(all, 'var(--k1)', 4, 'stroke-dasharray="3 15" opacity=".6"')
+  );
+}
+const ROCK = { done: 'var(--c1)', learned: 'var(--c5)', trying: LIT, postponed: CARD, open: CARD };
+/**
+ * A riddle's stone: its number, its state in a word, a speaker when it is told aloud, the country it comes from, a tree
+ * behind it once it is behind him. `look`: `stoneLook` of the model; `next`: the one to open now.
+ */
+export function riddleStone({ x, y, number, look, next = false, voiced = false, closed = false, state, country = '' }) {
+  const top = closed ? pale('var(--on)', 12) : next ? LIT : (ROCK[look] ?? CARD);
+  const grown = look === 'done' || look === 'learned';
+  const shape = (dy, f, e = '') =>
+    pa(`M${x - 62} ${y + dy}C${x - 64} ${y - 34 + dy} ${x - 34} ${y - 48 + dy} ${x + 4} ${y - 47 + dy}S${x + 64} ${y - 30 + dy} ${x + 62} ${y + 2 + dy} ${x + 32} ${y + 40 + dy} ${x - 4} ${y + 39 + dy} ${x - 61} ${y + 28 + dy} ${x - 62} ${y + dy}Z`, f, e);
+  const label = fitText(state, 112, 1, 17, 14);
+  const tag = Math.max(84, state.length * label.size * 0.56 + 26);
+  return (
+    (grown ? tree(x - 68, y - 20, 23) : closed ? '' : sprout(x - 60, y - 20, 25)) +
+    shape(13, look === 'postponed' ? 'var(--sand)' : 'color-mix(in srgb,var(--on) 28%,var(--card))') +
+    shape(0, top, look === 'postponed' ? 'stroke-dasharray="9 8"' : '') +
+    word(number, x, y + 14, 42) +
+    `<g class="pt-sign">${bx(x - tag / 2, y + 36, tag, 30, 15, look === 'trying' ? LIT : CARD)}${small(state, x, y + 57, label.size, 'middle', 'style="fill:var(--ink)"')}</g>` +
+    (country ? small(country, x, y + 86, 16, 'middle', 'style="fill:var(--ink)"') : '') +
+    (closed ? lock(x + 48, y - 36) : grown ? tick(x + 50, y - 32, 16) : voiced ? speaker(x + 50, y - 32) : '')
+  );
+}
+
+/* ---------- the programme: a wall of posters ---------- */
+const WALL = { top: 138, bottom: QUAY_Y };
+/** The wall the posters are pasted on: it runs past the stage on both sides. */
+export const posterWall = () =>
+  bx(-1200, WALL.top, 3700, WALL.bottom - WALL.top, 0, 'var(--sand)') +
+  bx(-1200, WALL.top - 14, 3700, 20, 0, 'var(--c3)') +
+  [[-160, 200], [-30, 300], [1238, 250], [1290, 480], [1380, 190], [-120, 480], [1450, 380]].map(([x, y]) => bx(x, y, 46, 20, 3, 'var(--c2)', 'stroke="none"')).join('');
+
+/** The print of a chapter's posters, behind their words (a box of 130 × 100, at the corner). */
+const PRINT = [
+  ci(96, 70, 50, CARD),
+  pa('M14 100L72 8L130 100Z', CARD),
+  pa('M20 100A55 55 0 0 1 130 100H102A27 27 0 0 0 48 100Z', CARD),
+  [0, 1, 2, 3].map((k) => bx(24 + k * 28, 76 - k * 20, 18, 60 + k * 20, 0, CARD)).join(''),
+  [0, 1, 2].map((i) => [0, 1, 2].map((j) => ci(52 + i * 32, 22 + j * 32, 10, CARD)).join('')).join(''),
+  pa('M72 6L118 52L72 98L26 52Z', CARD),
+];
+export const posterPrint = (k) => PRINT[k % PRINT.length];

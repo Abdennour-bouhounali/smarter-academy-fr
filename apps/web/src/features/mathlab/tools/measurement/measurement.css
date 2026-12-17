@@ -956,40 +956,39 @@
 
 /* ── Le look jeu (l'élève, grande fenêtre ; gameLook.css pose les jetons et les gabarits) ──
    Les enquêtes, la figure et le panneau restent où ils sont ; les touches, les onglets et
-   les cartes prennent le bord bleu épais du hub. */
+   les cartes prennent le trait d'encre du port. */
 [data-ml-look='game'] .sa-ml-ms__investigations { border-bottom: 3px solid var(--ml-line); background: var(--ml-pale-2); }
 [data-ml-look='game'] .sa-ml-ms__invBtn {
   min-height: 38px;
-  border: 2.5px solid #c9d6ff;
-  background: #fff;
+  border: 2.5px solid var(--ml-edge);
+  background: var(--card);
   color: var(--ml-ink);
   font-weight: 700;
 }
-[data-ml-look='game'] .sa-ml-ms__invBtn:hover { border-color: var(--ml-line); background: #dfe6ff; }
+[data-ml-look='game'] .sa-ml-ms__invBtn:hover { border-color: var(--ml-line); background: var(--ml-hover); }
 [data-ml-look='game'] .sa-ml-ms__invBtn.is-active {
-  border-color: var(--ml-line-d);
-  background: var(--ml-line);
-  box-shadow: var(--ml-key-sh);
-  color: #fff;
+  border-color: var(--ml-line);
+  background: var(--ml-on);
+  box-shadow: inset 0 -3px 0 var(--ml-on-d);
+  color: var(--ml-ink);
 }
 [data-ml-look='game'] .sa-ml-ms__stage { border: var(--ml-card-b); border-radius: var(--ml-card-r); }
-[data-ml-look='game'] .sa-ml-ms__readoutItem { border: 2px solid #c9d6ff; border-radius: var(--ml-key-r); background: #fff; }
-[data-ml-look='game'] .sa-ml-ms__panel { border-inline-start: 3px solid #c9d6ff; }
-[data-ml-look='game'] .sa-ml-ms__panelToggle { border-top: 0; background: var(--ml-pale-2); color: var(--ml-line-d); font-weight: 800; }
-[data-ml-look='game'] .sa-ml-ms__tabs { border-bottom: 3px solid #c9d6ff; background: var(--ml-pale-2); }
+[data-ml-look='game'] .sa-ml-ms__readoutItem { border: 2px solid var(--ml-edge); border-radius: var(--ml-key-r); background: var(--card); }
+[data-ml-look='game'] .sa-ml-ms__panelToggle { border-top: 0; background: var(--ml-pale-2); color: var(--ml-ink); font-weight: 800; }
+[data-ml-look='game'] .sa-ml-ms__tabs { border-bottom: 2.5px solid var(--ml-edge); background: var(--ml-pale-2); }
 [data-ml-look='game'] .sa-ml-ms__tab { border-bottom-width: 4px; color: var(--ml-mute); font-weight: 800; }
 [data-ml-look='game'] .sa-ml-ms__tab.is-active,
 [data-ml-look='game'] .sa-ml-ms__tab[aria-selected='true'] { border-bottom-color: var(--ml-line); color: var(--ml-ink); }
 [data-ml-look='game'] .sa-ml-ms__record,
 [data-ml-look='game'] .sa-ml-ms__primaryBtn {
-  border: 2.5px solid var(--ml-line-d);
+  border: 2.5px solid var(--ml-line);
   border-radius: var(--ml-key-r);
-  background: var(--ml-line);
+  background: var(--ml-go);
   box-shadow: var(--ml-key-sh);
   font-weight: 800;
 }
 [data-ml-look='game'] .sa-ml-ms__record:hover,
-[data-ml-look='game'] .sa-ml-ms__primaryBtn:hover { background: var(--ml-line-d); }
+[data-ml-look='game'] .sa-ml-ms__primaryBtn:hover { background: var(--ml-go-h); }
 [data-ml-look='game'] .sa-ml-ms__ghostBtn,
 [data-ml-look='game'] .sa-ml-ms__chip {
   border: var(--ml-key-b);
@@ -998,27 +997,27 @@
   font-weight: 800;
 }
 [data-ml-look='game'] .sa-ml-ms__ghostBtn:hover,
-[data-ml-look='game'] .sa-ml-ms__chip:hover { background: #dfe6ff; }
+[data-ml-look='game'] .sa-ml-ms__chip:hover { background: var(--ml-hover); }
 [data-ml-look='game'] .sa-ml-ms__chip.is-active {
-  border-color: var(--ml-line-d);
-  background: var(--ml-line);
-  box-shadow: var(--ml-key-sh);
-  color: #fff;
+  border-color: var(--ml-line);
+  background: var(--ml-on);
+  box-shadow: inset 0 -3px 0 var(--ml-on-d);
+  color: var(--ml-ink);
 }
-[data-ml-look='game'] .sa-ml-ms__empty { border: 2.5px dashed #c9d6ff; border-radius: 14px; }
+[data-ml-look='game'] .sa-ml-ms__empty { border: 2.5px dashed var(--ml-edge); border-radius: 14px; }
 [data-ml-look='game'] .sa-ml-ms__tableWrap { border: var(--ml-card-b); border-radius: 14px; }
-[data-ml-look='game'] .sa-ml-ms__table th { border-bottom: 3px solid #c9d6ff; font-weight: 800; }
+[data-ml-look='game'] .sa-ml-ms__table th { border-bottom: 2.5px solid var(--ml-edge); font-weight: 800; }
 [data-ml-look='game'] .sa-ml-ms__equation { border: 3px solid var(--ml-line); border-radius: 14px; }
-[data-ml-look='game'] .sa-ml-ms__counter { border-width: 2.5px; border-inline-start-width: 5px; border-color: #f4b6d0; border-inline-start-color: var(--ml-coral); background: #fde4ee; }
-[data-ml-look='game'] .sa-ml-ms__holds { border-width: 2.5px; border-inline-start-width: 5px; border-color: #8fdcb2; border-inline-start-color: var(--ml-leaf); background: #eafaf1; }
-[data-ml-look='game'] .sa-ml-ms__explainBody { border-inline-start: 5px solid var(--ml-plum); background: #efedff; color: #2f2a78; }
+[data-ml-look='game'] .sa-ml-ms__counter { border-width: 2.5px; border-inline-start-width: 5px; border-color: var(--ml-line); border-inline-start-color: var(--ml-coral); background: var(--ml-bad); }
+[data-ml-look='game'] .sa-ml-ms__holds { border-width: 2.5px; border-inline-start-width: 5px; border-color: var(--ml-line); border-inline-start-color: var(--ml-leaf); background: var(--ml-good); }
+[data-ml-look='game'] .sa-ml-ms__explainBody { border-inline-start: 5px solid var(--ml-plum); background: color-mix(in srgb, var(--c5) 40%, var(--card)); color: var(--ml-ink); }
 /* le panneau est une carte du jeu (gameLook.css §7) : la touche qui le range tient DANS son coin, pas sur son bord */
 [data-ml-look='game'] .sa-ml-ms__panelToggle { margin: 9px 0 0 12px; padding: 4px 10px; min-height: 34px; border-radius: 11px; background: none; font-size: 14px; }
 [data-ml-look='game'] .sa-ml-ms__panelToggle:hover { background: var(--ml-pale); }
 [data-ml-look='game'] .sa-ml-ms__panel { padding-top: 44px; }
 /* l'action de l'atelier — noter la mesure qu'on vient de régler — est LA touche jaune */
 [data-ml-look='game'] .sa-ml-ms__record,
-[data-ml-look='game'] .sa-ml-ms__record:hover { border: 3px solid var(--ml-sun-d); background: var(--ml-sun); box-shadow: 0 4px 0 var(--ml-sun-d); color: var(--ml-ink); }
+[data-ml-look='game'] .sa-ml-ms__record:hover { border: 3px solid var(--ml-line); background: var(--ml-go); box-shadow: inset 0 -4px 0 var(--ml-go-d); color: #fff; }
 /* La figure prend la place qui reste : les lectures et les curseurs se voient
    toujours sous elle, sans faire défiler la carte. */
 [data-ml-look='game'] .sa-ml-ms__stage { flex: 1 1 0; min-height: 150px; }

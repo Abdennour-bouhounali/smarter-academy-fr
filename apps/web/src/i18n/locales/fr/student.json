@@ -109,16 +109,6 @@
         "teacher": "Ton professeur : il corrige les photos de ta copie et tes démonstrations, et une notification t’annonce sa correction.",
         "self": "Toi-même : tu compares ta réponse à la correction et tu t’évalues."
       }
-    },
-    "look": {
-      "title": "L’allure de ton espace",
-      "help": "Les pages autour des leçons changent de style. Les leçons restent les mêmes.",
-      "jeu": "Jeu",
-      "adouci": "Jeu adouci",
-      "doux": "Doux",
-      "encre": "Encre",
-      "verre": "Verre clair",
-      "error": "Ton choix n’a pas pu être enregistré : ton espace garde son allure. Réessaie dans un instant."
     }
   },
   "profile": {
@@ -429,7 +419,12 @@
       "points": "points",
       "trayLabel": "{{gold}} d’or, {{silver}} d’argent, {{bronze}} de bronze",
       "trayTitle": "Mes médailles dans cette leçon :",
-      "rules": "🥇 Or : sans indice et dans le temps · 🥈 Argent : un indice ou après le temps · 🥉 Bronze : au-delà. Une question « Démontrer que » ne donne pas de médaille.",
+      "rules": {
+        "gold": "Or : sans indice et dans le temps",
+        "silver": "Argent : un indice ou après le temps",
+        "bronze": "Bronze : au-delà",
+        "note": "Une question « Démontrer que » ne donne pas de médaille."
+      },
       "rank": {
         "novice": "Débutant",
         "diligent": "Appliqué",
@@ -482,7 +477,8 @@
       "hub": {
         "subtitle": "Des exercices présentés comme le sujet du brevet : la même mise en page, le même minutage.",
         "bemCount_one": "{{count}} exercice sur le modèle du brevet",
-        "bemCount_other": "{{count}} exercices sur le modèle du brevet"
+        "bemCount_other": "{{count}} exercices sur le modèle du brevet",
+        "points": "{{count}} savoir-faire"
       },
       "paper": {
         "republic": "Diplôme national du brevet",

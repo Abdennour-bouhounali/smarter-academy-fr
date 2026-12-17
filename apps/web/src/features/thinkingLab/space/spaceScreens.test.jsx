@@ -91,17 +91,18 @@ describe('the hall', () => {
     expect(text).toContain('Sophie te montre comment elle a réfléchi');
     expect(text).toContain('0 carte');
     expect(text).not.toMatch(RAW_KEY);
-    expect(html).not.toContain('data-tl-cards-window');
-    expect(textOf(draw(<Hall home={ONE} cardsShown />))).toContain('Aucune carte pour l’instant');
+    // both sheets wait, hidden
+    expect(html.match(/<div class="pt-veil" hidden="">/g)).toHaveLength(2);
+    expect(textFrom(html, 'data-tl-cards-window')).toContain('Aucune carte pour l’instant');
   });
 
-  it('with many: the cards in a window, six a page', () => {
-    const html = draw(<Hall home={MANY} cardsShown />);
+  it('with many: the cards in a window, four a page', () => {
+    const html = draw(<Hall home={MANY} />);
     expect(textOf(html)).toContain('8 cartes');
     expect(textOf(html)).toContain('2 énigmes franchies sur 20');
     expect(textOf(html)).toContain('1 leçon terminée sur 6');
-    expect(values(html, 'data-tl-card')).toEqual(['f0', 'f1', 'f2', 'f3', 'f4', 'f5']);
-    expect(values(draw(<Hall home={MANY} cardsShown cardsPage={1} />), 'data-tl-card')).toEqual(['f6', 'f7']);
+    expect(values(html, 'data-tl-card')).toEqual(['f0', 'f1', 'f2', 'f3']);
+    expect(values(draw(<Hall home={MANY} cardsPage={1} />), 'data-tl-card')).toEqual(['f4', 'f5', 'f6', 'f7']);
   });
 });
 
@@ -114,19 +115,20 @@ describe('the lessons of method', () => {
     expect(s.startsWith('<a ')).toBe(true);
     expect(s).toContain('href="/espace/enigmes/methode/scan"');
     expect(textFrom(html, 'data-tl-door="S"', 'data-tl-door="M"')).toContain('Commencer');
-    expect(textFrom(html, 'data-tl-door="S"', 'data-tl-door="M"')).toContain('Scan');
+    expect(textFrom(html, 'data-tl-door="S"', 'data-tl-door="M"')).toContain('Je lis tout');
+    expect(s).toMatch(/aria-label="[^"]*Commencer/);
     for (const k of ['M', 'A', 'R', 'T', 'O']) {
-      expect(tagWith(html, `data-tl-door="${k}"`).startsWith('<div ')).toBe(true);
+      expect(tagWith(html, `data-tl-door="${k}"`).startsWith('<g ')).toBe(true);
     }
     expect(textFrom(html, 'data-tl-door="O"')).toContain('Bientôt');
     expect(textOf(html)).not.toMatch(RAW_KEY);
   });
 
-  it('with six: « Reprendre » and « Terminée » from where he is', () => {
+  it('with six: « Reprendre » and « Revoir » from where he is', () => {
     const html = draw(<Lessons home={MANY} />);
     expect(tagsWith(html, 'data-tl-door=').every((tag) => tag.startsWith('<a '))).toBe(true);
-    expect(textFrom(html, 'data-tl-door="A"', 'data-tl-door="R"')).toContain('Reprendre · étape 3 sur 6');
-    expect(textFrom(html, 'data-tl-door="O"')).toContain('Terminée');
+    expect(textFrom(html, 'data-tl-door="A"', 'data-tl-door="R"')).toMatch(/Reprendre\s*l’étape 3 sur 6/);
+    expect(textFrom(html, 'data-tl-door="O"')).toContain('Revoir');
     expect(tagWith(html, 'data-tl-door="O"')).toContain('href="/espace/enigmes/methode/l5"');
   });
 });
@@ -159,8 +161,10 @@ describe('the archipelago', () => {
     const isle = tagWith(html, 'data-tl-level="1"');
     expect(isle.startsWith('<a ')).toBe(true);
     expect(isle).toContain('href="/espace/enigmes/echelle/niveau/1"');
-    expect(textFrom(html, 'data-tl-level="1"', 'data-tl-more')).toMatch(/Niveau 1[\s\S]*Facile[\s\S]*1 énigme[\s\S]*0\s\/\s1 résolue/);
-    expect(html).toContain('tls-z-isle');
+    expect(textFrom(html, 'data-tl-level="1"', 'data-tl-more')).toMatch(/1[\s\S]*Facile[\s\S]*0 résolue sur 1/);
+    expect(isle).toMatch(/aria-label="Niveau 1, Facile\s: 1 énigme, 0 résolue"/);
+    expect(isle).toContain('aria-current="true"');
+    expect(tagWith(html, 'data-tl-land="1"')).toContain('href="/espace/enigmes/echelle/niveau/1"');
     expect(textFrom(html, 'data-tl-more')).toContain('D’autres énigmes arrivent');
     expect(html).not.toContain('data-tl-resume');
     expect(html).not.toContain('data-tl-stone');
@@ -168,15 +172,15 @@ describe('the archipelago', () => {
     expect(textOf(html)).not.toMatch(RAW_KEY);
   });
 
-  it('today: three islands from easy to hard, their counts, their seals, Zéro on the first, a chip to resume', () => {
+  it('today: three islands from easy to hard, their counts, their countries, Zéro on the first, a chip to resume', () => {
     const html = draw(<Ladder home={TODAY} />);
     expect(values(html, 'data-tl-level')).toEqual(['1', '2', '3']);
     expect(values(html, 'data-tl-level-done')).toEqual(['1/5', '1/6', '0/1']);
-    expect(textFrom(html, 'data-tl-level="2"', 'data-tl-level="3"')).toMatch(/Moyen[\s\S]*6 énigmes[\s\S]*1\s\/\s6 résolue/);
-    expect(textFrom(html, 'data-tl-level="2"', 'data-tl-level="3"')).toContain('SGJP');
-    expect(textFrom(html, 'data-tl-level="3"', 'data-tl-more')).toMatch(/Difficile[\s\S]*CN/);
-    expect(html.match(/tls-z-isle/g)).toHaveLength(1);
-    expect(html.indexOf('tls-z-isle')).toBeLessThan(html.indexOf('data-tl-level="2"'));
+    expect(textFrom(html, 'data-tl-level="2"', 'data-tl-level="3"')).toMatch(/Moyen[\s\S]*1 résolue sur 6/);
+    expect(textFrom(html, 'data-tl-level="2"', 'data-tl-level="3"')).toMatch(/Venues d’ailleurs\s: Singapour, Japon/);
+    expect(textFrom(html, 'data-tl-level="3"', 'data-tl-more')).toMatch(/Difficile[\s\S]*Chine/);
+    expect(tagsWith(html, 'data-tl-level=').map((tag) => tag.includes('aria-current="true"'))).toEqual([true, false, false]);
+    expect(tagWith(html, 'data-tl-land')).toContain('data-tl-land="1"');
     expect(tagWith(html, 'data-tl-resume="126"')).toContain('href="/espace/enigmes/c126"');
     expect(textOf(html)).toContain('Reprendre l’énigme 126');
     expect(values(html, 'data-tl-arrow')).toEqual(['left', 'right']);
@@ -191,24 +195,26 @@ describe('a level’s island', () => {
     expect(values(html, 'data-tl-stone')).toEqual(['c131', 'c123', 'c127', 'c128', 'c132', 'c133']);
     expect(values(html, 'data-tl-state')).toEqual(['learned', 'open', 'postponed', 'open', 'open', 'open']);
     expect(tagWith(html, 'data-tl-stone="c123"')).toContain('href="/espace/enigmes/c123"');
-    expect(html).toContain('data-tl-grid="3x2"');
+    expect(tagWith(html, 'data-tl-stone="c127"')).toContain('aria-label="Énigme 127, reportée, Japon"');
     expect(textFrom(html, 'data-tl-stone="c131"', 'data-tl-stone="c123"')).toMatch(/131[\s\S]*apprise/);
-    expect(textFrom(html, 'data-tl-stone="c127"', 'data-tl-stone="c128"')).toMatch(/127[\s\S]*reportée[\s\S]*JP/);
+    expect(textFrom(html, 'data-tl-stone="c127"', 'data-tl-stone="c128"')).toMatch(/127[\s\S]*reportée[\s\S]*Japon/);
     expect(textOf(html)).toContain('Ses 6 énigmes vont de la plus facile à la plus difficile.');
     expect(textOf(html)).toMatch(/Niveau 2[\s\S]*Moyen/);
     expect(tagWith(html, 'data-hub-back')).toContain('href="/espace/enigmes/echelle"');
-    expect(textFrom(html, 'data-hub-back', '</a>')).toContain('‹ L’archipel');
+    expect(textFrom(html, 'data-hub-back', '</a>')).toContain('L’archipel des énigmes');
     expect(textOf(html)).not.toMatch(RAW_KEY);
   });
 
-  it('marks a challenge told aloud with a speaker only, and one row for a small level', () => {
+  it('marks a challenge told aloud with a speaker only, and puts Zéro at the one to open now', () => {
     const html = draw(<LadderLevel home={TODAY} level="1" />);
     expect(values(html, 'data-tl-stone')).toEqual(['c124', 'c121', 'c122', 'c126', 'c129']);
-    expect(html.match(/tls-voice/g)).toHaveLength(1);
+    expect(tagsWith(html, 'data-tl-voiced')).toHaveLength(1);
     expect(textOf(html)).not.toContain('racontée à voix haute');
     expect(tagWith(html, 'data-tl-stone="c124"')).toContain('voix haute'); // in its label, not on the screen
     expect(values(html, 'data-tl-state')[3]).toBe('trying');
-    expect(draw(<LadderLevel home={TODAY} level="3" />)).toContain('data-tl-grid="1x1"');
+    expect(html).toContain('data-tl-zero');
+    const behind = { ...TODAY, trail: TODAY.trail.map((s) => ({ ...s, status: 'solved' })) };
+    expect(draw(<LadderLevel home={behind} level="1" />)).not.toContain('data-tl-zero');
   });
 
   it('a level with no challenge never shows', () => {
@@ -225,9 +231,9 @@ describe('the programme’s challenges', () => {
     expect(values(html, 'data-tl-problem')).toEqual(['escalade']);
     expect(tagWith(html, 'data-tl-problem="escalade"')).toContain('href="/espace/enigmes/escalade"');
     expect(textFrom(html, 'data-tl-problem="escalade"', 'data-tl-more')).toContain('À résoudre');
-    expect(textOf(html)).toContain('3e · Fonctions linéaires et affines');
+    expect(textOf(html)).toContain('Fonctions linéaires et affines');
     expect(textFrom(html, 'data-tl-more')).toContain('D’autres défis arrivent');
-    expect(html).not.toContain('data-tl-pager');
+    expect(html).not.toContain('data-hub-pager');
     expect(textOf(html)).not.toMatch(RAW_KEY);
   });
 
@@ -236,8 +242,8 @@ describe('the programme’s challenges', () => {
     expect(values(html, 'data-tl-problem')).toEqual(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h']);
     expect(textFrom(html, 'data-tl-problem="a"', 'data-tl-problem="b"')).toContain('Résolu');
     expect(textFrom(html, 'data-tl-problem="d"', 'data-tl-problem="e"')).toContain('En cours');
-    expect(textOf(html)).toContain('3e · Thalès');
-    expect(html).toContain('data-tl-pager');
+    expect(textOf(html)).toContain('Thalès');
+    expect(html).toContain('data-hub-pager');
     const next = draw(<Programme home={MANY} firstPage={1} />);
     expect(values(next, 'data-tl-problem')).toEqual(['i', 'j']);
     expect(textFrom(next, 'data-tl-problem="i"', 'data-tl-problem="j"')).toContain('Appris grâce à la solution');

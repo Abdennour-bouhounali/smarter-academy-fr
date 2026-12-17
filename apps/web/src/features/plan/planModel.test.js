@@ -4,6 +4,7 @@ import {
   brevetStrip,
   canMoveDay,
   currentStep,
+  dayHolds,
   dayTitle,
   deferDay,
   departure,
@@ -21,11 +22,13 @@ import {
   sessionsLine,
   stepGo,
   stepLabel,
+  stepName,
   stepsSummary,
   tapDay,
   isTestEve,
   eveChapters,
   WHEN,
+  weekLine,
   weekdayName,
   weekdayOf,
   whyLine,
@@ -102,7 +105,7 @@ describe('the words of the session', () => {
     { kind: 'point', minutes: 2, count: 2 },
   ];
   it('says why this chapter', () => {
-    expect(whyLine('gap')).toBe(`Tu as buté à cet arrêt${NB}: on reprend là.`);
+    expect(whyLine('gap')).toBe(`Tu as buté sur ce chapitre${NB}: on reprend là.`);
     expect(whyLine('test', { test: { on: '2026-12-18' } })).toContain('Contrôle vendredi');
     expect(whyLine('nope')).toBe('');
   });
@@ -228,7 +231,49 @@ describe('« Contrôle demain »', () => {
   });
 });
 
-describe('the strip to the brevet', () => {
+describe('his week on the water', () => {
+  const plan = {
+    today: '2026-12-16', // a Wednesday
+    week: {
+      from: '2026-12-14',
+      sessions: [
+        { date: '2026-12-14', state: 'done', unit: { title: 'Multiples' } },
+        { date: '2026-12-16', state: 'today', unit: { title: 'Thalès' } },
+      ],
+    },
+    days: Array.from({ length: 7 }, (_, k) => {
+      const date = addDays('2026-12-16', k);
+      const weekday = weekdayOf(date);
+      return { date, weekday, today: k === 0, planned: [2, 3, 6].includes(weekday), done: false, test: k === 2 };
+    }),
+    next: [{ date: '2026-12-19', unit: { title: 'Puissances' } }],
+  };
+
+  it('runs from Monday to Sunday, each day with what it holds', () => {
+    const week = weekLine(plan);
+    expect(week.map((d) => d.tone)).toEqual(['done', 'later', 'today', 'free', 'free', 'planned', 'free']);
+    expect(week.map((d) => d.planned)).toEqual([false, true, true, false, false, true, false]);
+    expect(week[5]).toMatchObject({ name: 'Samedi', date: '2026-12-19', unit: { title: 'Puissances' } });
+    expect(week.findIndex((d) => d.test)).toBe(4);
+    expect(weekLine(null)).toEqual([]);
+  });
+
+  it('says what a day holds', () => {
+    const week = weekLine(plan);
+    expect(dayHolds(week[0], plan.today)).toBe(`Lundi${NB}: Multiples, fait.`);
+    expect(dayHolds(week[1], plan.today)).toBe(`Mardi${NB}: une séance, dans 6${NB}jours.`);
+    expect(dayHolds(week[2], plan.today)).toBe(`Aujourd’hui${NB}: Thalès.`);
+    expect(dayHolds(week[3], plan.today)).toBe(`Jeudi${NB}: rien de prévu.`);
+    expect(dayHolds(week[5], plan.today)).toBe(`Samedi${NB}: Puissances, dans 3${NB}jours.`);
+  });
+
+  it('gives each step its short name', () => {
+    expect(stepName({ kind: 'practice', count: 8 })).toBe(`8${NB}questions`);
+    expect(stepName({ kind: 'revision' })).toBe('L’essentiel');
+  });
+});
+
+describe('the way to the brevet', () => {
   it('lays months, periods and the weeks left on the width', () => {
     const lay = brevetStrip(
       [

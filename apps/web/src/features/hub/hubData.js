@@ -1,8 +1,7 @@
 /**
- * WHAT THE HUB READS AND WHERE IT PUTS THINGS (docs/architecture/STUDENT_HUB.md) — pure: no React, no storage. The
+ * WHAT THE HUB READS (docs/architecture/STUDENT_HUB.md) — pure: no React, no storage. The
  * catalogue (`@smarter-academy/core`) says which chapters a class has and which lessons a chapter has; the callers give
- * the state of each lesson (`useLessonState`). Nothing here names a lesson: a picture is chosen by the CHAPTER (a unit of
- * the catalogue) or by the WORLD a lesson plays in.
+ * the state of each lesson (`useLessonState`). Nothing here names a lesson.
  */
 
 /** The chapters of a class (the catalogue's units), in the order of the year. `gradeData` = a grade of `courseLevels`. */
@@ -14,39 +13,11 @@ export const unitsOfGrade = (gradeData) =>
 /** A chapter's lessons in playing order. */
 export const lessonsOfUnit = (unit) => unit?.lessons ?? [];
 
-/* ---------- pictures ---------- */
-// The medal of a chapter: its own picture where one was drawn (the validated mockup), else its theme's. A chapter is
-// recognised by ONE WORD of its id, never by the whole id: two chapters' ids hold a lesson's id, and no shared code may
-// write one (`lessons/lessonPack.test.js`). First word found wins, so the order matters (`lineaires` before `fonction`).
-const UNIT_ICON = [
-  ['multiples', 'gears'],
-  ['developper', 'shop'],
-  ['thales', 'pyramid'],
-  ['equations', 'scale'],
-  ['lineaires', 'city'],
-  ['fonction', 'truck'],
-  ['puissances', 'flask'],
-  ['trigonometrie', 'trees'],
-  ['statistiques', 'orchard'],
-  ['volumes', 'pool'],
-  ['rotations', 'wheel'],
-  ['representer', 'cubes'],
-];
-const ownIcon = (id) => UNIT_ICON.find(([word]) => String(id ?? '').includes(word))?.[1];
-const THEME_ICON = {
-  nombres_calculs: 'gears',
-  organisation_gestion_donnees_fonctions: 'city',
-  grandeurs_mesures: 'pool',
-  espace_geometrie: 'pyramid',
-  algorithmique_programmation: 'cubes',
-};
-export const unitIcon = (unit) => ownIcon(unit?.id) ?? THEME_ICON[unit?.themeId ?? unit?.chapterId] ?? 'city';
-
 /* ---------- states ---------- */
 /**
  * The state of a chapter from the states of its lessons (`states[i].kind`: `soon` | `todo` | `now` | `done`).
  * @returns {{ pips: string[], done: number, total: number, open: boolean, started: boolean, frac: number }}
- *   `pips`: one dot per lesson for the map (`hubArt › pip`); `open`: at least one lesson can be played.
+ *   `pips`: one state per lesson; `open`: at least one lesson can be played.
  */
 export function unitSummary(lessons, states) {
   const pips = lessons.map((_, i) => states[i]?.kind ?? 'soon');
@@ -62,16 +33,6 @@ export const nextLessonIndex = (states) => {
   const i = states.findIndex((s) => s && s.kind !== 'soon' && s.kind !== 'done');
   return i === -1 ? null : i;
 };
-
-/* ---------- the islands of the classes ---------- */
-// four berths on the sea (the mockup's); a class takes them in the order of the school years
-const BERTHS = [
-  { x: 200, y: 520, s: 1.05, b: '-.4s' },
-  { x: 500, y: 400, s: 1.1, b: '-1.2s' },
-  { x: 770, y: 535, s: 1.15, b: '-.8s' },
-  { x: 1110, y: 395, s: 1.15, b: '0s' },
-];
-export const isleBerth = (k, mine) => ({ ...BERTHS[k % BERTHS.length], ...(mine ? { s: 1.35 } : {}) });
 
 /* ---------- words ---------- */
 const NO_ACCENT = /[̀-ͯ]/g;

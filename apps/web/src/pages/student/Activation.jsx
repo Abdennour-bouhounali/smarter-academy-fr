@@ -8,6 +8,10 @@ import { useContentAvailability } from '../../context/ContentAvailabilityContext
 import { useDocumentMeta } from '../../hooks/useDocumentMeta';
 import { redeemActivationCode } from '../../services/activationService';
 import { LOCALE } from '../../locale';
+import { useHubScreen } from '../../features/hub/HubStage';
+import { DocHead, DocSea, portDoc } from '../../features/hub/PortDoc';
+
+const BACK = { to: '/espace/abonnement', label: 'Abonnement' };
 
 /**
  * « J'ai acheté une carte » — la saisie d'un code d'activation
@@ -56,6 +60,8 @@ export default function Activation() {
   const [success, setSuccess] = useState(null);
 
   const isPremium = access?.premiumAccess === true;
+  // the student's port on a wide window, the plain page otherwise: one tree, so the code he typed survives a resize
+  const drawn = useHubScreen();
 
   /**
    * Le message de refus, choisi d'après le MOTIF rendu par le serveur.
@@ -106,18 +112,23 @@ export default function Activation() {
   };
 
   return (
-    <div className="sa-page py-8 sm:py-10">
-      <div className="max-w-2xl mx-auto space-y-6">
-        <header className="space-y-2">
-          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">{t('activationTitle')}</h1>
-          <p className="text-slate-600">{t('activationSubtitle')}</p>
-        </header>
+    <div className={drawn ? portDoc('activation') : 'sa-page py-8 sm:py-10'}>
+      <div className={drawn ? 'pd-desk' : 'max-w-2xl mx-auto space-y-6'}>
+        {drawn ? (
+          <DocHead back={BACK} title={t('activationTitle')} sub={t('activationSubtitle')} />
+        ) : (
+          <header className="space-y-2">
+            <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">{t('activationTitle')}</h1>
+            <p className="text-slate-600">{t('activationSubtitle')}</p>
+          </header>
+        )}
 
         {/* L'état d'accès courant — une lecture, pas une promesse. */}
         <motion.section
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           className="glass-card p-5 sm:p-6"
+          data-activation="status"
           aria-label={t('statusTitle')}
         >
           <div className="flex items-start gap-4">
@@ -140,9 +151,9 @@ export default function Activation() {
                   {access?.expiresAt
                     ? t('statusUntil', { date: formatDate(access.expiresAt) })
                     : t('statusUnlimited')}
-                  {access?.activationCodeActive ? ` · ${t('statusViaActivationCode')}` : ''}
+                  {access?.activationCodeActive ? `${drawn ? ', ' : ' · '}${t('statusViaActivationCode')}` : ''}
                   {!access?.activationCodeActive && access?.adminOverrideActive
-                    ? ` · ${t('statusViaAdmin')}`
+                    ? `${drawn ? ', ' : ' · '}${t('statusViaAdmin')}`
                     : ''}
                 </p>
               )}
@@ -157,6 +168,7 @@ export default function Activation() {
             animate={{ opacity: 1, y: 0 }}
             role="status"
             className="glass-card p-5 sm:p-6 border-emerald-200 bg-emerald-50/60"
+            data-activation="success"
           >
             <div className="flex items-start gap-3">
               <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
@@ -180,7 +192,7 @@ export default function Activation() {
         )}
 
         {/* La saisie. */}
-        <section className="glass-card p-5 sm:p-6">
+        <section className="glass-card p-5 sm:p-6" data-activation="code">
           <form onSubmit={handleSubmit} noValidate className="space-y-4">
             <div className="space-y-2">
               <label htmlFor="activation-code" className="block font-semibold text-slate-900">
@@ -243,7 +255,7 @@ export default function Activation() {
 
         {/* Pour qui n'a pas de carte : comment s'en procurer une. Aucun
             paiement en ligne — le modèle est l'espèce (master spec §18). */}
-        <section className="glass-card p-5 sm:p-6 bg-slate-50/60">
+        <section className="glass-card p-5 sm:p-6 bg-slate-50/60" data-activation="buy">
           <div className="flex items-start gap-3">
             <Info className="w-5 h-5 text-slate-400 shrink-0 mt-0.5" />
             <div>
@@ -253,6 +265,7 @@ export default function Activation() {
           </div>
         </section>
       </div>
+      {drawn && <DocSea />}
     </div>
   );
 }

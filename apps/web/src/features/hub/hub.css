@@ -1,114 +1,46 @@
-/* THE STUDENT'S HUB — the pages BEHIND the doors (the six first pages wear port.css since 2026-12-17), in the lesson's
-   own colours (owner, 2026-12-09; the validated mockup: docs/reports/mockups/accueil-jeu.html). Every class is prefixed `hb-` and every keyframe `hb-`: nothing here
-   reaches the rest of the app. The stage is designed at 1366 × 732 and scaled by HubStage.jsx. */
+/* THE LAUNCH CARD (HubStage.jsx › LaunchCard) — what a launch shows once the screen has closed like an iris: the lesson's
+   name, Zéro riding, « C'est parti ! ». In the LESSON's colours, not the port's: the loading screen that follows
+   (gameworld/worldLoading.css) goes on with the same look. Classes and keyframes are prefixed `hb-`; drawn at 1366 × 732
+   and placed over the window by PortStage.jsx. Until 2026-12-17 this file dressed the whole space (STUDENT_HUB.md §0). */
 .hub{
-  --ink:#16203d; --line:#3b6cf6; --line-d:#2a50c8; --cream:#ffffff; --sun:#ffd25e; --sun-d:#f2b84b;
-  --coral:#e86fa3; --turq:#19a3a8; --leaf:#2fbf71; --rose:#ff8fb1; --plum:#7a6ff0;
-  position:relative;width:100%;overflow:hidden;background:#eef2ff;color:var(--ink);
+  --ink:#16203d; --line:#3b6cf6; --cream:#ffffff; --coral:#e86fa3;
+  overflow:hidden;background:#eef2ff;color:var(--ink);
   /* the lesson's own stack (kit2d/city.css) */
   font-family:'Nunito','Ubuntu','Segoe UI',system-ui,sans-serif;font-weight:500;line-height:1.2;
 }
-/* the stage: 1366 x 732, placed and scaled by HubStage.jsx; a scene may draw past it (the bands above and below) */
 .hb-stage{position:absolute;left:0;top:0;width:1366px;height:732px;transform-origin:0 0}
-/* the resets weigh nothing (:where), so every class below wins over them */
 :where(.hub) *,:where(.hub) *::before,:where(.hub) *::after{box-sizing:border-box}
-:where(.hub h1,.hub h2,.hub h3,.hub p,.hub ul,.hub li){margin:0;padding:0;font-family:inherit}
-:where(.hub button,.hub a){font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-align:inherit;text-decoration:none}
-.hub button:focus-visible,.hub a:focus-visible{outline:4px dashed var(--ink);outline-offset:4px}
-/* the app gives its headings a face of their own: here a heading speaks like the rest of the game */
-.hub h1,.hub h2,.hub h3{font-family:inherit}
-/* ---------- socle commun ---------- */
-.hb-screen{position:absolute;inset:0;display:none;z-index:2}
-.hb-screen.hb-active{display:block}
-.hb-scene{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+:where(.hub h2){margin:0;padding:0}
+.hub h2{font-family:inherit}
 .hb-toon{font-weight:700;color:var(--ink);letter-spacing:.5px;line-height:1.05;
   text-shadow:3px 0 #fff,-3px 0 #fff,0 3px #fff,0 -3px #fff,2px 2px #fff,-2px 2px #fff,2px -2px #fff,-2px -2px #fff,
    0 7px 0 #c9d6ff,2px 6px 0 #c9d6ff,-2px 6px 0 #c9d6ff}
-.hb-toon .hb-bl{color:var(--line)}
-.hb-pop{animation:hb-pop .55s cubic-bezier(.2,1.5,.4,1) backwards;animation-delay:calc(var(--d,0)*1ms)}
 @keyframes hb-pop{from{opacity:0;transform:translateY(34px) scale(.78)}}
-.hb-hud{position:absolute;top:14px;left:24px;right:24px;height:52px;display:flex;align-items:center;gap:12px;z-index:3}
-.hb-hud .hb-sp{flex:1}
-.hb-chip{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;background:var(--cream);
-  border:3px solid var(--line);box-shadow:0 4px 0 var(--line);font-weight:700;font-size:18px;white-space:nowrap}
-.hb-chip svg{width:24px;height:24px}
-.hb-btn{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 18px;border-radius:16px;background:var(--cream);
-  border:3px solid var(--line);box-shadow:0 5px 0 var(--line);font-weight:700;font-size:18px;white-space:nowrap;
-  transition:transform .12s,box-shadow .12s}
-/* a key that lifts keeps the pointer: the strip it leaves under itself is still the key (seen 2026-12-10: a key
-   hovered on its bottom edge lifted, lost the pointer, fell, and flickered so) */
-.hb-btn{position:relative}
-.hb-btn::after{content:"";position:absolute;left:0;right:0;top:100%;height:9px}
-.hb-btn:hover{transform:translateY(-3px);box-shadow:0 8px 0 var(--line)}
-.hb-btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
-.hb-btn.hb-y{background:var(--sun)}
-.hb-btn .hb-tri{width:0;height:0;border-left:13px solid var(--line);border-top:8px solid transparent;border-bottom:8px solid transparent}
-.hb-btn svg{width:22px;height:22px}
-.hb-bubble{position:absolute;background:var(--cream);border:4px solid var(--line);border-radius:24px;padding:14px 18px;
-  font-weight:700;font-size:21px;line-height:1.25;box-shadow:0 6px 0 var(--line);z-index:3}
-.hb-bubble::after{content:"";position:absolute;width:26px;height:26px;background:var(--cream);border:4px solid var(--line);
-  border-top:0;border-left:0;transform:rotate(45deg);bottom:-17px;right:60px;border-radius:0 0 6px 0}
-.hb-bubble.hb-left::after{bottom:auto;top:26px;right:auto;left:-17px;transform:rotate(135deg)}
 
 /* ---------- Zéro ---------- */
-.hb-zb,.hb-zs{display:block;width:100%;height:auto;overflow:visible}
+.hb-zb{display:block;width:100%;height:auto;overflow:visible}
 .hb-zb .hb-spokes{transform-box:fill-box;transform-origin:center}
-.hb-zb.hb-riding .hb-spokes,.hb-rev .hb-zb .hb-spokes{animation:hb-spin .55s linear infinite}
+.hb-zb.hb-riding .hb-spokes{animation:hb-spin .55s linear infinite}
 @keyframes hb-spin{to{transform:rotate(360deg)}}
 .hb-zb .hb-bob{animation:hb-bob 1.5s ease-in-out infinite alternate}
-.hb-zb.hb-riding .hb-bob,.hb-rev .hb-zb .hb-bob{animation:hb-bob .22s ease-in-out infinite alternate}
+.hb-zb.hb-riding .hb-bob{animation:hb-bob .22s ease-in-out infinite alternate}
 @keyframes hb-bob{to{transform:translateY(-3px)}}
 .hb-zb .hb-legf,.hb-zb .hb-legb{transform-origin:108px 112px}
-.hb-zb.hb-riding .hb-legf,.hb-rev .hb-zb .hb-legf{animation:hb-leg .55s ease-in-out infinite alternate}
-.hb-zb.hb-riding .hb-legb,.hb-rev .hb-zb .hb-legb{animation:hb-leg .55s ease-in-out infinite alternate-reverse}
+.hb-zb.hb-riding .hb-legf{animation:hb-leg .55s ease-in-out infinite alternate}
+.hb-zb.hb-riding .hb-legb{animation:hb-leg .55s ease-in-out infinite alternate-reverse}
 @keyframes hb-leg{from{transform:rotate(-9deg)}to{transform:rotate(11deg)}}
 .hb-zb .hb-crank{transform-origin:124px 198px}
-.hb-zb.hb-riding .hb-crank,.hb-rev .hb-zb .hb-crank{animation:hb-spin .55s linear infinite}
+.hb-zb.hb-riding .hb-crank{animation:hb-spin .55s linear infinite}
 .hb-eye{transform-box:fill-box;transform-origin:center;animation:hb-blink 4.2s infinite}
 @keyframes hb-blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
 .hb-antb{animation:hb-antb 1.2s ease-in-out infinite alternate}
 @keyframes hb-antb{from{fill:#f2b84b}to{fill:#ffd25e}}
-.hb-wavearm{transform-origin:92px 82px;animation:hb-wave .5s ease-in-out infinite alternate}
-@keyframes hb-wave{from{transform:rotate(-14deg)}to{transform:rotate(22deg)}}
 .hb-speed{opacity:0}.hb-zb.hb-riding .hb-speed{opacity:1;animation:hb-speed .35s linear infinite}
 @keyframes hb-speed{from{transform:translateX(10px)}to{transform:translateX(-26px);opacity:0}}
 
-/* ---------- the sky and the sea of a scene ---------- */
-.hb-drift{animation:hb-drift 26s ease-in-out infinite alternate}
-.hb-drift.hb-b{animation-duration:38s;animation-direction:alternate-reverse}
-@keyframes hb-drift{from{transform:translateX(-40px)}to{transform:translateX(60px)}}
-.hb-wave{animation:hb-wave2 5s ease-in-out infinite alternate}
-@keyframes hb-wave2{to{transform:translateX(26px)}}
-.hb-hov{transform-box:fill-box;transform-origin:center}
-
-/* ---------- 2 bis. les îles des autres classes ---------- */
-.hb-s-iles h1{position:absolute;left:70px;top:86px;font-size:44px}
-.hb-s-iles .hb-isub{position:absolute;left:72px;top:148px;font-weight:700;font-size:20px;color:var(--ink)}
-.hb-isle{position:absolute;width:0;height:0;z-index:2}
-.hb-isle .hb-float{position:absolute;left:calc(-150px*var(--s));top:calc(-112px*var(--s));width:calc(300px*var(--s));display:block;
-  animation:hb-float 2.6s ease-in-out infinite alternate;animation-delay:var(--b,0s)}
-@keyframes hb-float{to{transform:translateY(-9px)}}
-.hb-isle svg{width:100%;display:block;overflow:visible;transition:transform .2s cubic-bezier(.2,1.6,.4,1)}
-.hb-isle:hover{z-index:4}
-.hb-isle:hover svg{transform:scale(1.09) rotate(-2deg)}
-.hb-isle .hb-iplate{position:absolute;left:-96px;top:calc(74px*var(--s));width:192px;background:var(--cream);border:4px solid var(--line);border-radius:18px;
-  padding:6px 8px 8px;text-align:center;box-shadow:0 6px 0 var(--line);display:block}
-.hb-iplate b{display:block;font-size:24px;line-height:1.15}
-.hb-iplate em{display:block;font-style:normal;font-size:17px;line-height:1.2;color:#5c6689}
-.hb-isle .hb-flag{position:absolute;left:-50px;top:calc(-124px*var(--s));background:var(--coral);color:var(--cream);font-weight:700;font-size:18px;padding:4px 14px;
-  border:3px solid var(--line);border-radius:999px;white-space:nowrap;animation:hb-bob .7s ease-in-out infinite alternate}
-.hb-mill{transform-origin:150px 80px;animation:hb-spin 9s linear infinite}
-.hb-z-boat{position:absolute;left:868px;top:318px;width:124px;z-index:3;transform-origin:50% 90%;animation:hb-rock 1.8s ease-in-out infinite alternate}
-@keyframes hb-rock{from{transform:rotate(-5deg) translateY(0)}to{transform:rotate(5deg) translateY(-5px)}}
-
-.hb-bulb{animation:hb-tw 1.4s ease-in-out infinite alternate}
-@keyframes hb-tw{from{opacity:.65}to{opacity:1}}
-/* ---------- 5. lancement ---------- */
+/* ---------- the launch ---------- */
 .hb-l-card{position:absolute;inset:0;display:none} /* its burst fills the window: `.hub` clips it, not the stage */
 .hb-stage.hb-launching .hb-l-card{display:block;z-index:1}
-.hb-stage.hb-launching .hb-screen.hb-active{animation:hb-irisOut .65s 1.45s cubic-bezier(.7,0,.9,.5) forwards}
-@keyframes hb-irisOut{from{clip-path:circle(1700px at var(--ix) var(--iy))}to{clip-path:circle(0px at var(--ix) var(--iy))}}
-.hb-stage.hb-launching .hb-bubble{opacity:0;transition:opacity .15s}
 .hb-l-card{background:#eef2ff}
 .hb-l-card .hb-burst{position:absolute;left:50%;top:50%;width:2400px;height:2400px;margin:-1200px;
   background:repeating-conic-gradient(#eaeeff 0 10deg,#d9e1ff 10deg 20deg);animation:hb-spin 40s linear infinite}
@@ -122,19 +54,5 @@
 .hb-stage.hb-launching .hb-l-card .hb-stamp{animation:hb-stamp .35s 2.6s cubic-bezier(.2,1.8,.4,1) backwards}
 @keyframes hb-drop{from{transform:translateY(-260px)}}
 @keyframes hb-stamp{from{transform:scale(3);opacity:0}}
-/* --- les couleurs de la leçon : une action est bleue, son texte blanc ; la porte est celle du dépôt --- */
-.hb-btn.hb-y{background:var(--line);color:#fff;border-color:var(--line-d)}
-.hb-btn.hb-y{box-shadow:0 5px 0 var(--line-d)}.hb-btn.hb-y:hover{box-shadow:0 8px 0 var(--line-d)}.hb-btn.hb-y:active{box-shadow:0 1px 0 var(--line-d)}
-.hb-btn.hb-y .hb-tri{border-left-color:#fff}
-.hb-isle .hb-flag{background:var(--line);color:#fff;border-color:var(--line-d)}
-@media (prefers-reduced-motion:reduce){.hub *,.hub *::before,.hub *::after{animation-iteration-count:1!important}}
 .hb-l-card h2{padding:0 60px}
-/* a hub screen is the whole page: the line of pages under a door (« Mes cours », « Explorer ») steps aside — the map's
-   boat and the islands' way back do its work, and the plain pages bring it back */
-main:has(.hub) > [data-door-tabs]{display:none}
-/* the game bar lies ON the scene (the accepted mockup): beside the student's rail (`data-rail-look="game"`,
-   components/common/GameRail.jsx) the hub starts at the window's edge and its scene runs under the stops; HubStage
-   places the stage in what the rail leaves */
-@media (min-width:768px){
-  body:has([data-rail-look='game']) .sa-workspace-main .hub{margin-left:calc(-1*var(--sa-sidebar-w,0px));width:calc(100% + var(--sa-sidebar-w,0px))}
-}
+@media (prefers-reduced-motion:reduce){.hub *,.hub *::before,.hub *::after{animation-iteration-count:1!important}}

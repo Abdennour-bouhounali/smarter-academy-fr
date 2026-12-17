@@ -1,0 +1,233 @@
+/* THE EXERCISES IN THE PORT — the harbour of the levels (PortPracticeHub.jsx, after port.css and portKit.css), then a
+   session, its summary and a corrected answer (`.pd`, portPlain.css: the student's wide window only). */
+
+/* ---------- the harbour ---------- */
+.pt-exos .pt-head h1{white-space:nowrap}
+.pt-ways{display:flex;gap:24px;font-size:17px}
+.pt-exos .pt-err,.pt-exos .pt-waiting{display:inline-flex;margin-top:8px}
+.pt-waiting{align-items:center;gap:16px;font-size:19px;font-weight:700}
+.pt-gearkey{background:var(--card);color:var(--ink)}
+.pt-advised{position:absolute;top:152px;font:700 19px/1 var(--fh);color:var(--ad);pointer-events:none}
+.pt-level .pt-sail,.pt-level .pt-hull{transition:filter .15s}
+.pt-level:is(:hover,:focus-visible) .pt-sail{filter:brightness(1.06)}
+.pt-level:focus-visible .pt-hull>path:first-child{stroke-width:7}
+.pt-level[aria-disabled]{cursor:default;opacity:.75}
+.pt-exos .pt-note{position:absolute;left:329px;top:200px;width:600px;padding:28px 32px;text-align:center;font-size:20px}
+.pt-note .pt-key{margin-top:20px}
+
+/* ---------- what the sheets hold, and the summary with them ---------- */
+.pt-nb{white-space:nowrap}
+.pt-nb+.pt-nb{margin-left:14px}
+.pt-medal{width:44px;height:58px;flex:none;overflow:visible;stroke:var(--on);stroke-width:4.4;stroke-linejoin:round}
+.pt-rank{margin-top:10px!important;font:700 24px/1.2 var(--fh)}
+.pt-bar{display:block;height:20px;margin:8px 0 10px;border:3px solid var(--on);border-radius:99px;background:#fff;overflow:hidden}
+.pt-bar i{display:block;height:100%;background:var(--c1)}
+.pt-metals{display:grid;gap:12px;margin:22px 0 18px!important;padding:0;list-style:none}
+.pt-metals li{display:grid;grid-template-columns:44px 40px 1fr;gap:14px;align-items:center;font-size:17px;line-height:1.3}
+.pt-metals b{font:700 32px/1 var(--fh);text-align:center}
+.pt-points{display:grid;gap:14px;margin:14px 0 16px!important;padding:0;list-style:none}
+.pt-point{padding-top:13px!important;border-top:3px solid color-mix(in srgb,var(--on) 14%,transparent);font-size:16px;line-height:1.35}
+.pt-point h3{margin:0;font:700 19px/1.2 var(--fh)}
+.pt-point-state{display:flex;align-items:center;gap:10px;margin:5px 0!important}
+.pt-stars{display:inline-flex;gap:3px}
+.pt-stars svg{width:27px;height:27px;fill:#fff;stroke:var(--on);stroke-width:2.2;stroke-linejoin:round}
+.pt-stars .pt-lit{fill:#ffd25e}
+
+/* ---------- A SESSION, and the corrected answer: one sheet on the quay, his way through it above ---------- */
+:is(.pd-session,.pd-review){--pd-w:1160px;padding-top:16px}
+.pd-session nav:has([data-practice-back]){padding-bottom:0}
+.pd-session a[data-practice-back]{min-height:34px;padding:0;border:0;border-radius:4px;background:none;box-shadow:none;color:var(--on);font:700 17px/1 var(--fb);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.pd-session [data-practice-back]:hover{text-decoration-thickness:4px}
+.pd-session [data-practice-back] svg{display:none}
+.pd-session nav:has([data-practice-back]) .truncate{max-width:520px;font-size:17px;font-weight:700;color:var(--ons)}
+.pd-session nav:has([data-practice-back]) .truncate>span{display:none}
+.pd-session span[data-exercise-level]{min-height:34px;padding:0 14px;border:2.5px solid var(--on);background:var(--c5);box-shadow:none;color:var(--ink);font:800 15px/1 var(--fb)}
+/* the sheet says it at its head */
+.pd-session [data-exam-simulation]{display:none}
+.pd-session [data-exam-panel-open]{min-height:40px;padding:0 4px;color:var(--on);font:700 17px/1 var(--fb);background:none}
+.pd-session [data-exam-panel-open]:hover{background:none;text-decoration:underline;text-underline-offset:5px}
+
+/* where he is: dots, his medals, and the way on, always under his eyes */
+.pd-session [data-exercise-workspace]>div:has(>[data-exam-nav]){position:sticky;top:0;z-index:20;gap:8px 26px;margin:0 -10px;padding:8px 10px 10px;border-radius:0;background:var(--bg);box-shadow:none}
+.pd-session [data-exercise-workspace]>div:has(>[data-exam-nav])>div:first-child{flex:0 1 auto}
+.pd-session [data-session-progress]{display:flex;align-items:center;gap:18px}
+.pd-session [data-session-progress]>*{margin:0}
+.pd-session [data-session-progress]>div:first-child{order:2;flex-wrap:nowrap;gap:14px;white-space:nowrap}
+.pd-session [data-question-position]{font:700 21px/1.1 var(--fh);color:var(--on)}
+.pd-session [data-exercise-position]{font-size:16px;font-weight:700;color:var(--ons)}
+.pd-session [data-question-segments]{gap:9px;align-items:center}
+.pd-session [data-question-segments]>span{flex:none;width:20px;height:20px;border:3px solid var(--on);border-radius:50%;background:var(--card)}
+.pd-session [data-question-segments]>.bg-nav-accent{width:28px;height:28px;background:#ffd25e}
+.pd-session [data-question-segments]>.bg-emerald-500{background:var(--acc)}
+.pd-session [data-question-segments]>.bg-sky-500{background:var(--c4)}
+.pd-session [data-question-segments]>.bg-orange-400{background:var(--c3)}
+.pd-session [data-question-segments]>.bg-slate-400{background:var(--soft)}
+.pd-session [data-exercise-workspace] [data-medal-tray]{margin-left:auto;gap:12px}
+.pd-session [data-exercise-workspace]>div>[data-medal-tray]>span:not([data-medal-count]){display:none}
+.pd-session [data-medal-count] bdi{font:700 19px/1 var(--fh);color:var(--ink)!important}
+.pd-session [data-exam-nav]{gap:10px}
+
+/* the keys: ONE green at a time, the rest in the sheet's white */
+.pd-session :is([data-next],[data-show-previous],[data-previous-exercise],[data-retry],[data-review-previous],[data-review-back],[data-image-camera],[data-image-file],[data-self-mark],[data-coach-explain-open],[data-coach-next],[data-coach-wrote]){
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;height:auto;min-height:44px;padding:0 17px 4px;border:3px solid var(--on);border-radius:14px;background:var(--card);color:var(--ink);box-shadow:inset 0 -4px 0 #d3e6e4;
+  font:700 17px/1.1 var(--fh);opacity:1;transition:transform .15s,background .15s}
+.pd-session :is([data-next],[data-show-previous],[data-previous-exercise],[data-retry],[data-review-previous],[data-review-back],[data-image-camera],[data-image-file],[data-self-mark],[data-coach-explain-open],[data-coach-next],[data-coach-wrote]):hover:not(:disabled){background:var(--s6);color:var(--ink);transform:translateY(-2px)}
+.pd-session :is([data-next],[data-validate],[data-step-start]):disabled{opacity:.45}
+.pd-session :is([data-next]:not(:disabled),[data-validate],[data-step-start],[data-hall-start],[data-review-back]){min-height:48px;padding:0 24px 4px;border:3px solid var(--on);border-radius:15px;background:var(--acc);color:#fff;box-shadow:inset 0 -5px 0 var(--ad);font:700 20px/1.1 var(--fh);transition:transform .15s,filter .15s}
+.pd-session :is([data-next],[data-validate],[data-step-start],[data-hall-start],[data-review-back]):hover:not(:disabled){background:var(--acc);color:#fff;filter:brightness(1.07);transform:translateY(-2px)}
+.pd-session [data-hint-shortcut]{display:inline-flex;min-height:44px;padding:0 10px;background:none;color:var(--on);font:700 18px/1 var(--fb);text-decoration:underline;text-underline-offset:5px}
+.pd-session [data-hint-shortcut] svg{width:22px;height:22px;color:var(--on);fill:#ffd25e}
+
+/* the sheet: the paper keeps its printed letters (« c'est exactement l'examen »), what he touches is the port's */
+:is(.pd-session,.pd-review) [data-exam-sheet]{padding:20px 34px 24px;border:3px solid var(--on);border-radius:22px;box-shadow:none;background:#fff;font-weight:400}
+:is(.pd-session,.pd-review) [data-exam-sheet] :is(button,summary,legend,[data-exam-answer-zone],[data-reviewed-step],[data-step-timer]){font-family:var(--fb);font-weight:600}
+:is(.pd-session,.pd-review) [data-exam-sheet] [data-exam-answer-zone]{font-size:17px}
+:is(.pd-session,.pd-review) [data-exam-paper-header]{border-bottom:2px solid color-mix(in srgb,var(--on) 20%,transparent);font-size:14px}
+:is(.pd-session,.pd-review) #exam-sheet-heading{padding:8px 18px;border-radius:14px;background:color-mix(in srgb,var(--c4) 45%,#fff);font-size:22px}
+:is(.pd-session,.pd-review) [data-exam-sheet] :is([data-exam-statement],[data-exam-question]){font-size:20px;color:var(--ink)}
+:is(.pd-session,.pd-review) [data-exam-step-box]{min-width:32px;height:30px;margin-top:0;border:2.5px solid var(--on);border-radius:9px;background:var(--c3);color:var(--ink);font:700 17px/1 var(--fh)}
+:is(.pd-session,.pd-review) [data-exam-good-luck]{color:var(--soft);font-size:15px}
+.pd-session [data-step-locked]>div{border:3px dashed color-mix(in srgb,var(--on) 40%,transparent);border-radius:18px;background:none;padding:16px 20px}
+.pd-session [data-step-timer]{padding:4px 14px;border:2.5px solid var(--on);box-shadow:none;background:var(--card);color:var(--ink);font:800 16px/1.2 var(--fb)}
+.pd-session :is([data-step-timer=warning],[data-step-timer=over],[data-step-timer=late]){background:var(--c3)}
+.pd-session [data-step-timer=in-time]{background:var(--c1)}
+/* where he writes: a line of ink, wide enough to see */
+.pd-session [data-answer-form] :is([data-answer-box],[data-work-area]>div){font-size:24px}
+.pd-session [data-work-area]{border:3px solid var(--on);border-radius:18px;background:var(--sand)}
+.pd-session [data-work-area]>div{box-shadow:none;border-radius:12px}
+.pd-session [data-result-zone]{border:3px solid var(--on);border-radius:18px;background:#fff;padding:12px 16px}
+.pd-session [data-result-zone-header]{border:0;padding-top:4px}
+.pd-session :is([data-result-zone-header],[data-work-area]) p{font-size:16px;color:var(--ink)}
+.pd-session [data-zone-number]{width:28px;height:28px;border:2.5px solid var(--on);background:var(--c4);color:var(--ink);font:700 16px/1 var(--fh)}
+.pd-session [data-answer-image-picker]{font-size:16px}
+.pd-session [data-answer-image-picker] :is(span,p){font-size:16px}
+.pd-session :is([data-image-camera],[data-image-file]){min-height:40px;padding:0 14px 3px;border-width:2.5px;font-size:16px}
+.pd-session [data-answer-size=choice] button[aria-pressed]{min-height:46px;font-size:20px}
+.pd-session [data-answer-size=choice] button[aria-pressed]::before{width:26px;height:26px;border:3px solid var(--on);border-radius:8px;font-size:17px}
+.pd-session [data-answer-size=choice] button[aria-pressed=true]::before{background:var(--acc);border-color:var(--on);color:#fff}
+.pd-session [data-self-mark][aria-pressed=true]{background:var(--c1)}
+
+/* the exam's reminder: one quiet line */
+.pd-session [data-coach-strip]>div:first-child{padding:0;border:0;background:none;font-size:15.5px;font-weight:700;color:var(--soft)}
+.pd-session [data-coach-strip]>div:first-child>span{color:var(--soft)}
+.pd-session [data-coach-switch]{min-height:36px;padding:2px 14px;border:2.5px solid var(--on);color:var(--ink);font-size:15px;background:var(--card)}
+.pd-session [data-coach-switch]:hover{background:var(--s6)}
+.pd-session [data-coach-mode]{border:3px solid var(--on);border-radius:20px;background:var(--card);box-shadow:none;padding:16px 18px}
+.pd-session [data-coach-mode]:hover{background:var(--s6)}
+.pd-session [data-coach-mode][aria-pressed=true]{background:var(--c1)}
+.pd-session [data-coach-mode]>span:first-child{width:48px;height:48px;border:3px solid var(--on);border-radius:50%;background:#fff;color:var(--ink)}
+.pd-session [data-coach-mode] strong{font:700 21px/1.15 var(--fh)}
+.pd-session [data-coach-mode] strong+span{display:block;margin-top:5px;font-size:16px;line-height:1.35;color:var(--ink)}
+
+/* the door of the exam: it takes the window beside the rail, never a box over a dark veil */
+.pd-session [data-exam-hall]{left:var(--sa-sidebar-w,0px);overflow:auto;background:var(--bg)}
+.pd-session [data-exam-hall]>div{max-width:860px;padding:24px 36px 28px;border:3px solid var(--on);border-radius:26px;background:var(--card);box-shadow:none}
+.pd-session [data-exam-hall] h2{font:700 38px/1.1 var(--fh);margin-top:0}
+.pd-session [data-exam-hall] h2+p{font-size:18px;color:var(--soft)}
+.pd-session [data-exam-hall] h2+p+ul{gap:10px 26px;margin-top:16px}
+.pd-session [data-exam-hall] li{padding:0;background:none;font-size:16.5px;line-height:1.3;color:var(--ink)}
+.pd-session [data-exam-hall] li svg{width:26px;height:26px;color:var(--k1)}
+.pd-session [data-exam-hall] h3{margin-top:18px;font-size:22px}
+.pd-session [data-coach-modes]+p,.pd-session [data-exam-hall] [data-coach-modes]~p,.pd-session [data-exam-hall] .text-xs{font-size:15px;color:var(--soft)}
+.pd-session [data-exam-hall] label{font-size:18px}
+.pd-session [data-hall-ready]{appearance:none;flex:none;display:grid;place-items:center;width:30px;height:30px;border:3px solid var(--on);border-radius:9px;background:#fff;cursor:pointer}
+.pd-session [data-hall-ready]:checked{background:var(--acc)}
+.pd-session [data-hall-ready]:checked::after{content:'';width:7px;height:13px;margin-top:-3px;border:solid #fff;border-width:0 4px 4px 0;transform:rotate(45deg)}
+.pd-session [data-hall-start]{min-height:56px;padding:0 30px 5px;font-size:22px}
+
+/* what the answer teaches */
+.pd-session [data-feedback],:is(.pd-session,.pd-review) [data-review-status]{padding:16px 20px;border:3px solid var(--on);border-radius:20px;box-shadow:none;background:var(--c4);color:var(--ink);font-size:18px}
+.pd-session [data-feedback=correct],:is(.pd-session,.pd-review) [data-review-status=correct]{background:var(--c1)}
+.pd-session [data-feedback=incorrect],:is(.pd-session,.pd-review) [data-review-status=incorrect]{background:var(--c3)}
+.pd-session [data-feedback=neutral]{background:var(--sand)}
+.pd-session [data-feedback]>div{gap:16px}
+.pd-session [data-feedback]>div>span:first-child{width:44px;height:44px;margin:0;border:3px solid var(--on);background:#fff;color:var(--ink)}
+.pd-session [data-feedback]>div>span:first-child svg{width:24px;height:24px}
+.pd-session [data-feedback] p{color:var(--ink);font-size:18px;line-height:1.4}
+.pd-session [data-feedback]>div>div>p:first-child{font:700 23px/1.2 var(--fh)}
+.pd-session [data-earlier-year-review]{font-size:17px}
+.pd-session [data-earlier-year-review] :is(a,svg,span){color:var(--ink)}
+:is(.pd-session,.pd-review) [data-solution-panel]{padding:10px 20px 12px;border:3px solid var(--on);border-radius:18px;background:var(--card)}
+:is(.pd-session,.pd-review) [data-solution-panel] :is(summary,summary span,section>p,p:has(>svg)){color:var(--ink);font-size:17px;font-weight:700}
+:is(.pd-session,.pd-review) [data-solution-body]{font-size:18px;color:var(--ink)}
+:is(.pd-session,.pd-review) [data-solution-result]{border:3px solid var(--on);border-radius:12px;background:var(--c1)}
+.pd-session [data-hint-panel]{padding:4px 18px;border:3px solid var(--on);border-radius:18px;background:var(--s6)}
+.pd-session [data-hint-panel] :is(button,span,p){color:var(--ink);font-size:17px}
+.pd-session [data-hint-panel] [data-hint-slot]>span:first-child{width:30px;height:30px;margin-top:0;border:2.5px solid var(--on);background:#fff;font:700 16px/1 var(--fh);box-shadow:none}
+.pd-session [data-hint-state=revealed]>span:first-child{background:#ffd25e!important}
+.pd-session [data-hint-request]{min-height:40px;border:2.5px solid var(--on);border-radius:12px;box-shadow:none;background:var(--card)}
+.pd-session [data-hint-request]:hover{background:#fff}
+.pd-session [data-coach-notebook]{padding:18px 22px;border:3px solid var(--on);border-radius:20px;background:var(--sand)}
+.pd-session [data-coach-notebook] :is(h4,p){color:var(--ink)}
+.pd-session [data-coach-notebook] h4,.pd-session :is([data-coach-guide],[data-coach-explain]) h4{font-size:21px}
+.pd-session [data-coach-notebook] h4+p{font-size:16px}
+.pd-session [data-coach-notebook] .font-serif{font-family:var(--fb);font-size:17px;box-shadow:none;border-radius:12px}
+.pd-session :is([data-coach-guide],[data-coach-explain]):not(button){padding:18px 22px;border:3px solid var(--on);border-radius:20px;background:var(--card)}
+.pd-session [data-coach-step]{border:0;border-left:7px solid var(--c4);border-radius:0;background:none;padding:2px 0 4px 16px}
+.pd-session :is([data-coach-step=rule],[data-coach-step=result]){border-left-color:var(--c1)}
+.pd-session [data-coach-step=trap]{border-left-color:var(--c3)}
+.pd-session :is([data-coach-step=exam],[data-coach-step=write]){border-left-color:var(--c5)}
+.pd-session [data-coach-step] p{color:var(--ink);font-size:18px}
+.pd-session [data-coach-step]>p:first-child{font-size:15.5px;color:var(--soft)}
+.pd-session [data-exam-step=done] p:has([data-step-medal]),.pd-session [data-exam-step=done] .rounded-lg{border:2.5px solid color-mix(in srgb,var(--on) 25%,transparent);border-radius:14px;font-size:16px}
+.pd-session [data-exam-step=done] .rounded-lg{font-family:var(--fb)}
+.pd-session [data-exercise-done],.pd-session [data-exercise-gold]{padding:14px 20px;border:3px solid var(--on);border-radius:20px;background:var(--c1);box-shadow:none}
+.pd-session [data-exercise-gold]{background:#ffd25e}
+.pd-session [data-exercise-done] :is(p,span),.pd-session [data-exercise-gold]{color:var(--ink);font-size:18px}
+.pd-session [data-exercise-done]>svg{width:32px;height:32px;color:var(--ink)}
+.pd-session [data-award]{border:3px solid var(--on);border-radius:22px;background:var(--card);box-shadow:none;backdrop-filter:none}
+.pd-session [data-award] .text-lg{font:700 24px/1.15 var(--fh)}
+.pd-session [data-award] .text-sm{font-size:16px}
+.pd-session [data-question-tools]{border:0;padding-top:0}
+.pd-session [data-exercise-review]>p:first-child{padding:12px 20px;border:3px solid var(--on);border-radius:16px;background:var(--s6);box-shadow:none;color:var(--ink);font-size:17px}
+.pd-session [data-review-footer]{padding:0;border:0;background:none}
+
+/* a lesson whose exercises are not exam sheets: the same sheet, the savoir-faire at its side */
+.pd-session :is([data-practice-side]>*,[data-practice-side] section){border:3px solid var(--on);border-radius:20px;background:var(--card);box-shadow:none}
+.pd-session [data-practice-side] section section{border:0}
+.pd-session p[data-exercise-level]{font-size:16px;color:var(--ons)}
+.pd-session [data-exercise-header] h1{font-size:30px}
+.pd-session section[aria-labelledby=practice-statement-label]{padding:18px 24px;border:3px solid var(--on);border-radius:20px;background:var(--card);box-shadow:none;font-size:18px}
+.pd-session #practice-statement-label{font-size:15px}
+.pd-session [data-current-question]{border:3px solid var(--on);border-radius:22px;background:#fff;box-shadow:none}
+.pd-session [data-current-question]>header{border-bottom:3px solid var(--on);background:color-mix(in srgb,var(--c4) 45%,#fff)}
+.pd-session [data-question-statement]{font-size:21px;color:var(--ink)}
+.pd-session [data-question-history-item]{border:3px solid var(--on);border-radius:18px;background:var(--card);box-shadow:none}
+.pd-session [data-question-footer]{padding:10px 170px 12px 0;border:0;background:var(--bg);backdrop-filter:none;border-radius:0}
+.pd-session [data-save-state]{font-size:15px}
+
+/* « Mon cahier » floats at the right end: Zéro's boat keeps clear of it */
+.pd-session .pd-sea svg{right:210px}
+/* it is drawn on the body: the port's white key while a session is open */
+body:has(.pd-session) [data-nb-trigger=practice]{border:3px solid #14384a;border-radius:16px;background:#fffdf5;box-shadow:inset 0 -5px 0 #ffdf8f;color:#14384a;font:700 18px/1 'SA Baloo','Nunito',system-ui,sans-serif}
+body:has(.pd-session) [data-nb-trigger=practice]:hover{border-color:#14384a;background:#fff0a8;box-shadow:inset 0 -5px 0 #ffdf8f}
+body:has(.pd-session) [data-nb-trigger=practice][aria-pressed=true]{border-color:#14384a;background:#157a4b;box-shadow:inset 0 -5px 0 #0d5a36;color:#fff}
+
+/* ---------- THE END OF A SESSION ---------- */
+.pd-summary{--pd-w:1120px}
+.pd-two{display:grid;grid-template-columns:470px 1fr;gap:20px 48px;align-items:start}
+.pd-did .pd-card{padding:26px 30px 28px}
+.pd-stats{display:flex;gap:10px 20px;flex-wrap:wrap}
+.pd-stat{display:grid;font-size:16px;font-weight:700;line-height:1.2;color:var(--soft)}
+.pd-stat b{font:700 30px/1.1 var(--fh);color:var(--ink)}
+.pd-judged .pd-stat{flex:1}
+.pd-judged .pd-stat b{font-size:56px;line-height:1}
+.pd-judged .pd-stat:first-child b{color:var(--acc)}
+.pd-stats+.pd-stats{margin-top:20px;padding-top:18px;border-top:3px solid color-mix(in srgb,var(--on) 14%,transparent)}
+.pd-won{margin-top:20px;padding-top:18px;border-top:3px solid color-mix(in srgb,var(--on) 14%,transparent)}
+.pd :is(.pd-won,.pd-known) h2{font-size:23px}
+.pd-won p{display:flex;gap:26px;margin-top:12px}
+.pd-won p>span{display:flex;align-items:center;gap:10px}
+.pd-won b{font:700 30px/1 var(--fh)}
+.pd-ways{display:flex;align-items:center;gap:26px;margin-top:22px}
+.pd-ways .pt-main{min-height:60px;padding:0 30px 5px;border-radius:18px;font-size:22px!important}
+.pd-ways .pt-link{font-size:18px}
+.pd-known{display:grid;gap:26px;padding-top:4px}
+.pd-resisted{padding:20px 26px 22px;border:3px solid var(--on);border-radius:22px;background:var(--c3)}
+.pd-resisted ul{display:grid;gap:6px;margin:8px 0 10px;font-size:19px;font-weight:700}
+.pd-resisted p{font-size:16px}
+.pd-known .pt-point-state{font-size:17px}
+
+/* ---------- a corrected answer ---------- */
+.pd-review [data-reviewed-step]>div:first-child{padding:14px 18px;border-radius:16px;background:color-mix(in srgb,var(--c4) 30%,#fff);box-shadow:none;font-size:18px}
+.pd-review [data-reviewed-step] .text-xs{font-size:15px}

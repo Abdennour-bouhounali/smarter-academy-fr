@@ -40,7 +40,7 @@ export default function BuildMenu({ slotId, getGame, turretsView, onBuild, onUpg
 
   const cost = turret ? upgradeCost(turret.type, turret.level) : null;
   const price = (n, ok = true) => (
-    <span className={`mg-num inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[13px] font-black ${ok ? 'bg-[#d5f3e1] text-[#14703f]' : 'bg-[#fde4ee] text-[#b02e6c]'}`}>
+    <span className={`mg-num inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[14px] font-black ${ok ? 'bg-[#dcf3c9] text-[#157a4b]' : 'bg-[#ffe1d6] text-[#8c2f14]'}`}>
       <Recycle size={13} strokeWidth={3} aria-hidden="true" />{n}
     </span>
   );
@@ -58,9 +58,9 @@ export default function BuildMenu({ slotId, getGame, turretsView, onBuild, onUpg
       >
         <div className="mb-2 flex items-center gap-2">
           <p className="min-w-0 flex-1 truncate text-[16px] font-black leading-tight">
-            {turret ? `${t(`defense.turrets.${turret.type}.name`)} · ${t('defense.menu.level', { n: turret.level })}` : t('defense.menu.build')}
+            {turret ? `${t(`defense.turrets.${turret.type}.name`)}, ${t('defense.menu.level', { n: turret.level })}` : t('defense.menu.build')}
           </p>
-          <button type="button" onClick={onClose} aria-label={t('defense.menu.close')} title={t('defense.menu.close')} className="mg-chip mg-chip--round !h-8 !w-8 !min-h-0"><X size={16} strokeWidth={3} aria-hidden="true" /></button>
+          <button type="button" onClick={onClose} aria-label={t('defense.menu.close')} title={t('defense.menu.close')} className="mg-chip mg-chip--round !h-9 !w-9 !min-w-0"><X size={16} strokeWidth={3} aria-hidden="true" /></button>
         </div>
 
         {!turret && (
@@ -81,10 +81,10 @@ export default function BuildMenu({ slotId, getGame, turretsView, onBuild, onUpg
                     <TurretIcon type={type} size={42} locked={locked} />
                     <span className="min-w-0 flex-1">
                       <span className="flex items-center gap-1.5 text-[14px] font-black leading-tight">
-                        <span className="mg-key !h-[20px] !min-w-[20px] !px-1 !text-[11px]">{i + 1}</span>
+                        <span className="mg-key !h-[20px] !min-w-[20px] !px-1 !text-[14px]">{i + 1}</span>
                         {t(`defense.turrets.${type}.name`)}
                       </span>
-                      <span className="mt-0.5 block text-[11.5px] font-bold leading-snug text-[#5c6689]">
+                      <span className="mt-0.5 block text-[14px] font-bold leading-snug text-[#4b6976]">
                         {locked ? (
                           <span className="inline-flex items-center gap-1"><Lock size={11} aria-hidden="true" />{rule.rule.kind === 'wave' ? t('defense.turrets.ruleWave', { n: rule.rule.threshold }) : t('ships.ruleRefuel', { n: rule.rule.threshold })}</span>
                         ) : t(`defense.turrets.${type}.short`)}
@@ -102,7 +102,7 @@ export default function BuildMenu({ slotId, getGame, turretsView, onBuild, onUpg
           <>
             <div className="flex items-center gap-3">
               <TurretIcon type={turret.type} size={64} />
-              <p className="text-[13px] font-bold leading-snug text-[#5c6689]">{t(`defense.turrets.${turret.type}.desc`)}</p>
+              <p className="text-[14px] font-bold leading-snug text-[#4b6976]">{t(`defense.turrets.${turret.type}.desc`)}</p>
             </div>
             <div className="mt-3 flex flex-col gap-2">
               <button type="button" onClick={onUpgrade} disabled={cost === null || crystals < cost} data-action="upgrade" className="mg-btn mg-btn--go mg-btn--wide">
@@ -115,7 +115,7 @@ export default function BuildMenu({ slotId, getGame, turretsView, onBuild, onUpg
             </div>
           </>
         )}
-        <p className="mt-2 text-center text-[11.5px] font-bold text-[#5c6689]">{t('defense.menu.slowmo')}</p>
+        <p className="mt-2 text-center text-[14px] font-bold text-[#4b6976]">{t('defense.menu.slowmo')}</p>
       </motion.div>
     </Stage>
   );

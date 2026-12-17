@@ -12,7 +12,6 @@ import HubAtelier from '../../hub/HubAtelier';
 import { useWorkspaceBase } from '../../learning/learningViewer';
 import { LabLookContext, labLookAttrs } from '../labLook';
 import { useAtelierLook } from '../useAtelierLook';
-import ZeroSays from '../shared/ZeroSays';
 import { LAB_SCOPES, commonTools, labHomePath, readLabScopeParam, rememberLabScope, toolsForScope } from '../labScope';
 import ToolCard from './ToolCard';
 import LabChoiceCard from './LabChoiceCard';
@@ -24,6 +23,7 @@ import { useFeatureAccess } from '../../../hooks/useFeatureAccess';
 import { DOCUMENTS_FEATURE, featureState, isToolVisible, toolFeatureKey } from '../../access/featureAccess';
 import '../mathlab.css';
 import '../work/mathlabWork.css';
+import '../../hub/port.css'; // the letters of the port
 import '../gameLook.css';
 // La confirmation de suppression et la feuille de filtres sont celles du
 // cahier (ConfirmDialog, `.sa-ns-sheet`) ; leurs styles vivent dans la
@@ -308,9 +308,9 @@ function WorksGame({ labRoot, tools, documents, scope = null }) {
             <ArrowBack size={18} aria-hidden="true" /> {t('labs.backToLab')}
           </Link>
           <h1 id="ml-work-heading" className="sa-ml-toolname">{t('myWork')}</h1>
-          <ZeroSays className="sa-ml-works__zero">
+          <p className="sa-ml-works__hint">
             {scope ? t('labs.myWorkHint', { name: t(`labs.${scope}.name`) }) : t('myWorkHint')}
-          </ZeroSays>
+          </p>
           {documents.quota && <QuotaMeter quota={documents.quota} className="sa-ml-works__quota" />}
           <NewWorkMenu labRoot={labRoot} tools={tools} scope={scope} />
         </header>

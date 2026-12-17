@@ -40,15 +40,15 @@ export default function ExplorerHud({ statsRef, hearts, maxHearts, muted, onTogg
       <RunKeys muted={muted} onToggleMute={onToggleMute} onPause={onPause} className="absolute left-5 top-3.5" />
       <div className="mg-plate absolute left-[176px] top-2.5 flex items-center gap-3 !py-1.5">
         <div>
-          <small>{t('explorer.levelName', { n: s.level })} · {t(`explorer.worlds.${s.world}`)}</small>
+          <small>{t('explorer.levelName', { n: s.level })}, {t(`explorer.worlds.${s.world}`)}</small>
           <b className="!text-[24px]" data-score={s.score}>{formatScore(s.score)}</b>
         </div>
       </div>
 
       {/* Le chemin : la sortie avance vers la droite, Zéro aussi. */}
       <div className="absolute left-1/2 top-3.5 flex h-[44px] w-[420px] -translate-x-1/2 items-center gap-2" style={{ pointerEvents: 'none' }} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={s.progress} aria-label={t('explorer.progress')}>
-        <div className="relative h-4 flex-1 rounded-full border-[3px] border-solid border-[#3b6cf6] bg-white">
-          <span className="absolute inset-y-0 left-0 rounded-full bg-[#ffd25e] transition-all duration-200" style={{ width: `${s.progress}%` }} />
+        <div className="relative h-4 flex-1 rounded-full border-[3px] border-solid border-[#14384a] bg-white">
+          <span className="absolute inset-y-0 left-0 rounded-full bg-[#157a4b] transition-all duration-200" style={{ width: `${s.progress}%` }} />
           <span className="absolute top-1/2 transition-all duration-200" style={{ left: `${s.progress}%`, transform: 'translate(-50%, -58%)' }}><ZeroFace size={38} /></span>
         </div>
         <ShipIcon id="sahm" size={46} className="-rotate-45" />
@@ -56,8 +56,8 @@ export default function ExplorerHud({ statsRef, hearts, maxHearts, muted, onTogg
 
       <div className="absolute right-5 top-3.5 flex items-center gap-2" style={{ pointerEvents: 'none' }}>
         {s.shield && <span className="mg-tag mg-tag--leaf"><Shield size={13} strokeWidth={3} aria-hidden="true" /> {t('hud.shield')}</span>}
-        <span className="mg-chip mg-num gap-1.5 !text-[17px]" data-crystals={s.crystals}><Gem size={18} strokeWidth={2.6} className="text-[#19a3a8]" aria-hidden="true" /> {s.crystals}{' / '}{s.total}</span>
-        <span className={`mg-chip mg-num gap-1.5 !text-[17px] ${hurry ? 'mg-pulse !border-[#e86fa3] !bg-[#fde4ee] !text-[#b02e6c]' : ''}`} data-time={s.time}><Clock size={18} strokeWidth={2.6} aria-hidden="true" /> {s.time}</span>
+        <span className="mg-chip mg-num gap-1.5 !text-[17px]" data-crystals={s.crystals}><Gem size={18} strokeWidth={2.6} className="text-[#0e6a8a]" aria-hidden="true" /> {s.crystals}{' / '}{s.total}</span>
+        <span className={`mg-chip mg-num gap-1.5 !text-[17px] ${hurry ? 'mg-pulse !bg-[#ffe1d6] !text-[#8c2f14]' : ''}`} data-time={s.time}><Clock size={18} strokeWidth={2.6} aria-hidden="true" /> {s.time}</span>
         <span className="mg-chip"><HeartsRow hearts={hearts} max={maxHearts} size={20} /></span>
       </div>
     </Stage>

@@ -1,4 +1,6 @@
 import { memo } from 'react';
+import { toolArt } from '../../hub/atelierArt';
+import { useLabLook } from '../labLook';
 
 /**
  * L'APERÇU d'un travail — dessiné en SVG, à partir du seul RÉSUMÉ que
@@ -24,7 +26,7 @@ function WorkPreview({ work, icon: Icon }) {
   const detail = work?.summary?.detail ?? {};
   const Drawing = DRAWINGS[kind];
 
-  if (!Drawing) return <FallbackPreview icon={Icon} />;
+  if (!Drawing) return <FallbackPreview icon={Icon} toolId={work?.tool} />;
 
   return (
     <svg
@@ -40,8 +42,12 @@ function WorkPreview({ work, icon: Icon }) {
   );
 }
 
-/** Le repli : l'icône de l'instrument. Propre, jamais cassé, jamais vide. */
-function FallbackPreview({ icon: Icon }) {
+/** Le repli : l'icône de l'instrument (chez l'élève, l'outil tel qu'il pend au mur de l'atelier). Jamais vide. */
+function FallbackPreview({ icon: Icon, toolId }) {
+  if (useLabLook() === 'game') {
+    return <svg className="sa-mlw-preview__tool" viewBox="-64 -2 128 114" aria-hidden="true" focusable="false" dangerouslySetInnerHTML={{ __html: toolArt(toolId) }} />;
+  }
+
   return (
     <span className="sa-mlw-preview__fallback" aria-hidden="true">
       {Icon ? <Icon size={30} strokeWidth={1.5} /> : null}

@@ -11,7 +11,7 @@ export default function ThinkingLadderLevelPage() {
   useDocumentMeta(t('meta.level', { level }), t('meta.description'));
   const ladder = useLadder();
   return (
-    <SpaceScreen ladder={ladder} screen="enigmes-niveau" back="/espace/enigmes/echelle">
+    <SpaceScreen ladder={ladder} screen="enigmes-niveau">
       {(home) => <LadderLevel home={home} level={level} />}
     </SpaceScreen>
   );

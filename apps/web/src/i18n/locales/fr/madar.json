@@ -30,7 +30,7 @@
   },
   "board": {
     "title": "Classement de la semaine",
-    "subtitle": "{{name}} · repart de zéro chaque lundi",
+    "subtitle": "{{name}}, repart de zéro chaque lundi",
     "empty": "Personne n’a encore joué cette semaine. Lance la première partie !",
     "me": "Toi",
     "yourRank": "Ta place",
@@ -38,7 +38,7 @@
     "participants_one": "{{count}} joueur",
     "participants_other": "{{count}} joueurs",
     "teacher": "Professeur",
-    "rankScore": "n° {{rank}} · {{score}}"
+    "rankScore": "n° {{rank}}, {{score}}"
   },
   "ships": {
     "title": "Le hangar",
@@ -374,7 +374,7 @@
       "skill": "Organisation et stratégie",
       "story": "Des déchets de l’espace dérivent vers notre planète ! Installe mes machines de tri sur les plots, améliore-les avec les points de recyclage, et ne laisse rien tomber sur la planète.",
       "play": "Protéger la planète",
-      "keys": "Clique un plot · 1 à 5 : installer · U : améliorer · S : démonter",
+      "keys": "Clique un plot. 1 à 5 : installer, U : améliorer, S : démonter",
       "over": "Nettoyage terminé"
     },
     "closed": "Ton professeur a fermé ce jeu",
@@ -384,7 +384,7 @@
       "skill": "Adresse, timing et choix du chemin",
       "story": "Sortie de sciences ! On ramasse des cristaux pour le labo du collège. Saute sur les bestioles vertes, évite celles qui piquent, passe par la balise et rejoins la fusée.",
       "play": "Partir en sortie",
-      "keys": "→ avancer · ← reculer · Espace : sauter (appui long = plus haut)",
+      "keys": "→ avancer, ← reculer, Espace : sauter (appui long = plus haut)",
       "over": "Sortie terminée"
     },
     "sniper": {
@@ -403,7 +403,7 @@
       "skill": "Calculer et juger vite : tables, fractions, multiples, puissances, fonctions",
       "story": "À moi les rails ! Je cours entre les trains, et Gaston le gardien me suit avec sa cloche. Guide-moi d’une voie à l’autre, fais-moi sauter et rouler ; un réacteur m’emporte dans le ciel. Quand un panneau pose une question, choisis la porte de la bonne réponse.",
       "play": "Prendre les rails",
-      "keys": "← → : changer de voie · ↑ : sauter · ↓ : rouler · ou glisse le doigt",
+      "keys": "← → : changer de voie, ↑ : sauter, ↓ : rouler, ou glisse le doigt",
       "over": "Course terminée"
     },
     "mental": {
@@ -412,7 +412,7 @@
       "skill": "Calcul mental rapide et exact",
       "story": "Course de fusées ! Je file à toute vitesse : le calcul est en haut, trois portes arrivent. Monte ou descends ma fusée pour passer la bonne — et fonce pour le turbo.",
       "play": "Prendre le départ",
-      "keys": "↑ ↓ : changer de couloir · → ou Espace : foncer",
+      "keys": "↑ ↓ : changer de couloir, → ou Espace : foncer",
       "over": "Course terminée"
     },
     "closedPremium": "Avec l’accès complet",
@@ -471,11 +471,11 @@
     "coach": {
       "tap": "Clique un plot vide : je viens y poser une machine",
       "goal": "Les chevrons roses montrent d’où viendra la prochaine vague de déchets.",
-      "keys": "1 à 5 : installer · U : améliorer · S : démonter"
+      "keys": "1 à 5 : installer, U : améliorer, S : démonter"
     },
     "crash": {
       "title": "La planète est sous les déchets !",
-      "subtitle": "Tu as tenu jusqu’à la vague {{wave}} · score {{score}}",
+      "subtitle": "Tu as tenu jusqu’à la vague {{wave}}, score {{score}}",
       "revive": "Grand nettoyage",
       "reviveByRefuel": "Résoudre un exercice pour lancer le grand nettoyage"
     },
@@ -530,7 +530,7 @@
     "coach": {
       "tap": "Avance vers la droite et saute par-dessus les trous",
       "goal": "Saute sur les bestioles vertes et les drones. Évite ce qui est rose : les pics, les mares et les bestioles à piquants.",
-      "keys": "→ avancer · ← reculer · Espace sauter (plus longtemps = plus haut)"
+      "keys": "→ avancer, ← reculer, Espace sauter (plus longtemps = plus haut)"
     },
     "map": {
       "title": "Les sorties de sciences",
@@ -554,7 +554,7 @@
     },
     "crash": {
       "title": "Aïe, Zéro est tombé !",
-      "subtitle": "Sortie {{level}} · score {{score}}",
+      "subtitle": "Sortie {{level}}, score {{score}}",
       "revive": "Repartir de la dernière balise",
       "reviveByRefuel": "Résoudre un exercice et repartir de la dernière balise"
     },
@@ -715,7 +715,7 @@
     "coach": {
       "tap": "← → change de voie, ↑ saute, ↓ roule",
       "goal": "Évite les trains et les barrières. À chaque panneau, passe sous la bonne réponse : Gaston le gardien recule. Une réponse ratée ou une porte évitée, et il se rapproche ! Si tu cognes un wagon, il te rattrape : ne cogne pas deux fois !",
-      "keys": "Aussi Z Q S D ou W A S D · Échap : pause · au doigt, glisse"
+      "keys": "Aussi Z Q S D ou W A S D. Échap : pause. Au doigt, glisse."
     },
     "lobby": {
       "best": "Plus longue course",
@@ -755,7 +755,7 @@
       "streak": "{{n}} d’affilée : pleine vitesse !",
       "right": "Juste ! Coup d’accélérateur.",
       "turbo": "Turbo",
-      "steerIt": "↑ ↓ : choisis le couloir · → : fonce",
+      "steerIt": "↑ ↓ : choisis le couloir, → : fonce",
       "up": "Monter d’un couloir",
       "down": "Descendre d’un couloir",
       "boost": "Foncer"

@@ -1913,7 +1913,7 @@
 /* ── Le look jeu (l'élève, grande fenêtre ; gameLook.css pose les jetons et les gabarits) ──
    Rien ne bouge de place : seules la peau des touches, des champs et des cartes change. */
 [data-ml-look='game'] .sa-ml-nb {
-  --nb-primary: var(--ml-line);
+  --nb-primary: #3b6cf6; /* les points, les parts, les carrés : une figure garde le bleu */
   --nb-radius: 14px;
   background: var(--ml-pale-2);
 }
@@ -1923,13 +1923,13 @@
 [data-ml-look='game'] .sa-ml-nb__select {
   border: var(--ml-field-b);
   border-radius: var(--ml-key-r);
-  background: #fff;
+  background: var(--card);
   font-weight: 600;
 }
 [data-ml-look='game'] .sa-ml-nb__input:focus-visible,
 [data-ml-look='game'] .sa-ml-nb__select:focus-visible {
   border-color: var(--ml-line);
-  outline: 3px solid #c9d6ff;
+  outline: 3px solid var(--ml-edge);
   outline-offset: 0;
 }
 [data-ml-look='game'] .sa-ml-nb__label { font-size: 0.82rem; font-weight: 800; }
@@ -1937,33 +1937,35 @@
 
 /* les touches */
 [data-ml-look='game'] .sa-ml-nb__button {
-  border: 2.5px solid var(--ml-line-d);
+  border: 2.5px solid var(--ml-line);
+  background: var(--ml-go);
+  color: #fff;
   border-radius: var(--ml-key-r);
   box-shadow: var(--ml-key-sh);
   font-weight: 800;
   transition: transform 0.08s, box-shadow 0.08s, background 0.12s;
 }
-[data-ml-look='game'] .sa-ml-nb__button:hover:not(:disabled) { background: var(--ml-line-d); transform: translateY(-1px); }
-[data-ml-look='game'] .sa-ml-nb__button:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--ml-line-d); }
+[data-ml-look='game'] .sa-ml-nb__button:hover:not(:disabled) { background: var(--ml-go-h); transform: translateY(-1px); }
+[data-ml-look='game'] .sa-ml-nb__button:active:not(:disabled) { transform: translateY(2px); box-shadow: inset 0 -1px 0 var(--ml-go-d); }
 [data-ml-look='game'] .sa-ml-nb__button--ghost,
 [data-ml-look='game'] .sa-ml-nb__mini,
 [data-ml-look='game'] .sa-ml-nb__tiny {
   border: var(--ml-key-b);
   border-radius: var(--ml-key-r);
-  background: #fff;
+  background: var(--card);
   box-shadow: var(--ml-key-sh-pale);
   color: var(--ml-ink);
   font-weight: 800;
 }
 [data-ml-look='game'] .sa-ml-nb__button--ghost:hover:not(:disabled),
 [data-ml-look='game'] .sa-ml-nb__mini:hover:not(:disabled),
-[data-ml-look='game'] .sa-ml-nb__tiny:hover:not(:disabled) { background: #dfe6ff; color: var(--ml-ink); }
-[data-ml-look='game'] .sa-ml-nb__tiny { border-width: 2px; border-radius: 10px; box-shadow: none; color: var(--ml-line-d); }
-[data-ml-look='game'] .sa-ml-nb__tiny--remove:hover:not(:disabled) { border-color: var(--ml-coral); background: #fde4ee; color: #b03a6c; }
+[data-ml-look='game'] .sa-ml-nb__tiny:hover:not(:disabled) { background: var(--ml-hover); color: var(--ml-ink); }
+[data-ml-look='game'] .sa-ml-nb__tiny { border-width: 2px; border-radius: 10px; box-shadow: none; color: var(--ml-ink); }
+[data-ml-look='game'] .sa-ml-nb__tiny--remove:hover:not(:disabled) { border-color: var(--ml-coral); background: var(--ml-bad); color: var(--ml-bad-ink); }
 [data-ml-look='game'] .sa-ml-nb__button:disabled,
 [data-ml-look='game'] .sa-ml-nb__mini:disabled,
 [data-ml-look='game'] .sa-ml-nb__tiny:disabled { box-shadow: none; }
-[data-ml-look='game'] .sa-ml-nb__link { font-weight: 800; color: var(--ml-line-d); }
+[data-ml-look='game'] .sa-ml-nb__link { font-weight: 800; color: var(--ml-ink); }
 
 /* les pastilles et les choix */
 [data-ml-look='game'] .sa-ml-nb__chip {
@@ -1971,15 +1973,15 @@
   border-radius: 10px;
   font-weight: 600;
 }
-[data-ml-look='game'] .sa-ml-nb__chip.is-current { border-color: var(--ml-line-d); }
+[data-ml-look='game'] .sa-ml-nb__chip.is-current { border-color: var(--ml-line); }
 [data-ml-look='game'] .sa-ml-nb__choice {
   border: var(--ml-key-b);
   border-radius: var(--ml-key-r);
   box-shadow: var(--ml-key-sh-pale);
   font-weight: 700;
 }
-[data-ml-look='game'] .sa-ml-nb__choice.is-picked { background: #dfe6ff; box-shadow: 0 3px 0 var(--ml-line); }
-[data-ml-look='game'] .sa-ml-nb__count { background: #dfe6ff; color: var(--ml-line-d); }
+[data-ml-look='game'] .sa-ml-nb__choice.is-picked { background: var(--ml-tint); box-shadow: inset 0 -3px 0 var(--ml-lip); }
+[data-ml-look='game'] .sa-ml-nb__count { background: var(--ml-tint); color: var(--ml-ink); }
 [data-ml-look='game'] .sa-ml-nb__tree-value { border-width: 2.5px; border-radius: var(--ml-key-r); }
 [data-ml-look='game'] .sa-ml-nb__tree-value.is-splittable { border-color: var(--ml-line); box-shadow: var(--ml-key-sh-pale); }
 
@@ -1990,18 +1992,18 @@
   padding: 0 14px;
   border: var(--ml-key-b);
   border-radius: 999px;
-  background: #fff;
+  background: var(--card);
   color: var(--ml-ink);
   font-weight: 800;
 }
 [data-ml-look='game'] .sa-ml-nb__tab.is-active {
-  border-color: var(--ml-line-d);
-  background: var(--ml-line);
-  box-shadow: var(--ml-key-sh);
-  color: #fff;
+  border-color: var(--ml-line);
+  background: var(--ml-on);
+  box-shadow: inset 0 -3px 0 var(--ml-on-d);
+  color: var(--ml-ink);
 }
 
-/* les cartes : blanches, un bord bleu pâle épais */
+/* les cartes : crème, un trait discret */
 [data-ml-look='game'] .sa-ml-nb__card,
 [data-ml-look='game'] .sa-ml-nb__panel,
 [data-ml-look='game'] .sa-ml-nb__section,
@@ -2024,28 +2026,30 @@
 [data-ml-look='game'] .sa-ml-nb__fraction-answer,
 [data-ml-look='game'] .sa-ml-nb__diff-result,
 [data-ml-look='game'] .sa-ml-nb__order-result,
-[data-ml-look='game'] .sa-ml-nb__verdict-box.is-correct { border-width: 2.5px; border-color: #8fdcb2; background: #eafaf1; }
-[data-ml-look='game'] .sa-ml-nb__panel--decrease { border-width: 2.5px; border-color: #f4b6d0; background: #fde4ee; }
-[data-ml-look='game'] .sa-ml-nb__verdict-box.is-incorrect { border-width: 2.5px; border-color: var(--ml-sun-d); background: #fff6dc; }
+[data-ml-look='game'] .sa-ml-nb__verdict-box.is-correct { border-width: 2.5px; border-color: var(--ml-line); background: var(--ml-good); }
+[data-ml-look='game'] .sa-ml-nb__panel--decrease { border-width: 2.5px; border-color: var(--ml-line); background: var(--ml-bad); }
+[data-ml-look='game'] .sa-ml-nb__verdict-box.is-incorrect { border-width: 2.5px; border-color: var(--ml-sun-d); background: var(--ml-warm); }
 [data-ml-look='game'] .sa-ml-nb__verdict-box { border-radius: var(--ml-key-r); }
 [data-ml-look='game'] .sa-ml-nb__card--rep.is-primary,
 [data-ml-look='game'] .sa-ml-nb__card--rep.is-secondary,
 [data-ml-look='game'] .sa-ml-nb__divrow.is-yes,
 [data-ml-look='game'] .sa-ml-nb__divrow.is-no { border-inline-start-width: 5px; }
-[data-ml-look='game'] .sa-ml-nb__callout { border: 2px solid #c9d6ff; border-radius: var(--ml-key-r); color: var(--ml-ink); font-weight: 600; }
-[data-ml-look='game'] .sa-ml-nb__common { border-width: 2.5px; background: #fff7fb; }
+[data-ml-look='game'] .sa-ml-nb__callout { border: 2px solid var(--ml-edge); border-radius: var(--ml-key-r); color: var(--ml-ink); font-weight: 600; }
+[data-ml-look='game'] .sa-ml-nb__common { border-width: 2.5px; background: var(--card); }
 [data-ml-look='game'] .sa-ml-nb__heading { font-size: 1.15rem; font-weight: 800; }
 [data-ml-look='game'] .sa-ml-nb__subheading,
 [data-ml-look='game'] .sa-ml-nb__card h4,
 [data-ml-look='game'] .sa-ml-nb__panel h4 { font-weight: 800; }
 
 /* le menu, les notes, le pied */
-[data-ml-look='game'] .sa-ml-nb__menu { border: 3px solid var(--ml-line); box-shadow: 0 5px 0 var(--ml-line-d); }
+[data-ml-look='game'] .sa-ml-nb__menu { border: 3px solid var(--ml-line); box-shadow: none; }
 [data-ml-look='game'] .sa-ml-nb__menu-item { border-radius: 10px; font-weight: 700; }
-[data-ml-look='game'] .sa-ml-nb__menu-item:hover { background: #dfe6ff; }
-[data-ml-look='game'] .sa-ml-nb__aside { background: #fff; }
+[data-ml-look='game'] .sa-ml-nb__menu-item:hover { background: var(--ml-hover); }
+[data-ml-look='game'] .sa-ml-nb__aside { background: var(--card); }
 [data-ml-look='game'] .sa-ml-nb__notes,
-[data-ml-look='game'] .sa-ml-nb__footer { border-top: 3px solid #c9d6ff; background: var(--ml-pale); }
+[data-ml-look='game'] .sa-ml-nb__footer { border-top: 2.5px solid var(--ml-edge); background: var(--ml-pale); }
 
-/* le pied du labo : deux touches posées sur le ciel, sous la carte */
+/* le pied du labo : deux touches posées sur le fond pâle, sous la carte */
 [data-ml-look='game'] .sa-ml-nb__footer { padding: 0 2px 6px; border: 0; background: none; }
+[data-ml-look='game'] :is(.sa-ml-nb__chip.is-current, .sa-ml-nb__mode-chip.is-active) { border-color: var(--ml-line); background: var(--ml-on); color: var(--ml-ink); }
+[data-ml-look='game'] .sa-ml-nb__link { color: var(--ml-go); }

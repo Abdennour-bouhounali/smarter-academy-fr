@@ -14,12 +14,15 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { fetchLessonClip } from '../../../services/thinkingLabService';
 import { SCENES } from './scenes';
-import { Hud, Notebook, RuleWindow, Zero, Zone, fx, place, usePlayer, useStage } from './core';
+import { Cover, Eye, Hud, Notebook, RuleWindow, Zero, Zone, fx, place, usePlayer, useStage } from './core';
+import { doorKey } from '../space/spaceModel';
 
 export default function VoicedLesson({ lesson, progress, token, onProgress }) {
   const { t } = useTranslation('thinking');
   const Scene = SCENES[lesson.scene.family];
   const last = lesson.stages.length - 1;
+  const step = doorKey(lesson.letter);
+  const letter = step === 'O' ? null : step; // « J'observe » has no letter: the eye
   const stageBox = useStage();
   const { root, box, isFullscreen } = stageBox;
 
@@ -91,7 +94,7 @@ export default function VoicedLesson({ lesson, progress, token, onProgress }) {
       <div className="tlp-stage" style={{ transform: `translate(${box.x}px,${box.y}px) scale(${box.k})` }}>
         <Scene ref={sceneRef} props={lesson.scene.props} sandbox={null} say={player.speak} hush={hush} fx={fx} />
 
-        <Hud t={t} back="/espace/enigmes/methode" backLabel={t('lesson.back')} chip={t('lesson.chip', { letter: lesson.letter, title: lesson.title })} player={player} stage={stageBox} />
+        <Hud t={t} back="/espace/enigmes/methode" backLabel={t('lesson.back')} chip={letter ? t('lesson.chip', { letter, title: lesson.title }) : lesson.title} player={player} stage={stageBox} />
 
         <div className="tlp-rail" data-tl-rail>
           {lesson.stages.map((s, i) =>
@@ -116,32 +119,29 @@ export default function VoicedLesson({ lesson, progress, token, onProgress }) {
         </div>
 
         {view === 'cover' && (
-          <div className="tlp-over" data-tl-cover>
-            <div>
-              <h1 className="tlp-toon"><span className="bl">{lesson.letter}</span> · {lesson.title}</h1>
-              <p><b>{lesson.tagline}</b><br />{t('lesson.coverA')} {t('lesson.coverB')}</p>
-              <div className="row">
-                {began && <button type="button" className="tlp-btn" data-tl-restart onClick={() => start(true)}>{t('lesson.restart')}</button>}
-                <button type="button" className="tlp-btn y" data-tl-start style={{ height: 60, fontSize: 22, padding: '0 34px' }} onClick={() => start(false)}>{began ? t('lesson.resume') : t('lesson.start')}</button>
-              </div>
+          <Cover mark={letter ?? <Eye />} data-tl-cover>
+            <h1>{lesson.title}</h1>
+            <p className="tlp-unit">{lesson.tagline}</p>
+            <p>{t('lesson.coverA')}<br />{t('lesson.coverB')}</p>
+            <div className="row">
+              {began && <button type="button" className="tlp-btn" data-tl-restart onClick={() => start(true)}>{t('lesson.restart')}</button>}
+              <button type="button" className="tlp-btn y big" data-tl-start onClick={() => start(false)}>{began ? t('lesson.resume') : t('lesson.start')}</button>
             </div>
-          </div>
+          </Cover>
         )}
         {view === 'won' && (
-          <div className="tlp-over" data-tl-won>
-            <div>
-              <h1 className="tlp-toon" style={{ fontSize: 46, marginBottom: 18 }}>{t('lesson.wonA')} <span className="bl">{t('lesson.wonB')}</span></h1>
-              <div className="tlp-mcard">
-                <small>{t('voiced.tool')}</small>
-                <b>{lesson.card.title}</b>
-                <p>{lesson.card.text}</p>
-              </div>
-              <div className="row">
-                <button type="button" className="tlp-btn" onClick={() => start(true)}>{t('lesson.again')}</button>
-                <Link className="tlp-btn y" to="/espace/enigmes/methode">{t('lesson.backList')}</Link>
-              </div>
+          <Cover won data-tl-won>
+            <h1>{t('lesson.won')}</h1>
+            <div className="tlp-mcard">
+              <small>{t('voiced.tool')}</small>
+              <b>{lesson.card.title}</b>
+              <p>{lesson.card.text}</p>
             </div>
-          </div>
+            <div className="row">
+              <button type="button" className="tlp-btn" onClick={() => start(true)}>{t('lesson.again')}</button>
+              <Link className="tlp-btn y" to="/espace/enigmes/methode">{t('lesson.backList')}</Link>
+            </div>
+          </Cover>
         )}
       </div>
     </div>

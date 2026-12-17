@@ -1,8 +1,14 @@
-import { useSyncExternalStore } from 'react';
+import { Suspense, lazy, useContext, useSyncExternalStore } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Monitor } from 'lucide-react';
+import { AuthContext } from '../../context/AuthContext';
 import { isPhoneLessonPath } from './phoneLessons';
+
+// a student's is in his port's colours (features/hub/PortNotices.jsx), out of the first download
+const PortLargeScreen = lazy(() =>
+  import('../../features/hub/PortNotices').then((m) => ({ default: m.PortLargeScreen })),
+);
 
 /**
  * LA PORTE DES ÉCRANS : les leçons (sommaire, modules) et les exercices ne
@@ -31,6 +37,18 @@ export function useIsPhoneScreen() {
 
 export function LargeScreenOnlyNotice() {
   const { t } = useTranslation('common');
+  const auth = useContext(AuthContext);
+  if (auth?.user?.role === 'student') {
+    return (
+      <Suspense fallback={null}>
+        <PortLargeScreen
+          title={t('largeScreenOnlyTitle')}
+          body={t('largeScreenOnlyBody')}
+          back={t('largeScreenOnlyBack')}
+        />
+      </Suspense>
+    );
+  }
   return (
     <div className="min-h-[70vh] flex items-center justify-center px-5 py-10 bg-slate-50">
       <div

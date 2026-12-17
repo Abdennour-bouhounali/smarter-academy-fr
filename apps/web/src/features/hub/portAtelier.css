@@ -1,0 +1,122 @@
+/* « L’ATELIER »: the workshop (HubAtelier.jsx, atelierArt.js) — after port.css and portKit.css */
+.pt-wall {
+  font-size: 18px;
+  font-weight: 700;
+}
+/* a tool hangs: it swings on its hook, it does not jump off it */
+.pt-tool:is(:hover, :focus-visible) {
+  transform: none;
+}
+.pt-swing {
+  transition: transform 0.3s;
+}
+.pt-tool:is(:hover, :focus-visible) .pt-swing {
+  animation: pt-swing 1.5s ease-in-out infinite;
+}
+@keyframes pt-swing {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(6deg);
+  }
+  75% {
+    transform: rotate(-6deg);
+  }
+}
+.pt-lamp {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.pt-tool:is(:hover, :focus-visible) .pt-lamp {
+  opacity: 1;
+}
+.pt-easel:is(:hover, :focus-visible) {
+  transform: none;
+}
+.pt-easel:is(:hover, :focus-visible) .pt-disc {
+  transform: scale(1.04);
+}
+.pt-smith {
+  position: absolute;
+  left: 196px;
+  top: 508px;
+  width: 140px;
+  pointer-events: none;
+  overflow: visible;
+}
+.pt-line {
+  position: absolute;
+  top: 502px;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 700;
+  text-wrap: nowrap;
+  overflow: hidden;
+  pointer-events: none;
+}
+.pt-line b {
+  font: 700 19px/1 var(--fh);
+}
+/* the drawer comes a little further out */
+.pt-drawer:is(:hover, :focus-visible) {
+  transform: none;
+}
+.pt-front {
+  transition: transform 0.2s;
+}
+.pt-drawer:is(:hover, :focus-visible) .pt-front {
+  transform: translateY(7px);
+}
+.pt-works {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0 20px !important;
+}
+.pt-works a {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 16px;
+  align-items: center;
+  height: 108px;
+  padding: 0 16px 0 10px;
+  border: 3px solid var(--on);
+  border-radius: 18px;
+  transition:
+    background 0.15s,
+    transform 0.15s;
+}
+.pt-works a:hover {
+  background: var(--s6);
+  transform: translateX(-4px);
+}
+.pt-works svg {
+  width: 84px;
+  height: 78px;
+  fill: none;
+  stroke: var(--on);
+  stroke-width: 3.4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.pt-works span {
+  min-width: 0;
+}
+.pt-works b {
+  font: 700 21px/1.15 var(--fh);
+}
+.pt-works small {
+  margin-top: 4px;
+  font-size: 16px;
+  color: var(--soft);
+}
+.pt-atelier .pt-sheet > p {
+  margin: 14px 0 20px;
+}

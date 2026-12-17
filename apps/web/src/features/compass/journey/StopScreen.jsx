@@ -2,11 +2,11 @@
  * WHAT A STOP SHOWS — every question is asked here, Zéro standing at the shelter (owner, 2026-12-13: « the robot-velo
  * must always stops in every question »). The shelter's screen holds:
  *   - a typed question: its field in its own shape (`TemplateInput`, the practice's), « Valider » (Enter too), « Pas sûr »;
- *   - a choice: the balloon PARCELS hung in the screen, dealt in a new order at each display — he clicks one, or picks it
- *     with ← → and Entrée, or 1 2 3 4 — or, when a choice is too long for a parcel, the big keys; « Pas sûr » in both;
+ *   - a choice: LARGE NUMBERED KEYS side by side (`parcels` in the code), dealt in a new order at each display — he clicks one, or picks it
+ *     with ← → and Entrée, or 1 2 3 4 — or, when a choice is too long for them, lines to click; « Pas sûr » in both;
  *   - after EVERY answer, THE FEEDBACK CARD (owner: « always gives the feedback … specially when it is wrong, giving the
- *     rule »): the verdict, then the server's `feedback` — his answer as he gave it, the bank's remark, « 💡 La règle »;
- *     right: « Ta méthode ». Never the expected answer, never which choice was right. It stays until his « On repart ▶ »
+ *     rule »): the verdict, then the server's `feedback` — his answer as he gave it, the bank's remark, « La règle »;
+ *     right: « Ta méthode ». Never the expected answer, never which choice was right. It stays until his « On repart »
  *     (Entrée / espace too), and it fits the screen: the font shrinks by steps, then a text is cut at a sentence end.
  * Every text is rendered by the practice's `RichText` (KaTeX for every symbol), the statement by `ExerciseStatement`.
  */
@@ -19,14 +19,13 @@ import { templateFor } from '../../practice/answerTemplates/templateFor';
 import { canSubmit } from '../../dailyChallenge/challengeModel';
 import { readLength } from './journeyModel';
 import { fitPlan } from './feedback';
+import { Icon } from '../../hub/PortStage';
 
-const COLORS = { right: '#1d8f54', wrong: '#b0760a', unsure: '#5c6689' };
-const BALLOONS = ['#ff8fb1', '#7ec8ff', '#ffd25e', '#b9a8ff'];
 const letter = (k) => String.fromCharCode(65 + k);
 const PICK_MS = 420;
 
 /** Scales its content down (never up, never under ×0.6) until it fits its box: a stop never scrolls. */
-function Fit({ children, className = '' }) {
+function Fit({ children }) {
   const box = useRef(null);
   const inner = useRef(null);
   const [k, setK] = useState(1);
@@ -46,8 +45,13 @@ function Fit({ children, className = '' }) {
     return () => ro?.disconnect();
   }, [children]);
   return (
-    <div ref={box} className={className} style={{ height: '100%', width: '100%', display: 'flex', alignItems: 'center' }}>
-      <div ref={inner} className="cj-fit" style={{ transform: `scale(${k})`, width: `${100 / k}%` }} data-cj-fit={k.toFixed(2)}>
+    <div ref={box} className="cj-box">
+      <div
+        ref={inner}
+        className="cj-fit"
+        style={{ transform: `scale(${k})`, width: `${100 / k}%` }}
+        data-cj-fit={k.toFixed(2)}
+      >
         {children}
       </div>
     </div>
@@ -59,14 +63,20 @@ function Statement({ content }) {
   if (!st || !(st.content || st.formulas || st.table || st.figure)) return null;
   return (
     <div className="cj-statement">
-      <ExerciseStatement content={st.content} visual={st.visual} formulas={st.formulas} table={st.table} figure={st.figure} />
+      <ExerciseStatement
+        content={st.content}
+        visual={st.visual}
+        formulas={st.formulas}
+        table={st.table}
+        figure={st.figure}
+      />
     </div>
   );
 }
 
 const typing = (e) => ['INPUT', 'TEXTAREA'].includes(e.target?.tagName) || e.target?.isContentEditable;
 
-/** The parcels hung in the shelter's screen: a click, ← → and Entrée, or 1 2 3 4. */
+/** The short choices, side by side as large numbered keys: a click, ← → and Entrée, or 1 2 3 4. */
 function ShelterParcels({ choices, busy, onPick }) {
   const { t } = useTranslation('compass');
   const [sel, setSel] = useState(0);
@@ -101,37 +111,28 @@ function ShelterParcels({ choices, busy, onPick }) {
     return () => window.removeEventListener('keydown', key);
   }, [choices.length]);
   return (
-    <>
-      <div className="cj-sparcels" role="group" aria-label={t('stop.pickHint')}>
-        {choices.map((c, k) => (
-          <button
-            key={c.id}
-            type="button"
-            className={`cj-sparcel${sel === k ? ' is-sel' : ''}${picked === k ? ' is-picked' : ''}${picked >= 0 && picked !== k ? ' is-off' : ''}${readLength(c.content) > 12 ? ' is-long' : ''}`}
-            style={{ '--d': k * 160 }}
-            disabled={busy}
-            onClick={() => pick(k)}
-            onMouseEnter={() => setSel(k)}
-            data-cj-sparcel={k}
-            data-cj-choice-id={c.id}
-          >
-            <svg className="cj-sparcel__balloon" viewBox="-40 -50 80 112" aria-hidden="true">
-              <path d="M0 34 q-6 12 4 20 q8 6 -2 10" fill="none" stroke="#5b6588" strokeWidth="2" />
-              <ellipse cy="-4" rx="30" ry="36" fill={BALLOONS[k % 4]} stroke="#16203d" strokeWidth="3" />
-              <path d="M-4 32 h8 l-4 6 Z" fill="#16203d" />
-              <ellipse cx="-11" cy="-18" rx="7" ry="11" fill="#fff" opacity=".55" />
-            </svg>
-            <span className="cj-sparcel__box">
-              <b className="cj-sparcel__k">{k + 1}</b>
-              <span className="cj-sparcel__t">
-                <RichText>{c.content}</RichText>
-              </span>
+    <div className="cj-sparcels" role="group" aria-label={t('stop.pickHint')}>
+      {choices.map((c, k) => (
+        <button
+          key={c.id}
+          type="button"
+          className={`cj-sparcel${sel === k ? ' is-sel' : ''}${picked === k ? ' is-picked' : ''}${picked >= 0 && picked !== k ? ' is-off' : ''}${readLength(c.content) > 12 ? ' is-long' : ''}`}
+          style={{ '--d': k * 160 }}
+          disabled={busy}
+          onClick={() => pick(k)}
+          onMouseEnter={() => setSel(k)}
+          data-cj-sparcel={k}
+          data-cj-choice-id={c.id}
+        >
+          <span className="cj-sparcel__box">
+            <b className="cj-sparcel__k">{k + 1}</b>
+            <span className="cj-sparcel__t">
+              <RichText>{c.content}</RichText>
             </span>
-          </button>
-        ))}
-      </div>
-      <p className="cj-typehint">{t('stop.pickHint')}</p>
-    </>
+          </span>
+        </button>
+      ))}
+    </div>
   );
 }
 
@@ -175,15 +176,31 @@ export function ShelterScreen({ stop, busy, onAnswer, onPick }) {
         )}
         {stop.mode === 'typed' && q && tpl && (
           <div className="cj-answer" data-cj-answer>
-            <TemplateInput key={stop.q.id} template={tpl} question={q} onChange={setValue} disabled={busy} onEnter={send} ariaLabel={t('stop.answer')} />
-            <span className="cj-typehint">{t('stop.typeHint')}</span>
+            <TemplateInput
+              key={stop.q.id}
+              template={tpl}
+              question={q}
+              onChange={setValue}
+              disabled={busy}
+              onEnter={send}
+              ariaLabel={t('stop.answer')}
+            />
           </div>
         )}
-        {stop.mode === 'parcels' && <ShelterParcels key={stop.q.id} choices={stop.choices} busy={busy} onPick={choose} />}
+        {stop.mode === 'parcels' && (
+          <ShelterParcels key={stop.q.id} choices={stop.choices} busy={busy} onPick={choose} />
+        )}
         {stop.mode === 'buttons' && (
-          <div className="cj-choices">
+          <div className={`cj-choices${stop.choices.length > 3 ? ' is-four' : ''}`}>
             {stop.choices.map((c, k) => (
-              <button key={c.id} type="button" className="cj-choice" disabled={busy} onClick={() => onAnswer({ choiceId: c.id }, false, k)} data-cj-choice={k}>
+              <button
+                key={c.id}
+                type="button"
+                className="cj-choice"
+                disabled={busy}
+                onClick={() => onAnswer({ choiceId: c.id }, false, k)}
+                data-cj-choice={k}
+              >
                 <b>{letter(k)}</b>
                 <span>
                   <RichText>{c.content}</RichText>
@@ -192,24 +209,33 @@ export function ShelterScreen({ stop, busy, onAnswer, onPick }) {
             ))}
           </div>
         )}
-        <div className="cj-acts">
-          {stop.mode === 'typed' && (
-            <button type="button" className="cj-btn is-y" disabled={!ready || busy} onClick={send} data-cj-check>
-              {t('stop.check')}
-            </button>
-          )}
-          <button type="button" className="cj-btn is-quiet" disabled={busy} onClick={() => onAnswer(null, true, null)} data-cj-unsure>
-            {t('stop.unsure')}
-          </button>
-        </div>
       </Fit>
+      <div className="cj-acts">
+        {stop.mode === 'typed' && (
+          <button type="button" className="pt-go" disabled={!ready || busy} onClick={send} data-cj-check>
+            {t('stop.check')}
+          </button>
+        )}
+        <button
+          type="button"
+          className="pt-key"
+          disabled={busy}
+          onClick={() => onAnswer(null, true, null)}
+          data-cj-unsure
+        >
+          {t('stop.unsure')}
+        </button>
+        {stop.mode !== 'buttons' && (
+          <span className="cj-typehint">{t(stop.mode === 'typed' ? 'stop.typeHint' : 'stop.pickHint')}</span>
+        )}
+      </div>
     </div>
   );
 }
 
 /**
  * THE FEEDBACK CARD, in the shelter's screen after every answer. `blocks` = feedbackBlocks(...) (feedback.js). It
- * measures itself and takes the next `fitPlan` step while it overflows; only « On repart ▶ » (Entrée / espace) leaves.
+ * measures itself and takes the next `fitPlan` step while it overflows; only « On repart » (Entrée / espace) leaves.
  */
 export function FeedbackCard({ blocks, onGo }) {
   const { t } = useTranslation('compass');
@@ -255,9 +281,20 @@ export function FeedbackCard({ blocks, onGo }) {
   }, []);
   const sub = kind === 'unsure' || blocks.fallback ? t(`feedback.${kind}Sub`) : null;
   return (
-    <div ref={box} className={`cj-screen cj-fb is-${kind}`} role="status" data-cj-feedback={kind} data-cj-fit-step={step}>
-      <div ref={body} className="cj-fb__body" style={{ fontSize: `${(20 * plan.scale).toFixed(2)}px` }}>
-        <h2 className="cj-toon cj-fb__verdict" style={{ color: COLORS[kind] }} data-cj-verdict={kind}>
+    <div
+      ref={box}
+      className={`cj-screen cj-fb is-${kind}`}
+      role="status"
+      data-cj-feedback={kind}
+      data-cj-fit-step={step}
+    >
+      <div ref={body} className="cj-fb__body" style={{ fontSize: `${(22 * plan.scale).toFixed(2)}px` }}>
+        <h2 className="cj-fb__verdict" data-cj-verdict={kind}>
+          {kind === 'right' && (
+            <i aria-hidden="true">
+              <Icon id="ok" />
+            </i>
+          )}
           {t(`feedback.${kind}`)}
         </h2>
         {sub && <p className="cj-fb__sub">{sub}</p>}
@@ -280,11 +317,11 @@ export function FeedbackCard({ blocks, onGo }) {
         )}
       </div>
       <div className="cj-fb__go">
-        <button type="button" className="cj-btn is-y is-big" onClick={() => onGo()} data-cj-go>
+        <button type="button" className="pt-go" onClick={() => onGo()} data-cj-go>
+          <Icon id="play" />
           {t('feedback.go')}
         </button>
       </div>
     </div>
   );
 }
-

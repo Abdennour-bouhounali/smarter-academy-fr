@@ -359,9 +359,9 @@ today: `date, unit, why`), `periods[{ key: catch_up|follow|revise, from, to, cou
   `Journey.jsx` the flow, `journeyModel.js` the pure part, `rideEngine.js`, `worldArt.js`, `TramLine.jsx`, `StopScreen.jsx`):
   the arrival, « Ta classe » (he taps the stops seen in class → `PUT /compass/class`), a ride in rounds of 8 stops with a
   jump (no clock, no speed control taken from him, no way to fail, no question in the ride). **Zéro STOPS at every question**
-  (owner, 2026-12-13: « the robot-velo must always stops in every question »): each one is asked on a SHELTER's screen — a
-  typed field, or for a choice the balloon parcels hung inside the screen (click, ← → then Entrée, or 1–4; dealt anew at each
-  display; long choices are big keys); « Pas sûr » on every stop. **Every answer gets a feedback card** (his words: « always
+  (owner, 2026-12-13: « the robot-velo must always stops in every question »): each one is asked on the board of a KIOSK on
+  the quay (since 2026-12-17, STUDENT_HUB.md §0bis) — a typed field, or for a choice large numbered keys (click, ← → then
+  Entrée, or 1–4; dealt anew at each display); « Pas sûr » on every stop. **Every answer gets a feedback card** (his words: « always
   gives the feedback … specially when it is wrong, giving the rule »): the API's `result.feedback { text, rule }`
   (`CompassService::feedbackOf`: right → the bank's `feedback.correct`; wrong or « Pas sûr » → `feedback.incorrect` and the
   `direction` hint, never the expected answer) — wrong: his answer, the remark, « 💡 La règle »; right: « Ta méthode »;
@@ -371,7 +371,7 @@ today: `date, unit, why`), `periods[{ key: catch_up|follow|revise, from, to, cou
   duck under, a parade of passers-by), with a ×N combo, hold ↑ for a higher jump, ↓ to duck, the day drifting to sunset.
   **His own switch** (his words: « the student must be able to dsable the fun game between questions if he want »): the
   gamepad key of the HUD (`data-cj-fun`, kept in `localStorage['sa:compass:fun']`); off, no stretch is laid and the next
-  shelter stands a short empty road ahead (`rideEngine.js › segment({ fun: false })`).
+  kiosk stands a short empty road ahead (`rideEngine.js › segment({ fun: false })`).
   **The frame's whole width** (his words: « the width must cover all »): the 1366×768 stage is scaled to the frame's
   width; on a frame wider than the stage it cuts at most 64 stage px of road at the bottom, never the top, and what sits
   low (the hint, the map's card and its line, the class screen's foot) is lifted (`Journey.jsx › useFit`, `--cut` /
@@ -384,8 +384,8 @@ today: `date, unit, why`), `periods[{ key: catch_up|follow|revise, from, to, cou
 - **Before / after (2026-12-13).** When a full check finishes, the readiness of that moment is kept
   (`compass_readiness_snapshots`, one row per session; « le point » writes none). The first is his starting point.
   `BrevetReadinessService::forStudent` returns `progress`: `null` without a snapshot, else `first` (frozen), `last`
-  (today, live) and the chapters whose state changed. On « Ta carte du brevet »: a strip « LE 12 DÉCEMBRE 1 prêt · 2
-  presque → AUJOURD'HUI 4 prêts · 3 presque », an amber chip « À reprendre : … » for a chapter that went down, each moved
+  (today, live) and the chapters whose state changed. On « Ta carte du brevet »: a strip « Le 12 décembre 1 prêt · 2
+  presque → Aujourd’hui 4 prêts · 3 presque », a coral chip « À reprendre : … » for a chapter that went down, each moved
   stop melting from its old colour (`features/compass/progress/`). The state returns `retakeOn`; while closed the map
   says « Prochaine boussole le … » in place of the button. Walk: `apps/web/e2e/compass-progress.mjs`.
 - **« Contrôle demain » (2026-12-13).** `/espace/controle` (`TestEvePage.jsx`) is the plan's ONE door for a test: the
@@ -397,10 +397,11 @@ today: `date, unit, why`), `periods[{ key: catch_up|follow|revise, from, to, cou
   the session's end offers « Ma boussole » in one line. The parent reads `week.sessions[].reason` and `revisedTests`.
   The first visit after the test date, within 14 days, Zéro asks how it went (`POST /plan/controle/ressenti`,
   `testAfter`); the answer is his alone: « moyen » / « pas terrible » keep the chapter at the head of the plan
-  (`why = after_test`). « J'ai un contrôle bientôt » on the board opens this door; « Aujourd'hui » has a small card to
+  (`why = after_test`). « J'ai un contrôle bientôt » on « Ton plan » opens this door; « Aujourd'hui » has a small card to
   it. Walk: `apps/web/e2e/test-eve.mjs`.
-- **« Ton plan »** — `/espace/plan` (`pages/student/PlanPage.jsx`, `features/plan/`): the departures board (minutes, his three
-  days, a test soon, next departures, « D'ici le brevet »), the session one step at a time, « Séance faite ! ». On a day
+- **« Ton plan »** — `/espace/plan` (`pages/student/PlanPage.jsx`, `features/plan/`): since 2026-12-17 the quay (today's
+  session as crates under a crane, minutes, the week as buoys, a test soon; the lighthouse opens next departures and « D'ici
+  le brevet »), the session one step at a time, « Séance faite ! ». On a day
   with nothing planned the board still offers « Une séance maintenant » (his first day after the compass must not be empty).
 - **« Aujourd'hui »** — the hub home opens on the board (`features/plan/HomeBoard.jsx`): session, done, missed, rest, not ready.
 - **The parent** — the week's line on « Aujourd'hui » and `/parent/questions` (question + result). The private-link reader

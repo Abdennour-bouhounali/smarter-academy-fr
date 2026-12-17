@@ -10,7 +10,7 @@ import { levelOfPos } from '../sniper/levels';
 export function CoinIcon({ size = 22 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="12" cy="12" r="10.5" fill="#f2b84b" stroke="#3b6cf6" strokeWidth="2" />
+      <circle cx="12" cy="12" r="10.5" fill="#f2b84b" stroke="#14384a" strokeWidth="2" />
       <circle cx="12" cy="12" r="7" fill="#ffd25e" />
       <ellipse cx="9.5" cy="8.5" rx="2" ry="2.6" fill="#fff" opacity=".75" />
     </svg>
@@ -40,28 +40,28 @@ export default function RunnerRecords({ progress }) {
     ['odd.lobby.total', formatScore(store.totalCoins)],
   ];
   return (
-    <div className="mg-card w-full max-w-[400px] p-3" data-runner-records>
-      <p className="text-[11.5px] font-black uppercase tracking-wider text-[#5c6689]">{t('odd.lobby.records')}</p>
-      <dl className="mt-1.5 space-y-1.5">
+    <div className="mg-card w-full max-w-[440px] p-4" data-runner-records>
+      <p className="mg-toon text-[21px]">{t('odd.lobby.records')}</p>
+      <dl className="mt-2">
         {rows.map(([key, value]) => (
-          <div key={key} className="mg-tile flex items-center gap-2.5 px-3 py-1.5">
+          <div key={key} className="flex items-center gap-2.5 border-0 border-b-2 border-solid border-[#d5eef0] py-2">
             <CoinIcon size={20} />
-            <dt className="min-w-0 flex-1 text-[13.5px] font-bold">{t(key)}</dt>
-            <dd className="mg-num m-0 text-[17px] font-black">{value}</dd>
+            <dt className="min-w-0 flex-1 text-[16px] font-bold">{t(key)}</dt>
+            <dd className="mg-num m-0 text-[20px] font-black">{value}</dd>
           </div>
         ))}
       </dl>
-      <div className="mg-tile mt-2 px-3 py-2" data-runner-level={level}>
+      <div className="mt-3" data-runner-level={level}>
         <p className="flex items-baseline gap-2">
-          <span className="text-[11.5px] font-black uppercase tracking-wider text-[#5c6689]">{t('odd.lobby.signs')}</span>
-          <span className="text-[16px] font-black text-[#2a50c8]">{t('sniper.hud.level', { n: level, sub: '' })}</span>
+          <span className="text-[14px] font-black text-[#4b6976]">{t('odd.lobby.signs')}</span>
+          <span className="mg-toon text-[21px] !text-[#157a4b]">{t('sniper.hud.level', { n: level, sub: '' })}</span>
         </p>
-        <p className="mt-0.5 text-[12px] font-bold leading-snug text-[#5c6689]">{t('odd.lobby.signsHint')}</p>
+        <p className="mt-0.5 text-[14px] font-bold leading-snug text-[#4b6976]">{t('odd.lobby.signsHint')}</p>
       </div>
-      <ul className="mt-2 grid grid-cols-2 gap-1.5">
+      <ul className="mt-3 grid grid-cols-2 gap-2">
         {MOVES.map(([Icon, key]) => (
-          <li key={key} className="flex items-center gap-2 text-[12.5px] font-bold">
-            <span className="grid h-7 w-7 place-items-center rounded-[9px] bg-[#3b6cf6] text-white"><Icon size={17} strokeWidth={3} aria-hidden="true" /></span>
+          <li key={key} className="flex items-center gap-2 text-[15px] font-bold">
+            <span className="grid h-7 w-7 place-items-center rounded-[9px] bg-[#14384a] text-white"><Icon size={17} strokeWidth={3} aria-hidden="true" /></span>
             {t(key)}
           </li>
         ))}

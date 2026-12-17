@@ -89,7 +89,7 @@ await w.run(async () => {
     const overlap = await page.evaluate(() => {
       const s = document.querySelector('[data-cj-progress]').getBoundingClientRect();
       const hit = (r) => r.width && !(r.right <= s.left || r.left >= s.right || r.bottom <= s.top || r.top >= s.bottom);
-      return [...document.querySelectorAll('[data-cj-map] .cj-nm, .cj-legend span, .cj-head h2, [data-cj-here]')].filter((n) => hit(n.getBoundingClientRect())).map((n) => n.textContent.slice(0, 30));
+      return [...document.querySelectorAll('[data-cj-map] .cj-nm, .cj-legend li, .cj-head h2, [data-cj-here]')].filter((n) => hit(n.getBoundingClientRect())).map((n) => n.textContent.slice(0, 30));
     });
     w.check(overlap.length === 0, `map: the strip covers nothing${overlap.length ? ' — ' + overlap.join(' | ') : ''}`);
     await w.shot(page, 'map-progress');

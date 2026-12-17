@@ -9,7 +9,7 @@ export default function ThinkingProgrammePage() {
   useDocumentMeta(t('meta.programme'), t('meta.description'));
   const ladder = useLadder();
   return (
-    <SpaceScreen ladder={ladder} screen="enigmes-programme" back="/espace/enigmes">
+    <SpaceScreen ladder={ladder} screen="enigmes-programme">
       {(home) => <Programme home={home} />}
     </SpaceScreen>
   );

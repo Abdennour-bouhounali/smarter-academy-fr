@@ -96,13 +96,20 @@ const submit = async (value, draft = null) => {
   await page.click('[data-tl-check]');
 };
 
-// ── the hall, the ladder, the cover ──
+// ── the hall, the archipelago, the island, the cover ──
 await page.goto(`${BASE}/espace/enigmes`);
 await page.waitForSelector('[data-tl-place] >> nth=0', { timeout: 20000 });
 await shot('00-hall');
 await page.click('a[href="/espace/enigmes/echelle"]');
-await page.waitForSelector(`a[href="/espace/enigmes/${ID}"]`, { timeout: 20000 });
+await page.waitForSelector('[data-tl-archipel]', { timeout: 20000 });
 await shot('00-ladder');
+// the archipelago holds an island per level; the challenge is a stone of one of them
+for (const level of await page.$$eval('[data-tl-level]', (els) => els.map((e) => e.getAttribute('data-tl-level')))) {
+  await page.goto(`${BASE}/espace/enigmes/echelle/niveau/${level}`);
+  await page.waitForSelector('[data-tl-stone]', { timeout: 20000 });
+  if (await page.$(`a[href="/espace/enigmes/${ID}"]`)) break;
+}
+await shot('00-level');
 await page.click(`a[href="/espace/enigmes/${ID}"]`);
 await page.waitForSelector('[data-tl-cover]', { timeout: 20000 });
 await shot('01-cover');

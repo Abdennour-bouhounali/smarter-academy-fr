@@ -3,26 +3,19 @@ import { zHead } from './zeroBike';
 import { skinRemembered } from './skinMemory';
 import './studentWaiting.css';
 
-const ZERO = zHead(0, 0, 0);
+// Zéro in his boat: the hull first, so his chin rests behind the rail
+const BOAT = `${zHead(0, 0, 0)}<path d="M-74 42H74L54 92H-54Z" fill="#ffb59b" stroke="#14384a" stroke-width="3.4" stroke-linejoin="round"/>`;
 
 /**
- * What a student sees while a page of his space is on its way: the lesson's sky and Zéro bobbing over a road that
- * runs — never a white page, never the bar beside an empty white space (owner, 2026-12-10). `fill="main"` inside the
+ * What a student sees while a page of his space is on its way: the port's sea and Zéro bobbing in his boat (in the
+ * port's look since 2026-12-17) — never a white page, never the bar beside an empty white space (owner, 2026-12-10). `fill="main"` inside the
  * shell (beside the bar), the window otherwise. No sentence: a wait this short is not explained; a lesson's own long
  * load has its screen (`gameworld/WorldLoading`).
  */
 export default function StudentWaiting({ fill = 'window' }) {
   return (
     <div className="sw-wait" data-fill={fill} data-student-waiting data-boot-wait="" aria-busy="true">
-      <div>
-        <svg
-          className="sw-zero"
-          viewBox="-52 -62 104 104"
-          aria-hidden="true"
-          dangerouslySetInnerHTML={{ __html: ZERO }}
-        />
-        <div className="sw-road" aria-hidden="true" />
-      </div>
+      <svg className="sw-boat" viewBox="-80 -64 160 158" aria-hidden="true" dangerouslySetInnerHTML={{ __html: BOAT }} />
     </div>
   );
 }

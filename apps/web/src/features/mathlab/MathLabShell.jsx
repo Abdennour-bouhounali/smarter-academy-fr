@@ -13,6 +13,7 @@ import { LabLookContext, labLookAttrs } from './labLook';
 import { useAtelierLook } from './useAtelierLook';
 import { DefiKey, DefiStrip, useDefis } from './defis/DefiStrip';
 import './mathlab.css';
+import '../hub/port.css'; // the letters of the port
 import './gameLook.css';
 
 /**

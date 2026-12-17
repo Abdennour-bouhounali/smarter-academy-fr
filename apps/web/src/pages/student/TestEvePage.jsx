@@ -1,29 +1,35 @@
 /**
  * « CONTRÔLE DEMAIN ? 15 MINUTES. » — /espace/controle (the product map's platform line: « the pupil picks a chapter and
- * gets 15 minutes of revision »; YEAR_COMPASS.md §10). ONE question at a time on the departures board, Zéro beside it:
- * « Ton contrôle porte sur quel chapitre ? » (the chapters of his grade, those with a built lesson first; one with
+ * gets 15 minutes of revision »; YEAR_COMPASS.md §10). In the port since 2026-12-17: his school bag on his
+ * desk, ONE question at a time:
+ * « Ton contrôle porte sur quel chapitre ? » (the chapters of his grade as numbered stops, those with a built lesson first; one with
  * nothing built says « Bientôt » and is not pickable), then « C'est pour quand ? » — demain, dans 2 ou 3 jours, la
- * semaine prochaine. Demain: the server notes the test AND starts today's session on that chapter, and he lands on the
- * plan's session (its first station: the chapter's essentials). Later: the test is noted and he lands on his board.
+ * semaine prochaine — while the steps of the 15 minutes go in the bag one by one. Demain: the server notes the test AND starts today's session on that chapter, and he lands on the
+ * plan's session (its first station: the chapter's essentials). Later: the test is noted and he lands on his week.
  * No boussole needed first: the server gives his line its stops from the day he announced the test.
- * This is the plan's ONE door for a test (« J'ai un contrôle bientôt » on the board opens it too).
+ * This is the plan's ONE door for a test (« J'ai un contrôle bientôt » on « Ton plan » opens it too).
  */
 import { useContext, useMemo, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { courseLevels, getUnitById } from '@smarter-academy/core';
 import { AuthContext } from '../../context/AuthContext';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta';
-import HubStage, { Scene, Zero } from '../../features/hub/HubStage';
-import { streetBands, streetScene } from '../../features/hub/hubArt';
+import PortStage, { Draw, Icon, Scene } from '../../features/hub/PortStage';
+import { PortHead } from '../../features/hub/PortKit';
+import { useHat } from '../../features/hub/useHat';
 import { unitsOfGrade } from '../../features/hub/hubData';
-import { Board, Posts } from '../../features/plan/DepartureBoard';
+import { bag, desk, zeroOnDesk } from '../../features/plan/eveArt';
 import { WHEN, eveChapters, weekdayName } from '../../features/plan/planModel';
 import { usePlan, writeSession } from '../../features/plan/usePlan';
-import { T } from '../../features/plan/text';
+import { T, bare } from '../../features/plan/text';
 import { declareTest, savePlan } from '../../services/planService';
 import { fx } from '../../sound/service';
+import '../../features/plan/portEve.css';
 
-const BOARD = { left: 300, top: 40, width: 1022, height: 640 };
+/** The stops stand four to a column, each column a line. */
+const ROWS = 4;
+const COL_W = 240;
+const ROW_H = 102;
 const isOpen = (u) => (getUnitById(u.id)?.lessons ?? u.lessons ?? []).some((l) => l.status === 'available');
 
 export default function TestEvePage() {
@@ -34,7 +40,7 @@ export default function TestEvePage() {
   const [unit, setUnit] = useState(null);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
-  const scene = useMemo(() => streetBands() + streetScene(55, 21, 1150, 150, 70), []);
+  const [hat] = useHat();
   const chapters = useMemo(
     () => eveChapters(unitsOfGrade(courseLevels.flatMap((l) => l.grades).find((g) => g.id === user?.grade)), isOpen),
     [user?.grade],
@@ -78,79 +84,91 @@ export default function TestEvePage() {
 
   const say = failed ? T.eve.error : picked ? T.eve.zeroWhen(picked.title) : T.eve.zeroChapter;
 
+  const columns = Math.ceil(chapters.length / ROWS);
+  const at = (k) => [Math.floor(k / ROWS) * COL_W, (k % ROWS) * ROW_H];
+
   return (
-    <HubStage screen="controle" data-eve-page data-eve-step={picked ? 'when' : 'chapter'}>
-      <Scene html={scene} />
-      <div className="pl-say hb-pop" style={{ left: 36, top: 186, '--d': 400 }} data-eve-say>
-        {say}
-      </div>
-      <Zero className="pl-zero" style={{ position: 'absolute', left: 26, top: 336, width: 262, zIndex: 2 }} />
-      <Posts {...BOARD} down={60} />
-      <Board title={T.eve.title.toUpperCase()} count={false} style={{ ...BOARD, '--d': 150 }} data-eve-board>
-        <div className="pl-one pl-eve">
-          {!picked ? (
-            <>
-              <h3 className="pl-h pl-eve-q">{T.eve.askChapter}</h3>
-              <div className="pl-eve-grid">
-                {chapters.map((c, k) =>
-                  c.open ? (
-                    <button
-                      key={c.id}
-                      type="button"
-                      className="pl-eve-tile"
-                      onClick={() => (fx('press'), setUnit(c.id))}
-                      data-eve-unit={c.id}
-                    >
-                      <i>{c.number ?? k + 1}</i>
-                      <span>{c.title}</span>
-                    </button>
-                  ) : (
-                    <div key={c.id} className="pl-eve-tile pl-eve-soon" data-eve-unit={c.id} data-eve-soon>
-                      <i>{c.number ?? k + 1}</i>
-                      <span>{c.title}</span>
-                      <em>{T.eve.soon}</em>
-                    </div>
-                  ),
-                )}
-              </div>
-            </>
-          ) : (
-            <>
-              <span className="pl-kick">{picked.title.toUpperCase()}</span>
-              <h3 className="pl-h pl-eve-q" style={{ fontSize: 40 }}>
-                {T.eve.askWhen}
-              </h3>
-              <div className="pl-eve-when">
-                {WHEN.map((w) => (
-                  <button
-                    key={w}
-                    type="button"
-                    className={`pl-eve-w${w === 'tomorrow' ? ' pl-eve-first' : ''}`}
-                    disabled={busy}
-                    onClick={() => choose(w)}
-                    data-eve-when={w}
-                  >
-                    <b>{T.eve.when[w].label}</b>
-                    <span>{T.eve.when[w].line}</span>
+    <PortStage screen="controle" data-eve-page data-eve-step={picked ? 'when' : 'chapter'}>
+      <Scene aria-hidden="true">
+        {/* remounted when the question changes: the things go in the bag one by one */}
+        <Draw
+          key={picked ? 'when' : 'chapter'}
+          html={
+            desk() +
+            (picked
+              ? zeroOnDesk('point', hat, 748, 604, 150) + bag(1010, 640, 1.5, T.eve.bag)
+              : zeroOnDesk('hello', hat, 940, 660, 112) + bag(1124, 668, 0.94))
+          }
+        />
+      </Scene>
+      <PortHead
+        back={{ to: '/espace', label: T.back }}
+        title={picked ? T.eve.askWhen : T.eve.askChapter}
+        sub={picked?.title}
+      />
+
+      {!picked ? (
+        <ol className="pt-eve-stops" style={{ width: columns * COL_W }} data-eve-board>
+          <svg aria-hidden="true">
+            {Array.from({ length: columns }, (_, c) => {
+              const last = Math.min(ROWS, chapters.length - c * ROWS) - 1;
+              return last > 0 ? <path key={c} d={`M${c * COL_W + 33} 33V${last * ROW_H + 33}`} /> : null;
+            })}
+          </svg>
+          {chapters.map((c, k) => {
+            const [left, top] = at(k);
+            return (
+              <li key={c.id} style={{ left, top }}>
+                {c.open ? (
+                  <button type="button" onClick={() => (fx('press'), setUnit(c.id))} data-eve-unit={c.id}>
+                    <i>{c.number ?? k + 1}</i>
+                    <span>{c.title}</span>
                   </button>
-                ))}
-              </div>
-              <span className="pl-fill" />
-              <button type="button" className="pl-link pl-eve-back" onClick={() => setUnit(null)} data-eve-back>
-                {T.eve.back}
-              </button>
-            </>
-          )}
-          {test && !picked && (
-            <div className="pl-row pl-eve-noted" data-eve-noted>
-              <span className="pl-mut">{T.eve.current(test.unit?.title ?? '', weekdayName(test.on))}</span>
-              <button type="button" className="pl-link" disabled={busy} onClick={cancel} data-eve-cancel>
-                {T.eve.cancel}
-              </button>
-            </div>
-          )}
+                ) : (
+                  <div data-eve-unit={c.id} data-eve-soon>
+                    <i>{c.number ?? k + 1}</i>
+                    <span>
+                      {c.title} <em>{T.eve.soon}</em>
+                    </span>
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+      ) : (
+        <div className="pt-eve-when" data-eve-board>
+          {WHEN.map((w) => (
+            <button
+              key={w}
+              type="button"
+              className={w === 'tomorrow' ? 'pt-first' : undefined}
+              disabled={busy}
+              onClick={() => choose(w)}
+              data-eve-when={w}
+            >
+              <b>{T.eve.when[w].label}</b>
+              <span>{T.eve.when[w].line}</span>
+              <Icon id="right" />
+            </button>
+          ))}
+          <button type="button" className="pt-link" onClick={() => setUnit(null)} data-eve-back>
+            {bare(T.eve.back)}
+          </button>
         </div>
-      </Board>
-    </HubStage>
+      )}
+
+      <p className="pt-card pt-eve-say" aria-live="polite" data-eve-say>
+        {say}
+      </p>
+      {test && !picked && (
+        <div className="pt-eve-noted" data-eve-noted>
+          <span>{T.eve.current(test.unit?.title ?? '', weekdayName(test.on))}</span>
+          <button type="button" className="pt-link" disabled={busy} onClick={cancel} data-eve-cancel>
+            {T.eve.cancel}
+          </button>
+        </div>
+      )}
+    </PortStage>
   );
 }

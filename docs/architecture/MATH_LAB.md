@@ -290,18 +290,21 @@ anywhere else — not in a page, not in the shell, not in CSS. Access tiers
 (« Gratuit ou payant ») are orthogonal: a lab decides what is *shown*, the access
 summary decides what is *open*.
 
-### 2.2 The student's game look (owner, 2026-12-09)
+### 2.2 The student's game look (owner, 2026-12-09; the port since 2026-12-17)
 
 In the student's space, on a window where the hub shows (`useHubScreen`: at least 1100 × 560), every page of the
-atelier takes the look of the hub (STUDENT_HUB.md §1bis): the lesson title screen's sky, navy text, white cards with a
-thick brand-blue border and a solid shadow, round keys, the game's font, never a dark panel. **The teacher's space, a
+atelier takes the look of the port (STUDENT_HUB.md §0bis): pale ground, cream panels with a 3 px ink outline where a
+frame is needed, green and cream keys with an inner lip, the port's round letters, no shadow, no gradient, never a dark
+panel. **A figure keeps the brand blue**: `gameLook.css` §1 gives the tools' tokens back their maths values inside an
+`svg` that is not an icon. **The teacher's space, a
 narrow window and the overlay opened inside a lesson keep the plain page** — same components, same addresses.
 
 | Piece | Where | What it does |
 |---|---|---|
 | The decision | `useAtelierLook()` | `'game'` when `useWorkspaceBase()` is the student's and the window is wide, else `'plain'`; while a game page is mounted `<body>` carries `data-ml-look="game"` so a window rendered through a portal is dressed too |
 | The reading | `labLook.js` — `LabLookContext`, `useLabLook()`, `labLookAttrs(look)` | a shared piece asks the look and knows nothing of the space; imports nothing from the hub |
-| The dress | `gameLook.css`, everything under `[data-ml-look='game']` | §1 tokens · §2 the shell · §3 the shared kit · §4 windows · §5 « Mes travaux » and the lab view · §6 the défis · §7 a tool as cards laid on the sky |
+| The dress | `gameLook.css`, everything under `[data-ml-look='game']` | §1 tokens · §2 the shell · §3 the shared kit · §4 windows · §5 « Mes travaux » and the lab view · §6 the défis · §7 a tool as cards on the pale ground |
+| The home | `features/hub/HubAtelier.jsx`, `atelierArt.js`, `portAtelier.css` | a workshop wall: the nine tools hang from a pegboard, the whiteboard is an easel, « Mes travaux » is a drawer of the bench that opens a sheet (three latest, the link to all); what a tool does is said on one line when it is pointed or focused |
 | A tool's own touches | the section « Le look jeu » at the END of its stylesheet | a tool's colours and fonts are written as tokens whose fallback is the plain value (`var(--sa-ml-c-line, #e2e8f0)`), so the look recolours it without touching its layout |
 
 Rules the look keeps: **a tool is a workspace and is never scaled** (no `transform` on its plane); every handle

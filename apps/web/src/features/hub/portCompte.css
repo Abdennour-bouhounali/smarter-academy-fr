@@ -1,0 +1,64 @@
+/* « MON COMPTE »: his student card on the desk (HubAccount.jsx, accountArt.js) — after port.css and portKit.css */
+.pt-compte .pt-out{font-size:18px}
+
+/* the card */
+.pt-compte .pt-idcard{position:absolute;left:119px;top:112px;width:1020px;height:424px;border:3px solid var(--on);border-radius:30px;background:var(--card);color:var(--ink);overflow:hidden}
+.pt-compte .pt-idband{height:44px;border-bottom:3px solid var(--on);background:var(--c1);display:grid;place-items:center}
+.pt-compte .pt-idband::after{content:'';width:130px;height:16px;border:3px solid var(--on);border-radius:99px;background:var(--c2)}
+.pt-compte .pt-photo{position:absolute;left:32px;top:72px;width:214px;height:236px;border:3px solid var(--on);border-radius:20px;background:var(--c4);overflow:hidden}
+.pt-compte .pt-photo svg{position:absolute;left:15px;top:30px;width:178px;height:auto;overflow:visible}
+.pt-compte .pt-who{position:absolute;left:284px;right:36px;top:66px;height:108px;display:flex;flex-direction:column;justify-content:center}
+.pt-compte .pt-who h2{display:flex;align-items:center;gap:20px}
+.pt-compte .pt-who h2 span{min-width:0;padding-bottom:4px}
+.pt-compte .pt-who h2 .pt-link{flex:none;font:700 17px/1.4 var(--fb);letter-spacing:0}
+.pt-compte .pt-who form{display:flex;gap:12px;align-items:center}
+.pt-compte .pt-who .pt-in{flex:1;font:700 23px/1 var(--fh);height:54px}
+.pt-compte .pt-who .pt-in[aria-invalid]{background:var(--c3)}
+.pt-compte .pt-who form+.pt-mail{margin-top:8px}
+.pt-compte .pt-mail{font-size:18px;color:var(--soft)}
+.pt-compte .pt-who :is(.pt-err,.pt-ok){margin-top:6px}
+.pt-compte .pt-who .pt-err{align-self:flex-start;padding:4px 12px;font-size:15.5px}
+.pt-compte .pt-years{position:absolute;left:284px;right:36px;top:184px;height:146px;display:grid;grid-template-columns:400px 1fr;grid-template-rows:auto 1fr;column-gap:30px}
+.pt-compte .pt-years h3{grid-column:1/3;margin:0;font:700 21px/1.3 var(--fh)}
+.pt-compte .pt-four{position:relative;display:flex;justify-content:space-between;margin-top:6px}
+.pt-compte .pt-four::before{content:'';position:absolute;left:40px;right:40px;top:31px;border-top:4px dotted var(--c4)}
+.pt-compte .pt-four button{position:relative;width:88px;text-align:center;font-size:15px;font-weight:700;color:var(--soft)}
+.pt-compte .pt-four i{width:64px;height:64px;margin:0 auto 4px;border:3px solid var(--on);border-radius:50%;background:var(--card);display:grid;place-items:center;font:700 26px/1 var(--fh);color:var(--ink);transition:transform .2s cubic-bezier(.3,1.7,.5,1),background .15s}
+.pt-compte .pt-four button:hover:not(:disabled) i{transform:scale(1.1);background:var(--s6)}
+.pt-compte .pt-four [aria-pressed=true]{color:var(--ink);font-weight:800}
+.pt-compte .pt-four [aria-pressed=true] i{background:var(--acc)!important;color:var(--aon);box-shadow:0 0 0 5px color-mix(in srgb,var(--c1) 70%,var(--card))}
+.pt-compte .pt-years p{align-self:start;margin-top:8px;font-size:16px;line-height:1.36}
+.pt-compte .pt-plan{position:absolute;left:0;right:0;bottom:0;min-height:68px;padding:8px 36px 8px 32px;border-top:3px solid var(--on);background:color-mix(in srgb,var(--c1) 38%,var(--card));display:flex;align-items:center;gap:8px 14px;font-size:18px}
+.pt-compte .pt-plan b{font:700 22px/1.2 var(--fh)}
+.pt-compte .pt-plan .pt-key{margin-left:auto}
+
+/* what lies on the desk beside it: a thing and its plate */
+.pt-compte .pt-thing{position:absolute;border-radius:20px;top:566px;display:flex;align-items:center;gap:20px;transition:transform .28s cubic-bezier(.3,1.7,.5,1)}
+.pt-compte .pt-thing:hover{transform:translateY(-6px)}
+.pt-compte .pt-thing svg{width:120px;height:120px;overflow:visible;stroke:var(--on);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.pt-compte .pt-thing>span{width:330px;padding:13px 24px 15px;transition:background .15s}
+.pt-compte .pt-thing:is(:hover,:focus-visible)>span{background:var(--s6)}
+.pt-compte .pt-thing b{display:block;font:700 27px/1.15 var(--fh)}
+.pt-compte .pt-thing small{display:block;margin-top:2px;font-size:17px;color:var(--soft)}
+
+/* the sheets */
+.pt-compte .pt-sheet{width:570px;overflow-y:auto;font-size:17px;line-height:1.38}
+.pt-compte h3{color:inherit}
+.pt-compte .pt-sheet h3{margin:12px 0 4px;font:700 20px/1.2 var(--fh)}
+.pt-compte .pt-sheet-top+p{margin-top:6px}
+.pt-compte .pt-seen li{position:relative;padding:3px 0 3px 28px;font-size:16.5px;line-height:1.32}
+.pt-compte .pt-seen li::before{content:'';position:absolute;left:2px;top:6px;width:15px;height:15px;border:2.5px solid var(--on);border-radius:50%;background:var(--acc)}
+.pt-compte .pt-seen .pt-no::before{background:var(--card)}
+.pt-compte .pt-seen .pt-no::after{content:'';position:absolute;left:3px;top:12px;width:13px;border-top:2.5px solid var(--on);transform:rotate(-45deg)}
+.pt-compte .pt-sheet .pt-go{width:100%;min-height:56px;margin-top:14px;font-size:21px!important}
+.pt-compte .pt-sheet>.pt-link{align-self:center;margin-top:14px}
+.pt-compte .pt-sheet .pt-err{margin-top:12px;overflow-wrap:anywhere}
+.pt-compte .pt-scan{display:flex;align-items:center;gap:24px;margin-top:14px}
+.pt-compte .pt-scan>span{flex:none;padding:8px;border:3px solid var(--on);border-radius:18px;background:#fff;line-height:0}
+.pt-compte .pt-scan>div{flex:1;display:grid;gap:12px}
+.pt-compte .pt-state{margin-top:14px;font-weight:800;font-size:18px}
+.pt-compte .pt-end{margin-top:14px;padding-top:4px;border-top:3px dotted var(--c4)}
+.pt-compte .pt-end .pt-keys{margin-top:12px}
+.pt-compte .pt-sets{display:grid;gap:20px;margin-top:18px}
+.pt-compte .pt-who-corrects{padding:12px 18px 14px;border:3px solid var(--on);border-radius:16px;background:color-mix(in srgb,var(--c4) 40%,var(--card))}
+.pt-compte .pt-who-corrects b{display:block;font:700 19px/1.25 var(--fh)}

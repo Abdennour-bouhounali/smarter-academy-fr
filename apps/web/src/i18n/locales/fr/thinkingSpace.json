@@ -2,18 +2,19 @@
   "meta": {
     "hall": "Le labo des énigmes",
     "archipel": "L’archipel des énigmes",
-    "level": "Niveau {{level}} · L’archipel des énigmes",
+    "level": "Niveau {{level}}, L’archipel des énigmes",
     "lessons": "Les leçons de méthode",
     "programme": "Les défis du programme",
     "description": "Apprends à réfléchir : des leçons de méthode, des énigmes numérotées et de vrais problèmes de tes chapitres."
   },
   "brand": "Le labo des énigmes",
-  "back": "Retour",
+  "back": {
+    "train": "Je m’entraîne",
+    "lab": "Le labo des énigmes",
+    "isles": "L’archipel des énigmes"
+  },
   "error": "Le labo ne répond pas pour l’instant.",
   "retry": "Réessayer",
-  "prev": "Précédent",
-  "next": "Suivant",
-  "pageOf": "{{page}} / {{pages}}",
   "phases": {
     "S": "Je lis tout",
     "M": "Je traduis en maths",
@@ -23,13 +24,7 @@
     "O": "J’observe"
   },
   "hall": {
-    "titleA": "Apprends à",
-    "titleB": "réfléchir",
-    "lead": "Ici, personne ne te donne la réponse. Tu cherches, tu te trompes, tu trouves, avec une méthode :",
-    "groupLessons": "LES LEÇONS",
-    "groupChallenges": "LES DÉFIS",
-    "groupChallengesNote": "un problème raconté, puis une séance guidée",
-    "enter": "Entrer ›",
+    "lead": "Ici, personne ne te donne la réponse. Tu cherches, tu te trompes, tu trouves.",
     "places": {
       "methode": {
         "name": "Les leçons de méthode",
@@ -50,7 +45,6 @@
     "countStones_other": "{{count}} énigmes franchies sur {{total}}",
     "countProblems_one": "{{count}} défi résolu sur {{total}}",
     "countProblems_other": "{{count}} défis résolus sur {{total}}",
-    "zero": "Une leçon t’apprend un geste de la méthode. Un défi se joue en trois temps :",
     "step1": "Je te raconte le problème",
     "step2": "Tu cherches seul",
     "step3": "Sophie te montre comment elle a réfléchi",
@@ -58,51 +52,32 @@
     "cards_other": "{{count}} cartes",
     "cardsTitle": "Mes cartes du mathématicien",
     "cardsNone": "Aucune carte pour l’instant. Finis une leçon de méthode ou un défi raconté : tu gagneras ta première carte.",
-    "close": "Fermer"
+    "how": "Comment on joue",
+    "howLead": "Un défi se joue en trois temps :",
+    "howMore": "Une leçon de méthode, elle, t’apprend un geste : tu le vis sur de vrais exercices."
   },
   "lessons": {
-    "titleA": "Les leçons de",
-    "titleB": "méthode",
+    "title": "Les leçons de méthode",
     "lead": "Une leçon par étape de la méthode SMART, et une pour l’œil.",
-    "zero": "Un mathématicien ne calcule pas tout de suite. Il lit, il traduit, il vise, il relie, il vérifie. Et tout le temps, il observe.",
     "doors": {
-      "S": {
-        "title": "Lis tout d’abord",
-        "line": "Lis tout l’exercice avant de commencer : ses questions sont liées."
-      },
-      "M": {
-        "title": "Traduis",
-        "line": "Des mots de l’énoncé aux maths, sans perdre un mot."
-      },
-      "A": {
-        "title": "Vise le but",
-        "line": "Sache ce que tu cherches avant de calculer."
-      },
-      "R": {
-        "title": "Relie les données",
-        "line": "Relie au but ce qui le sert, laisse le reste."
-      },
-      "T": {
-        "title": "Teste ton résultat",
-        "line": "Un résultat se vérifie. Même celui de Zéro."
-      },
-      "O": {
-        "title": "J’observe",
-        "line": "Regarde les petits cas avant de calculer."
-      }
+      "S": "Lis tout l’exercice avant de commencer.",
+      "M": "Des mots de l’énoncé aux maths, sans perdre un mot.",
+      "A": "Sache ce que tu cherches avant de calculer.",
+      "R": "Relie au but ce qui le sert, laisse le reste.",
+      "T": "Un résultat se vérifie. Même celui de Zéro.",
+      "O": "Regarde les petits cas avant de calculer."
     },
     "state": {
       "soon": "Bientôt",
-      "start": "Commencer ›",
-      "resume": "Reprendre · étape {{stage}} sur {{stages}}",
-      "done": "✓ Terminée · revoir",
-      "paid": "🔒 Accès complet"
+      "start": "Commencer",
+      "resume": "Reprendre l’étape {{stage}} sur {{stages}}",
+      "done": "Revoir",
+      "paid": "Accès complet"
     }
   },
   "archipel": {
-    "titleA": "L’archipel des",
-    "titleB": "énigmes",
-    "lead": "Une île par niveau, de la plus facile à la plus difficile. Toutes les énigmes sont ouvertes.",
+    "title": "L’archipel des énigmes",
+    "lead": "Une île par niveau, de la plus facile à la plus difficile. Toutes sont ouvertes.",
     "level": "Niveau {{level}}",
     "word": {
       "easy": "Facile",
@@ -111,20 +86,18 @@
       "harder": "Très difficile",
       "expert": "Expert"
     },
-    "count_one": "{{count}} énigme",
-    "count_other": "{{count}} énigmes",
-    "done_one": "{{done}} / {{count}} résolue",
-    "done_other": "{{done}} / {{count}} résolues",
-    "seals": "Des énigmes du monde vivent sur cette île",
+    "done_one": "{{count}} résolue sur {{total}}",
+    "done_other": "{{count}} résolues sur {{total}}",
+    "from": "Venues d’ailleurs : {{places}}",
     "isleLabel_one": "Niveau {{level}}, {{word}} : {{count}} énigme, {{done}} résolue",
     "isleLabel_other": "Niveau {{level}}, {{word}} : {{count}} énigmes, {{done}} résolues",
     "more": "D’autres énigmes arrivent",
     "resume": "Reprendre l’énigme {{number}}",
     "easier": "Îles plus faciles",
-    "harder": "Îles plus difficiles"
+    "harder": "Îles plus difficiles",
+    "land": "Débarquer"
   },
   "level": {
-    "back": "‹ L’archipel",
     "lead_one": "Son énigme t’attend. Choisis-la.",
     "lead_other": "Ses {{count}} énigmes vont de la plus facile à la plus difficile.",
     "state": {
@@ -136,15 +109,12 @@
       "paid": "accès complet"
     },
     "cardLabel": "Énigme {{number}}, {{state}}",
-    "voiced": "racontée à voix haute",
-    "easiest": "plus facile",
-    "hardest": "plus difficile"
+    "voiced": "racontée à voix haute"
   },
   "programme": {
-    "titleA": "Les défis du",
-    "titleB": "programme",
+    "title": "Les défis du programme",
     "lead": "Quelques vrais problèmes par chapitre, résolus avec la méthode entière.",
-    "group": "{{grade}} · {{unit}}",
+    "group": "{{unit}}, {{grade}}",
     "status": {
       "open": "À résoudre",
       "trying": "En cours",
@@ -153,14 +123,6 @@
       "learned": "Appris grâce à la solution",
       "locked": "Pas encore ouvert",
       "paid": "Accès complet"
-    },
-    "go": {
-      "open": "Résoudre ›",
-      "trying": "Reprendre ›",
-      "postponed": "Reprendre ›",
-      "solved": "Revoir ›",
-      "learned": "Revoir ›",
-      "paid": "Voir ›"
     },
     "more": "D’autres défis arrivent",
     "moreLine": "De nouveaux problèmes s’ajoutent chapitre après chapitre.",

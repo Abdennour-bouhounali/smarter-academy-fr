@@ -12,7 +12,8 @@ import MedalTray from '../medals/MedalTray';
  * d'exercices viennent d'un VRAI sujet d'examen, la progression,
  * et l'action. Un niveau fermé dit pourquoi (même texte que LevelSelector).
  */
-function useBemCounts(lessonCode, levels) {
+// How many exercises of each level come from an exam paper; the hub of the port counts them too (PortPracticeHub).
+export function useExamCounts(lessonCode, levels) {
   const [counts, setCounts] = useState({});
   useEffect(() => {
     let cancelled = false;
@@ -28,7 +29,7 @@ function useBemCounts(lessonCode, levels) {
 
 export default function ExamLevelCards({ lessonCode, levels, recommendedLevel, onSelect, busyLevel, showProgress = true, medalsByLevel = null }) {
   const { t } = useTranslation('student');
-  const bem = useBemCounts(lessonCode, levels);
+  const bem = useExamCounts(lessonCode, levels);
   const sorted = [...(levels ?? [])].sort((a, b) => a.level - b.level);
 
   return (

@@ -5,21 +5,18 @@ import {
   plain,
   stepLine,
   titleSize,
-  unitIcon,
   unitSummary,
   unitsOfGrade,
 } from './hubData';
-import { ico } from './hubArt';
 
 const grades = courseLevels.flatMap((level) => level.grades);
 
 describe('the hub reads the catalogue', () => {
-  it('gives every class its chapters in the order of the year, each with a drawn picture', () => {
+  it('gives every class its chapters in the order of the year', () => {
     for (const grade of grades) {
       const units = unitsOfGrade(grade);
       expect(units.length).toBeGreaterThan(0);
       expect(units.map((u) => u.number)).toEqual([...units.map((u) => u.number)].sort((a, b) => a - b));
-      for (const unit of units) expect(ico(unitIcon(unit))).toMatch(/^<svg viewBox/);
     }
   });
 });

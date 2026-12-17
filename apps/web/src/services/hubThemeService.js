@@ -1,23 +1,11 @@
 import { apiRequest, ApiError, classifyStatus } from './apiClient';
 import { apiMessage } from './apiMessage';
 
-/** The look of the student's space — GET / PUT /me/hub-theme (features/hub/hubThemes.js). */
+/** The five looks the student's space had until 2026-12-17 (STUDENT_HUB.md §2quater): only the record is still read. */
 async function call(path, options) {
   const { ok, status, data } = await apiRequest(path, options);
   if (!ok) throw new ApiError(apiMessage('settings', data, status), classifyStatus(status), status);
   return data;
-}
-
-export function fetchHubTheme(token) {
-  return call('/me/hub-theme', { headers: { Authorization: `Bearer ${token}` } });
-}
-
-export function saveHubTheme(token, theme) {
-  return call('/me/hub-theme', {
-    method: 'PUT',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-    body: JSON.stringify({ theme }),
-  });
 }
 
 /** The owner's table: which look works best (admin only). */

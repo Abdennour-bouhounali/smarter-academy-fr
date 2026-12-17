@@ -22,17 +22,25 @@
 Owner, 2026-12-09: « upgrade totally the games of the games space to suit the new global design : even the story of the
 game ». The look is the student hub's (`STUDENT_HUB.md`, mockup `docs/reports/mockups/accueil-jeu.html`).
 
-**The look — nothing dark.** A pale sky (`#cfd9ff → #ffe3d3 → #fff1e0`), navy text (`#16203d`), the brand blue
-(`#3b6cf6` / `#2a50c8`) for EVERY outline, pale decor, white cards with a thick blue border and a flat blue shadow, the
-font `'Nunito','Ubuntu','Segoe UI',system-ui,sans-serif`. No dusk, no dark panel, no neon on black, no glow. Rose
-(`#e86fa3`, `#ff8fb1`) means danger, turquoise and leaf green mean good, sun yellow is the main action.
+**The boards — nothing dark.** A board being played keeps the drawing of 2026-12-09: a pale sky, the brand blue
+(`#3b6cf6`) for the outlines of the world, pale decor, no dusk, no neon, no glow. Rose means danger, turquoise and leaf
+green mean good.
+
+**Around the board — the port (owner, 2026-12-17, `STUDENT_HUB.md` §0bis).** Lobby, keys, HUD plates, pause, fall,
+results, records, level map, hearts, loading screen, refuelling station: cream cards with a 3 px ink outline
+(`#14384a`), no shadow under a card, keys with an inner lip (green for the main action), the port's letters
+(`SA Baloo` / `SA Nunito`, `features/hub/port.css`), its hearts, no ALL-CAPS label, nothing under 14 px in the design
+box. A sheet opens on the quay (`Sheet.jsx › Quay`: the sea, a boat, Zéro and what he says; `danger` for a fall, `tall`
+for results). The refuelling station is a place: a pump on the quay (`art/quay.js`), the question large, the engine's
+own answers dressed as large keys; once he has answered, the clock and its rule leave and the correction is brought into
+view. The teacher who plays in a class sees the same games.
 
 | Piece | Where | What it is |
 |---|---|---|
-| the palette | `features/madar/art/palette.js` (`C`, `FONT`, `rgba`) | the only place a colour of a game is named |
-| the style sheet | `features/madar/madar.css` | the `mg-…` classes: `mg-card`, `mg-chip`, `mg-tag`, `mg-plate`, `mg-banner`, `mg-key`, `mg-btn`, `mg-bubble`, `mg-veil`, `mg-sheet`, and the motions `mg-bob`, `mg-float`, `mg-pop`, `mg-shake`, `mg-pulse`, `mg-caret`, `mg-warp` (stilled by `prefers-reduced-motion`) |
+| the palette | `features/madar/art/palette.js` (`C`, `FONT`, `rgba`) | the only place a colour of a board is named; the chrome's are the `--mg-…` tokens of `madar.css` |
+| the style sheet | `features/madar/madar.css` | the `mg-…` classes: `mg-card`, `mg-chip`, `mg-tag`, `mg-plate`, `mg-banner`, `mg-key`, `mg-btn`, `mg-bubble`, `mg-veil`, `mg-sheet`, `mg-quay`, `mg-place`, and the motions `mg-bob`, `mg-float`, `mg-pop`, `mg-shake`, `mg-pulse`, `mg-caret`, `mg-warp` (stilled by `prefers-reduced-motion`) |
 | the stage | `components/Stage.jsx` | a design box of at least 1270 × 768 — the room a game has beside the nav bar at 1366×768 — scaled to fill its parent exactly, so nothing scrolls on a laptop; under 760 px it becomes a scrolling column. `pass` lets the gestures through to the canvas under a HUD |
-| the drawings | `art/sprites.js` (a cache of SVG drawn once, stamped on the canvas), `art/space.js` (sky, stars, far planets, plates, floating texts), `art/zero.js` (Zéro: pilot, walker, faces), `art/defenseArt.js`, `art/boardingArt.js`, `components/Art.jsx` (`Zero`, `ZeroFace` in the DOM) | every drawing is code — canvas, inline SVG, DOM —, never an image file |
+| the drawings | `art/sprites.js` (a cache of SVG drawn once, stamped on the canvas), `art/space.js` (sky, stars, far planets, plates, floating texts), `art/zero.js` (Zéro: pilot, walker, faces), `art/defenseArt.js`, `art/quay.js` (the sea of a sheet, the station), `components/Art.jsx` (`Zero`, `ZeroFace` in the DOM) | every drawing is code — canvas, inline SVG, DOM —, never an image file |
 | the run keys | `components/Hud.jsx › RunKeys` | pause, sound and full screen, top left of every run |
 
 **Zéro leads.** He pilots, walks, watches or speaks in every game, and a first-run bubble (`Countdown.jsx › Coach`,
@@ -894,7 +902,7 @@ faster than 26 m/s, so any run fits it; the rounds (one per 3 gates, or on the s
 - `components/RunnerBoard.jsx` (loaded lazily by `MadarPage`: the canvas, the keyboard and the swipe, the HUD, the
   sign, the « Continuer » sheet; a dev-only hook `window.__runner` for walks), `components/RunnerRecords.jsx`,
   `components/RunnerTex.jsx` (KaTeX);
-- the lobby, results, leaderboard, hub card (`GamesHub.jsx`, `features/hub/HubGames.jsx`, `hubArtPages.js`) read the
+- the lobby, results, leaderboard, hub card (`GamesHub.jsx`, `features/hub/HubGames.jsx`, `arcadeArt.js`) read the
   best distance in metres.
 - **Checked** in browser walks at 1366×768 (a doubled API, a script outside the tree): lobby, countdown, running, a jump, a roof, a gate and
   its verdict, the sky section, the landing, the guard after a stumble, « Attrapé ! », « Continuer », the pause, the

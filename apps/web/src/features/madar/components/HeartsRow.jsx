@@ -2,9 +2,9 @@ import { useTranslation } from 'react-i18next';
 import { motion, useReducedMotion } from 'framer-motion';
 import { heartSlots } from '../madarModel';
 
-export const HEART_PATH = 'M12 21s-7.5-4.6-9.6-9.4C.9 8.2 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.6.8-1.4 2.3-2.6 4.4-2.6 3.6 0 5.7 3.7 4.2 7.1C19.5 16.4 12 21 12 21z';
+export const HEART_PATH = 'M12 21C4 15 2 11 2 7.6C2 4.6 4.3 2.6 7 2.6c2 0 3.6 1 5 3 1.4-2 3-3 5-3 2.7 0 5 2 5 5C22 11 20 15 12 21Z';
 
-/** Les vies, en cœurs de l'accueil (rose, trait bleu) : pleins, vides, et celui qui vient d'être gagné bat une fois. */
+/** Les vies, en cœurs du port (les mêmes que dans la salle des jeux) : pleins, vides, et celui qui vient d'être gagné bat une fois. */
 export default function HeartsRow({ hearts, max, size = 22, pulseIndex = null, className = '' }) {
   const { t } = useTranslation('madar');
   const reduce = useReducedMotion();
@@ -21,8 +21,7 @@ export default function HeartsRow({ hearts, max, size = 22, pulseIndex = null, c
           animate={i === pulseIndex && !reduce ? { scale: [1, 1.5, 0.9, 1.15, 1] } : { scale: 1 }}
           transition={{ duration: 0.7 }}
         >
-          <path d={HEART_PATH} fill={full ? '#e86fa3' : '#ffffff'} stroke={full ? '#3b6cf6' : '#c9d6ff'} strokeWidth="2" strokeLinejoin="round" />
-          {full && <path d="M7 8.4c.6-1 1.6-1.5 2.5-1.4" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" fill="none" opacity="0.9" />}
+          <path d={HEART_PATH} fill={full ? '#f2708a' : 'none'} stroke="#14384a" strokeWidth="2.2" strokeLinejoin="round" opacity={full ? 1 : 0.45} />
         </motion.svg>
       ))}
     </div>

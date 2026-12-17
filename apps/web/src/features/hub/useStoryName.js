@@ -15,7 +15,7 @@ const nameOf = (content) => {
 };
 
 /** @returns {Record<string, string>} the story names known so far, by lesson id (it fills as the contents arrive). */
-export function useStoryNames(lessonIds, enabled = true) {
+function useStoryNames(lessonIds, enabled = true) {
   const key = lessonIds.join('|');
   const [, bump] = useState(0);
   useEffect(() => {

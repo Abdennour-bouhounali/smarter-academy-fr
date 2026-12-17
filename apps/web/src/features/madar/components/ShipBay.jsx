@@ -25,19 +25,19 @@ export default function ShipBay({ ships, selected, onSelect, busy }) {
                 disabled={!ship.unlocked || isSelected || busy}
                 onClick={() => onSelect(ship.id)}
                 aria-pressed={isSelected}
-                className={`mg-tile flex h-[82px] w-full flex-col items-center justify-center gap-0.5 px-1.5 text-center ${isSelected ? 'mg-tile--on' : ship.unlocked ? '' : 'mg-tile--off'}`}
+                className={`mg-tile flex relative h-[114px] w-full flex-col items-center justify-center gap-0.5 px-1.5 text-center ${isSelected ? 'mg-tile--on' : ship.unlocked ? '' : 'mg-tile--off'}`}
                 data-ship={ship.id}
               >
                 <ShipIcon id={ship.id} size={58} locked={!ship.unlocked} />
-                <span className="text-[12.5px] font-black leading-tight">{t(`ships.names.${ship.id}`)}</span>
-                {isSelected && <span className="inline-flex items-center gap-0.5 text-[10.5px] font-black leading-tight text-[#2a50c8]"><Check size={11} aria-hidden="true" />{t('ships.selected')}</span>}
+                <span className="text-[14px] font-black leading-tight">{t(`ships.names.${ship.id}`)}</span>
+                {isSelected && <span className="inline-flex items-center gap-0.5 text-[14px] font-black leading-tight text-[#0d5a36]"><Check size={17} strokeWidth={3.4} className="absolute right-1.5 top-1.5" aria-hidden="true" />{t('ships.selected')}</span>}
                 {!ship.unlocked && ship.rule && (
                   <>
-                    <span className="inline-flex items-center gap-1 text-[10.5px] font-bold leading-tight text-[#5c6689]">
-                      <Lock size={10} aria-hidden="true" />
+                    <span className="inline-flex items-center gap-1 text-[14px] font-bold leading-tight text-[#4b6976]">
+                      <Lock size={14} className="absolute right-1.5 top-1.5" aria-hidden="true" />
                       {ship.rule.kind === 'best' ? t('ships.ruleBest', { n: formatScore(ship.rule.threshold) }) : t('ships.ruleRefuel', { n: ship.rule.threshold })}
                     </span>
-                    <span className="mg-bar mt-0.5 w-full" style={{ height: 5 }} aria-hidden="true"><i style={{ width: `${ratio * 100}%` }} /></span>
+                    <span className="mg-bar mt-1 shrink-0 w-full" style={{ height: 5 }} aria-hidden="true"><i style={{ width: `${ratio * 100}%` }} /></span>
                   </>
                 )}
               </button>

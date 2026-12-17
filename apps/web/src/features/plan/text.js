@@ -1,13 +1,14 @@
 /**
  * THE WORDS OF THE STUDY PLAN (the student's « tu »; FRENCH_LANGUAGE_CONTRACT.md §4: U+202F before ; ! ?, U+00A0 before
- * : and inside « »). One table for the board, « Ton plan » and « Aujourd'hui ».
+ * : and inside « »). One table for « Ton plan » and « Aujourd'hui ».
  */
 const n = (k) => `${k} `;
 
+/** A key draws its own icon: its words lose their « ▶ », « › », « ‹ » or « ✔ ». */
+export const bare = (words) => words.replace(/\s*[▶›‹✔]\s*/g, '');
+
 export const T = {
   weekdays: ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'],
-  weekLetters: ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'],
-  todayShort: 'Auj.',
   months: ['Janv.', 'Févr.', 'Mars', 'Avril', 'Mai', 'Juin', 'Juil.', 'Août', 'Sept.', 'Oct.', 'Nov.', 'Déc.'],
   rel: {
     today: 'aujourd’hui',
@@ -19,7 +20,7 @@ export const T = {
   sessions: (done, total) => `${n(done)}séance${done > 1 ? 's' : ''} sur ${total}`,
   chip: { done: '✔ fait', missed: 'à rattraper', now: 'à quai', beforeTest: 'avant le contrôle' },
   why: {
-    gap: 'Tu as buté à cet arrêt : on reprend là.',
+    gap: 'Tu as buté sur ce chapitre : on reprend là.',
     test: (day) => `Contrôle ${day} : on s’y prépare d’abord.`,
     almost: 'Presque prêt : on consolide.',
     class: 'Ta classe en est là : on suit le cours.',
@@ -40,6 +41,13 @@ export const T = {
     point: 'Faire le point ▶',
     game: 'Jouer ▶',
   },
+  crate: {
+    lesson: () => 'La leçon-jeu',
+    revision: () => 'L’essentiel',
+    practice: (k) => `${n(k)}questions`,
+    point: () => 'Le point',
+    game: () => 'Un jeu',
+  },
   bit: {
     lesson: () => 'la leçon-jeu',
     revision: () => 'l’essentiel du chapitre',
@@ -58,18 +66,23 @@ export const T = {
   },
   result: { ok: 'réussi', retry: 'à revoir', unsure: 'pas sûr' },
 
-  // the board
-  line: 'TA LIGNE',
-  lineWeek: 'TA LIGNE · CETTE SEMAINE',
-  atQuay: 'À QUAI · AUJOURD’HUI',
-  atQuayN: (k) => `À QUAI · AUJOURD’HUI · SÉANCE ${k}`,
-  todayKick: 'AUJOURD’HUI',
+  // the quay
+  title: 'Ton plan',
+  back: 'Aujourd’hui',
+  atQuay: 'À quai aujourd’hui',
+  atQuayN: (k) => `À quai aujourd’hui, séance ${k}`,
+  todayKick: 'Aujourd’hui',
   howLong: 'Tu as combien de temps ?',
   start: 'Commencer ▶',
-  threeDays: 'TES 3 JOURS · TOUCHE UN JOUR POUR LE CHANGER',
-  nextDeps: 'PROCHAINS DÉPARTS',
+  week: (line) => `Cette semaine : ${line}`,
+  weekOf: 'Tes séances de la semaine. Touche un jour pour voir ce qu’il contient ou pour le changer.',
+  holds: (day, title) => `${day} : ${title}`,
+  free: 'rien de prévu',
+  oneSession: 'une séance',
+  steps: 'Les étapes de la séance',
+  nextDeps: 'Prochains départs',
   testAsk: 'J’ai un contrôle bientôt',
-  testEveKick: (title) => `CONTRÔLE DEMAIN · ${title}`,
+  testEveKick: 'Contrôle demain',
   moreTime: 'Plus ou moins de temps ?',
   boussoleLine: 'Pour savoir quoi travailler ensuite :',
   boussoleLink: 'Ma boussole ›',
@@ -78,8 +91,10 @@ export const T = {
   testHint: 'Tu dis le chapitre et le jour : le plan se range autour.',
   testOnHint: 'D’ici là, tes départs révisent ce chapitre.',
   toBrevet: 'D’ici le brevet',
-  youAreHere: 'Tu es ici',
-  brevet: 'BREVET',
+  flag: 'Contrôle',
+  span: (a, b) => (a === b ? a : `${a} à ${b}`),
+  youAreHere: 'tu es ici',
+  brevet: 'Le brevet',
   weeks: (k) => `${n(k)}semaines`,
   doneTitle: 'Séance faite !',
   doneToday: 'Tu as fini pour aujourd’hui.',
@@ -96,7 +111,6 @@ export const T = {
   missedLater: (day) => `Plutôt ${day}`,
   restTitle: 'Rien n’est prévu aujourd’hui',
   restGo: (min) => `Une séance maintenant, ${n(min)}min ▶`,
-  notReadyTitle: 'Ta ligne n’a pas encore ses arrêts',
   homeNotReadyTitle: 'Par quoi commencer ?',
   notReadyBody: 'Ma boussole : 10 minutes pour savoir quoi travailler.',
   notReadyGo: 'Faire ma boussole ▶',
@@ -115,7 +129,6 @@ export const T = {
 
   // « Contrôle demain ? 15 minutes. » — the door /espace/controle (TestEvePage)
   eve: {
-    title: 'Ton contrôle',
     askChapter: 'Ton contrôle porte sur quel chapitre ?',
     askWhen: 'C’est pour quand ?',
     soon: 'Bientôt',
@@ -128,6 +141,7 @@ export const T = {
     current: (title, day) => `Noté : ${title}, ${day}.`,
     cancel: 'Annuler ce contrôle',
     zeroChapter: 'Un contrôle ? On s’y met. Dis-moi le chapitre.',
+    bag: ['L’essentiel', 'Des questions', 'Le point'],
     zeroWhen: (title) => `${title}. Et c’est pour quand ?`,
     error: 'Le serveur ne répond pas. On réessaie ?',
     homeCard: 'Contrôle demain ?',
@@ -148,14 +162,11 @@ export const T = {
   parentTitle: 'Ce que voit ton parent',
   parentLead: 'Ton parent peut ouvrir cette liste. Il voit la question et le résultat, jamais ce que tu as tapé.',
   parentNone: 'Rien encore : la liste se remplit avec ta boussole et tes points.',
-  page: (k, total) => `${k} / ${total}`,
-  prev: 'Page précédente',
-  next: 'Page suivante',
 
   // Zéro
   zero: {
     plan: 'Voilà ton plan. Chaque jour, je te dis quoi faire et quand tu as fini.',
-    picked: 'Et maintenant, touche un jour libre.',
+    picked: 'Pour la décaler, touche un jour libre.',
     pickFree: 'Touche d’abord un jour de séance, puis un jour libre.',
     cannotMove: 'La séance d’aujourd’hui est commencée : elle reste là.',
     moved: 'C’est noté. Ta ligne a changé.',
@@ -164,11 +175,5 @@ export const T = {
     doneNoNext: 'Bien joué ! Tu as fini pour aujourd’hui.',
     notReady: 'D’abord ta boussole : ensuite, je te dis quoi faire chaque jour.',
     error: 'Le serveur ne répond pas. On réessaie dans un instant.',
-    homeSession: (title, min) => `Salut ! Aujourd’hui : ${title}, ${n(min)}minutes.`,
-    homeDone: (day) => `Bien joué. À ${day} !`,
-    homeDoneNoNext: 'Bien joué. Rien n’est dû aujourd’hui.',
-    homeMissed: (day) => `${day[0].toUpperCase()}${day.slice(1)} a sauté. On la rattrape ?`,
-    homeRest: 'Rien de prévu aujourd’hui. On avance ta leçon ?',
-    homeNotReady: 'Ta boussole d’abord. Ensuite, je te dis quoi faire.',
   },
 };

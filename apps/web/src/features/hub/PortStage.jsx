@@ -3,7 +3,7 @@
  * (« Aujourd'hui », « Mes leçons », a chapter, a lesson's home, « Je m'entraîne », « Moi ») in the version he chose:
  * one flat drawn place, the colours « Petit monde », round letters. A screen is designed once, at 1258 × 712, and scaled
  * into what the rail leaves; a scene draws past the stage, so no band is ever empty. Nothing scrolls.
- * The pages behind the doors keep `HubStage` and the five looks (`hubThemes.css`): those rules reach `.hub`, never `.pt`.
+ * The pages behind the doors stand on it too, with the pieces of `PortKit.jsx`.
  */
 import { useEffect, useRef } from 'react';
 import './port.css';

@@ -610,7 +610,7 @@ challenge (owner's decision: three voiced variants).
 | `director.js` | pure interpreter of beats: `createDirector({ ui, scene, random })` → `run(beats)`, `cut()`; tested alone |
 | `clips.js` | fetches a clip with the student's token as a blob, plays it through the sound service; a sentence with no voice lasts its reading time |
 | `scenes/index.js`, `scenes/<family>.jsx` | the scene families (list in §8quater.4); a scene answers `do(action)`, `act(name)`, `settle(act)`, `stop()`. A family is registered in `scenes/index.js` by hand: the validator checks only that its file exists |
-| `VoicedChallenge.jsx`, `player.css`, `art.js` | the screen (stage 1366 × 732, scaled): cover, presentation, search, session, card |
+| `VoicedChallenge.jsx`, `player.css`, `art.js`, `coverArt.js` | the screen (stage 1366 × 732, scaled): cover, presentation, search, session, card. Since 2026-12-17 in the port's look (`STUDENT_HUB.md`): the colours and letters of `features/hub/port.css` (`--on`, `--card`, `--acc`, `--c1`…), ink lines, no block shadow, the green key; the cover and the card won are a sign in front of the lighthouse (`Cover` in `core.jsx`). A scene keeps its own inks (`--line`, `--sun`, `--coral`…); `player.css` only gives its frame the port's edge and its wall the port's sky |
 
 `ThinkingChallengePage` renders it when the served challenge has `voiced`. Rules it keeps: a sentence is never cut by
 a step, only by the student's gesture; the voice obeys the account's « Voix » switch (`SOUND.md`); the answer is
@@ -637,7 +637,7 @@ its session again.
 ## 8quater. The space around the challenges (implemented, 2026-12-14 — phase 2 of the integration plan)
 
 « Le labo des énigmes » is a hall with three places: **the lessons of method**, **the ladder**, **the problems of the
-programme**. A world puzzle is a stone of the ladder that carries its country's seal — not a place of its own
+programme**. A world puzzle is a stone of the ladder that says its country — not a place of its own
 (owner, 2026-12-14).
 
 ### 8quater.1 A problem of the programme (`track`)
@@ -653,7 +653,7 @@ programme**. A world puzzle is a stone of the ladder that carries its country's 
   The copy's answers are not the gate's secret, but the validator still refuses the main answer's value anywhere
   before the gate.
 - A `type` beat may name likely wrong values: `wrongs: [{ is, say }]` (an array: per-student numbers fill values, never keys).
-- `world: { country, label }` on a ladder challenge draws its seal: Singapore (0123 `singapore-bars`), Japan (0127
+- `world: { country, label }` on a ladder challenge writes where it comes from (« Japon »): Singapore (0123 `singapore-bars`), Japan (0127
   `cranes-and-turtles`), China (0130 `magic-square`).
 
 ### 8quater.2 Lessons of method
@@ -696,12 +696,15 @@ could exhaust the answer attempts. Test: `ThinkingLabSpaceTest::test_preloading_
 
 | Route | Screen |
 |---|---|
-| `/espace/enigmes` | the hall (`features/thinkingLab/space/`) |
-| `/espace/enigmes/echelle` | « L'archipel des énigmes » (2026-12-15): one island a level, easiest left; the ONLY hub screen that scrolls, sideways (wheel → sideways, snap per island, ‹ › arrows); an island (`data-tl-level`) opens its page (`space/Ladder.jsx`) |
-| `/espace/enigmes/echelle/niveau/:level` | one island close: its challenges easiest first, one row up to four then two rows (`data-tl-stone`, `data-tl-state`; `space/LadderLevel.jsx`); a level with no challenge goes back to the archipelago |
-| `/espace/enigmes/methode`, `/espace/enigmes/methode/:lessonId` | the six doors · a lesson (`player/VoicedLesson.jsx`) |
-| `/espace/enigmes/programme` | the problems of the programme, by chapter |
+| `/espace/enigmes` | the hall (`space/Hall.jsx`): one scene, three places (`data-tl-place`) — the lighthouse whose floors are S M A R T and whose lamp is the eye, the islands, the column of posters —, each with its true count; « Comment on joue » and the cards won open in a sheet |
+| `/espace/enigmes/echelle` | « L'archipel des énigmes »: the sea of « Mes leçons » (`hub/portArt`), one island a level, easiest left; a tree per challenge behind him, a sprout per challenge to play. The sea moves sideways (drag, wheel, arrows, a stop per island); an island (`data-tl-level`) or « Débarquer » (`data-tl-land`) opens its page (`space/Ladder.jsx`) |
+| `/espace/enigmes/echelle/niveau/:level` | one island close: its challenges as numbered stones along a path, easiest first, ten a page (`data-tl-stone`, `data-tl-state`, `data-tl-voiced`; `space/LadderLevel.jsx`), Zéro at the one to open now; a level with no challenge goes back to the archipelago |
+| `/espace/enigmes/methode`, `/espace/enigmes/methode/:lessonId` | six buildings on the quay, S M A R T and the eye (`space/Lessons.jsx`) · a lesson (`player/VoicedLesson.jsx`) |
+| `/espace/enigmes/programme` | the problems of the programme, posters on a wall under their chapter, eight a page (`space/Programme.jsx`) |
 | `/espace/enigmes/:challengeId` | a challenge (`player/VoicedChallenge.jsx` when voiced) |
+
+The five screens of `space/` (2026-12-17) are drawn on `hub/PortStage` like the rest of the student space: the frame is
+`SpaceFrame.jsx`, the drawings `spaceArt.js`, the sheet `portLab.css`, what they compute `spaceModel.js`.
 
 `player/core.jsx` holds what a challenge and a lesson share: the scaled stage, the voice, Zéro's bubble, the notebook,
 the zone where he acts, the rule window, the bar on top, and `typo()` — French spacing at display (no « ? », « ! »,

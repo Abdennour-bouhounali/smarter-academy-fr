@@ -1,5 +1,5 @@
 /**
- * The two characters of a voiced challenge, drawn in code (SVG strings, as `features/hub/hubArt.js`): Zéro standing,
+ * The two characters of a voiced challenge, drawn in code (SVG strings, as `features/hub/portArt.js`): Zéro standing,
  * who tells the problem and asks; Sophie, the mathematician who thinks aloud (owner, 2026-12-14).
  */
 const INK = '#16203d';

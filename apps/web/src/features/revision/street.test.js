@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
+  BUBBLE_W,
+  SHOP,
   STALL,
   chapterChallenges,
   chapterToRevise,
@@ -26,26 +28,30 @@ describe('« la rue du chapitre » (street.js, REVISION_PAGE.md §5)', () => {
   it('lays out one to six shops inside the stage, side by side, with their windows inside the shop', () => {
     for (let n = 1; n <= 6; n++) {
       const counts = Array.from({ length: n }, (_, k) => 1 + (k % 4));
-      const { shops, top, ground } = streetLayout(counts);
+      const { shops, light } = streetLayout(counts);
+      // three lessons or fewer leave the lighthouse its place on the right
+      expect(light).toBe(n <= 3);
       expect(shops).toHaveLength(n);
       expect(shops[0].x).toBeGreaterThanOrEqual(30);
-      expect(shops.at(-1).x + shops.at(-1).w).toBeLessThanOrEqual(1366 - 30);
-      for (let i = 1; i < n; i++) expect(shops[i].x).toBeGreaterThanOrEqual(shops[i - 1].x + shops[i - 1].w + 16);
+      expect(shops.at(-1).x + shops.at(-1).w).toBeLessThanOrEqual(light ? 1060 : 1258 - 30);
+      for (let i = 1; i < n; i++) expect(shops[i].x).toBeGreaterThanOrEqual(shops[i - 1].x + shops[i - 1].w + 12);
       shops.forEach((shop, i) => {
         expect(shop.windows).toHaveLength(counts[i]);
         for (const win of shop.windows) {
           expect(win.x).toBeGreaterThanOrEqual(0);
           expect(win.x + win.w).toBeLessThanOrEqual(shop.w);
-          // under the sign, above the door and its plates
-          expect(win.y).toBeGreaterThanOrEqual(96);
-          expect(win.y + win.h).toBeLessThanOrEqual(ground - top - 120);
+          // under the awning, above the door and its plate
+          expect(win.y).toBeGreaterThanOrEqual(SHOP.pane.top + SHOP.awning);
+          expect(win.y + win.h).toBeLessThanOrEqual(SHOP.height - SHOP.door);
+          // two lines of 14 px and the formula hold in it
+          expect(win.h).toBeGreaterThanOrEqual(60);
         }
       });
     }
     // one window a row, the shop's width; five shops and more are narrow (smaller plates)
     const four = streetLayout([4, 4, 4, 4]).shops[0];
     expect(four.narrow).toBe(false);
-    expect(four.windows.every((win) => win.x === 12 && win.w === four.w - 24)).toBe(true);
+    expect(four.windows.every((win) => win.x === 18 && win.w === four.w - 36)).toBe(true);
     expect(streetLayout([4, 4, 4, 4, 4]).shops[0].narrow).toBe(true);
   });
 
@@ -222,34 +228,34 @@ describe('« Le défi du chapitre » (the lab on the street)', () => {
     expect(stallChallenge([{ id: 'a', status: 'learned' }]).challenge.id).toBe('a');
   });
 
-  it('without a stall, the bubble stands where it always stood', () => {
-    for (const x of [20, 148, 478, 808, 1138, 1250]) {
-      const right = x + 100;
-      const usual = right + 560 > 1340 ? Math.max(20, x - 580) : right;
-      expect(pavement(x, false)).toEqual({ bubble: usual, stall: null });
+  it('without a stall, his words are beside his boat, on the stage', () => {
+    for (const x of [100, 148, 478, 808, 1050, 1150]) {
+      const { bubble, stall } = pavement(x, false);
+      expect(stall).toBeNull();
+      expect(bubble).toBe(x + 78 + BUBBLE_W > 1258 - STALL.edge ? x - 78 - BUBBLE_W : x + 78);
     }
   });
 
-  it('with a stall, Zéro, his bubble and the stall never meet, wherever he stands', () => {
+  it('with a stall, Zéro’s boat, his words and the stall never meet, wherever he stands', () => {
     const counts = [[3], [3, 2], [2, 3, 4], [2, 2, 2, 2], [1, 2, 3, 4, 5], [1, 1, 1, 1, 1, 1]];
     for (const c of counts) {
       for (const shop of streetLayout(c).shops) {
-        const x = Math.round(shop.x + shop.w / 2 - 40);
+        const x = Math.round(shop.x + shop.w / 2);
         const { bubble, stall } = pavement(x, true);
-        const stallFrom = stall === 'left' ? STALL.edge : 1366 - STALL.edge - STALL.w;
+        const stallFrom = stall === 'left' ? STALL.edge : 1258 - STALL.edge - STALL.w;
         const stallTo = stallFrom + STALL.w;
         const apart = (a0, a1) => a1 <= stallFrom || a0 >= stallTo;
-        expect(apart(bubble, bubble + 560), `bubble at ${bubble}, Zéro at ${x}`).toBe(true);
-        expect(apart(x, x + 80), `Zéro at ${x}`).toBe(true);
-        expect(bubble).toBeGreaterThanOrEqual(20);
-        expect(bubble + 560).toBeLessThanOrEqual(1340);
-        expect(bubble + 560 <= x || bubble >= x + 80).toBe(true);
+        expect(apart(bubble, bubble + BUBBLE_W), `words at ${bubble}, boat at ${x}`).toBe(true);
+        expect(apart(x - 66, x + 66), `boat at ${x}`).toBe(true);
+        expect(bubble).toBeGreaterThanOrEqual(STALL.edge);
+        expect(bubble + BUBBLE_W).toBeLessThanOrEqual(1258 - STALL.edge);
+        expect(bubble + BUBBLE_W <= x - 66 || bubble >= x + 66).toBe(true);
       }
     }
   });
 
-  it('the stall stays on the stage, under Zéro’s feet', () => {
-    expect(STALL.top + STALL.h).toBeLessThanOrEqual(732);
-    expect(STALL.top).toBeGreaterThanOrEqual(520 + Math.round((80 * 197) / 130));
+  it('the stall floats on the water, inside the stage', () => {
+    expect(STALL.top).toBeGreaterThanOrEqual(620); // the quay's foot
+    expect(STALL.top + STALL.h).toBeLessThanOrEqual(712);
   });
 });

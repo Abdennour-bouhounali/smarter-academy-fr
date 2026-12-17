@@ -2,6 +2,10 @@ import { useCallback, useContext, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Lock } from 'lucide-react';
+import StudentWaiting from '../../../features/hub/StudentWaiting';
+import { useHubScreen } from '../../../features/hub/HubStage';
+import { DocHead, DocSea, DocTrouble, portDoc } from '../../../features/hub/PortDoc';
+import '../../../features/practice/portPractice.css';
 import * as practice from '@smarter-academy/core/practice/index.js';
 import { AuthContext } from '../../../context/AuthContext';
 import { useDocumentMeta } from '../../../hooks/useDocumentMeta';
@@ -31,6 +35,7 @@ export default function AnswerReviewPage() {
   const { reviewId } = useParams();
   useDocumentMeta(t('practice.exam.review.page.title'));
   const [state, setState] = useState({ status: 'loading' });
+  const drawn = useHubScreen(); // a wide window: the port's dress (portPractice.css)
 
   const imageLoader = useCallback((id, annotated) => fetchAnswerImage(token, id, annotated), [token]);
 
@@ -50,6 +55,8 @@ export default function AnswerReviewPage() {
     return () => { cancelled = true; };
   }, [token, reviewId]);
 
+  if (drawn && state.status === 'loading') return <StudentWaiting fill="main" />;
+  if (drawn && state.status === 'error') return <DocTrouble name="review" text={t('practice.exam.review.page.notFound')} to="/espace">{t('practice.exam.review.page.back')}</DocTrouble>;
   if (state.status === 'loading') {
     return <div className="sa-surface-plain sa-page sa-page--flush py-6"><div className="h-64 animate-pulse rounded-2xl bg-slate-100" /></div>;
   }
@@ -86,7 +93,10 @@ export default function AnswerReviewPage() {
   const typed = formatted?.kind === 'self' && current.evaluatedBy === 'teacher' ? { ...formatted, mark: null } : formatted;
 
   return (
-    <div className="sa-surface-plain sa-page sa-page--flush space-y-3 py-3 sm:py-4" data-answer-review-page={data.review.id}>
+    <div className={drawn ? portDoc('review') : 'sa-surface-plain sa-page sa-page--flush space-y-3 py-3 sm:py-4'} data-answer-review-page={data.review.id}>
+      {drawn ? (
+        <DocHead back={{ to: `/espace/pratique/${encodeURIComponent(data.lessonCode)}`, label: t('practice.exam.review.page.back') }} title={t('practice.exam.review.page.title')} sub={t('practice.exam.review.page.banner')} />
+      ) : (
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="flex items-center gap-2 rounded-xl bg-amber-50 px-3.5 py-2 text-sm font-semibold text-amber-900 ring-1 ring-amber-200">
           <Lock className="h-4 w-4" aria-hidden="true" /> {t('practice.exam.review.page.banner')}
@@ -95,6 +105,7 @@ export default function AnswerReviewPage() {
           ← {t('practice.exam.review.page.back')}
         </Link>
       </div>
+      )}
       <ExamSheet exercise={exercise} questionIndex={index} history={history} imageLoader={imageLoader}>
         <div className="space-y-3" data-reviewed-step={data.questionId}>
           <div className="space-y-2 rounded-lg bg-slate-50 px-3 py-2 ring-1 ring-slate-200">
@@ -113,6 +124,7 @@ export default function AnswerReviewPage() {
           <SolutionPanel solution={question?.solution} open />
         </div>
       </ExamSheet>
+      {drawn && <DocSea />}
     </div>
   );
 }

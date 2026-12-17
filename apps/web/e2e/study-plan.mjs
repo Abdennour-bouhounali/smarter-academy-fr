@@ -351,11 +351,11 @@ const noScroll = (page) =>
       document.documentElement.scrollWidth <= window.innerWidth + 1,
   );
 
-/** No text of the board's screens is cut by its box (ellipsis aside) and nothing leaves the stage. */
+/** No text of the plan's screens is cut by its box (ellipsis aside) and nothing leaves the stage. */
 const clipped = (page) =>
   page.evaluate(() => {
     const bad = [];
-    for (const el of document.querySelectorAll('.pl-board, .pl-strip, .pl-say, .pl-panel, .pt-words, .pt-words *, .pt-knob')) {
+    for (const el of document.querySelectorAll('.pt-berth, .pt-berth *, .pt-plan-say, .pt-plan-feel, .pt-plan-count, .pt-eve-stops li, .pt-eve-when, .pt-eve-say, .pt-eve-noted, .pt-sheet, .pt-words, .pt-words *, .pt-knob')) {
       const r = el.getBoundingClientRect();
       if (
         r.width &&
@@ -363,14 +363,14 @@ const clipped = (page) =>
       )
         bad.push(`leaves the window: ${el.className}`);
     }
-    for (const el of document.querySelectorAll('.pl-board *')) {
+    for (const el of document.querySelectorAll('.pt-berth *, .pt-eve-stops *, .pt-eve-when *, .pt-sheet *')) {
       const cs = getComputedStyle(el);
-      if (cs.textOverflow === 'ellipsis') continue;
+      if (cs.textOverflow === 'ellipsis' || cs.webkitLineClamp !== 'none' || el.closest('.katex')) continue; // a formula keeps a hidden copy
       if (el.scrollWidth > el.clientWidth + 2 && cs.overflow === 'hidden')
         bad.push(`cut: ${el.tagName}.${el.className}`);
     }
-    const body = document.querySelector('.pl-body');
-    if (body && body.scrollHeight > body.clientHeight + 2) bad.push('the board body overflows');
+    for (const box of document.querySelectorAll('.pt-berth, .pt-sheet'))
+      if (box.scrollHeight > box.clientHeight + 2) bad.push(`${box.className} overflows`);
     return bad;
   });
 

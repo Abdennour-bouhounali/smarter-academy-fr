@@ -9,13 +9,15 @@ import RichText from '../../practice/RichText';
 import { canSubmit, correctAnswerText } from '../../dailyChallenge/challengeModel';
 import { answerRefuel, fetchRefuel, markRefuelLeft } from '../../../services/madarService';
 import { useLeaveDetector } from '../useLeaveDetector';
-import { stationArt } from '../art/zero.js';
+import { stationArt, stationQuay } from '../art/quay.js';
 import '../madar.css';
 import Art from './Art';
 import RefuelTimer from './RefuelTimer';
 import HeartsRow from './HeartsRow';
 import Stage from './Stage';
 import MathLabel from '../../../lessons/common/components/MathLabel';
+
+const QUAY = stationQuay();
 
 /**
  * « Station de ravitaillement » — là où le jeu rejoint l'apprentissage.
@@ -24,9 +26,9 @@ import MathLabel from '../../../lessons/common/components/MathLabel';
  * SANS clé de réponse. Juste : une vie, qui bat dans la jauge. Faux : aucune vie, la bonne réponse et une phrase
  * d'explication (c'est le serveur qui les donne : la station enseigne) — puis une autre question.
  *
- * Le regard de l'accueil, un seul écran : à gauche la STATION (Zéro à la pompe, les vies, le chronomètre et la règle,
- * dite AVANT de répondre) ; à droite la carte blanche de l'exercice — les mathématiques se lisent en foncé sur blanc, les
- * widgets de réponse sont ceux du moteur d'exercices (QuestionRenderer), pas un second clavier ; les boutons restent au
+ * Une scène du port, un seul écran : à gauche le QUAI (la pompe, Zéro, les vies) ; à droite la carte de l'exercice — en
+ * haut le chronomètre et la règle, dite AVANT de répondre ; la question en grand ; les réponses en larges touches : les
+ * widgets sont ceux du moteur d'exercices (QuestionRenderer), pas un second clavier ; les boutons restent au
  * pied de la carte. Un exercice plus long que l'écran défile DANS sa carte, jamais la page.
  *
  * `context="revive"` : on vient d'une chute sans vie ; après une réponse juste, « Reprendre la partie » reprend la partie
@@ -51,6 +53,7 @@ export default function RefuelStation({ context = 'base', hearts, maxHearts, aud
   const [pasteBlocked, setPasteBlocked] = useState(false);
   const formId = useId();
   const headingRef = useRef(null);
+  const verdictRef = useRef(null);
   const submitting = useRef(false);
 
   const load = useCallback(async () => {
@@ -75,6 +78,9 @@ export default function RefuelStation({ context = 'base', hearts, maxHearts, aud
 
   useEffect(() => { load(); }, [load]);
   useEffect(() => { if (refuel && !result) headingRef.current?.focus(); }, [refuel, result]);
+
+  // Un long exercice : la correction vient sous ses yeux.
+  useEffect(() => { if (result) verdictRef.current?.scrollIntoView?.({ block: 'nearest' }); }, [result]);
 
   const question = refuel?.content?.question;
   const statement = refuel?.content?.statement;
@@ -133,7 +139,8 @@ export default function RefuelStation({ context = 'base', hearts, maxHearts, aud
   const mood = !result ? (left ? 'focus' : 'happy') : correct ? 'wow' : 'hurt';
 
   return (
-    <div className="mg mg-sky absolute inset-0 z-30" data-madar-refuel={context}>
+    <div className="mg mg-place absolute inset-0 z-30" data-madar-refuel={context}>
+      <Art html={QUAY} className="mg-refuel__scene" />
       <Stage>
         <div className="mg-refuel">
           {/* ── La station ── */}
@@ -141,28 +148,17 @@ export default function RefuelStation({ context = 'base', hearts, maxHearts, aud
             <button type="button" onClick={onClose} className="mg-chip self-start" aria-label={closeLabel}>
               <X size={18} strokeWidth={3} aria-hidden="true" /> {closeLabel}
             </button>
-            <div>
-              <h1 className="mg-toon text-[31px]">{t('refuel.title')}</h1>
-              <p className="mt-3 text-[14.5px] font-black text-[#2a50c8]">{context === 'revive' ? t('refuel.forRevive') : t('refuel.subtitle')}</p>
-            </div>
+            <h1 className="mg-toon">{t('refuel.title')}</h1>
+            <p>{context === 'revive' ? t('refuel.forRevive') : t('refuel.subtitle')}</p>
+            <div className="mg-refuel__lives"><HeartsRow hearts={hearts} max={maxHearts} size={36} pulseIndex={pulse} /></div>
             <Art html={stationArt(mood)} className={`mg-zero mg-refuel__art ${result && !correct ? 'mg-shake' : ''}`} />
-            <div className="mg-card mg-card--sm flex items-center justify-center px-3 py-2.5">
-              <HeartsRow hearts={hearts} max={maxHearts} size={30} pulseIndex={pulse} />
-            </div>
-            {!blocked && refuel && (
-              <div className="mg-card mg-card--sm flex items-center gap-2.5 px-2.5 py-2">
-                <RefuelTimer servedAt={refuel.servedAt} serverNow={refuel.serverNow} receivedAt={refuel.receivedAt} timeLimitS={refuel.timeLimitS}
-                  frozen={Boolean(result)} onExpire={() => submit(true)} />
-                <p className="min-w-0 flex-1 text-[12px] font-bold leading-snug text-[#5c6689]" data-refuel-rules>{t('refuel.rules')}</p>
-              </div>
-            )}
           </aside>
 
           {/* ── L'exercice ── */}
           <main className="mg-refuel__main">
             {blocked && (
               <div className="mg-card m-auto w-full max-w-[520px] p-6 text-center" role="status">
-                <p className="text-[22px] font-black leading-snug">{t(`reasons.${blocked}`, { defaultValue: t('reasons.disabled') })}</p>
+                <p className="mg-toon text-[26px] !leading-tight">{t(`reasons.${blocked}`, { defaultValue: t('reasons.disabled') })}</p>
                 <div className="mx-auto mt-5 grid max-w-sm gap-3">
                   {blocked === 'hearts_full' && context === 'revive' && (
                     <button type="button" onClick={onContinue} className="mg-btn mg-btn--go mg-btn--big"><Rocket size={22} aria-hidden="true" /> {t('refuel.continueFlight')}</button>
@@ -191,62 +187,71 @@ export default function RefuelStation({ context = 'base', hearts, maxHearts, aud
                   transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                   className="mg-card mg-refuel__card"
                 >
+                  {/* Répondu : le temps et la règle n'ont plus rien à dire, la correction prend leur place. */}
+                  {!result && (
+                    <div className="mg-refuel__clock">
+                      <RefuelTimer servedAt={refuel.servedAt} serverNow={refuel.serverNow} receivedAt={refuel.receivedAt} timeLimitS={refuel.timeLimitS}
+                        frozen={busy} onExpire={() => submit(true)} />
+                      <p data-refuel-rules>{t('refuel.rules')}</p>
+                    </div>
+                  )}
                   <div className="mg-refuel__body">
                     {left && !result && (
-                      <p role="alert" className="mb-3 flex items-start gap-2 rounded-2xl border-2 border-solid border-[#f2b84b] bg-[#fff3c4] p-2.5 text-[13.5px] font-bold leading-snug" data-refuel-left>
+                      <p role="alert" className="mb-3 flex items-start gap-2 rounded-2xl border-[2.5px] border-solid border-[#14384a] bg-[#ffe1d6] p-2.5 text-[15.5px] font-bold leading-snug" data-refuel-left>
                         <DoorOpen size={18} className="mt-0.5 shrink-0" aria-hidden="true" /> {t('refuel.leftWarning')}
                       </p>
                     )}
                     {refuel.learningPoint?.title && (
-                      <p className="mb-2 text-[12.5px] font-black text-[#2a50c8]">{t('refuel.skill')} : <MathLabel>{refuel.learningPoint.title}</MathLabel></p>
+                      <p className="mb-2 text-[16px] font-bold text-[#4b6976]">{t('refuel.skill')}{'\u00a0'}: <MathLabel>{refuel.learningPoint.title}</MathLabel></p>
                     )}
                     {statement?.content && (
-                      <div className="mb-3 rounded-2xl bg-[#eef2ff] p-3">
+                      <div className="mb-3 rounded-2xl bg-[#e6f5f4] p-4 text-[17px]">
                         <ExerciseStatement content={statement.content} visual={statement.visual} formulas={statement.formulas} table={statement.table} figure={statement.figure} />
                       </div>
                     )}
-                    <h2 ref={headingRef} tabIndex={-1} className="text-[21px] font-black leading-relaxed text-[#16203d] focus:outline-none">
+                    <h2 ref={headingRef} tabIndex={-1} className="!font-[inherit] text-[25px] !font-extrabold leading-snug text-[#14384a] focus:outline-none">
                       <RichText>{question?.statement ?? ''}</RichText>
                     </h2>
 
                     <form id={formId} className="mt-4 text-slate-900" onSubmit={(e) => { e.preventDefault(); if (!result) submit(); }} onPasteCapture={blockPaste} onDropCapture={blockPaste}>
                       {question && <QuestionRenderer question={question} value={value} onChange={setValue} disabled={Boolean(result) || busy} />}
                     </form>
-                    {pasteBlocked && !result && <p className="mt-2 text-[12.5px] font-bold text-[#5c6689]" role="status">{t('refuel.noPaste')}</p>}
+                    {pasteBlocked && !result && <p className="mt-2 text-[15.5px] font-bold text-[#4b6976]" role="status">{t('refuel.noPaste')}</p>}
 
                     {result && (
                       <motion.div
                         initial={reduce ? false : { opacity: 0, y: 8 }}
                         animate={{ opacity: 1, y: 0 }}
                         role="status"
-                        className="mt-4 rounded-2xl border-[3px] border-solid p-3"
-                        style={correct ? { borderColor: '#2fbf71', background: '#e6f8ee' } : partial ? { borderColor: '#19a3a8', background: '#e3f6f6' } : { borderColor: '#c9d6ff', background: '#f6f8ff' }}
+                        ref={verdictRef}
+                        className="mt-4 rounded-2xl border-[3px] border-solid border-[#14384a] p-4"
+                        style={correct ? { background: '#dcf3c9' } : partial ? { background: '#d5eef0' } : { background: '#ffe1d6' }}
                         data-feedback={correct ? 'correct' : partial ? 'partial' : 'wrong'}
                       >
                         <div className="flex items-center gap-3">
-                          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border-[3px] border-solid border-[#3b6cf6] text-[#16203d]" style={{ background: correct ? '#2fbf71' : partial ? '#8fdde0' : '#fff' }}>
+                          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border-[3px] border-solid border-[#14384a] text-[#14384a]" style={{ background: correct ? '#157a4b' : partial ? '#0e6a8a' : '#fffdf5' }}>
                             {correct || partial ? <Check size={22} strokeWidth={3.4} color="#fff" aria-hidden="true" /> : <X size={22} strokeWidth={3.4} aria-hidden="true" />}
                           </span>
-                          <p className="text-[20px] font-black">
+                          <p className="mg-toon text-[24px]">
                             {correct ? (result.heartsAwarded > 0 ? t('refuel.correct', { n: result.heartsAwarded }) : t('refuel.correctNoHeart')) : partial ? t('refuel.partial') : result.outcome === 'abandoned' ? t('refuel.noAnswer') : t('refuel.wrong')}
                           </p>
                         </div>
                         {result.flag === 'timeout' && (
-                          <p className="mt-2 flex items-center gap-1.5 text-[13.5px] font-black text-[#b02e6c]" data-flag="timeout"><Timer size={16} aria-hidden="true" /> {t('refuel.timedOut')}</p>
+                          <p className="mt-2 flex items-center gap-1.5 text-[16px] font-black text-[#8c2f14]" data-flag="timeout"><Timer size={16} aria-hidden="true" /> {t('refuel.timedOut')}</p>
                         )}
                         {result.flag === 'left' && (
-                          <p className="mt-2 flex items-center gap-1.5 text-[13.5px] font-black text-[#8a5a00]" data-flag="left"><DoorOpen size={16} aria-hidden="true" /> {t('refuel.leftResult')}</p>
+                          <p className="mt-2 flex items-center gap-1.5 text-[16px] font-black text-[#14384a]" data-flag="left"><DoorOpen size={16} aria-hidden="true" /> {t('refuel.leftResult')}</p>
                         )}
-                        {!correct && !result.flag && <p className="mt-2 text-[13.5px] font-bold text-[#5c6689]">{t('refuel.noHeart')}</p>}
+                        {!correct && !result.flag && <p className="mt-2 text-[16px] font-bold">{t('refuel.noHeart')}</p>}
                         {!correct && answerText && (
-                          <div className="mt-2.5 rounded-xl bg-white p-2.5" style={{ border: '2px solid #c9d6ff' }} data-correct-answer>
-                            <p className="text-[12px] font-black uppercase tracking-wider text-[#5c6689]">{t('refuel.correctAnswer')}</p>
-                            <p className="mt-0.5 text-[18px] font-black"><RichText>{answerText}</RichText></p>
+                          <div className="mt-2.5 rounded-xl bg-white px-3.5 py-2.5" data-correct-answer>
+                            <p className="text-[15px] font-bold text-[#4b6976]">{t('refuel.correctAnswer')}</p>
+                            <p className="mt-0.5 text-[21px] font-black"><RichText>{answerText}</RichText></p>
                           </div>
                         )}
                         {result.reveal?.explanation && (
-                          <p className="mt-2 text-[14px] font-semibold leading-relaxed">
-                            <span className="font-black text-[#2a50c8]">{t('refuel.why')} </span>
+                          <p className="mt-2.5 text-[17px] font-semibold leading-relaxed">
+                            <span className="font-black text-[#157a4b]">{t('refuel.why')} </span>
                             <RichText>{result.reveal.explanation}</RichText>
                           </p>
                         )}
@@ -255,8 +260,8 @@ export default function RefuelStation({ context = 'base', hearts, maxHearts, aud
                     {error && <p role="alert" className="mg-alert mt-3">{error}</p>}
 
                     {/* Pourquoi CETTE question : la raison du sélecteur, dite vraie (jamais « à renforcer » pour une révision). */}
-                    {refuel.reason && (
-                      <p className="mg-note mt-3 flex items-start gap-2 leading-snug" data-refuel-reason={refuel.reason}>
+                    {refuel.reason && !result && (
+                      <p className="mt-4 flex items-start gap-2 text-[15.5px] font-bold leading-snug text-[#4b6976]" data-refuel-reason={refuel.reason}>
                         <Target size={15} className="mt-0.5 shrink-0" aria-hidden="true" />
                         {t(`refuel.reason.${refuel.reason}`, { defaultValue: t('refuel.reason.review') })}
                       </p>

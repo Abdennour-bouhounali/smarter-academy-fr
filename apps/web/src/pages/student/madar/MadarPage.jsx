@@ -3,6 +3,8 @@ import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { MotionConfig, useReducedMotion } from 'framer-motion';
 import { AuthContext } from '../../../context/AuthContext';
+// the letters and colours of the port
+import '../../../features/hub/port.css';
 import '../../../features/madar/madar.css';
 import { ZeroFace } from '../../../features/madar/components/Art';
 import { useDocumentMeta } from '../../../hooks/useDocumentMeta';
@@ -318,16 +320,16 @@ export default function MadarPage() {
 
   if (!state) {
     return (
-      <div className="mg mg-sky fixed inset-0 grid place-items-center" data-madar-page="loading">
+      <div className="mg mg-place fixed inset-0 grid place-items-center" data-madar-page="loading">
         {loadError ? (
           <div className="mg-card w-[min(92%,420px)] space-y-3 p-5 text-center">
             <ZeroFace mood="hurt" size={72} className="mx-auto" />
-            <p role="alert" className="text-[15px] font-bold">{loadError}</p>
+            <p role="alert" className="text-[17px] font-bold">{loadError}</p>
             <button type="button" onClick={load} className="mg-btn mg-btn--go mg-btn--wide">{t('retry')}</button>
             <button type="button" onClick={() => navigate(scope.exit)} className="mg-btn mg-btn--quiet mg-btn--wide">{t('back')}</button>
           </div>
         ) : (
-          <p className="flex flex-col items-center gap-2 text-[17px] font-black" role="status"><ZeroFace size={84} className="mg-bob" /> {t('loading')}</p>
+          <p className="flex flex-col items-center gap-2 text-[22px] mg-toon" role="status"><ZeroFace size={110} className="mg-bob" /> {t('loading')}</p>
         )}
       </div>
     );

@@ -6,6 +6,7 @@
  */
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import '../../hub/port.css';
 import './player.css';
 import MathText from '../../../lessons/common/components/MathText';
 import { useFullscreen } from '../../../lessons/common/classroom/useFullscreen';
@@ -13,7 +14,9 @@ import { playSfx } from '../../../lessons/common/utils/playEffect';
 import { say as soundSay, setSoundPrefs, soundPrefs, stopVoice, subscribeSound } from '../../../sound/service';
 import { createDirector, typedInteger } from './director';
 import { createClips, readingTime } from './clips';
+import { useHat } from '../../hub/useHat';
 import { zeroStanding } from './art';
+import { harbourOfTheLab } from './coverArt';
 
 const W = 1366;
 const H = 732;
@@ -220,29 +223,52 @@ export function usePlayer({ fetchClip, lines, thoughts = [], on = {} }) {
 export function Hud({ t, back, backLabel, chip, player, stage, children }) {
   return (
     <div className="tlp-hud">
-      <Link className="tlp-logo" to={back}>
-        <i>
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#16203d" strokeWidth="2.6" strokeLinecap="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3" /><path d="M8 15h8" /></svg>
-        </i>
+      <Link className="tlp-back" to={back}>
         {backLabel}
       </Link>
-      <span className="tlp-chip">{chip}</span>
+      <b className="tlp-what">{chip}</b>
       <span className="sp" />
       {children}
       <button type="button" className="tlp-disc" title={t('voiced.again')} aria-label={t('voiced.again')} onClick={player.again}>
-        <svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12a8 8 0 108-8H7M10 1L7 4l3 3" /></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12a8 8 0 108-8H7M10 1L7 4l3 3" /></svg>
       </button>
       <button type="button" className={`tlp-disc${player.voiceOn ? '' : ' off'}`} title={t('voiced.voice')} aria-label={t('voiced.voice')} aria-pressed={player.voiceOn} data-tl-voice onClick={player.toggleVoice}>
-        <svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="#ffd25e" /><path d="M17 9a4 4 0 010 6" /></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="var(--c2)" /><path d="M17 9a4 4 0 010 6" /></svg>
       </button>
       {stage.canFull && (
         <button type="button" className="tlp-disc" title={t('voiced.full')} aria-label={t('voiced.full')} onClick={stage.toggleFull}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
         </button>
       )}
     </div>
   );
 }
+
+/**
+ * The opening and the end: the port, and a sign in the light. `mark`: what is pinned on top of the sign (a number, a
+ * letter, the lab's eye); `won`: Zéro cheers.
+ */
+export function Cover({ mark = null, won = false, children, ...marks }) {
+  const [hat] = useHat();
+  const html = useMemo(() => harbourOfTheLab(hat, won), [hat, won]);
+  return (
+    <div className="tlp-over" {...marks}>
+      <svg className="tlp-port" viewBox="0 0 1366 732" aria-hidden="true" dangerouslySetInnerHTML={{ __html: html }} />
+      <div className="tlp-sign tlp-pop">
+        {mark && <i className="tlp-mark">{mark}</i>}
+        {children}
+      </div>
+    </div>
+  );
+}
+
+/** The eye of « J'observe ». */
+export const Eye = () => (
+  <svg viewBox="0 0 60 40" aria-hidden="true">
+    <path d="M3 20Q30-14 57 20Q30 54 3 20Z" fill="var(--card)" />
+    <circle cx="30" cy="20" r="10" fill="var(--k1)" />
+  </svg>
+);
 
 /** Zéro and what he says. */
 export function Zero({ t, player }) {
@@ -321,7 +347,7 @@ export function Zone({ t, player }) {
   return (
     <div className={`tlp-zone${zone?.lock ? ' lock' : ''}`} data-tl-zone={zone?.kind ?? ''}>
       {zone?.kind === 'next' && <div className="end"><button type="button" className="tlp-btn y" data-tl-next onClick={() => pick(true)}>{t('voiced.next')}</button></div>}
-      {zone?.kind === 'press' && <div className="end mid"><button type="button" className="tlp-btn y" data-tl-press style={{ height: 58, fontSize: 20 }} onClick={() => pick(true)}>{zone.label}</button></div>}
+      {zone?.kind === 'press' && <div className="end mid"><button type="button" className="tlp-btn y big" data-tl-press onClick={() => pick(true)}>{zone.label}</button></div>}
       {zone?.kind === 'label' && <div className="end mid"><span className="lbl">{zone.text}</span></div>}
       {zone?.kind === 'log' && <div className="tlp-log">{zone.items.map((it, i) => <span key={it.top} className={i === zone.items.length - 1 ? 'last' : ''}>{it.top}<b>{it.big}</b></span>)}</div>}
       {zone?.kind === 'choose' && zone.options.map((o, i) => (

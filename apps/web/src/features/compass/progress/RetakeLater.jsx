@@ -10,7 +10,7 @@ export default function RetakeLater({ retakeOn }) {
   const { t } = useTranslation('compass');
   if (!retakeOn) return null;
   return (
-    <span className="cj-chip is-soft cjp-later" data-cj-retake-on={retakeOn}>
+    <span className="cjp-later" data-cj-retake-on={retakeOn}>
       {t('progress.retakeOn', { date: dayMonth(retakeOn) })}
     </span>
   );

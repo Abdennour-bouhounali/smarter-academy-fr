@@ -1,44 +1,55 @@
 /*
- * « ESPACE JEUX » — THE GAMES' LOOK (owner, 2026-12-09: « upgrade totally the games of the games space to suit the new
- * global design »). The student hub's family (features/hub/hub.css, docs/architecture/STUDENT_HUB.md): a lavender-peach
- * sky, navy text, white cards with a thick brand-blue border and a flat blue shadow. No dusk, no dark panel, no neon.
+ * « ESPACE JEUX » — THE GAMES' LOOK (owner, 2026-12-17: the port, docs/architecture/STUDENT_HUB.md §0bis). Everything
+ * AROUND a board takes the port: pale ground, cream cards, 3 px ink outlines, green and cream keys with a lip, round
+ * letters; no shadow under a card, no gradient. A board being played keeps its own drawing (art/palette.js, the canvases,
+ * `.mg-sky`, `.mg-warp`, `.mg-flame`).
  *
  * Every class is `mg-…`; the tokens are `--mg-…` on :root so a piece mounted outside a game page (the refuelling station
  * in the hub's room, a heart row, a ship) looks the same. The games' root is `.mg` — never `.hub`: the games' frame
  * (components/student/gameSpace.css) steps aside for a `.hub` child.
  */
 :root {
-  --mg-ink: #16203d;
-  --mg-line: #3b6cf6;
-  --mg-line-d: #2a50c8;
-  --mg-cream: #fff;
-  --mg-sun: #ffd25e;
-  --mg-sun-d: #f2b84b;
-  --mg-coral: #e86fa3;
-  --mg-rose: #ff8fb1;
-  --mg-turq: #19a3a8;
-  --mg-leaf: #2fbf71;
-  --mg-plum: #7a6ff0;
-  --mg-mut: #5c6689;
-  --mg-tint: #eef2ff;
-  --mg-pale: #dfe6ff;
-  --mg-butter: #fff3c4;
-  --mg-blush: #fde4ee;
-  --mg-mint: #d9f3ee;
-  --mg-font: 'Nunito', 'Ubuntu', 'Segoe UI', system-ui, sans-serif;
+  --mg-bg: #c4ecf0;
+  --mg-ink: #14384a;
+  --mg-line: #14384a;
+  --mg-edge: #b9ccd1;
+  --mg-cream: #fffdf5;
+  --mg-go: #157a4b;
+  --mg-go-d: #0d5a36;
+  --mg-lip: #ffdf8f;
+  --mg-hover: #fff0a8;
+  --mg-sun: #ffdf8f;
+  --mg-coral: #c2492a;
+  --mg-turq: #0e6a8a;
+  --mg-leaf: #157a4b;
+  --mg-mut: #4b6976;
+  --mg-tint: #e6f5f4;
+  --mg-pale: #d5eef0;
+  --mg-butter: #fff3cf;
+  --mg-blush: #ffe1d6;
+  --mg-mint: #dcf3c9;
+  --mg-heart: #f2708a;
+  --mg-font: 'SA Nunito', 'Nunito', 'Ubuntu', system-ui, sans-serif;
+  --mg-fh: 'SA Baloo', 'Nunito', 'Ubuntu', system-ui, sans-serif;
 }
 
 .mg {
+  /* the names the port's drawings read (art/quay.js) */
+  --bg: var(--mg-bg); --on: var(--mg-ink); --card: var(--mg-cream);
+  --c1: #a9df80; --c2: #ffdf8f; --c3: #ffb59b; --c4: #8edbe8; --c5: #d0bff4; --sand: #f6eccb;
   font-family: var(--mg-font);
   color: var(--mg-ink);
   -webkit-font-smoothing: antialiased;
 }
 .mg *, .mg *::before, .mg *::after { box-sizing: border-box; }
 .mg button { font-family: inherit; }
+.mg :is(h1, h2, h3) { font-family: var(--mg-fh); font-weight: 700; letter-spacing: -.01em; }
 .mg-num { font-variant-numeric: tabular-nums; }
 .mg-mut { color: var(--mg-mut); }
+/* a place of the port: the station, the waiting screen */
+.mg-place { background: var(--mg-bg); }
 
-/* ---------------------------------------------------------------- the sky */
+/* ---------------------------------------------------------------- the sky of the boards */
 .mg-sky {
   background:
     radial-gradient(circle at 12% 18%, #fff 0 2px, transparent 3px),
@@ -59,35 +70,27 @@
 /* ---------------------------------------------------------------- cards */
 .mg-card {
   background: var(--mg-cream);
-  border: 4px solid var(--mg-line);
-  border-radius: 22px;
-  box-shadow: 0 7px 0 var(--mg-line);
+  border: 3px solid var(--mg-line);
+  border-radius: 24px;
   color: var(--mg-ink);
 }
-.mg-card--sm { border-width: 3px; border-radius: 16px; box-shadow: 0 5px 0 var(--mg-line); }
-.mg-card--flat { box-shadow: none; }
-.mg-card--sun { background: var(--mg-butter); border-color: var(--mg-sun-d); box-shadow: 0 7px 0 var(--mg-sun-d); }
-.mg-card--coral { border-color: var(--mg-coral); box-shadow: 0 7px 0 var(--mg-coral); }
-.mg-card--leaf { border-color: var(--mg-leaf); box-shadow: 0 7px 0 var(--mg-leaf); }
+.mg-card--sm { border-radius: 18px; }
+.mg-card--sun { background: var(--mg-butter); }
+.mg-card--coral { background: var(--mg-blush); }
+.mg-card--leaf { background: var(--mg-mint); }
 .mg-h {
-  font-weight: 900;
-  font-size: 17px;
-  line-height: 1.15;
-  letter-spacing: .01em;
+  font-size: 21px;
+  line-height: 1.1;
   display: flex;
   align-items: center;
   gap: 8px;
 }
-.mg-sub { font-size: 12.5px; font-weight: 700; color: var(--mg-mut); line-height: 1.3; }
+.mg-sub { font-size: 15px; font-weight: 700; color: var(--mg-mut); line-height: 1.3; }
 
 /* ---------------------------------------------------------------- the toon title */
-.mg-toon {
-  font-weight: 900;
-  line-height: 1;
-  color: var(--mg-ink);
-  letter-spacing: .005em;
-  text-shadow: -3px -3px 0 #fff, 3px -3px 0 #fff, -3px 3px 0 #fff, 3px 3px 0 #fff, 0 -3px 0 #fff, 0 3px 0 #fff, -3px 0 0 #fff, 3px 0 0 #fff, 0 7px 0 #c9d6ff;
-}
+.mg-toon { font-family: var(--mg-fh); font-weight: 700; line-height: 1; color: var(--mg-ink); letter-spacing: -.01em; }
+/* over a board that is being played, the letters keep a light edge */
+.mg-toon--over { text-shadow: -3px -3px 0 #fffdf5, 3px -3px 0 #fffdf5, -3px 3px 0 #fffdf5, 3px 3px 0 #fffdf5, 0 -3px 0 #fffdf5, 0 3px 0 #fffdf5, -3px 0 0 #fffdf5, 3px 0 0 #fffdf5; }
 
 /* ---------------------------------------------------------------- buttons */
 .mg-btn {
@@ -101,28 +104,28 @@
   color: var(--mg-ink);
   border: 3px solid var(--mg-line);
   border-radius: 16px;
-  box-shadow: 0 5px 0 var(--mg-line);
-  font-weight: 900;
-  font-size: 16px;
+  box-shadow: inset 0 -4px 0 var(--mg-lip);
+  font-family: var(--mg-fh);
+  font-weight: 700;
+  font-size: 18px;
   line-height: 1.1;
   cursor: pointer;
   transition: transform .12s, box-shadow .12s, background .12s;
   -webkit-tap-highlight-color: transparent;
   user-select: none;
 }
-.mg-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 7px 0 var(--mg-line); }
-.mg-btn:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 var(--mg-line); }
-.mg-btn:focus-visible, .mg-chip:focus-visible, .mg-tile:focus-visible { outline: 4px solid var(--mg-sun-d); outline-offset: 2px; }
+.mg-btn:hover:not(:disabled) { transform: translateY(-2px); background: var(--mg-hover); }
+.mg-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: inset 0 -1px 0 var(--mg-lip); }
+.mg-btn:focus-visible, .mg-chip:focus-visible, .mg-tile:focus-visible { outline: 3px solid var(--mg-ink); outline-offset: 3px; }
 .mg-btn:disabled { opacity: .5; cursor: default; }
-.mg-btn--go { background: var(--mg-sun); border-color: var(--mg-line-d); box-shadow: 0 5px 0 var(--mg-line-d); }
-.mg-btn--go:hover:not(:disabled) { box-shadow: 0 7px 0 var(--mg-line-d); background: #ffdb7d; }
-.mg-btn--go:active:not(:disabled) { box-shadow: 0 1px 0 var(--mg-line-d); }
-.mg-btn--big { min-height: 64px; font-size: 21px; border-radius: 20px; border-width: 4px; }
+.mg .mg-btn { font-family: var(--mg-fh); }
+.mg-btn--go { background: var(--mg-go); color: #fff; box-shadow: inset 0 -5px 0 var(--mg-go-d); }
+.mg-btn--go:hover:not(:disabled) { background: #1a8a56; }
+.mg-btn--go:active:not(:disabled) { box-shadow: inset 0 -1px 0 var(--mg-go-d); }
+.mg-btn--big { min-height: 64px; font-size: 23px; border-radius: 18px; }
 .mg-btn--wide { width: 100%; }
-.mg-btn--sm { min-height: 40px; font-size: 14px; padding: 0 14px; border-radius: 13px; box-shadow: 0 4px 0 var(--mg-line); }
-.mg-btn--quiet { box-shadow: none; border-color: #c9d6ff; color: var(--mg-mut); }
-.mg-btn--quiet:hover:not(:disabled) { box-shadow: none; border-color: var(--mg-line); color: var(--mg-ink); }
-.mg-btn--quiet:active:not(:disabled) { box-shadow: none; transform: translateY(2px); }
+.mg-btn--sm { min-height: 40px; font-size: 16px; padding: 0 14px; border-radius: 13px; box-shadow: inset 0 -3px 0 var(--mg-lip); }
+.mg-btn--quiet { box-shadow: none; border-color: transparent; background: none; color: var(--mg-ink); }
 
 .mg-chip {
   display: inline-flex;
@@ -136,18 +139,16 @@
   color: var(--mg-ink);
   border: 3px solid var(--mg-line);
   border-radius: 999px;
-  box-shadow: 0 4px 0 var(--mg-line);
-  font-weight: 900;
-  font-size: 14.5px;
+  font-weight: 800;
+  font-size: 16px;
   line-height: 1;
   white-space: nowrap;
 }
-button.mg-chip, a.mg-chip { cursor: pointer; transition: transform .12s, box-shadow .12s; text-decoration: none; }
-button.mg-chip:hover, a.mg-chip:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--mg-line); }
-button.mg-chip:active, a.mg-chip:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--mg-line); }
+button.mg-chip, a.mg-chip { cursor: pointer; transition: transform .12s, background .12s; text-decoration: none; }
+button.mg-chip:hover, a.mg-chip:hover { transform: translateY(-2px); background: var(--mg-hover); }
+button.mg-chip:active, a.mg-chip:active { transform: translateY(2px); }
 .mg-chip--round { padding: 0; width: 44px; }
-.mg-chip--sun { background: var(--mg-butter); border-color: var(--mg-sun-d); box-shadow: 0 4px 0 var(--mg-sun-d); }
-.mg-chip--flat { box-shadow: none; }
+.mg-chip--sun { background: var(--mg-sun); }
 .mg-tag {
   display: inline-flex;
   align-items: center;
@@ -155,16 +156,16 @@ button.mg-chip:active, a.mg-chip:active { transform: translateY(3px); box-shadow
   padding: 2px 8px;
   border-radius: 999px;
   background: var(--mg-tint);
-  color: var(--mg-line-d);
-  font-size: 11px;
-  font-weight: 900;
+  color: var(--mg-ink);
+  font-size: 14px;
+  font-weight: 800;
   line-height: 1.4;
   white-space: nowrap;
 }
 .mg-tag--sun { background: var(--mg-sun); color: var(--mg-ink); }
-.mg-tag--plum { background: #e4e1fc; color: #4a3fc4; }
-.mg-tag--leaf { background: #d5f3e1; color: #14703f; }
-.mg-tag--coral { background: var(--mg-blush); color: #b02e6c; }
+.mg-tag--plum { background: #e3d9fa; color: var(--mg-ink); }
+.mg-tag--leaf { background: var(--mg-mint); color: var(--mg-go-d); }
+.mg-tag--coral { background: var(--mg-blush); color: #8c2f14; }
 
 /* ---------------------------------------------------------------- tiles (a stat, a ship, a level) */
 .mg-tile {
@@ -176,15 +177,15 @@ button.mg-chip:active, a.mg-chip:active { transform: translateY(3px); box-shadow
 button.mg-tile { cursor: pointer; transition: transform .12s, border-color .12s, background .12s; }
 button.mg-tile:hover:not(:disabled) { border-color: var(--mg-line); transform: translateY(-2px); }
 button.mg-tile:disabled { cursor: default; }
-.mg-tile--on { background: var(--mg-butter); border-color: var(--mg-sun-d); }
-.mg-tile--off { background: #f6f8ff; color: #9aa3c4; }
-.mg-tile--white { background: #fff; border-color: #c9d6ff; }
+.mg-tile--on { background: #a9df80; border-color: var(--mg-line); }
+.mg-tile--off { background: none; color: #5f7c87; }
+.mg-tile--white { background: #fff; border-color: var(--mg-edge); }
 .mg-stat { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 7px 6px; text-align: center; }
-.mg-stat b { font-size: 21px; font-weight: 900; line-height: 1.05; font-variant-numeric: tabular-nums; }
-.mg-stat span { font-size: 11px; font-weight: 800; color: var(--mg-mut); line-height: 1.2; }
+.mg-stat b { font-family: var(--mg-fh); font-size: 27px; font-weight: 700; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.mg-stat span { font-size: 14.5px; font-weight: 700; color: var(--mg-mut); line-height: 1.2; }
 
-.mg-bar { display: block; height: 8px; border-radius: 99px; background: #dfe6ff; overflow: hidden; }
-.mg-bar > i { display: block; height: 100%; border-radius: 99px; background: var(--mg-sun-d); transition: width .4s; }
+.mg-bar { display: block; height: 8px; border-radius: 99px; background: var(--mg-pale); overflow: hidden; }
+.mg-bar > i { display: block; height: 100%; border-radius: 99px; background: var(--mg-go); transition: width .4s; }
 .mg-bar--turq > i { background: var(--mg-turq); }
 .mg-bar--leaf > i { background: var(--mg-leaf); }
 .mg-bar--coral > i { background: var(--mg-coral); }
@@ -192,11 +193,11 @@ button.mg-tile:disabled { cursor: default; }
 /* ---------------------------------------------------------------- Zéro's bubble */
 .mg-bubble {
   position: relative;
-  background: #fff;
+  background: var(--mg-cream);
   border: 3px solid var(--mg-line);
   border-radius: 18px;
   padding: 10px 14px;
-  font-size: 14.5px;
+  font-size: 15.5px;
   font-weight: 700;
   line-height: 1.38;
   color: var(--mg-ink);
@@ -208,7 +209,7 @@ button.mg-tile:disabled { cursor: default; }
   top: 26px;
   width: 18px;
   height: 18px;
-  background: #fff;
+  background: var(--mg-cream);
   border-left: 3px solid var(--mg-line);
   border-bottom: 3px solid var(--mg-line);
   transform: rotate(45deg);
@@ -226,17 +227,28 @@ button.mg-tile:disabled { cursor: default; }
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: rgba(223, 230, 255, .5);
-  backdrop-filter: blur(1.5px);
+  background: color-mix(in srgb, var(--mg-bg) 62%, transparent);
 }
-.mg-sheet { width: 100%; max-width: 440px; max-height: 100%; padding: 22px 24px 24px; }
+.mg-sheet { width: 100%; max-width: 540px; max-height: 100%; overflow: hidden; }
+.mg-sheet__in { padding: 20px 24px 22px; }
+/* the top of a sheet is the quay: the sea, a boat, Zéro behind the counter and what he says */
+.mg-quay { position: relative; display: flex; align-items: center; gap: 14px; min-height: 138px; padding: 14px 24px 0; border-bottom: 3px solid var(--mg-line); background: var(--mg-bg); overflow: hidden; }
+.mg-quay--danger { background: #ffd9cc; }
+.mg-quay--tall { min-height: 172px; padding: 14px 28px 0; gap: 22px; }
+.mg-quay > svg { position: absolute; right: 0; bottom: 0; width: 760px; height: 172px; }
+.mg-quay > .mg-zero { position: relative; align-self: flex-end; margin-bottom: -22px; }
+/* the words stand over the sea (34 px of it), left of the boat */
+.mg-quay__say { position: relative; min-width: 0; flex: 1; margin-bottom: 44px; padding-right: 84px; }
+.mg-quay__lives { position: absolute; right: 24px; top: 18px; }
+.mg-quay :is(h2, .mg-quay__t) { margin: 0; font: 700 30px/1.06 var(--mg-fh); text-wrap: balance; }
+.mg-quay p { margin: 5px 0 0; font-size: 17px; font-weight: 700; line-height: 1.3; }
 .mg-alert {
   border-radius: 14px;
   background: var(--mg-blush);
-  border: 2px solid var(--mg-coral);
-  color: #8f1f55;
+  border: 2.5px solid var(--mg-line);
+  color: #8c2f14;
   padding: 8px 12px;
-  font-size: 13.5px;
+  font-size: 15.5px;
   font-weight: 800;
   text-align: center;
 }
@@ -244,7 +256,7 @@ button.mg-tile:disabled { cursor: default; }
   border-radius: 14px;
   background: var(--mg-tint);
   padding: 8px 12px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--mg-mut);
 }
@@ -254,14 +266,14 @@ button.mg-tile:disabled { cursor: default; }
   display: flex;
   align-items: center;
   gap: 8px;
-  height: 27px;
+  height: 30px;
   padding: 0 8px 0 4px;
   border-radius: 10px;
-  font-size: 13.5px;
+  font-size: 15px;
   font-weight: 800;
 }
-.mg-row:nth-child(odd) { background: #f6f8ff; }
-.mg-row--me { background: var(--mg-butter) !important; box-shadow: inset 0 0 0 2px var(--mg-sun-d); }
+.mg-row:nth-child(odd) { background: #f1f8f5; }
+.mg-row--me { background: var(--mg-mint) !important; box-shadow: inset 0 0 0 2px var(--mg-line); }
 .mg-rank {
   display: grid;
   place-items: center;
@@ -269,34 +281,33 @@ button.mg-tile:disabled { cursor: default; }
   height: 24px;
   border-radius: 8px;
   background: var(--mg-pale);
-  font-size: 12.5px;
-  font-weight: 900;
+  font-size: 14px;
+  font-weight: 800;
   flex: none;
 }
 .mg-rank--1 { background: var(--mg-sun); }
-.mg-rank--2 { background: #d9e0f7; }
-.mg-rank--3 { background: #f6c6a4; }
+.mg-rank--2 { background: #8edbe8; }
+.mg-rank--3 { background: #ffb59b; }
 
 /* ---------------------------------------------------------------- the HUD of a run */
 .mg-hud { pointer-events: none; }
 .mg-hud > * { pointer-events: auto; }
 .mg-plate {
-  background: #fff;
+  background: var(--mg-cream);
   border: 3px solid var(--mg-line);
   border-radius: 18px;
-  box-shadow: 0 5px 0 var(--mg-line);
   padding: 8px 14px;
 }
-.mg-plate small { display: block; font-size: 11px; font-weight: 900; color: var(--mg-mut); text-transform: uppercase; letter-spacing: .06em; line-height: 1.2; }
-.mg-plate b { display: block; font-size: 30px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+.mg-plate small { display: block; font-size: 14px; font-weight: 700; color: var(--mg-mut); line-height: 1.15; }
+.mg-plate b { display: block; font-family: var(--mg-fh); font-size: 29px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
 .mg-banner {
-  background: #fff;
-  border: 4px solid var(--mg-line);
+  background: var(--mg-cream);
+  border: 3px solid var(--mg-line);
   border-radius: 22px;
-  box-shadow: 0 7px 0 var(--mg-line);
   padding: 12px 26px;
   text-align: center;
-  font-weight: 900;
+  font-family: var(--mg-fh);
+  font-weight: 700;
 }
 .mg-key {
   display: inline-grid;
@@ -307,8 +318,7 @@ button.mg-tile:disabled { cursor: default; }
   border-radius: 7px;
   background: #fff;
   border: 2px solid var(--mg-line);
-  box-shadow: 0 2px 0 var(--mg-line);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 900;
   color: var(--mg-ink);
   line-height: 1;
@@ -337,25 +347,59 @@ button.mg-tile:disabled { cursor: default; }
 .mg-rise { animation: mg-rise .4s ease-out both; }
 
 /* ---------------------------------------------------------------- the lobby */
-.mg-lobby { position: absolute; inset: 0; display: grid; grid-template-columns: 404px 1fr 392px; grid-template-rows: auto 1fr; gap: 12px 18px; padding: 14px 20px 18px; }
+.mg-lobby { position: absolute; inset: 0; display: grid; grid-template-columns: 404px 1fr 380px; grid-template-rows: auto 1fr; gap: 12px 18px; padding: 14px 20px 18px; }
+.mg-lobby--math { grid-template-columns: 404px 1fr 262px; }
 .mg-lobby__top { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; }
-.mg-lobby__left, .mg-lobby__right { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+.mg-lobby__left, .mg-lobby__right { display: flex; flex-direction: column; gap: 16px; min-height: 0; }
 .mg-lobby__right { padding-bottom: 46px; } /* the full-screen key lives in that corner */
 .mg-lobby__mid { min-width: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+.mg-lobby__name { position: relative; }
+.mg-lobby__name h1 { font-size: 44px; line-height: 1; }
+.mg-lobby__name p { margin: 8px 0 0; font-size: 17px; font-weight: 700; line-height: 1.25; }
+.mg-lobby__name :is(h1, p) { width: fit-content; max-width: 100%; }
+/* his figures: three numbers on one line, no box around each */
+.mg-figures { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; }
+.mg-figures > * + * { border-left: 2px solid var(--mg-edge); }
+.mg-figures dt { line-height: 1.2; }
+.mg-figures .mg-stat { justify-content: flex-start; padding: 2px 6px; }
 .mg-stage--fluid .mg-lobby { position: static; display: flex; flex-direction: column; padding: 12px 12px 90px; }
 .mg-stage--fluid .mg-lobby__mid { display: none; }
 .mg-stage--fluid .mg-lobby__right { padding-bottom: 0; }
 
-/* ---------------------------------------------------------------- the refuelling station */
-.mg-refuel { position: absolute; inset: 0; display: grid; grid-template-columns: 310px 1fr; gap: 22px; padding: 16px 22px 20px; }
-.mg-refuel__side { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
-.mg-refuel__art { width: 270px; height: 171px; align-self: center; }
-.mg-refuel__main { display: flex; min-width: 0; min-height: 0; padding-bottom: 7px; }
-.mg-refuel__card { display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; overflow: hidden; }
-.mg-refuel__body { flex: 1; min-height: 0; overflow-y: auto; padding: 18px 22px 12px; }
-.mg-refuel__foot { display: flex; flex-flow: row-reverse wrap; align-items: center; gap: 12px; padding: 12px 64px 16px 18px; border-top: 3px solid #dfe6ff; background: #f6f8ff; }
-.mg-stage--fluid .mg-refuel { position: static; display: flex; flex-direction: column; padding: 12px; }
-.mg-stage--fluid .mg-refuel__foot { padding-right: 18px; }
+/* ---------------------------------------------------------------- the refuelling station: a pump on the quay */
+/* opened from the games' room, it lies in the page: the rail keeps its place (in a game page the frame already does) */
+@media (min-width: 768px) {
+  .gs-frame:has(> .pt) > [data-madar-refuel] { left: var(--sa-sidebar-w, 0px); }
+}
+.mg-refuel { position: absolute; inset: 0; }
+.mg-refuel__scene { position: absolute; inset: auto 0 0; height: 300px; overflow: hidden; }
+.mg-refuel__scene svg { position: absolute; left: 0; bottom: 0; width: 2400px; height: 300px; }
+.mg-refuel__side { position: absolute; left: 22px; top: 16px; bottom: 0; width: 330px; }
+.mg-refuel__side h1 { margin: 20px 0 0; font-size: 36px; line-height: 1; }
+.mg-refuel__side > p { margin: 10px 0 0; font-size: 18px; font-weight: 700; line-height: 1.3; }
+.mg-refuel__lives { display: inline-flex; margin-top: 16px; }
+.mg-refuel__art { position: absolute; left: -8px; bottom: 26px; width: 340px; height: 330px; }
+.mg-refuel__main { position: absolute; left: 372px; right: 22px; top: 16px; bottom: 22px; display: flex; min-height: 0; }
+/* as tall as its question: under a short one the quay shows */
+.mg-refuel__card { display: flex; flex-direction: column; flex: 1; align-self: flex-start; min-width: 0; min-height: 430px; max-height: 100%; overflow: hidden; }
+.mg-refuel__clock { display: flex; align-items: center; gap: 14px; padding: 12px 22px; border-bottom: 3px solid var(--mg-line); background: var(--mg-butter); }
+.mg-refuel__clock p { margin: 0; flex: 1; min-width: 0; font-size: 15.5px; font-weight: 700; line-height: 1.3; }
+.mg-refuel__body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 18px 24px 12px; }
+.mg-refuel__foot { display: flex; flex-flow: row-reverse wrap; align-items: center; gap: 12px; padding: 12px 24px 18px; }
+.mg-stage--fluid .mg-refuel { position: static; display: flex; flex-direction: column; gap: 14px; padding: 12px 12px 90px; }
+.mg-stage--fluid .mg-refuel :is(.mg-refuel__side, .mg-refuel__main) { position: static; width: auto; }
+.mg-stage--fluid :is(.mg-refuel__art, .mg-refuel__scene) { display: none; }
+/* the exercise engine's own answers, as large keys of the port */
+.mg-refuel form { --tw-ring-color: var(--mg-go); font-size: 19px; }
+.mg-refuel form button[aria-pressed] { align-items: center; min-height: 72px; border: 3px solid var(--mg-line); border-radius: 18px; background: var(--mg-cream); box-shadow: inset 0 -4px 0 var(--mg-lip); color: var(--mg-ink); font-size: 20px; font-weight: 700; transition: transform .12s, background .12s; }
+.mg-refuel form button[aria-pressed]:hover:not(:disabled) { background: var(--mg-hover); transform: translateY(-2px); }
+.mg-refuel form button[aria-pressed='true'] { background: #a9df80; box-shadow: inset 0 -4px 0 #5fb562; }
+.mg-refuel form button:focus-visible { outline: 3px solid var(--mg-ink); outline-offset: 3px; }
+.mg-refuel form [data-choice-letter] { font-family: var(--mg-fh); font-size: 22px; color: var(--mg-ink); }
+.mg-refuel form .grid { gap: 14px; }
+.mg-refuel form input:not([type='checkbox'], [type='radio']) { min-height: 64px; border: 3px solid var(--mg-line); border-radius: 18px; background: #fff; color: var(--mg-ink); font-family: var(--mg-font); font-size: 26px; font-weight: 800; box-shadow: none; }
+.mg-refuel form input:not([type='checkbox'], [type='radio']):focus { background: var(--mg-hover); outline: 0; box-shadow: none; }
+.mg-refuel form :is(.font-mono, .text-slate-500, .text-slate-600, .text-xs) { font-family: var(--mg-font); font-size: 16px; color: var(--mg-mut); }
 
 @media (prefers-reduced-motion: reduce) {
   .mg .hb-eye, .mg .hb-antb, .mg-wave, .mg-bob, .mg-float, .mg-pop, .mg-shake, .mg-pulse, .mg-rise, .mg-flame { animation: none; }

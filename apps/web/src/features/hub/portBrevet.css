@@ -1,0 +1,37 @@
+/* « ESPACE BREVET » (HubBrevet.jsx, brevetArt.js) — after port.css and portKit.css, on the port's stage of 1258 × 712.
+   The steps stand where `brevetArt.js › stairs` says: a sheet stands on the floor of its step. */
+.pt-brevet .pt-tool{background:var(--card);color:var(--ink)}
+.pt-brevet .pt-tool:hover{background:var(--s6)}
+.pt-br-side{position:absolute;left:40px;top:124px;width:306px;display:flex;flex-direction:column;align-items:flex-start;gap:14px;z-index:2}
+.pt-br-side p{font-size:17px;font-weight:700;line-height:1.35}
+.pt-br-side .pt-br-say{font:700 25px/1.2 var(--fh);text-wrap:balance}
+.pt-br-side .pt-go{padding:0 22px 5px;font-size:21px!important}
+.pt-br-side .pt-br-focus{padding:9px 14px;border:2.5px solid var(--on);border-radius:14px;background:color-mix(in srgb,var(--c3) 45%,var(--card));font-size:16px}
+
+.pt-br-stairs{position:absolute;inset:0;margin:0;padding:0;list-style:none}
+.pt-br-stairs li{position:absolute}
+.pt .pt-br-sheet{position:absolute;left:9px;bottom:0;width:136px;min-height:148px;padding:24px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:5px;
+  border:3px solid var(--on);border-radius:16px;text-align:center;line-height:1.2;transition:transform .2s cubic-bezier(.3,1.7,.5,1),background .15s}
+.pt .pt-br-sheet:hover:not(:disabled){transform:translateY(-6px);background:var(--s6)}
+.pt-br-n{position:absolute;left:50%;top:-21px;translate:-50%;width:40px;height:40px;display:grid;place-items:center;border:3px solid var(--on);border-radius:50%;
+  background:var(--card);font:700 22px/1 var(--fh)}
+.pt-br-sheet strong{min-height:37px;display:grid;place-items:center;font:700 17px/1.1 var(--fh);text-wrap:balance}
+.pt-br-sheet small{font-size:15px;font-weight:700;color:var(--soft)}
+.pt-br-sheet em{font-style:normal;font-weight:800;font-size:16px}
+.pt-br-stars{display:flex;gap:3px}
+.pt-br-stars svg{width:23px;height:23px;fill:var(--card);stroke:var(--on);stroke-width:2.2;stroke-linejoin:round}
+.pt-br-stars .pt-lit{fill:#ffc93d}
+.pt-is-next .pt-br-sheet{background:var(--s6)}
+.pt-is-next .pt-br-n{background:var(--acc);color:var(--aon)}
+.pt-is-passed .pt-br-n{background:var(--k2);color:#fff}
+.pt-is-locked .pt-br-sheet{background:color-mix(in srgb,var(--card) 55%,var(--bg))}
+.pt-is-locked .pt-br-n{background:color-mix(in srgb,var(--card) 55%,var(--bg))}
+.pt-br-z{position:absolute;width:84px;overflow:visible;pointer-events:none;transition:left .6s,top .6s}
+
+.pt-br-count{position:absolute;left:40px;top:462px;z-index:2}
+/* the boat of the brevet blanc, on the water under the stairs */
+.pt-br-boat{position:absolute;left:420px;top:598px;display:flex;align-items:center;z-index:2;transition:transform .2s cubic-bezier(.3,1.7,.5,1)}
+.pt-br-boat>svg{width:126px;height:107px;overflow:visible;animation:pt-bob 2.6s ease-in-out infinite alternate}
+.pt-br-boat .pt-card{margin-left:-4px;padding:10px 20px 12px;border-radius:16px;font:700 20px/1.1 var(--fh)}
+.pt-br-boat:hover{transform:translateY(-4px)}
+.pt-br-boat:hover .pt-card{background:var(--s6)}

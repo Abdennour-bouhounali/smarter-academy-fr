@@ -9,7 +9,7 @@ export default function ThinkingLessonsPage() {
   useDocumentMeta(t('meta.lessons'), t('meta.description'));
   const ladder = useLadder();
   return (
-    <SpaceScreen ladder={ladder} screen="enigmes-methode" back="/espace/enigmes">
+    <SpaceScreen ladder={ladder} screen="enigmes-methode">
       {(home) => <Lessons home={home} />}
     </SpaceScreen>
   );

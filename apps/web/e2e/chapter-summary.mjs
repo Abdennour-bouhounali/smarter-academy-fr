@@ -34,7 +34,7 @@ await w.run(async () => {
     });
   const noScroll = () => page.evaluate(() => document.documentElement.scrollHeight <= window.innerHeight + 1);
   const snap = async (name, opts = {}) => {
-    await w.shot(page, name, { exit: ['[data-street-back]'], ...opts });
+    await w.shot(page, name, { exit: ['[data-hub-back]'], ...opts });
     await page.screenshot({ path: `${w.out}/${name}.png` });
   };
   const say = () => page.locator('[data-street-say]').innerText();
@@ -49,17 +49,18 @@ await w.run(async () => {
     els.map((el) => ({
       id: el.dataset.streetShop,
       kind: el.dataset.shopKind,
-      title: el.querySelector('.hb-st-sign b')?.innerText.trim(),
+      title: el.querySelector('.pt-st-sign b')?.innerText.trim(),
       windows: el.querySelectorAll('[data-street-window]').length,
     })),
   );
   console.log('   shops:', shops.map((s) => `${s.id} (${s.kind}, ${s.windows})`).join(' · '));
   w.expect(shops.length >= 2, `a shop per lesson (${shops.length})`);
   w.expect(shops.every((s) => s.title && s.title.length > 3), 'every shop’s sign shows its lesson’s title');
-  const clipped = await page.$$eval('.hb-st-sign b', (els) =>
-    els.filter((el) => el.scrollHeight > el.clientHeight + 1 || parseFloat(getComputedStyle(el).fontSize) < 13).map((el) => el.innerText.trim()),
+  // + 5: the tails of the round letters pass under their line box; a line cut would be 15 px or more
+  const clipped = await page.$$eval('.pt-st-sign b', (els) =>
+    els.filter((el) => el.scrollHeight > el.clientHeight + 5 || parseFloat(getComputedStyle(el).fontSize) < 14).map((el) => el.innerText.trim()),
   );
-  w.expect(clipped.length === 0, `every sign holds its whole title, 13 px at least${clipped.length ? ` — ${clipped.join(' | ')}` : ''}`);
+  w.expect(clipped.length === 0, `every sign holds its whole title, 14 px at least${clipped.length ? ` — ${clipped.join(' | ')}` : ''}`);
   w.expect(shops.filter((s) => s.kind === 'open').every((s) => s.windows > 0), 'every open shop shows its ideas in windows');
   const shut = shops.filter((s) => s.kind === 'soon' || s.kind === 'hidden').length;
   w.expect((await page.locator('[data-street-shutter]').count()) === shut, `a lesson to come or hidden is a shutter down (${shut})`);
@@ -67,7 +68,7 @@ await w.run(async () => {
 
   if (SEEDED) {
     const states = await page.$$eval('[data-street-window^="fonction-lineaire:"]', (els) => els.map((el) => el.dataset.ideaState).join(''));
-    w.expect(states === 'kuau', `his trays border the windows: « Je sais », not yet, « À revoir » (${states})`);
+    w.expect(states === 'kuau', `his trays mark the plates: « Je sais », not yet, « À revoir » (${states})`);
     const today = await page.getAttribute('[data-street-today]', 'href');
     w.expect(today === '/espace/revision/fonction-lineaire?arret=3', `« Aujourd’hui » opens the cards of the idea to see again (${today})`);
   }
@@ -78,7 +79,7 @@ await w.run(async () => {
   for (const win of windows) {
     await page.click(`[data-street-window="${win}"]`);
     await page.waitForSelector('[data-street-panel]');
-    if (win === windows[0]) await snap('idea', { exit: ['[data-street-close]'] });
+    if (win === windows[0]) await snap('idea', { exit: ['[data-street-panel] .pt-sheet-top .pt-round'] });
     if ((await page.locator('[data-method-step]').count()) >= 3) {
       method = true;
       break;
@@ -92,21 +93,21 @@ await w.run(async () => {
   else if (!method) console.log('   (no method game in this chapter: every idea shows its brevet sentence whole)');
   if (method) {
     const shopId = (await page.getAttribute('[data-street-panel]', 'data-street-panel')).split(':')[0];
-    await snap('idea-method', { exit: ['[data-street-close]'] });
+    await snap('idea-method', { exit: ['[data-street-panel] .pt-sheet-top .pt-round'] });
     const order = await page.$$eval('[data-method-step]', (els) => els.map((el) => Number(el.dataset.methodStep)));
     w.expect(order.some((n, k) => n !== k), `its steps are dealt out of order (${order.join()})`);
     await page.click(`[data-method-step="${order.find((n) => n !== 0)}"]`);
     await page.waitForTimeout(300);
-    const line = await page.locator('.hb-st-mline').innerText();
+    const line = await page.locator('.pt-st-mline').innerText();
     w.expect(/Pas encore/.test(line), `a step clicked too early gets its reason (« ${line} »)`);
-    w.expect((await page.locator('.hb-st-placed').count()) === 0, '…and places nothing: the right one is not shown');
-    await snap('idea-method-wrong', { exit: ['[data-street-close]'] });
+    w.expect((await page.locator('.pt-placed').count()) === 0, '…and places nothing: the right one is not shown');
+    await snap('idea-method-wrong', { exit: ['[data-street-panel] .pt-sheet-top .pt-round'] });
     for (let k = 0; k < order.length; k++) {
       await page.click(`[data-method-step="${k}"]`);
       await page.waitForTimeout(250);
     }
     w.expect((await page.getAttribute('[data-street-method]', 'data-street-method')) === 'done', 'the method in order is done');
-    await snap('idea-method-done', { exit: ['[data-street-close]'] });
+    await snap('idea-method-done', { exit: ['[data-street-panel] .pt-sheet-top .pt-round'] });
     const doors = await page.$$eval('[data-street-door]', (els) => Object.fromEntries(els.map((el) => [el.dataset.streetDoor, el.getAttribute('href')])));
     console.log('   doors:', JSON.stringify(doors));
     w.expect(Boolean(doors.cartes?.startsWith(`/espace/revision/${shopId}`)), '« Ses cartes » opens its lesson’s deck');
@@ -122,7 +123,7 @@ await w.run(async () => {
   if (await page.locator('[data-street-game]').count()) {
     await page.click('[data-street-game]');
     await page.waitForTimeout(500);
-    const hosts = await page.$$eval('[data-street-shop]:not(.hb-st-dim)', (els) => els.map((el) => el.dataset.streetShop));
+    const hosts = await page.$$eval('[data-street-shop]:not(.pt-dim)', (els) => els.map((el) => el.dataset.streetShop));
     let reasons = 0;
     // the walk does not know where the intruders are: it clicks the windows in order, and plays again (a new deal)
     // until one click was wrong — with two shops of two ideas, every intruder may sit first
@@ -137,7 +138,7 @@ await w.run(async () => {
         for (const win of wins) {
           await page.click(`[data-street-window="${win}"]`);
           await page.waitForTimeout(350);
-          if (await page.locator(`[data-street-window="${win}"].hb-st-found`).count()) break;
+          if (await page.locator(`[data-street-window="${win}"].pt-found`).count()) break;
           if (/Elle est bien d’ici/.test(await say())) {
             reasons += 1;
             if (reasons === 1) await snap('game-wrong');

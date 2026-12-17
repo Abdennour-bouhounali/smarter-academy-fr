@@ -1,35 +1,51 @@
 /**
- * « L'ATELIER » AS A PLACE (the hub's screen 8; owner, 2026-12-09, the accepted mockup) — a workshop wall: the
- * whiteboard everyone shares, the collège's tools hung on the panel (a tool tells what it does when he points at it,
- * and opens a new work when he picks it), and his latest works on the bench. The page
+ * « L’ATELIER »: THE WORKSHOP (founder, 2026-12-17: « redesign all the remaining pages ») — the collège's tools hang on
+ * the pegboard, each one drawn as a thing; what a tool does is said on one line when he points at it. The whiteboard
+ * everyone shares is the easel, his latest works are in the bench's drawer. The page
  * (`features/mathlab/home/MathLabHome`) decides which tools exist and which are closed; a tool and a work open on
  * their own pages, unchanged. Searching, renaming and deleting works stay behind « Tous mes travaux ».
  */
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import HubStage, { Art, Scene, Zero } from './HubStage';
-import { pageIco, whiteboardArt, workshopScene } from './hubArtPages';
+import { fx } from '../../sound/service';
+import PortStage, { Draw, Scene, ZeroArt } from './PortStage';
+import { PortHead, Sheet } from './PortKit';
+import { BOARD, drawer, easel, hungTool, pegLayout, tagSize, toolArt, workshop } from './atelierArt';
+import { useHat } from './useHat';
 import { mathLabToolPath } from '../mathlab/mathLabDocument';
 import { toolCapabilities } from '../mathlab/labScope';
 import { timeAgo } from '../practice/notebook/space/noteMeta';
-import './hubPages.css';
+import './portAtelier.css';
 
 const T = {
-  back: '‹ Je m’entraîne',
-  all: 'Pour tous',
-  base: 'Les outils du collège, réglés pour ton niveau. Pointe un outil pour savoir ce qu’il fait.',
-  count: (n) => `${n} outil${n > 1 ? 's' : ''}`,
+  back: 'Je m’entraîne',
+  wall: (n, grades) => `${n} outil${n > 1 ? 's' : ''}, ${grades.charAt(0).toLowerCase()}${grades.slice(1)}`,
+  base: 'Pointe un outil : tu sauras ce qu’il fait.',
   closed: 'accès complet',
   allWorks: 'Tous mes travaux',
+  works: (n) => `${n} ${n > 1 ? 'travaux' : 'travail'}`,
+  empty: 'Encore vide',
+  broken: 'Liste indisponible',
   noWork: 'Aucun travail pour l’instant : choisis un outil, ce que tu y fais s’enregistre ici.',
-  zero: 'Ici, pas de bonne réponse à trouver : tu essaies.',
+  /** what a tool does, on ONE line; a tool that is not here says its own description */
+  line: {
+    whiteboard: 'Dessine, écris, trace, explique : un espace libre.',
+    functionGrapher: 'Écris une fonction et vois aussitôt sa courbe.',
+    geometry3d: 'Fais tourner un solide, lis son volume et son aire.',
+    probabilityStats: 'Lance des dés mille fois, représente une série.',
+    algebra: 'Résous une équation sur la balance, développe, réduis, factorise.',
+    trigonometry: 'Fais glisser un sommet, vois le cosinus changer.',
+    transformations: 'Déplace une figure : son image la suit aussitôt.',
+    numberLab: 'Décompose un nombre, compare, place une fraction sur la droite.',
+    logic: 'Teste une affirmation, cherche un contre-exemple.',
+    measurement: 'Mesure, note, compare, puis trouve la règle toi-même.',
+  },
 };
-const DISC = ['#e6e3fd', '#dde5fb', '#fbeed2', '#dff5e6', '#fde4ee', '#cdeeee', '#fff3c4', '#e6e3fd', '#dde5fb'];
 
 /**
  * @param {string} backTo   « Je m'entraîne »
- * @param {string} plainTo  the plain page, where every work is listed
+ * @param {string} plainTo  the page where every work is listed
  * @param {string} labRoot  the atelier's address in his space
  * @param {string} scope    the lab whose tools are shown (`moyen`: the collège)
  * @param {object|null} whiteboard  the shared tool, when it is open to him
@@ -37,130 +53,157 @@ const DISC = ['#e6e3fd', '#dde5fb', '#fbeed2', '#dff5e6', '#fde4ee', '#cdeeee', 
  * @param {(tool: object) => boolean} isLocked
  * @param {{ status: 'loading'|'ready'|'error', works: { id: number, tool: object, title: string, updatedAt: string }[] }} works  the latest first
  */
-export default function HubAtelier({ backTo, plainTo, labRoot, scope, whiteboard = null, tools = [], isLocked = () => false, works }) {
+export default function HubAtelier({
+  backTo,
+  plainTo,
+  labRoot,
+  scope,
+  whiteboard = null,
+  tools = [],
+  isLocked = () => false,
+  works,
+}) {
   const { t } = useTranslation('mathlab');
-  const scene = useMemo(() => workshopScene(), []);
-  const board = useMemo(() => whiteboardArt(), []);
+  const [hat] = useHat();
   const [pointed, setPointed] = useState(null);
-  const shown = tools.find((tool) => tool.id === pointed) ?? null;
-  const cycle = t('cycle').split('→').map((word) => word.trim());
+  const [open, setOpen] = useState(false);
+  const spots = pegLayout(tools.length);
+  const size = tools.length
+    ? tagSize(
+        tools.map((tool) => t(tool.labelKey)),
+        spots[0].w,
+      )
+    : 18;
+  const shown = [whiteboard, ...tools].find((tool) => tool && tool.id === pointed) ?? null;
+  const lineOf = (tool) => T.line[tool.id] ?? t(toolCapabilities(tool, scope)?.descriptionKey ?? tool.descriptionKey);
+  const nameOf = (tool) => `${t(tool.labelKey)}${isLocked(tool) ? ` (${T.closed})` : ''}`;
+  /** what every tool of the room shares: it says its line when he points at it, or when the keyboard reaches it */
+  const door = (tool) => ({
+    'aria-label': `${nameOf(tool)}. ${lineOf(tool)}`,
+    onMouseEnter: () => setPointed(tool.id),
+    onMouseLeave: () => setPointed(null),
+    onFocus: () => setPointed(tool.id),
+    onBlur: () => setPointed(null),
+    onClick: () => fx('open'),
+    'data-ml-tool-card': tool.id,
+    'data-ml-tool-locked': isLocked(tool) ? 'true' : undefined,
+  });
+  const turn = (on) => () => {
+    fx(on ? 'open' : 'close');
+    setOpen(on);
+  };
+  const count = works.works.length;
+  const said =
+    works.status === 'loading'
+      ? t('myWorkLoading')
+      : works.status === 'error'
+        ? T.broken
+        : count
+          ? T.works(count)
+          : T.empty;
 
   return (
-    <HubStage screen="atelier" data-ml-home data-ml-home-view="hub">
-      <Scene html={scene} />
-      <div className="hb-hud">
-        <Link className="hb-btn" to={backTo} data-hub-back>
-          {T.back}
-        </Link>
-        <h1 className="hb-toon">{t('title')}</h1>
-        <span className="hb-sp" />
-        <span className="hb-cyc" aria-label={t('cycle')}>
-          {cycle.map((word, k) => (
-            <span key={word} style={{ display: 'contents' }}>
-              {k > 0 && <i />}
-              <span>{word}</span>
-            </span>
+    <PortStage screen="atelier" data-ml-home data-ml-home-view="hub">
+      <Scene>
+        <Draw html={workshop()} aria-hidden="true" />
+        {whiteboard && (
+          <g data-ml-common-tools>
+            <Link className="pt-hot pt-easel" to={mathLabToolPath(whiteboard, null, labRoot)} {...door(whiteboard)}>
+              <Draw
+                html={easel({
+                  name: t(whiteboard.labelKey),
+                  key: isLocked(whiteboard) ? 'Accès complet' : t(whiteboard.newLabelKey),
+                  locked: isLocked(whiteboard),
+                })}
+                aria-hidden="true"
+              />
+            </Link>
+          </g>
+        )}
+        <g data-ml-lab-tools={scope}>
+          {tools.map((tool, k) => (
+            <Link
+              key={tool.id}
+              className="pt-hot pt-tool"
+              to={mathLabToolPath(tool, null, labRoot, scope)}
+              {...door(tool)}
+            >
+              <Draw
+                html={hungTool({ ...spots[k], id: tool.id, name: t(tool.labelKey), size, locked: isLocked(tool) })}
+                aria-hidden="true"
+              />
+            </Link>
           ))}
-        </span>
-      </div>
+        </g>
+        <g
+          role="button"
+          tabIndex={0}
+          className="pt-hot pt-drawer"
+          aria-label={`${t('myWork')}. ${said}`}
+          onClick={turn(true)}
+          onKeyDown={(event) => {
+            if (event.key !== 'Enter' && event.key !== ' ') return;
+            event.preventDefault();
+            turn(true)();
+          }}
+          data-tour="mathlab.works"
+          data-hub-open="works"
+        >
+          <Draw html={drawer({ name: t('myWork'), line: said, full: count > 0 })} aria-hidden="true" />
+        </g>
+      </Scene>
+      <ZeroArt pose="hello" hat={hat} className="pt-smith" />
 
-      {whiteboard && (
-        <div className="hb-card hb-pop" style={{ left: 40, top: 84, width: 330, height: 306, '--d': 160 }} data-ml-common-tools>
-          <h3>
-            {t(whiteboard.labelKey)}{' '}
-            <span className="hb-tg hb-p" style={{ verticalAlign: 3 }}>
-              {T.all}
-            </span>
-          </h3>
-          <svg className="hb-wb" viewBox="0 0 290 118" aria-hidden="true" dangerouslySetInnerHTML={{ __html: board }} />
-          <p className="hb-mut hb-cut3" style={{ fontSize: 15 }}>
-            {t(whiteboard.descriptionKey)}
-          </p>
-          <Link className="hb-sb hb-y" style={{ position: 'absolute', right: 14, bottom: 12 }} to={mathLabToolPath(whiteboard, null, labRoot)} data-ml-tool-card={whiteboard.id} data-ml-tool-locked={isLocked(whiteboard) ? 'true' : undefined}>
-            {isLocked(whiteboard) ? `🔒 ${T.closed}` : t(whiteboard.newLabelKey)}
-          </Link>
-        </div>
-      )}
+      <PortHead back={{ to: backTo, label: T.back }} title={t('title')}>
+        <span className="pt-wall">{T.wall(tools.length, t(`labs.${scope}.grades`))}</span>
+      </PortHead>
+      <p className="pt-card pt-line" style={{ left: BOARD.x, width: BOARD.w }} data-hub-tool-desc>
+        {shown ? (
+          <>
+            <b>{nameOf(shown)}</b> {lineOf(shown)}
+          </>
+        ) : (
+          T.base
+        )}
+      </p>
 
-      <div className="hb-card hb-pop" style={{ left: 394, top: 84, width: 560, height: 620, '--d': 260 }} data-ml-lab-tools={scope}>
-        <h3>
-          {t(`labs.${scope}.name`)}{' '}
-          <span className="hb-tg hb-q" style={{ verticalAlign: 3 }}>
-            {t(`labs.${scope}.grades`)}
-          </span>
-        </h3>
-        <div className="hb-tools" onMouseLeave={() => setPointed(null)}>
-          {tools.map((tool, k) => {
-            const Icon = tool.icon;
-            const locked = isLocked(tool);
-            return (
-              <Link
-                key={tool.id}
-                to={mathLabToolPath(tool, null, labRoot, scope)}
-                className={pointed === tool.id ? 'hb-on' : ''}
-                onMouseEnter={() => setPointed(tool.id)}
-                onFocus={() => setPointed(tool.id)}
-                data-ml-tool-card={tool.id}
-                data-ml-tool-locked={locked ? 'true' : undefined}
-              >
-                <span className="hb-tico" style={{ '--c': DISC[k % DISC.length] }}>
-                  <Icon size={42} strokeWidth={2.2} aria-hidden="true" />
-                </span>
-                {t(tool.labelKey)}
-                {locked && <small> ({T.closed})</small>}
-              </Link>
-            );
-          })}
-        </div>
-        <p className="hb-tdesc hb-cut3" data-hub-tool-desc>
-          {shown ? (
-            <>
-              <b>{t(shown.labelKey)}.</b> {t(toolCapabilities(shown, scope)?.descriptionKey ?? shown.descriptionKey)}
-            </>
-          ) : (
-            T.base
-          )}
-        </p>
-        <span className="hb-tg" style={{ position: 'absolute', left: 16, bottom: 16 }}>
-          {T.count(tools.length)}
-        </span>
-      </div>
-
-      <div className="hb-card hb-pop" style={{ left: 978, top: 84, width: 348, height: 470, '--d': 360 }} data-tour="mathlab.works" data-hub-works>
-        <h3>{t('myWork')}</h3>
-        <p className="hb-mut" style={{ fontSize: 15 }}>
-          {t('myWorkHint')}
-        </p>
-        {works.status === 'loading' && <p className="hb-mut" style={{ marginTop: 14 }}>{t('myWorkLoading')}</p>}
+      <Sheet open={open} onClose={turn(false)} title={t('myWork')} data-hub-works>
+        {works.status === 'loading' && <p className="pt-mut">{t('myWorkLoading')}</p>}
         {works.status === 'error' && (
-          <p role="alert" className="hb-err">
+          <p role="alert" className="pt-err">
             {t('myWorkError')}
           </p>
         )}
-        {works.status === 'ready' && works.works.length === 0 && <p style={{ marginTop: 14 }}>{T.noWork}</p>}
-        {works.works.slice(0, 3).map((work) => (
-          <div key={work.id} className="hb-work" data-hub-work={work.id}>
-            <Art html={pageIco(work.tool.id === 'whiteboard' ? 'board' : 'tool')} style={{ display: 'contents' }} />
-            <span style={{ minWidth: 0 }}>
-              <b className="hb-cut2">{work.title || t('untitled')}</b>
-              <small className="hb-one">
-                {t(work.tool.labelKey)}, {timeAgo(work.updatedAt)}
-              </small>
-            </span>
-            <Link className="hb-sb" to={mathLabToolPath(work.tool, work.id, labRoot)} aria-label={t('openDocument', { title: work.title || t('untitled') })}>
-              {t('open')}
-            </Link>
-          </div>
-        ))}
-        <Link className="hb-sb" style={{ position: 'absolute', right: 14, bottom: 14 }} to={plainTo} data-hub-list>
+        {works.status === 'ready' && count === 0 && <p>{T.noWork}</p>}
+        {count > 0 && (
+          <ul className="pt-works">
+            {works.works.slice(0, 3).map((work) => (
+              <li key={work.id} data-hub-work={work.id}>
+                <Link
+                  to={mathLabToolPath(work.tool, work.id, labRoot)}
+                  aria-label={t('openDocument', { title: work.title || t('untitled') })}
+                  onClick={() => fx('open')}
+                >
+                  <svg
+                    viewBox="-64 -2 128 114"
+                    aria-hidden="true"
+                    dangerouslySetInnerHTML={{ __html: toolArt(work.tool.id) }}
+                  />
+                  <span>
+                    <b className="pt-cut2">{work.title || t('untitled')}</b>
+                    <small className="pt-cut2">
+                      {t(work.tool.labelKey)}, {timeAgo(work.updatedAt)}
+                    </small>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+        <Link className={count ? 'pt-go' : 'pt-key'} to={plainTo} onClick={() => fx('press')} data-hub-list>
           {T.allWorks}
         </Link>
-      </div>
-
-      <Zero className="hb-z-atl" wave />
-      <div className="hb-bubble hb-b-atl hb-pop" style={{ '--d': 1200 }}>
-        {T.zero}
-      </div>
-    </HubStage>
+      </Sheet>
+    </PortStage>
   );
 }

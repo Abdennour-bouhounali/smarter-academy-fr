@@ -8,7 +8,7 @@ import { Zero } from './Art';
 import CostBadge from './CostBadge';
 import HeartsRow from './HeartsRow';
 import RunnerMisses from './RunnerMisses';
-import Sheet, { primaryBtn, secondaryBtn } from './Sheet';
+import Sheet, { Quay, primaryBtn, secondaryBtn } from './Sheet';
 import ShipIcon from './ShipIcon';
 import TurretIcon from './TurretIcon';
 import { SUB_LETTERS } from './SniperHud';
@@ -34,7 +34,7 @@ function useCountUp(target, reduce) {
   return value;
 }
 
-const CONFETTI = ['#ffd25e', '#e86fa3', '#19a3a8', '#7a6ff0', '#2fbf71', '#3b6cf6'];
+const CONFETTI = ['#ffdf8f', '#f2708a', '#8edbe8', '#d0bff4', '#a9df80', '#ffb59b'];
 
 /** Des confettis de l'accueil, pour un record. */
 export function Confetti() {
@@ -96,25 +96,25 @@ export default function Results({ game = 'orbit', local, result, saving, error, 
     <Sheet labelledBy="madar-results-title" wide data-madar-results>
       {newBest && !reduce && <Confetti />}
 
-      <div className="flex items-center gap-5">
-        <div className="flex w-[250px] shrink-0 flex-col items-center text-center">
-          <Zero pose={newBest ? 'cheer' : 'hello'} size={120} />
-          <h2 id="madar-results-title" className="mt-1 text-[15px] font-black text-[#5c6689]">{t(`games.${game}.over`)}</h2>
+      <Quay tall hearts={<HeartsRow hearts={hearts} max={maxHearts} size={24} />} zero={<Zero pose={newBest ? 'cheer' : 'hello'} size={144} />}>
+        <h2 id="madar-results-title" className="!text-[24px]">{t(`games.${game}.over`)}</h2>
+        <div className="mt-1 flex items-baseline gap-3">
+          <span className="mg-quay__t mg-num !text-[62px]" data-final-score={score}>{formatScore(shown)}{runner && <span className="text-[34px]">{'\u00a0m'}</span>}</span>
+          <span className="text-[18px] font-bold">{t(runner ? 'odd.results.distance' : 'results.score').toLowerCase()}</span>
           {newBest && (
-            <motion.p initial={reduce ? false : { scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', stiffness: 400, damping: 14 }}
-              className="mg-tag mg-tag--sun mt-1 !px-3 !py-1 !text-[14px]" data-new-best>
+            <motion.span initial={reduce ? false : { scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', stiffness: 400, damping: 14 }}
+              className="mg-tag mg-tag--sun self-center border-[2.5px] border-solid border-[#14384a] !px-3.5 !py-1 !text-[17px]" data-new-best>
               {t('results.newBest')}
-            </motion.p>
+            </motion.span>
           )}
-          <p className="mg-toon mg-num mt-2 text-[64px]" data-final-score={score}>{formatScore(shown)}{runner && <span className="text-[34px]">{'\u00a0m'}</span>}</p>
-          <p className="mt-2 text-[12.5px] font-black uppercase tracking-wider text-[#5c6689]">{t(runner ? 'odd.results.distance' : 'results.score')}</p>
-          <span className="mg-chip mg-chip--flat mt-3"><HeartsRow hearts={hearts} max={maxHearts} size={20} /></span>
         </div>
+      </Quay>
 
-        <div className="min-w-0 flex-1">
-          <dl className="grid grid-cols-2 gap-2">
+      <div className="mg-sheet__in">
+        <div>
+          <dl className="mg-figures !grid-cols-4">
             {tiles.map(([key, value]) => (
-              <div key={key} className="mg-tile mg-stat">
+              <div key={key} className="mg-stat">
                 <dd className="order-1 m-0 max-w-full"><b className="block truncate">{value}</b></dd>
                 <dt className="order-2"><span>{t(key)}</span></dt>
               </div>
@@ -122,17 +122,17 @@ export default function Results({ game = 'orbit', local, result, saving, error, 
           </dl>
           {runner && <RunnerMisses misses={local.misses} />}
 
-          <div className="mt-2.5 min-h-[22px] space-y-1 text-center text-[13.5px] font-bold" aria-live="polite">
-            {saving && <p className="inline-flex items-center gap-2 text-[#5c6689]"><Loader2 size={14} className="mg-spin" aria-hidden="true" />{t('results.saving')}</p>}
+          <div className="mt-2.5 min-h-[22px] space-y-1 text-center text-[16px] font-bold" aria-live="polite">
+            {saving && <p className="inline-flex items-center gap-2 text-[#4b6976]"><Loader2 size={14} className="mg-spin" aria-hidden="true" />{t('results.saving')}</p>}
             {error && <p role="alert" className="mg-alert">{error}</p>}
-            {movement?.kind === 'up' && <p className="inline-flex items-center gap-1.5 font-black text-[#14703f]"><TrendingUp size={16} strokeWidth={3} aria-hidden="true" />{t('results.rankUp', { n: movement.to })}</p>}
-            {movement?.kind === 'same' && <p className="text-[#5c6689]">{t('results.rank', { n: movement.to })}</p>}
-            {toBeat !== null && <p className="text-[#5c6689]">{t('results.toBeat', { n: formatScore(toBeat) })}</p>}
-            {result?.run?.flagged && <p className="text-[12px] text-[#5c6689]">{t('results.flagged')}</p>}
-            {runner && local.record?.points && <p className="font-black text-[#14703f]" data-runner-record="points">{t('odd.results.recordPoints')}</p>}
-            {runner && local.record?.coins && <p className="font-black text-[#14703f]" data-runner-record="coins">{t('odd.results.recordCoins')}</p>}
+            {movement?.kind === 'up' && <p className="inline-flex items-center gap-1.5 font-black text-[#157a4b]"><TrendingUp size={16} strokeWidth={3} aria-hidden="true" />{t('results.rankUp', { n: movement.to })}</p>}
+            {movement?.kind === 'same' && <p className="text-[#4b6976]">{t('results.rank', { n: movement.to })}</p>}
+            {toBeat !== null && <p className="text-[#4b6976]">{t('results.toBeat', { n: formatScore(toBeat) })}</p>}
+            {result?.run?.flagged && <p className="text-[14px] text-[#4b6976]">{t('results.flagged')}</p>}
+            {runner && local.record?.points && <p className="font-black text-[#157a4b]" data-runner-record="points">{t('odd.results.recordPoints')}</p>}
+            {runner && local.record?.coins && <p className="font-black text-[#157a4b]" data-runner-record="coins">{t('odd.results.recordCoins')}</p>}
             {free && result?.level && (
-              <p className={`inline-flex items-center gap-1.5 font-black ${result.level.change === 'up' ? 'text-[#14703f]' : 'text-[#16203d]'}`} data-level-result={result.level.change}>
+              <p className={`inline-flex items-center gap-1.5 font-black ${result.level.change === 'up' ? 'text-[#157a4b]' : 'text-[#14384a]'}`} data-level-result={result.level.change}>
                 {t(`sniper.results.level.${result.level.change}`, {
                   from: t('sniper.hud.level', { n: result.level.from.level, sub: SUB_LETTERS[result.level.from.sub - 1] }),
                   to: t('sniper.hud.level', { n: result.level.to.level, sub: SUB_LETTERS[result.level.to.sub - 1] }),
@@ -147,7 +147,7 @@ export default function Results({ game = 'orbit', local, result, saving, error, 
               <ShipIcon id={id} size={64} />
               <div className="min-w-0 flex-1">
                 <p className="text-[14.5px] font-black leading-tight">{t('ships.unlockedTitle')}</p>
-                <p className="text-[12.5px] font-bold leading-snug text-[#5c6689]">{t('ships.unlockedBody', { name: t(`ships.names.${id}`) })}</p>
+                <p className="text-[14px] font-bold leading-snug text-[#14384a]">{t('ships.unlockedBody', { name: t(`ships.names.${id}`) })}</p>
               </div>
               <button type="button" onClick={() => onFlyShip(id)} className="mg-btn mg-btn--sm">{t('ships.fly')}</button>
             </motion.div>
@@ -159,12 +159,11 @@ export default function Results({ game = 'orbit', local, result, saving, error, 
               <TurretIcon type={id} size={44} />
               <div className="min-w-0 flex-1">
                 <p className="text-[14.5px] font-black leading-tight">{t('defense.results.turretsUnlocked')}</p>
-                <p className="text-[12.5px] font-bold leading-snug text-[#5c6689]">{t('defense.results.turretsUnlockedBody', { name: t(`defense.turrets.${id}.name`) })}</p>
+                <p className="text-[14px] font-bold leading-snug text-[#14384a]">{t('defense.results.turretsUnlockedBody', { name: t(`defense.turrets.${id}.name`) })}</p>
               </div>
             </motion.div>
           ))}
         </div>
-      </div>
 
       <div className="mt-4 flex items-center gap-3">
         <button type="button" className={`${secondaryBtn} !w-auto shrink-0`} onClick={onHome} disabled={saving} data-action="home">
@@ -183,6 +182,7 @@ export default function Results({ game = 'orbit', local, result, saving, error, 
             <Fuel size={21} aria-hidden="true" /> {t('results.refuel')}
           </button>
         ) : null}
+      </div>
       </div>
     </Sheet>
   );

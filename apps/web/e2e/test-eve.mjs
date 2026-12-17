@@ -204,11 +204,11 @@ const noScroll = (page) =>
       document.documentElement.scrollWidth <= window.innerWidth + 1,
   );
 
-/** No text of the board is cut by its box (ellipsis and line clamps aside) and nothing leaves the window. */
+/** No text of the page is cut by its box (ellipsis and line clamps aside) and nothing leaves the window. */
 const clipped = (page) =>
   page.evaluate(() => {
     const bad = [];
-    for (const el of document.querySelectorAll('.pl-board, .pl-say, .pt-words, .pt-knob')) {
+    for (const el of document.querySelectorAll('.pt-berth, .pt-berth *, .pt-plan-say, .pt-plan-feel, .pt-plan-count, .pt-eve-stops li, .pt-eve-when, .pt-eve-say, .pt-eve-noted, .pt-sheet, .pt-words, .pt-words *, .pt-knob')) {
       const r = el.getBoundingClientRect();
       if (
         r.width &&
@@ -216,14 +216,14 @@ const clipped = (page) =>
       )
         bad.push(`leaves the window: ${el.className}`);
     }
-    for (const el of document.querySelectorAll('.pl-board *')) {
+    for (const el of document.querySelectorAll('.pt-berth *, .pt-eve-stops *, .pt-eve-when *, .pt-sheet *')) {
       const cs = getComputedStyle(el);
       if (cs.textOverflow === 'ellipsis' || cs.webkitLineClamp !== 'none') continue;
       if (el.scrollWidth > el.clientWidth + 2 && cs.overflow === 'hidden')
         bad.push(`cut: ${el.tagName}.${el.className}`);
     }
-    const body = document.querySelector('.pl-body');
-    if (body && body.scrollHeight > body.clientHeight + 2) bad.push('the board body overflows');
+    for (const box of document.querySelectorAll('.pt-berth, .pt-sheet'))
+      if (box.scrollHeight > box.clientHeight + 2) bad.push(`${box.className} overflows`);
     return bad;
   });
 
@@ -416,8 +416,8 @@ try {
     await shot(p3, '11-home-feeling');
     // « Ton plan » asks the same question, in its own look
     await p3.goto(`${BASE}/espace/plan`);
-    await p3.waitForSelector('.pl-feel [data-plan-feel-answer]', { timeout: 60000 });
-    const drawn = await p3.$$eval('.pl-feel-row button', (els) => els.every((el) => parseFloat(getComputedStyle(el).borderTopWidth) > 1 && el.clientHeight > 30));
+    await p3.waitForSelector('.pt-feel [data-plan-feel-answer]', { timeout: 60000 });
+    const drawn = await p3.$$eval('.pt-feel-row button', (els) => els.every((el) => parseFloat(getComputedStyle(el).borderTopWidth) > 1 && el.clientHeight > 30));
     check(drawn, 'after: on the plan too, three drawn keys');
     await shot(p3, '11b-plan-feeling');
     await p3.goto(`${BASE}/espace`);

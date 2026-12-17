@@ -1,14 +1,10 @@
 /**
- * « LE LABO DES ÉNIGMES » — what its four student screens compute (the hall, the lessons of method, the ladder, the
- * programme's challenges), pure: no request, no sentence. The validated mockup is
- * `docs/reports/mockups/labo-des-enigmes-espace.html`; the data is `GET /thinking-lab` (`fetchLadder`).
+ * « LE LABO DES ÉNIGMES » — what its student screens compute (the hall, the lessons of method, the archipelago and its islands, the
+ * programme's challenges), pure: no request, no sentence. The data is `GET /thinking-lab` (`fetchLadder`).
  */
 
 /** The six doors of the method, in order: the five steps of SMART and the eye of « J'observe ». */
 export const PHASES = ['S', 'M', 'A', 'R', 'T', 'O'];
-
-/** A step's colour (the mockup's). */
-export const PHASE_COLOR = { S: '#19a3a8', M: '#3b6cf6', A: '#f2a93b', R: '#e86fa3', T: '#2fbf71', O: '#7a6ff0' };
 
 const SMART = new Set(['S', 'M', 'A', 'R', 'T']);
 
@@ -30,9 +26,12 @@ export function lessonState(lesson) {
 export function doorsOf(lessons = []) {
   return PHASES.map((key) => {
     const lesson = (lessons ?? []).find((l) => doorKey(l.letter) === key) ?? null;
-    return { key, color: PHASE_COLOR[key], lesson, state: lessonState(lesson) };
+    return { key, lesson, state: lessonState(lesson) };
   });
 }
+
+/** The door to push now: the lesson he is in, else the first he has not finished; null when there is none. */
+export const nextDoor = (doors) => doors.find((door) => door.state === 'resume') ?? doors.find((door) => door.state === 'start') ?? null;
 
 const DONE = new Set(['solved', 'learned']);
 /** Is a challenge behind him (solved, or learned through its solution)? */
@@ -71,9 +70,12 @@ const byRank = (a, b) => (a.rank ?? Infinity) - (b.rank ?? Infinity) || (a.numbe
 /** A stone's level (1 when the server sent none). */
 export const levelOfStone = (stone) => Math.max(1, Math.floor(Number(stone?.level) || 1));
 
+/** The country a world puzzle comes from, as it is written (« Japon »); null for any other. */
+export const placeOf = (stone) => stone.world?.label ?? stone.world?.country ?? null;
+
 /**
- * The islands: `[{ level, stones, total, done, seals }]`, levels ascending, each one's stones easiest first; `seals` —
- * the countries of its world puzzles, once each, in that order. A level with no challenge is never there.
+ * The islands: `[{ level, stones, total, done, places }]`, levels ascending, each one's stones easiest first; `places` —
+ * the countries its world puzzles come from, once each, in that order. A level with no challenge is never there.
  */
 export function levels(trail = []) {
   const byLevel = new Map();
@@ -89,7 +91,7 @@ export function levels(trail = []) {
       stones,
       total: stones.length,
       done: stones.filter((s) => isDone(s.status)).length,
-      seals: [...new Set(stones.filter((s) => s.world?.country).map((s) => String(s.world.country).toLowerCase()))],
+      places: [...new Set(stones.map(placeOf).filter(Boolean))],
     }));
 }
 
@@ -110,25 +112,6 @@ export const resumeStone = (trail = []) => [...(trail ?? [])].sort(byRank).find(
 
 /** How a stone is drawn: `done`, `learned`, `trying`, `postponed`, else `open` (nothing is locked any more). */
 export const stoneLook = (status) => ({ solved: 'done', learned: 'learned', trying: 'trying', postponed: 'postponed' })[status] ?? 'open';
-
-/** The grid of a level's page: one row up to four challenges, then two rows (eight fit 1366 × 768 without a scroll). */
-export function levelGrid(n) {
-  const count = Math.max(0, n ?? 0);
-  if (count <= 4) return { cols: Math.max(1, count), rows: 1 };
-  return { cols: Math.ceil(count / 2), rows: 2 };
-}
-
-const SEAL_COLORS = ['#e86fa3', '#19a3a8', '#f2a93b', '#7a6ff0', '#2fbf71', '#3b6cf6'];
-const KNOWN_SEALS = { sg: '#e86fa3', jp: '#19a3a8', cn: '#f2a93b' };
-
-/** A country's seal colour: the mockup's for Singapore, Japan, China; a steady one of the palette for any other. */
-export function sealColor(country) {
-  const code = String(country ?? '').toLowerCase();
-  if (KNOWN_SEALS[code]) return KNOWN_SEALS[code];
-  let sum = 0;
-  for (const ch of code) sum += ch.charCodeAt(0);
-  return SEAL_COLORS[sum % SEAL_COLORS.length];
-}
 
 // ---------------------------------------------------------------------------------------------------------------
 // The programme's challenges: cards grouped by chapter, four a row, two rows a page.

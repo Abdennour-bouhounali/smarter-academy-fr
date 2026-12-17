@@ -7,7 +7,7 @@
   inset: 56px 0 64px 0;
   transform: translateZ(0);
   overflow: hidden;
-  background: #eef2ff;
+  background: #c4ecf0;
 }
 @media (min-width: 768px) {
   .gs-frame {
@@ -15,7 +15,7 @@
   }
 }
 /* the room's game screen is a hub screen like the others: it lies in the page, the bar over its scene */
-.gs-frame:has(> .hub) {
+.gs-frame:has(> .pt) {
   position: static;
   transform: none;
   overflow: visible;
@@ -38,26 +38,26 @@ main:has([data-game-space]) > [data-door-tabs] {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: #fff;
-  color: #2a50c8;
-  border: 3px solid #3b6cf6;
-  box-shadow: 0 4px 0 #3b6cf6;
+  background: #fffdf5;
+  color: #14384a;
+  border: 3px solid #14384a;
   cursor: pointer;
-  transition: transform 0.12s, box-shadow 0.12s;
+  transition:
+    transform 0.12s,
+    background 0.12s;
 }
 .gs-full:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 0 #3b6cf6;
+  background: #fff0a8;
 }
 .gs-full:active {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 #3b6cf6;
+  transform: translateY(2px);
 }
 .gs-full:focus-visible {
-  outline: 4px dashed #16203d;
+  outline: 3px solid #14384a;
   outline-offset: 3px;
 }
-.gs-frame:has(> .hub) > .gs-full {
+.gs-frame:has(> .pt) > .gs-full {
   display: none;
 }
 

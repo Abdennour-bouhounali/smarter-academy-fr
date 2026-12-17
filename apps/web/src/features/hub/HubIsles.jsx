@@ -1,22 +1,25 @@
 /**
- * THE ISLANDS OF THE CLASSES (the hub's screen « 2 bis »; owner, 2026-12-09) — the whole collège on one sea: an island per
- * class, Zéro's boat moored at the student's own. An island opens the map of its class (`HubMap`). Since
- * 2026-12-10 the student has no way to the plain explorer.
+ * THE ISLANDS OF THE CLASSES (founder, 2026-12-17, in the look of « Mes leçons ») — the whole collège on one sea: an
+ * island per class, each bigger than the one before, a tree for each part of its year he has done, the dotted way from
+ * the first to the last, Zéro's boat moored at the student's own. An island opens the sea of its class (`HubMap`).
  */
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import HubStage, { Art, Scene } from './HubStage';
-import { isleSvg, islesScene, seaBands, zeroBoat } from './hubArt';
-import { isleBerth } from './hubData';
+import { fx } from '../../sound/service';
+import PortStage, { Draw, Scene } from './PortStage';
+import { classIsle, moored, seaOfClasses } from './islesArt';
+import { useHat } from './useHat';
+import './portIsles.css';
 
+const s = (n) => (n > 1 ? 's' : '');
 const T = {
   title: (first, last) => `Tout le programme, de la ${first} à la ${last}`,
   sub: 'Ton niveau est ton point de départ, et rien ne t’empêche de regarder plus loin.',
-  back: (grade) => `‹ Mon île de ${grade}`,
-  mine: 'Ton île',
-  explore: 'À explorer',
+  back: (grade) => `Les leçons de ${grade}`,
+  mine: 'ta classe',
+  explore: (n) => `${n} leçon${s(n)} à explorer`,
   soon: 'Bientôt',
-  done: (n) => `${n} leçon${n > 1 ? 's' : ''} finie${n > 1 ? 's' : ''}`,
+  done: (n, of) => `${n} leçon${s(n)} finie${s(n)}${of >= n ? ` sur ${of}` : ''}`,
 };
 
 /**
@@ -26,64 +29,60 @@ const T = {
  * @param {Record<string, number>} doneByGrade  lessons finished in each class
  */
 export default function HubIsles({ grades, myGradeId, mapTo, myMapTo, doneByGrade = {} }) {
-  const berths = grades.map((grade, k) => isleBerth(k, grade.id === myGradeId));
-  const scene = useMemo(
-    () => seaBands('hb-g-sea2') + islesScene(grades.map((_, k) => [isleBerth(k).x, isleBerth(k).y])),
-    [grades],
-  );
+  const [hat] = useHat();
+  const sea = useMemo(() => seaOfClasses(grades.length), [grades.length]);
   const mine = grades.findIndex((grade) => grade.id === myGradeId);
-  const boat = useMemo(() => zeroBoat(), []);
 
   return (
-    <HubStage screen="iles">
-      <Scene html={scene} />
-      <div className="hb-hud">
+    <PortStage screen="iles">
+      <Scene>
+        <Draw html={sea} aria-hidden="true" />
+        <g data-tour="catalogue.grades">
+          {grades.map((grade, k) => {
+            const own = k === mine;
+            const done = doneByGrade[grade.id] ?? 0;
+            const line = done > 0 ? T.done(done, grade.lessonCount) : grade.lessonCount > 0 ? T.explore(grade.lessonCount) : T.soon;
+            return (
+              <Link
+                key={grade.id}
+                to={own ? myMapTo : mapTo(grade.id)}
+                className={`pt-hot pt-class${own ? ' pt-at' : ''}`}
+                aria-label={`${grade.name}${own ? `, ${T.mine}` : ''}, ${line}`}
+                onClick={() => fx('open')}
+                data-hub-isle={grade.id}
+                {...(own ? { 'data-tour': 'catalogue.mygrade' } : {})}
+              >
+                <Draw
+                  html={classIsle({
+                    k,
+                    short: grade.id,
+                    name: grade.name,
+                    line,
+                    share: done / Math.max(done, grade.lessonCount, 1),
+                    open: grade.lessonCount > 0,
+                    mine: own,
+                  })}
+                  aria-hidden="true"
+                />
+              </Link>
+            );
+          })}
+        </g>
         {mine !== -1 && (
-          <Link className="hb-btn" to={myMapTo} data-hub-my-map>
+          <g className="pt-bob pt-ship" aria-hidden="true">
+            <Draw html={moored(mine, hat)} />
+          </g>
+        )}
+      </Scene>
+      <header className="pt-head">
+        {mine !== -1 && (
+          <Link className="pt-link pt-back" to={myMapTo} onClick={() => fx('press')} data-hub-back data-hub-my-map>
             {T.back(myGradeId)}
           </Link>
         )}
-        <span className="hb-sp" />
-      </div>
-      <h1 className="hb-toon hb-pop" style={{ '--d': 80 }}>
-        {T.title(grades[0]?.id ?? '', grades[grades.length - 1]?.id ?? '')}
-      </h1>
-      <p className="hb-isub hb-pop" style={{ '--d': 200 }}>
-        {T.sub}
-      </p>
-      <div data-tour="catalogue.grades">
-        {grades.map((grade, k) => {
-          const berth = berths[k];
-          const own = grade.id === myGradeId;
-          const done = doneByGrade[grade.id] ?? 0;
-          return (
-            <Link
-              key={grade.id}
-              to={own ? myMapTo : mapTo(grade.id)}
-              className="hb-isle hb-pop"
-              style={{ left: berth.x, top: berth.y, '--s': berth.s, '--b': berth.b, '--d': 250 + k * 130 }}
-              data-hub-isle={grade.id}
-              {...(own ? { 'data-tour': 'catalogue.mygrade' } : {})}
-            >
-              <Art className="hb-float" html={isleSvg(k)} />
-              {own && <span className="hb-flag">{T.mine}</span>}
-              <span className="hb-iplate">
-                <b>{grade.name}</b>
-                <em>{done > 0 ? T.done(done) : grade.lessonCount > 0 ? T.explore : T.soon}</em>
-              </span>
-            </Link>
-          );
-        })}
-      </div>
-      {mine !== -1 && (
-        <Art
-          as="div"
-          className="hb-z-boat"
-          style={{ left: berths[mine].x - 242, top: berths[mine].y - 77 }}
-          aria-hidden="true"
-          html={boat}
-        />
-      )}
-    </HubStage>
+        <h1>{T.title(grades[0]?.id ?? '', grades[grades.length - 1]?.id ?? '')}</h1>
+        <p className="pt-sub">{T.sub}</p>
+      </header>
+    </PortStage>
   );
 }

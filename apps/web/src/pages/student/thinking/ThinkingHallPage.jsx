@@ -9,7 +9,7 @@ export default function ThinkingHallPage() {
   useDocumentMeta(t('meta.hall'), t('meta.description'));
   const ladder = useLadder();
   return (
-    <SpaceScreen ladder={ladder} screen="enigmes" back="/espace/entrainement">
+    <SpaceScreen ladder={ladder} screen="enigmes">
       {(home) => <Hall home={home} />}
     </SpaceScreen>
   );

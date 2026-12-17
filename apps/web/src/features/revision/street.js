@@ -3,46 +3,58 @@
  * more important » than its story name; REVISION_PAGE.md §5). PURE: what the street shows and what its games deal,
  * tested by street.test.js. The screen is `ChapterStreet.jsx`.
  *
- * The street is the chapter seen whole: ONE SHOP PER LESSON in the chapter's order, its sign the lesson's title, its
- * windows the lesson's ideas (its knowledge sheets, `memo.rule` items), each window bordered by what HIS deck's trays
- * say of that idea. A lesson he may not open, or not written yet, is a shop with its shutter down: its title, no idea.
+ * The street is the chapter's quay (« Le port », 2026-12-17): ONE HOUSE PER LESSON in the chapter's order, its sign the
+ * lesson's title, in its shop window the lesson's ideas (its knowledge sheets, `memo.rule` items), each plate marked by
+ * what HIS deck's trays say of that idea. A lesson he may not open, or not written yet, is a shop with its shutter down: its title, no idea.
  */
 
-/** The stage the street is drawn on (HubStage) and the street's own frame on it. */
-const STAGE_W = 1366;
-const SIDE = 30;
-const GAP = 16;
-const TOP = 84; // the shops' top, under the head
-const GROUND = 560; // the pavement: the shops stand on it
-const SIGN = 96; // the sign's height (the lesson's title on two lines, its story under it)
-const DOOR = 120; // what the door and its plates take at the bottom of a shop
+/** The stage the quay is drawn on (`hub/PortStage`), and the houses' own frame on it. */
+const STAGE_W = 1258;
+const SIDE = 36;
+const GAP = 12;
+const TOP = 104; // the highest roof, under the head
+const GROUND = 574; // the quay's floor (`hub/portArt.js › QUAY_Y`): the houses stand on it
+const LIGHT = 1060; // the lighthouse stands right of it, when the chapter leaves it room (three lessons or fewer)
+/**
+ * A house, from its roof down: its sign (the lesson's title), its window under the awning (`pane`), its door and what is
+ * written beside it.
+ */
+export const SHOP = {
+  height: GROUND - TOP,
+  roof: 34,
+  sign: { top: 41, height: 56 },
+  pane: { top: 104, bottom: 408 },
+  awning: 27,
+  door: 62,
+};
 
 /**
- * The street's drawing for shops holding `counts[i]` ideas each: every shop's left edge and width, and its windows
- * (in the shop's own frame). ONE window a row, the shop's whole width, so a window's formula holds on one line (two
- * windows a row left most formulas too narrow to read, 2026-12-10); `narrow` (five shops or more): smaller plates.
- * @returns {{ shops: { x:number, w:number, narrow:boolean, windows: { x:number, y:number, w:number, h:number }[] }[] }}
+ * Where the houses of a chapter stand, for lessons holding `counts[i]` ideas each: every house's left edge and width, and
+ * the plates of its window (in the house's own frame). ONE plate a row, the window's whole width, so a formula holds on
+ * one line; `narrow` (five houses or more): a formula that no longer holds leaves its place to the idea's name.
+ * @returns {{ shops: { x:number, w:number, narrow:boolean, windows: { x:number, y:number, w:number, h:number }[] }[],
+ *   light: boolean }}
  */
 export function streetLayout(counts) {
   const n = Math.max(1, counts.length);
-  const w = Math.min(320, Math.floor((STAGE_W - 2 * SIDE - (n - 1) * GAP) / n));
-  const left = Math.round((STAGE_W - (n * w + (n - 1) * GAP)) / 2);
-  const narrow = w < 280;
-  const cols = 1;
-  const room = { top: SIGN + 8, bottom: GROUND - TOP - DOOR };
+  const light = n <= 3;
+  const right = light ? LIGHT : STAGE_W - SIDE;
+  const w = Math.min(330, Math.floor((right - SIDE - (n - 1) * GAP) / n));
+  const left = Math.round((SIDE + right - (n * w + (n - 1) * GAP)) / 2);
+  const room = { top: SHOP.pane.top + SHOP.awning, bottom: SHOP.pane.bottom - 8 };
   const shops = counts.map((count, i) => {
-    const rows = Math.max(1, Math.ceil(count / cols));
-    const ww = Math.floor((w - 24 - (cols - 1) * 12) / cols);
-    const h = Math.min(96, Math.floor((room.bottom - room.top - (rows - 1) * 10) / rows));
+    const rows = Math.max(1, count);
+    const h = Math.min(98, Math.floor((room.bottom - room.top - (rows - 1) * 8) / rows));
+    const free = room.bottom - room.top - rows * h - (rows - 1) * 8;
     const windows = Array.from({ length: count }, (_, k) => ({
-      x: 12 + (k % cols) * (ww + 12),
-      y: room.top + Math.floor(k / cols) * (h + 10),
-      w: ww,
+      x: 18,
+      y: Math.round(room.top + free / 2 + k * (h + 8)),
+      w: w - 36,
       h,
     }));
-    return { x: left + i * (w + GAP), w, narrow, windows };
+    return { x: left + i * (w + GAP), w, narrow: w < 260, windows };
   });
-  return { shops, top: TOP, ground: GROUND, height: GROUND - TOP };
+  return { shops, light, top: TOP, ground: GROUND, height: SHOP.height };
 }
 
 /**
@@ -183,30 +195,29 @@ export function stallChallenge(challenges) {
   return { challenge, others: challenges.length - 1 };
 }
 
-/** The stall's size on the pavement (stage 1366 × 732): under the shops' ground and Zéro's feet, above the stage's edge. */
-export const STALL = { w: 320, h: 86, top: 642, edge: 16 };
-const BUBBLE_W = 560;
-const ZERO_SPAN = 80;
+/** The stall's raft on the water (stage 1258 × 712), on the line of Zéro's boat and of his words. */
+export const STALL = { w: 284, h: 72, top: 630, edge: 18 };
+export const BUBBLE_W = 480;
+const HULL = 66; // half of Zéro's boat
 
 /**
- * Where Zéro's bubble and the stall stand on the pavement when Zéro stands at `x` (both are as low as the stall, so they
- * must not meet). Without a stall the bubble is where it always was: on Zéro's right, else on his left. With one, the
- * stall takes the pavement's right end, or its left end, whichever stays clear of Zéro and his bubble — the bubble
- * moved to his other side only when neither end is clear.
+ * Where Zéro's words and the stall float when his boat is at `x` (its middle): the three share the water and never meet.
+ * His words are on his right when they hold there, else on his left; the stall takes the end of the water that stays
+ * clear of both, the words moved to his other side only when neither end is.
  * @returns {{ bubble: number, stall: 'left'|'right'|null }}
  */
 export function pavement(x, withStall) {
-  const right = x + ZERO_SPAN + 20;
-  const left = Math.max(20, x - BUBBLE_W - 20);
-  const usual = right + BUBBLE_W > STAGE_W - 26 ? left : right;
+  const right = x + HULL + 12;
+  const left = x - HULL - 12 - BUBBLE_W;
+  const holds = (bubble) => bubble >= STALL.edge && bubble + BUBBLE_W <= STAGE_W - STALL.edge;
+  const usual = holds(right) ? right : Math.max(STALL.edge, left);
   if (!withStall) return { bubble: usual, stall: null };
   const stallLeftEnd = STALL.edge + STALL.w + 12; // the left stall's right edge, and a gap
   const stallRightStart = STAGE_W - STALL.edge - STALL.w - 12;
-  const other = usual === right ? left : right;
-  for (const bubble of [usual, other]) {
-    if (bubble + BUBBLE_W > STAGE_W - 26 || bubble < 20) continue;
-    const from = Math.min(bubble, x);
-    const to = Math.max(bubble + BUBBLE_W, x + ZERO_SPAN);
+  for (const bubble of [usual, usual === right ? left : right]) {
+    if (!holds(bubble)) continue;
+    const from = Math.min(bubble, x - HULL);
+    const to = Math.max(bubble + BUBBLE_W, x + HULL);
     if (to <= stallRightStart) return { bubble, stall: 'right' };
     if (from >= stallLeftEnd) return { bubble, stall: 'left' };
   }

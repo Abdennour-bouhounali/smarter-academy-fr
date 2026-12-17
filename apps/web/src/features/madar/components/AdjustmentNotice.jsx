@@ -31,10 +31,10 @@ export default function AdjustmentNotice({ adjustments, onDismiss }) {
             return (
               <div key={`${a.at}-${i}`} className="flex items-start gap-2.5 rounded-2xl border-[3px] border-solid px-3 py-2" style={TONES[kind]}>
                 <Icon size={20} className="mt-0.5 shrink-0" aria-hidden="true" />
-                <div className="min-w-0 flex-1 text-[13.5px] font-bold leading-snug">
+                <div className="min-w-0 flex-1 text-[14px] font-bold leading-snug">
                   <p>
                     <span className="font-black">{kind === 'warned' ? t('adjust.warned') : t(`adjust.${kind}`, { count: Math.abs(a.applied) })}</span>
-                    <span className="opacity-80"> · {t(`adjust.reasons.${a.reason}`)}</span>
+                    <span className="opacity-80">, {t(`adjust.reasons.${a.reason}`)}</span>
                   </p>
                   {a.note && <p className="mt-0.5">« <bdi>{a.note}</bdi> »</p>}
                 </div>

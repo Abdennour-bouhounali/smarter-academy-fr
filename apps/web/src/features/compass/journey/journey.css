@@ -1,41 +1,67 @@
-/* « Ma boussole » as a journey — the stage is designed at 1366 × 768 (absolute positions, the mockup's) and scaled to
-   fit beside the nav bar; the hub's title-screen palette (lavender-peach sky, pale town, navy text, brand blue). */
+/* « Ma boussole » as a journey, in the look of the port (founder, 2026-12-17) — after port.css and portKit.css, whose
+   variables and keys it uses (`.pt` is the stage). The stage is designed at 1366 × 768 and scaled to fit beside the nav
+   bar (Journey.jsx › useFit); what its frame shows above and below it carries on the sky and the sea. */
 .cj-root {
   position: absolute;
   inset: 0;
-  overflow: hidden;
-  /* `clip`, not `hidden`: a focused button low on a cut stage must never scroll the stage up (the map lost its title) */
+  overflow: hidden; /* `clip`: a focused button low on a cut stage must never scroll the stage up */
   overflow: clip;
-  background: linear-gradient(#d6dcff, #f0e4f7 60%, #ffe6d6);
-  color: #16203d;
-  font-family: 'Ubuntu', 'Ubuntu Sans', 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
-  font-weight: 500;
   user-select: none;
-  --ink: #16203d;
-  --line: #3b6cf6;
-  --line-d: #2a50c8;
-  --sun: #ffd25e;
-  --mut: #5c6689;
 }
-.cj-stage {
+/* !important: port.css pulls a `.pt` screen under the rail, this one stands beside it */
+.pt.cj-stage {
   position: absolute;
   left: 0;
   top: 0;
-  width: 1366px;
+  width: 1366px !important;
   height: 768px;
+  margin: 0 !important;
   transform-origin: 0 0;
-  overflow: hidden;
+  overflow: visible;
+  background: none;
+  font-size: 20px;
+}
+.cj-stage::before {
+  content: '';
+  position: absolute;
+  inset: -600px -60px;
+  background: linear-gradient(var(--bg) 1220px, var(--c4) 0);
 }
 .cj-host {
   position: absolute;
   inset: 0;
 }
-.cj-world {
+.cj-world,
+.cj-draw {
   position: absolute;
   inset: 0;
   width: 1366px;
   height: 768px;
   display: block;
+}
+.cj-world,
+.cj-draw {
+  overflow: visible;
+}
+.cj-draw {
+  pointer-events: none;
+}
+.cj-world text,
+.cj-draw text {
+  font-family: var(--fh);
+}
+.cj-sky {
+  fill: var(--bg);
+}
+/* the ride's own road and bike (kit2d) take the port's colours */
+.cj-world > rect:not(.cj-sky, [data-cj-dusk]) {
+  fill: var(--c4);
+}
+[data-cj-bike] [fill='#3b6cf6'] {
+  fill: var(--c3);
+}
+[data-cj-bike] [stroke='#3b6cf6'] {
+  stroke: var(--c3);
 }
 .cj-fx {
   position: absolute;
@@ -43,18 +69,12 @@
   pointer-events: none;
   z-index: 9;
 }
-
-:where(.cj-root) button {
-  font: inherit;
-  color: inherit;
-  border: 0;
-  background: none;
-  cursor: pointer;
-}
-.cj-root button:focus-visible,
-.cj-root [role='button']:focus-visible {
-  outline: 4px dashed var(--ink);
-  outline-offset: 4px;
+.pt .cj-word {
+  font-family: var(--fh);
+  font-weight: 700;
+  font-size: 40px;
+  color: var(--on);
+  text-shadow: none;
 }
 
 /* Zéro's faces (kit2d draws both; the world shows one) */
@@ -90,137 +110,29 @@
   }
 }
 
-/* shared pieces: the toon title, chips, buttons, cards */
-.cj-toon {
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  line-height: 1.05;
-  text-shadow:
-    3px 0 #fff,
-    -3px 0 #fff,
-    0 3px #fff,
-    0 -3px #fff,
-    2px 2px #fff,
-    -2px 2px #fff,
-    2px -2px #fff,
-    -2px -2px #fff,
-    0 7px 0 #c9d6ff,
-    2px 6px 0 #c9d6ff,
-    -2px 6px 0 #c9d6ff;
-}
-.cj-toon .cj-bl {
-  color: var(--line);
-}
-.cj-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 46px;
-  padding: 0 16px;
-  border-radius: 999px;
-  background: #fff;
-  border: 3px solid var(--line);
-  box-shadow: 0 4px 0 var(--line);
-  font-weight: 700;
-  font-size: 18px;
-  white-space: nowrap;
-}
-.cj-chip.is-soft {
-  border-color: #c9d2f2;
-  box-shadow: 0 4px 0 #c9d2f2;
-  color: var(--mut);
-}
-.cj-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  height: 54px;
-  padding: 0 24px;
-  border-radius: 18px;
-  background: #fff;
-  border: 3px solid var(--line);
-  box-shadow: 0 5px 0 var(--line);
-  font-weight: 700;
-  font-size: 20px;
-  white-space: nowrap;
-  transition:
-    transform 0.12s,
-    box-shadow 0.12s;
-}
-.cj-btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 0 var(--line);
-}
-.cj-btn:active {
-  transform: translateY(4px);
-  box-shadow: 0 1px 0 var(--line);
-}
-.cj-btn.is-y {
-  background: var(--sun);
-}
-.cj-btn.is-big {
-  height: 68px;
-  font-size: 25px;
-  padding: 0 36px;
-  border-radius: 22px;
-}
-.cj-btn.is-quiet {
-  border-color: #c9d2f2;
-  box-shadow: 0 5px 0 #c9d2f2;
-  color: var(--mut);
-  font-size: 18px;
-}
-.cj-btn[disabled] {
-  opacity: 0.45;
-  pointer-events: none;
-}
-.cj-btn.is-pulse {
-  animation: cj-pulse 1.5s ease-in-out infinite;
-}
-@keyframes cj-pulse {
-  50% {
-    transform: scale(1.045);
-  }
-}
-.cj-card {
-  background: #fff;
-  border: 3px solid var(--line);
-  border-radius: 28px;
-  box-shadow: 0 8px 0 var(--line);
-  padding: 26px 30px;
-}
-.cj-mut {
-  color: var(--mut);
-}
-.cj-pop {
-  animation: cj-pop 0.55s cubic-bezier(0.2, 1.5, 0.4, 1) backwards;
-  animation-delay: calc(var(--d, 0) * 1ms);
-}
 @keyframes cj-pop {
   from {
     opacity: 0;
-    transform: translateY(34px) scale(0.78);
+    transform: translateY(24px) scale(0.85);
   }
 }
 .cj-rise {
-  animation: cj-rise 0.6s cubic-bezier(0.2, 1.2, 0.4, 1) backwards;
-  animation-delay: calc(var(--d, 0) * 1ms);
+  animation: cj-rise 0.5s calc(var(--d, 0) * 1ms) cubic-bezier(0.2, 1.2, 0.4, 1) backwards;
 }
 @keyframes cj-rise {
   from {
     opacity: 0;
-    transform: translateY(60px);
+    transform: translateY(50px);
   }
 }
 
-/* the HUD of the ride */
+/* the bar over the ride */
 .cj-hud {
   position: absolute;
   top: 14px;
   left: 24px;
-  right: 24px;
-  height: 60px;
+  right: 84px;
+  height: 56px;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -230,14 +142,65 @@
 .cj-hud > * {
   pointer-events: auto;
 }
-.cj-hud .cj-sp {
+.cj-sp {
   flex: 1;
+}
+.cj-hud .cj-sp {
   pointer-events: none;
 }
+.cj-name {
+  font: 700 24px/1 var(--fh);
+  margin-left: 8px;
+}
+.cj-round {
+  background: var(--card);
+  color: var(--ink);
+}
+.cj-round.is-off {
+  position: relative;
+  background: var(--bg);
+}
+.cj-round.is-off::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 50%;
+  border-top: 4px solid var(--on);
+  border-radius: 4px;
+  transform: rotate(-45deg);
+}
+.cj-full {
+  position: absolute;
+  right: 24px;
+  top: 18px;
+  z-index: 20;
+}
+.pt-chip.cj-count {
+  min-height: 46px;
+  padding: 0 16px;
+  font: 700 22px/1 var(--fh);
+}
+.cj-count svg {
+  width: 28px;
+  height: 28px;
+}
+.cj-stars.is-bump {
+  animation: cj-bump 0.3s;
+}
+@keyframes cj-bump {
+  40% {
+    transform: scale(1.2);
+  }
+}
+.cj-combo {
+  background: var(--s6);
+  animation: cj-pop 0.35s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
 .cj-rose {
-  width: 60px;
-  height: 60px;
-  filter: drop-shadow(0 4px 0 #c9d2f2);
+  width: 58px;
+  height: 58px;
+  flex: none;
 }
 .cj-rose .cj-pt {
   transition: fill 0.4s;
@@ -245,361 +208,313 @@
 .cj-rose .cj-cur {
   animation: cj-tw 0.7s ease-in-out infinite alternate;
 }
-.cj-stars.is-bump {
-  animation: cj-bump 0.3s;
-}
-@keyframes cj-bump {
-  40% {
-    transform: scale(1.22);
-  }
-}
-.cj-key {
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: #fff;
-  color: var(--line-d);
-  border: 3px solid var(--line);
-  box-shadow: 0 4px 0 var(--line);
-}
-.cj-key.is-off {
-  color: #9aa3c2;
-  border-color: #c9d0ea;
-  box-shadow: 0 4px 0 #c9d0ea;
-  background: #f3f5fd linear-gradient(to top right, transparent 46%, #9aa3c2 46%, #9aa3c2 54%, transparent 54%);
-}
+/* on the sea: a wide frame cuts the stage's bottom (useFit), what sits low is lifted by `--cut` / `--lift` */
 .cj-hint {
   position: absolute;
-  left: 24px;
-  bottom: 22px;
+  left: 50%;
+  translate: -50% 0;
+  bottom: calc(24px + var(--cut, 0px));
   z-index: 12;
+  padding: 4px 22px;
+  border-radius: 99px;
+  background: var(--c4);
+  white-space: nowrap;
+  font-size: 19px;
+  font-weight: 800;
   transition: opacity 0.5s;
 }
 .cj-hint.is-off {
   opacity: 0;
 }
 
-/* the banner at the start of a round */
+/* a round starts */
 .cj-banner {
   position: absolute;
   left: 0;
   right: 0;
   top: 270px;
-  height: 130px;
+  height: 128px;
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 24px;
   z-index: 14;
-  background: var(--line);
-  color: #fff;
-  font-size: 58px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  box-shadow: 0 10px 0 var(--line-d);
-  transform: skewY(-2deg);
+  border: solid var(--on);
+  border-width: 3px 0;
+  background: var(--card);
+  color: var(--ink);
+  font: 700 58px/1 var(--fh);
   animation: cj-sweep 1.6s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
   pointer-events: none;
 }
 .cj-banner small {
-  font-size: 24px;
-  font-weight: 500;
-  margin-left: 22px;
-  opacity: 0.92;
+  font-size: 26px;
+  color: var(--soft);
 }
 @keyframes cj-sweep {
   0% {
-    transform: translateX(-110%) skewY(-2deg);
+    transform: translateX(-110%);
   }
   22%,
   72% {
-    transform: translateX(0) skewY(-2deg);
+    transform: none;
   }
   100% {
-    transform: translateX(110%) skewY(-2deg);
+    transform: translateX(110%);
   }
 }
 
-/* the shelter's screen (a typed question, or a long choice as big keys) */
+/* the kiosk's board (worldArt › SCREEN): a question, its feedback, the opening, the round's end */
 .cj-screen {
   position: absolute;
-  /* inside the shelter's drawn frame (worldArt SCREEN, stroke 3.5): white, so the empty screen's mark never shows through */
-  left: 542px;
-  top: 198px;
-  width: 756px;
-  height: 332px;
-  background: #fff;
-  padding: 16px 28px;
+  left: 515px;
+  top: 179px;
+  width: 796px;
+  height: 358px;
+  border-radius: 11px;
+  background: var(--card);
+  color: var(--ink);
+  padding: 18px 28px 20px;
   z-index: 10;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  animation: cj-scr 0.45s ease-out;
+}
+:is([data-cj-screen], .cj-fb).cj-screen {
+  animation: cj-scr 0.35s ease-out;
 }
 @keyframes cj-scr {
   from {
-    opacity: 0;
     clip-path: inset(0 0 100% 0);
   }
   to {
-    opacity: 1;
     clip-path: inset(0);
   }
+}
+.cj-box {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
 }
 .cj-fit {
   transform-origin: 0 50%;
 }
 .cj-statement {
-  font-size: 17px;
+  font-size: 18px;
   line-height: 1.35;
-  color: var(--mut);
+  color: var(--soft);
   margin-bottom: 8px;
 }
 .cj-ask {
-  font-size: 27px;
-  font-weight: 700;
-  line-height: 1.3;
+  font: 700 32px/1.25 var(--fh);
+  letter-spacing: -0.01em;
 }
 .cj-lead {
-  font-size: 19px;
+  font-size: 20px;
   margin-bottom: 4px;
 }
 .cj-answer {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-top: 16px;
+  margin-top: 18px;
 }
 .cj-answer input[data-template-box] {
-  height: 62px;
-  font-size: 30px;
-  border: 3px solid var(--line);
-  border-radius: 16px;
-  background: #f4f6ff;
-  caret-color: var(--line);
+  height: 72px;
+  border: 3px solid var(--on);
+  border-radius: 18px;
+  background: #fff;
+  color: var(--ink);
+  caret-color: var(--acc);
+  font: 700 36px/1 var(--fh);
+  box-shadow: none;
 }
-.cj-typehint {
-  font-size: 15px;
-  color: var(--mut);
-  white-space: nowrap;
+.cj-answer input[data-template-box]:focus {
+  background: var(--s6);
+}
+.cj-answer [data-template-sign] {
+  height: 56px;
+  width: 56px;
+  border: 3px solid var(--on);
+  border-radius: 16px;
+  background: var(--c4);
+  color: var(--ink);
 }
 .cj-acts {
+  flex: none;
   display: flex;
-  gap: 14px;
-  margin-top: 20px;
+  align-items: center;
+  gap: 16px;
+  padding-top: 10px;
+}
+.cj-typehint {
+  margin-left: auto;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--soft);
+  white-space: nowrap;
 }
 .cj-choices {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: 10px;
   margin-top: 14px;
+}
+.cj-choices.is-four {
+  grid-template-columns: 1fr 1fr;
+}
+.cj-choice,
+.cj-sparcel__box {
+  border: 3px solid var(--on);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: inset 0 -5px 0 var(--c4);
+  color: var(--ink);
+  transition:
+    transform 0.15s,
+    background 0.15s;
 }
 .cj-choice {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   min-height: 58px;
-  padding: 8px 16px;
-  border-radius: 16px;
-  background: #f4f6ff;
-  border: 3px solid #c9d2f2;
+  padding: 6px 18px 11px 12px;
   font-size: 20px;
   font-weight: 700;
-  text-align: left;
-  box-shadow: 0 4px 0 #c9d2f2;
+  line-height: 1.25;
 }
-.cj-choice:hover {
-  border-color: var(--line);
+.cj-choice:is(:hover, :focus-visible) {
+  background: var(--s6);
+  transform: translateY(-2px);
 }
-.cj-choice b {
+.cj-choice b,
+.cj-sparcel__k {
+  flex: none;
   display: grid;
   place-items: center;
-  flex: none;
-  width: 30px;
-  height: 30px;
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--on);
   border-radius: 50%;
-  background: var(--ink);
-  color: var(--sun);
-  font-size: 16px;
-}
-.cj-choice.is-off {
-  opacity: 0.45;
+  background: var(--c4);
+  font: 700 19px/1 var(--fh);
 }
 
-/* a choice asked AT the shelter: the balloon parcels hung in its screen (← → Entrée, 1 2 3 4, or a click) */
+/* the short choices: large numbered keys (← → Entrée, 1 2 3 4, or a click) */
 .cj-sparcels {
   display: flex;
-  justify-content: center;
   gap: 16px;
-  margin-top: 10px;
+  margin-top: 20px;
 }
 .cj-sparcel {
   flex: 1 1 0;
-  max-width: 200px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  background: none;
-  border: 0;
-  padding: 0;
-  cursor: pointer;
-  animation: cj-hang 0.6s calc(var(--d, 0) * 1ms) cubic-bezier(0.2, 1.5, 0.4, 1) both;
-}
-@keyframes cj-hang {
-  from {
-    opacity: 0;
-    transform: translateY(-40px);
-  }
-}
-.cj-sparcel__balloon {
-  height: 62px;
-  margin-bottom: -6px;
-  animation: cj-bob 2.4s calc(var(--d, 0) * 3ms) ease-in-out infinite;
-}
-@keyframes cj-bob {
-  50% {
-    transform: translateY(-5px) rotate(3deg);
-  }
+  min-width: 0;
+  animation: cj-pop 0.45s calc(var(--d, 0) * 0.5ms) cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
 }
 .cj-sparcel__box {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-height: 64px;
-  padding: 8px 10px 8px 28px;
-  border-radius: 10px;
-  background: #e7c48f;
-  border: 3px solid var(--ink);
-  box-shadow: 0 5px 0 #b98d5c;
-  font-size: 26px;
-  font-weight: 700;
-  color: var(--ink);
-  transition:
-    transform 0.15s,
-    box-shadow 0.15s;
+  display: grid;
+  place-items: center;
+  height: 132px;
+  padding: 34px 10px 14px;
+  font: 700 38px/1.1 var(--fh);
+  text-align: center;
 }
 .cj-sparcel.is-long .cj-sparcel__box {
-  font-size: 19px;
+  font-size: 22px;
 }
 .cj-sparcel__t {
   overflow-wrap: anywhere;
-  line-height: 1.15;
 }
 .cj-sparcel__k {
   position: absolute;
-  left: 6px;
-  top: 6px;
-  display: grid;
-  place-items: center;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: var(--ink);
-  color: var(--sun);
-  font-size: 13px;
+  left: 8px;
+  top: 8px;
 }
-.cj-sparcel:hover .cj-sparcel__box,
-.cj-sparcel.is-sel .cj-sparcel__box {
+.cj-sparcel:is(:hover, .is-sel, :focus-visible) .cj-sparcel__box {
+  background: var(--s6);
   transform: translateY(-4px);
-  box-shadow:
-    0 9px 0 #b98d5c,
-    0 0 0 5px #dbe4ff;
-  border-color: var(--line);
 }
-.cj-sparcel.is-picked {
+.cj-sparcel.is-picked .cj-sparcel__box {
   animation: cj-take 0.42s cubic-bezier(0.5, 0, 0.6, 1.4) forwards;
 }
 @keyframes cj-take {
   40% {
-    transform: translateY(-16px) scale(1.06);
+    transform: translateY(-14px) scale(1.04);
   }
   100% {
-    transform: translateY(26px) scale(0.92);
+    transform: translateY(6px) scale(0.95);
   }
 }
 .cj-sparcel.is-off {
   opacity: 0.4;
   transition: opacity 0.3s;
 }
-.cj-sparcels + .cj-typehint {
-  text-align: center;
-  margin-top: 6px;
-}
 
-/* THE FEEDBACK CARD, in the shelter's screen after every answer: it never scrolls (fitPlan), only « On repart ▶ » leaves */
+/* THE FEEDBACK on the same board: it never scrolls (fitPlan), only « On repart » leaves */
 .cj-fb {
   justify-content: flex-start;
-  gap: 4px;
-  padding: 10px 24px 10px;
+  gap: 8px;
+  padding: 14px 28px 16px;
 }
 .cj-fb__body {
   flex: 1 1 auto;
   min-height: 0;
   overflow: hidden;
-  line-height: 1.32;
+  line-height: 1.34;
+  font-weight: 600;
 }
 .cj-fb__verdict {
-  font-size: 1.9em;
-  line-height: 1.05;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 1.95em;
+}
+.cj-fb__verdict i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.2em;
+  height: 1.2em;
+  border: 3px solid var(--on);
+  border-radius: 50%;
+  background: var(--k2);
+  color: #fff;
 }
 .cj-fb__sub {
-  font-size: 1.05em;
   margin-top: 4px;
-  color: var(--ink);
 }
 .cj-fb__yours {
   margin-top: 8px;
-  font-size: 1em;
+  font-weight: 800;
+}
+.cj-fb__yours > span,
+.cj-fb__label {
+  font: 700 max(17px, 0.86em) / 1.3 var(--fh);
+  color: var(--k1);
 }
 .cj-fb__yours > span {
-  display: inline-block;
-  padding: 1px 10px;
-  margin-right: 6px;
-  border-radius: 999px;
-  background: #fff1d6;
-  border: 2px solid #e2b55a;
-  font-size: max(12.5px, 0.8em);
-  font-weight: 700;
-  color: #8a5a00;
+  margin-right: 8px;
 }
 .cj-fb__text {
   margin-top: 8px;
 }
 .cj-fb__label {
   display: block;
-  font-size: max(12.5px, 0.8em);
-  color: var(--line-d);
-  letter-spacing: 0.3px;
-  margin-bottom: 2px;
 }
 .cj-fb__rule {
   margin-top: 10px;
-  padding: 8px 14px;
-  border-radius: 12px;
-  background: #fff8dc;
-  border: 2px solid #f0cf6b;
+  padding: 8px 16px 10px;
+  border: 3px solid var(--on);
+  border-radius: 16px;
+  background: var(--s6);
 }
 .cj-fb__rule .cj-fb__label {
-  color: #8a5a00;
+  color: var(--ink);
 }
 .cj-fb__go {
   flex: none;
   display: flex;
   justify-content: flex-end;
-}
-.cj-fb__go .cj-btn.is-big {
-  font-size: 21px;
-  padding: 8px 24px;
-}
-
-/* the combo chip (play only, never sent) */
-.cj-combo {
-  background: var(--sun);
-  font-weight: 700;
-  animation: cj-pop 0.35s cubic-bezier(0.2, 1.5, 0.4, 1);
 }
 
 /* the stretches' toys answering him */
@@ -608,7 +523,7 @@
 }
 @keyframes cj-glow {
   50% {
-    filter: drop-shadow(0 0 8px #ffd25e);
+    opacity: 0.8;
   }
 }
 .cj-bal__in {
@@ -720,75 +635,63 @@
   }
 }
 
-/* overlays: the arrival, the line's plan, the round's end */
+/* the opening, the round's end, a message: a kiosk of its own */
 .cj-ov {
   position: absolute;
   inset: 0;
   z-index: 13;
 }
-.cj-veil {
-  background: linear-gradient(rgba(223, 227, 255, 0.93), rgba(243, 232, 246, 0.93) 70%, rgba(255, 236, 224, 0.93));
+.cj-kiosk .cj-screen {
+  align-items: flex-start;
+  padding: 22px 34px;
 }
-.cj-intro h1 {
-  position: absolute;
-  left: 560px;
-  top: 104px;
-  font-size: 88px;
+.cj-kiosk h1 {
+  font-size: 72px;
 }
-.cj-intro .cj-tag {
-  position: absolute;
-  left: 566px;
-  top: 228px;
-  font-size: 30px;
-  font-weight: 700;
+.cj-kiosk h2 {
+  font-size: 52px;
+}
+.cj-tag {
+  margin-top: 6px;
+  font: 700 29px/1.2 var(--fh);
+}
+.cj-say {
+  margin-top: 8px;
+  font-size: 20px;
+  color: var(--soft);
 }
 .cj-intro .cj-say {
-  position: absolute;
-  left: 560px;
-  top: 304px;
-  width: 640px;
-  font-size: 23px;
-  line-height: 1.45;
-  padding: 22px 28px;
-  border-radius: 26px;
+  max-width: 450px;
 }
-.cj-intro .cj-say::before {
-  content: '';
-  position: absolute;
-  left: -23px;
-  bottom: 38px;
-  border: 14px solid transparent;
-  border-right-color: var(--line);
-  border-left: 0;
-}
-.cj-intro .cj-say::after {
-  content: '';
-  position: absolute;
-  left: -16px;
-  bottom: 41px;
-  border: 11px solid transparent;
-  border-right-color: #fff;
-  border-left: 0;
-}
-.cj-intro .cj-facts {
-  position: absolute;
-  left: 560px;
-  top: 486px;
+.cj-facts {
   display: flex;
   gap: 10px;
+  margin-top: 14px;
 }
-.cj-intro .cj-go {
-  position: absolute;
-  left: 560px;
-  top: 560px;
+.cj-facts .pt-chip {
+  min-height: 36px;
+  font-size: 17px;
+}
+.pt-go.cj-big {
+  min-height: 68px;
+  padding: 0 36px 6px;
+  font-size: 27px !important;
+}
+.cj-intro .pt-go {
+  margin-top: 20px;
+}
+.cj-ends {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 26px;
 }
 .cj-bigrose {
   position: absolute;
-  left: 1128px;
-  top: 74px;
-  width: 176px;
-  height: 176px;
-  filter: drop-shadow(0 8px 0 #c9d2f2);
+  right: 34px;
+  top: 48px;
+  width: 250px;
+  height: 250px;
 }
 .cj-needle {
   transform-origin: 0 0;
@@ -812,56 +715,60 @@
   }
 }
 
+/* The last word, between the arch's legs (the arch stands at 620–1068 when he stops) */
+.cj-terminus {
+  position: absolute;
+  left: 664px;
+  top: 320px;
+  width: 360px;
+  padding: 18px 20px 22px;
+  text-align: center;
+  z-index: 15;
+}
+.cj-terminus h2 {
+  font-size: 30px;
+}
+
+/* « Ta classe », « Ta carte »: the line of chapters over the sea, the keys on the quay */
 .cj-head {
   position: absolute;
   left: 44px;
-  right: 44px;
-  top: 34px;
+  right: 98px;
+  top: 22px;
   display: flex;
   align-items: center;
-  gap: 20px;
+  justify-content: space-between;
+  gap: 24px;
 }
 .cj-head h2 {
-  font-size: 46px;
-}
-.cj-head .cj-sp {
-  flex: 1;
-}
-.cj-foot {
-  position: absolute;
-  left: 44px;
-  right: 44px;
-  top: 604px;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-.cj-foot.cj-card {
-  padding: 16px 24px;
+  font-size: 44px;
+  white-space: nowrap;
 }
 .cj-legend {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  align-items: center;
-  justify-content: flex-end;
-  max-width: 640px;
-  font-size: 16px;
-  font-weight: 700;
+  gap: 18px;
+  font: 700 18px/1 var(--fh);
+  white-space: nowrap;
 }
-.cj-legend span {
-  display: inline-flex;
+.cj-legend li {
+  display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
 }
 .cj-legend i {
-  width: 18px;
-  height: 18px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--on);
   border-radius: 50%;
-  border: 3.5px solid;
+  font-style: normal;
+  font-size: 19px;
 }
-
-/* the tram line */
+.cj-sea,
+.cj-plan {
+  translate: 0 calc(-1 * var(--lift, 0px));
+}
 .cj-plan {
   position: absolute;
   inset: 0;
@@ -869,15 +776,23 @@
   height: 768px;
 }
 .cj-plan .cj-st text {
+  font-family: var(--fh);
   font-weight: 700;
   text-anchor: middle;
-  fill: var(--ink);
+  fill: var(--on);
 }
 .cj-plan .cj-st .cj-nm {
-  font-size: 15.5px;
+  font-size: 17.5px;
 }
 .cj-plan.is-pick .cj-st {
   cursor: pointer;
+  outline: none;
+}
+.cj-plan .cj-st:focus-visible .cj-dot {
+  stroke-width: 7;
+}
+.cj-seen {
+  pointer-events: none;
 }
 .cj-plan .cj-dot {
   transition:
@@ -897,32 +812,35 @@
     transform: scale(0.6);
   }
 }
+.cj-plan.is-pick .cj-st:hover .cj-dot {
+  fill: var(--s6);
+}
+/* the line draws itself, each stop takes its state; without motion both are simply there */
 .cj-plan.is-reveal .cj-track {
   stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: cj-draw 2.4s 0.3s ease-in-out forwards;
+  animation: cj-draw 2.4s 0.3s ease-in-out backwards;
 }
 @keyframes cj-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
   to {
     stroke-dashoffset: 0;
   }
 }
 .cj-plan.is-reveal .cj-st {
-  opacity: 0;
-  animation: cj-stin 0.5s cubic-bezier(0.2, 1.7, 0.4, 1) forwards;
-  animation-delay: calc(var(--d) * 1ms);
+  animation: cj-stin 0.5s calc(var(--d) * 1ms) cubic-bezier(0.2, 1.7, 0.4, 1) backwards;
   transform-box: fill-box;
   transform-origin: center;
 }
 @keyframes cj-stin {
   from {
     opacity: 0;
-    transform: scale(0.3);
+    transform: scale(0.8);
   }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+}
+.cj-plan [data-cj-here] text {
+  font-family: var(--fh);
 }
 .cj-here {
   opacity: 0;
@@ -940,62 +858,68 @@
   }
 }
 
-.cj-end {
+.cj-foot {
   position: absolute;
-  left: 560px;
-  top: 236px;
-  width: 720px;
+  left: 44px;
+  right: 44px;
+  top: 618px;
+  height: 108px;
+  margin-top: calc(-1 * var(--lift, 0px));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
 }
-.cj-msg {
-  position: absolute;
-  left: 50%;
-  top: 340px;
-  transform: translateX(-50%);
-  width: 640px;
-  text-align: center;
-  z-index: 15;
+.cj-picked {
+  font: 700 24px/1 var(--fh);
+  min-width: 210px;
+  text-align: right;
 }
 .cj-note {
   position: absolute;
-  left: 50%;
-  top: 700px;
-  transform: translateX(-50%);
-  font-size: 16px;
-  color: var(--mut);
-  white-space: nowrap;
-}
-.cj-plan .cj-st:focus:not(:focus-visible) {
-  outline: none;
-}
-.cj-week {
-  top: 566px;
-  flex-wrap: wrap;
-  row-gap: 10px;
+  left: 0;
+  right: 0;
+  top: 722px;
+  margin-top: calc(-1 * var(--lift, 0px)) !important;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 700;
 }
 .cj-week__text {
-  flex: 1 0 100%;
+  flex: 1;
+  min-width: 0;
 }
-.cj-week > button:first-of-type {
-  margin-left: auto;
+.cj-week h3 {
+  margin: 0;
+  font: 700 25px/1.15 var(--fh);
 }
-/* « Terminus ! » between the arch's legs (the arch stands at 620–1068 when he stops) */
-.cj-msg.is-end {
-  left: 844px;
-  top: 320px;
-  width: 380px;
-  padding: 18px 20px;
+.cj-week p {
+  margin-top: 2px;
+  font-size: 16px;
+  line-height: 1.3;
 }
-
-/* a wide frame cuts the stage's bottom so its width is covered (Journey › useFit): what sits low is lifted */
-.cj-hint {
-  margin-bottom: var(--cut, 0px);
+.cj-week ol {
+  display: flex;
+  gap: 8px 20px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  font: 700 18px/1 var(--fh);
+  white-space: nowrap;
 }
-.cj-week,
-.cj-note,
-.cj-foot {
-  margin-top: calc(-1 * var(--lift, 0px));
+.cj-week ol li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
-/* the line goes up with its card, so the card never covers the names of the lower row */
-.cj-plan {
-  translate: 0 calc(-1 * var(--lift, 0px));
+.cj-week ol i {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 3px solid var(--on);
+  border-radius: 50%;
+  background: var(--card);
+  font-style: normal;
+  font-size: 16px;
 }
